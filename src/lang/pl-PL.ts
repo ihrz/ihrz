@@ -655,6 +655,8 @@ export default {
 		"> *Chcesz ustawić kanały głosowe z licznikiem członków? Oczywiście :smile:*",
 	help_newftrs_dsc: "> *Oto kilka nowych i bardzo ciekawych funkcji!*",
 	help_not_for_you: "Ta interakcja nie jest dla Ciebie",
+	help_root_more: "i jeszcze ${count}: ${command} pokaże podkomendę.",
+	help_root_tip: "Szczegóły podkomendy (jak użyć, kto może): ${command}",
 	help_home_title: "${botName} · Pomoc",
 	help_home_intro:
 		"Wszystkie komendy według kategorii. Wybierz kategorię w menu poniżej.",

@@ -743,6 +743,9 @@ export default {
 		"> *멤버 수를 표시하는 음성 채널을 설정하고 싶으신가요? 물론이죠 :smile:*",
 	help_newftrs_dsc: "> *새롭고 아주 흥미로운 기능들이에요!*",
 	help_not_for_you: "이 상호작용은 회원님을 위한 것이 아니에요",
+	help_root_more: "외 ${count}개: ${command}로 하위 명령어를 볼 수 있어요.",
+	help_root_tip:
+		"하위 명령어 자세히 보기 (사용법, 사용 가능한 사람): ${command}",
 	help_home_title: "${botName} · 도움말",
 	help_home_intro:
 		"모든 명령어를 카테고리별로 정리했어요. 아래 메뉴에서 카테고리를 골라 주세요.",

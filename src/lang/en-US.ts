@@ -756,6 +756,9 @@ const enUS = {
 		"> *Want to set up voice channels for member count? Of course :smile:*",
 	help_newftrs_dsc: "> *Here are some new and highly interesting features!*",
 	help_not_for_you: "This interaction is not for you",
+	help_root_more: "${count} more: ${command} shows one subcommand.",
+	help_root_tip:
+		"Details of a subcommand (how to use it, who can): ${command}",
 	help_home_title: "${botName} · Help",
 	help_home_intro:
 		"Every command, sorted by category. Pick a category in the menu below.",
