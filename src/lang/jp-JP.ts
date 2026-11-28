@@ -765,7 +765,6 @@ export default {
 		"> *メンバーのカウントのためにボイスチャンネルを設定したいですか？もちろんです :smile:*",
 	help_newftrs_dsc: "> *ここには非常に興味深い新機能があります！*",
 	help_not_for_you: "このインタラクションはあなたのためではありません",
-	help_root_more: "ほか${count}件：${command} でサブコマンドを表示します。",
 	help_root_tip: "サブコマンドの詳細（使い方、使える人）：${command}",
 	help_home_title: "${botName} · ヘルプ",
 	help_home_intro:

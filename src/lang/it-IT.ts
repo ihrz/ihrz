@@ -783,7 +783,6 @@ export default {
 		"> *Vuoi configurare delle stanze vocali per il conteggio dei membri? Certamente :smile:*",
 	help_newftrs_dsc: "> *Ecco delle nuove funzionalità molto interessanti!*",
 	help_not_for_you: "Questa interazione non è per te",
-	help_root_more: "e altri ${count}: ${command} mostra un sottocomando.",
 	help_root_tip:
 		"Dettagli di un sottocomando (come usarlo, chi può): ${command}",
 	help_home_title: "${botName} · Aiuto",

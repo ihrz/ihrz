@@ -805,8 +805,6 @@ export default {
 	help_newftrs_dsc:
 		"> *Voici de nouvelles fonctionnalités très intéressantes donc utilise la sous peine de mourrir !*",
 	help_not_for_you: "Cette interaction tconcerne pas , pars salope",
-	help_root_more:
-		"et ${count} de plus : ${command} te montre une sous-commande.",
 	help_root_tip:
 		"Le détail d'une sous-commande (comment l'utiliser, qui peut) : ${command}",
 	help_home_title: "${botName} · Aide",

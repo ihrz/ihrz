@@ -727,7 +727,6 @@ export default {
 	help_memberc_dsc: "> *تريد إعداد قنوات صوتية لعدد الأعضاء؟ بالطبع :smile:*",
 	help_newftrs_dsc: "> *هنا بعض الميزات الجديدة والمثيرة!*",
 	help_not_for_you: "هذه التفاعل ليست لك",
-	help_root_more: "و${count} أخرى: ${command} يعرض أمرًا فرعيًا.",
 	help_root_tip: "تفاصيل أمر فرعي (طريقة الاستخدام، ومن يمكنه): ${command}",
 	help_home_title: "${botName} · المساعدة",
 	help_home_intro: "كل الأوامر مرتبة حسب الفئة. اختر فئة من القائمة أدناه.",
