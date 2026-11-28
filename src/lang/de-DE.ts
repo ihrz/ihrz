@@ -797,7 +797,6 @@ export default {
 	help_newftrs_dsc:
 		"> *Hier sind einige brandneue und äußerst interessante Funktionen!*",
 	help_not_for_you: "Diese Interaktion ist nicht für dich",
-	help_root_more: "und ${count} weitere: ${command} zeigt einen Unterbefehl.",
 	help_root_tip:
 		"Details eines Unterbefehls (Verwendung, wer ihn nutzen darf): ${command}",
 	help_home_title: "${botName} · Hilfe",

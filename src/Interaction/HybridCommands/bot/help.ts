@@ -26,6 +26,7 @@ import {
 	ButtonBuilder,
 	ButtonStyle,
 	ChatInputCommandInteraction,
+	ComponentType,
 	Client,
 	ContainerBuilder,
 	MediaGalleryBuilder,
@@ -71,14 +72,17 @@ const TIMEOUT_MS = 840_000;
 // One section per command (text + a Details button): Discord allows 40 components in a message.
 const PAGE_SIZE = 6;
 const PAGE_TEXT_MAX = 3500;
-/** The subcommands of one command card (Discord: 4000 characters of text per message, header included). */
+/** One page of a command's subcommands: this many at most, and under Discord's 4000 characters per message. */
+const ROOT_PAGE_SIZE = 6;
 const ROOT_TEXT_MAX = 3200;
 const MENUS = 2;
 const ID = {
 	menu: "help-menu-",
 	previous: "help-previous",
 	next: "help-next",
-	details: "help-details%"
+	details: "help-details%",
+	rootPrevious: "help-root-previous",
+	rootNext: "help-root-next"
 } as const;
 const BACK = "back";
 const AVATAR = "attachment://footer_icon.png";
@@ -207,10 +211,12 @@ async function commandEntry(
 	command: BotContent
 ): Promise<Entry> {
 	const name = command.prefixCmd || command.cmd;
+	// The prefix form with its arguments ([...] required, <...> optional).
+	const args = command.usage ? ` ${command.usage}` : "";
 	const prefixForm =
 		ctx.prefix.type === "mention"
-			? `\`@${ctx.botName} ${name}\``
-			: `\`${ctx.prefix.string}${name}\``;
+			? `\`@${ctx.botName} ${name}${args}\``
+			: `\`${ctx.prefix.string}${name}${args}\``;
 	const hasSlash = command.messageCmd === 0 || command.messageCmd === 2;
 	const hasPrefix = command.messageCmd === 1 || command.messageCmd === 2;
 	const head = hasSlash
@@ -357,6 +363,17 @@ function categoryView(
 						.setDisabled(disabled)
 				)
 		);
+	// The prefix forms show their arguments: what [ ] and < > mean, in italics, as a quote.
+	if (
+		pages[page].some(
+			(entry) => category.value.find((c) => c.cmd === entry.cmd)?.usage
+		)
+	)
+		container
+			.addSeparatorComponents(separator())
+			.addTextDisplayComponents(
+				text(`> *${ctx.lang.help_usage_legend}*`)
+			);
 	container
 		.addSeparatorComponents(separator())
 		.addTextDisplayComponents(
@@ -441,14 +458,23 @@ function localizedDescription(
 	return localized || node.description;
 }
 
+/** One group of a page: its title (none for the subcommands right under the command) and its commands. */
+interface RootSection {
+	head: string | null;
+	commands: string[];
+	/** One of its commands takes arguments: the page shows what [ ] and < > mean. */
+	withArgs: boolean;
+}
+
 /**
  * A command that only groups subcommands ("fun", "mod"): every subcommand, under its group ("fun animals"),
- * each laid out like in a category. Long ones drop the second line, then end with "and N more".
+ * each laid out like in a category (mention, description, prefix form, /perm state), ROOT_PAGE_SIZE a page.
+ * A group cut by a page keeps its title on the next one.
  */
-async function rootCard(
+async function rootPages(
 	ctx: HelpContext,
 	root: Command
-): Promise<ContainerBuilder> {
+): Promise<RootSection[][]> {
 	const leaves = ctx.client.content.filter((c) =>
 		c.cmd.startsWith(`${root.name} `)
 	);
@@ -463,63 +489,172 @@ async function rootCard(
 	const ordered = [...groups].sort(([a], [b]) =>
 		a === "" ? -1 : b === "" ? 1 : a.localeCompare(b)
 	);
-	const entries = new Map<string, Entry>();
-	for (const leaf of leaves)
-		entries.set(leaf.cmd, await commandEntry(ctx, leaf));
 
-	const render = (compact: boolean, limit: number) => {
-		let shown = 0;
-		const blocks: string[] = [];
-		for (const [group, list] of ordered) {
-			const lines: string[] = [];
-			for (const leaf of list) {
-				if (shown >= limit) break;
-				const text = entries.get(leaf.cmd)!.text;
-				lines.push(
-					compact ? text.split("\n").slice(0, 2).join("\n") : text
-				);
-				shown++;
+	const pages: RootSection[][] = [];
+	let page: RootSection[] = [];
+	let count = 0;
+	let size = 0;
+	for (const [group, list] of ordered) {
+		const option = group
+			? root.options?.find((o) => o.name === group)
+			: undefined;
+		const head = group
+			? `### ${group}\n-# ${localizedDescription(ctx, option)}`
+			: null;
+		let section: RootSection | null = null;
+		for (const leaf of list) {
+			const text = (await commandEntry(ctx, leaf)).text;
+			if (
+				count > 0 &&
+				(count >= ROOT_PAGE_SIZE ||
+					size + text.length + (head?.length ?? 0) > ROOT_TEXT_MAX)
+			) {
+				pages.push(page);
+				page = [];
+				section = null;
+				count = 0;
+				size = 0;
 			}
-			if (lines.length === 0) continue;
-			const option = group
-				? root.options?.find((o) => o.name === group)
-				: undefined;
-			const head = group
-				? `### ${group}\n-# ${localizedDescription(ctx, option)}\n`
-				: "";
-			blocks.push(head + lines.join("\n"));
+			if (!section) {
+				section = { head, commands: [], withArgs: false };
+				page.push(section);
+				size += head?.length ?? 0;
+			}
+			section.commands.push(text);
+			if (leaf.usage) section.withArgs = true;
+			size += text.length;
+			count++;
 		}
-		return { blocks, shown };
-	};
-	const size = (blocks: string[]) => blocks.join("").length;
-	let { blocks, shown } = render(false, leaves.length);
-	if (size(blocks) > ROOT_TEXT_MAX)
-		({ blocks, shown } = render(true, leaves.length));
-	let limit = leaves.length;
-	while (size(blocks) > ROOT_TEXT_MAX && limit > 1) {
-		limit = Math.floor(limit * 0.8);
-		({ blocks, shown } = render(true, limit));
 	}
+	if (page.length || pages.length === 0) pages.push(page);
+	return pages;
+}
+
+/**
+ * One page of a command's subcommands: a header with the command and its description, then each group's
+ * title and its commands, one text each with a thin line between two commands and a wider gap between
+ * two groups. 6 commands stay well under Discord's 40 components per message.
+ */
+function rootCard(
+	ctx: HelpContext,
+	root: Command,
+	pages: RootSection[][],
+	page: number,
+	disabled: boolean
+): ContainerBuilder {
 	const prefix =
 		ctx.prefix.type === "mention" ? `@${ctx.botName} ` : ctx.prefix.string;
-	const more =
-		shown < leaves.length
-			? ctx.lang.help_root_more
-					.replace("${count}", String(leaves.length - shown))
-					.replace("${command}", `\`${prefix}help <…>\``)
-			: null;
-	return buildCard({
-		accent: ACCENT.neutral,
-		emoji: ctx.client.iHorizon_Emojis.Slash_Bot_Badge,
-		title: `${prefix}${root.prefixName || root.name}`,
-		description: localizedDescription(ctx, root),
-		thumbnail: AVATAR,
-		blocks: [...blocks, more],
-		footer: ctx.lang.help_root_tip.replace(
-			"${command}",
-			`\`${prefix}help <…>\``
-		),
-		signature: ctx.signature
+	const container = new ContainerBuilder().setAccentColor(ACCENT.neutral);
+	container.addSectionComponents(
+		new SectionBuilder()
+			.addTextDisplayComponents(
+				text(
+					`## ${ctx.client.iHorizon_Emojis.Slash_Bot_Badge} ${prefix}${root.prefixName || root.name}\n${localizedDescription(ctx, root)}`
+				)
+			)
+			.setThumbnailAccessory(new ThumbnailBuilder().setURL(AVATAR))
+	);
+	for (const [index, section] of pages[page].entries()) {
+		container.addSeparatorComponents(
+			new SeparatorBuilder().setSpacing(
+				index === 0 || section.head
+					? SeparatorSpacingSize.Large
+					: SeparatorSpacingSize.Small
+			)
+		);
+		if (section.head)
+			container.addTextDisplayComponents(text(section.head));
+		for (const [i, command] of section.commands.entries()) {
+			if (i > 0 || section.head)
+				container.addSeparatorComponents(
+					new SeparatorBuilder()
+						.setDivider(i > 0)
+						.setSpacing(SeparatorSpacingSize.Small)
+				);
+			container.addTextDisplayComponents(text(command));
+		}
+	}
+	// What [ ] and < > mean (when the page has arguments), how to see one subcommand, then the footer.
+	container.addSeparatorComponents(
+		new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Large)
+	);
+	container.addTextDisplayComponents(
+		text(
+			[
+				pages[page].some((section) => section.withArgs) &&
+					`> *${ctx.lang.help_usage_legend}*`,
+				`-# ${ctx.lang.help_root_tip.replace(
+					"${command}",
+					`\`${prefix}help <…>\``
+				)}`
+			]
+				.filter(Boolean)
+				.join("\n")
+		)
+	);
+	container.addSeparatorComponents(new SeparatorBuilder());
+	container.addTextDisplayComponents(
+		footer(
+			ctx,
+			pages.length > 1
+				? pageLabel(ctx.lang, page, pages.length)
+				: undefined
+		)
+	);
+	if (pages.length > 1)
+		container.addActionRowComponents(
+			new ActionRowBuilder<ButtonBuilder>().addComponents(
+				new ButtonBuilder()
+					.setCustomId(ID.rootPrevious)
+					.setLabel(ctx.lang.var_previous)
+					.setStyle(ButtonStyle.Secondary)
+					.setDisabled(disabled || page === 0),
+				new ButtonBuilder()
+					.setCustomId(ID.rootNext)
+					.setLabel(ctx.lang.var_next)
+					.setStyle(ButtonStyle.Secondary)
+					.setDisabled(disabled || page === pages.length - 1)
+			)
+		);
+	return container;
+}
+
+/** A details card, and its pages when it has several (a command with many subcommands). */
+interface Details {
+	pages: number;
+	render: (page: number, disabled: boolean) => ContainerBuilder;
+}
+
+/**
+ * Sends `details` with `send`; several pages get Previous / Next, for the one who asked only, until the
+ * help's usual timeout.
+ */
+async function sendDetails(
+	ctx: HelpContext,
+	details: Details,
+	authorId: string,
+	send: (card: ContainerBuilder) => Promise<Message>
+): Promise<void> {
+	let page = 0;
+	const message = await send(details.render(page, false));
+	if (details.pages < 2) return;
+	const collector = message.createMessageComponentCollector({
+		componentType: ComponentType.Button,
+		time: TIMEOUT_MS
+	});
+	collector.on("collect", async (i) => {
+		if (i.user.id !== authorId) {
+			await i.reply({
+				content: ctx.lang.help_not_for_you,
+				flags: [MessageFlags.Ephemeral]
+			});
+			return;
+		}
+		if (i.customId === ID.rootPrevious) page = Math.max(0, page - 1);
+		else if (i.customId === ID.rootNext)
+			page = Math.min(details.pages - 1, page + 1);
+		else return;
+		await i.update({ components: [details.render(page, false)] });
 	});
 }
 
@@ -629,12 +764,12 @@ async function entryCard(
 	});
 }
 
-/** The details card of `path`: the exact command, or (a root that only groups subcommands, "mod") its overview. */
-async function detailsCard(
+/** The details of `path`: the exact command, or (a root that only groups subcommands, "mod") all its subcommands. */
+async function detailsOf(
 	ctx: HelpContext,
 	interaction: ChatInputCommandInteraction<"cached"> | Message,
 	path: string
-): Promise<ContainerBuilder | null> {
+): Promise<Details | null> {
 	const entry = findEntry(ctx.client, path);
 	const root = findCommand(ctx.client, entry?.cmd ?? path);
 	const groupsOnly =
@@ -645,10 +780,29 @@ async function detailsCard(
 				o.type === ApplicationCommandOptionType.Subcommand ||
 				o.type === ApplicationCommandOptionType.SubcommandGroup
 		);
-	if (entry && !groupsOnly) return entryCard(ctx, entry);
-	if (root && groupsOnly) return rootCard(ctx, root);
+	const single = (card: ContainerBuilder): Details => ({
+		pages: 1,
+		render: () => card
+	});
+	if (entry && !groupsOnly) return single(await entryCard(ctx, entry));
+	if (root && groupsOnly) {
+		const pages = await rootPages(ctx, root);
+		return {
+			pages: pages.length,
+			render: (page, disabled) =>
+				rootCard(ctx, root, pages, page, disabled)
+		};
+	}
 	return root
-		? commandCard(ctx.client, ctx.lang, interaction, root, ctx.signature)
+		? single(
+				await commandCard(
+					ctx.client,
+					ctx.lang,
+					interaction,
+					root,
+					ctx.signature
+				)
+			)
 		: null;
 }
 
@@ -771,8 +925,8 @@ export const command: Command = {
 		};
 
 		if (targetCommand) {
-			const card = await detailsCard(ctx, interaction, targetCommand);
-			if (!card) {
+			const details = await detailsOf(ctx, interaction, targetCommand);
+			if (!details) {
 				await client.func.method.interactionSend(interaction, {
 					content:
 						client.iHorizon_Emojis.No +
@@ -781,11 +935,20 @@ export const command: Command = {
 				});
 				return;
 			}
-			await client.func.method.interactionSend(interaction, {
-				...cardPayload(card),
-				flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral],
-				files: [avatar]
-			} as never);
+			await sendDetails(
+				ctx,
+				details,
+				client.func.method.authorOf(interaction).id,
+				(card) =>
+					client.func.method.interactionSend(interaction, {
+						...cardPayload(card),
+						flags: [
+							MessageFlags.IsComponentsV2,
+							MessageFlags.Ephemeral
+						],
+						files: [avatar]
+					} as never)
+			);
 			return;
 		}
 
@@ -838,20 +1001,23 @@ export const command: Command = {
 						: { kind: "category", index: Number(value), page: 0 };
 			} else if (i.isButton() && i.customId.startsWith(ID.details)) {
 				// A command's details, privately; the help stays where it is.
-				const card = await detailsCard(
+				const details = await detailsOf(
 					ctx,
 					interaction,
 					i.customId.slice(ID.details.length)
 				);
-				if (!card) return;
-				await i.reply({
-					...cardPayload(card),
-					flags: [
-						MessageFlags.IsComponentsV2,
-						MessageFlags.Ephemeral
-					],
-					files: [avatar]
-				} as never);
+				if (!details) return;
+				await sendDetails(ctx, details, authorId, async (card) => {
+					await i.reply({
+						...cardPayload(card),
+						flags: [
+							MessageFlags.IsComponentsV2,
+							MessageFlags.Ephemeral
+						],
+						files: [avatar]
+					} as never);
+					return i.fetchReply();
+				});
 				return;
 			} else if (i.isButton() && view.kind === "category") {
 				const pages = await pagesOf(view.index);

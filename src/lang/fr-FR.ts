@@ -794,8 +794,6 @@ export default {
 	help_newftrs_dsc:
 		"> *Voici de nouvelles fonctionnalités très intéressantes !*",
 	help_not_for_you: "Cette interaction ne vous concerne pas",
-	help_root_more:
-		"et ${count} de plus : ${command} affiche une sous-commande.",
 	help_root_tip:
 		"Le détail d'une sous-commande (utilisation, qui peut la lancer) : ${command}",
 	help_home_title: "${botName} · Aide",
