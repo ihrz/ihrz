@@ -71,6 +71,8 @@ const TIMEOUT_MS = 840_000;
 // One section per command (text + a Details button): Discord allows 40 components in a message.
 const PAGE_SIZE = 6;
 const PAGE_TEXT_MAX = 3500;
+/** The subcommands of one command card (Discord: 4000 characters of text per message, header included). */
+const ROOT_TEXT_MAX = 3200;
 const MENUS = 2;
 const ID = {
 	menu: "help-menu-",
@@ -420,6 +422,107 @@ async function commandCard(
 	});
 }
 
+/** A command or option description in the server's language. */
+function localizedDescription(
+	ctx: HelpContext,
+	node:
+		{ description: string; description_localizations?: object } | undefined
+): string {
+	if (!node) return "";
+	const locale = ctx.guildLang
+		? DESCRIPTION_LOCALE[ctx.guildLang]
+		: undefined;
+	const localized = locale
+		? (
+				node.description_localizations as
+					Record<string, string> | undefined
+			)?.[locale]
+		: undefined;
+	return localized || node.description;
+}
+
+/**
+ * A command that only groups subcommands ("fun", "mod"): every subcommand, under its group ("fun animals"),
+ * each laid out like in a category. Long ones drop the second line, then end with "and N more".
+ */
+async function rootCard(
+	ctx: HelpContext,
+	root: Command
+): Promise<ContainerBuilder> {
+	const leaves = ctx.client.content.filter((c) =>
+		c.cmd.startsWith(`${root.name} `)
+	);
+	const groups = new Map<string, BotContent[]>();
+	for (const leaf of leaves) {
+		const parts = leaf.cmd.split(" ");
+		const group = parts.length > 2 ? parts[1] : "";
+		const list = groups.get(group) ?? [];
+		list.push(leaf);
+		groups.set(group, list);
+	}
+	const ordered = [...groups].sort(([a], [b]) =>
+		a === "" ? -1 : b === "" ? 1 : a.localeCompare(b)
+	);
+	const entries = new Map<string, Entry>();
+	for (const leaf of leaves)
+		entries.set(leaf.cmd, await commandEntry(ctx, leaf));
+
+	const render = (compact: boolean, limit: number) => {
+		let shown = 0;
+		const blocks: string[] = [];
+		for (const [group, list] of ordered) {
+			const lines: string[] = [];
+			for (const leaf of list) {
+				if (shown >= limit) break;
+				const text = entries.get(leaf.cmd)!.text;
+				lines.push(
+					compact ? text.split("\n").slice(0, 2).join("\n") : text
+				);
+				shown++;
+			}
+			if (lines.length === 0) continue;
+			const option = group
+				? root.options?.find((o) => o.name === group)
+				: undefined;
+			const head = group
+				? `### ${group}\n-# ${localizedDescription(ctx, option)}\n`
+				: "";
+			blocks.push(head + lines.join("\n"));
+		}
+		return { blocks, shown };
+	};
+	const size = (blocks: string[]) => blocks.join("").length;
+	let { blocks, shown } = render(false, leaves.length);
+	if (size(blocks) > ROOT_TEXT_MAX)
+		({ blocks, shown } = render(true, leaves.length));
+	let limit = leaves.length;
+	while (size(blocks) > ROOT_TEXT_MAX && limit > 1) {
+		limit = Math.floor(limit * 0.8);
+		({ blocks, shown } = render(true, limit));
+	}
+	const prefix =
+		ctx.prefix.type === "mention" ? `@${ctx.botName} ` : ctx.prefix.string;
+	const more =
+		shown < leaves.length
+			? ctx.lang.help_root_more
+					.replace("${count}", String(leaves.length - shown))
+					.replace("${command}", `\`${prefix}help <…>\``)
+			: null;
+	return buildCard({
+		accent: ACCENT.neutral,
+		emoji: ctx.client.iHorizon_Emojis.Slash_Bot_Badge,
+		title: `${prefix}${root.prefixName || root.name}`,
+		description: localizedDescription(ctx, root),
+		thumbnail: AVATAR,
+		blocks: [...blocks, more],
+		footer: ctx.lang.help_root_tip.replace(
+			"${command}",
+			`\`${prefix}help <…>\``
+		),
+		signature: ctx.signature
+	});
+}
+
 /** A command of the help by its path ("mod ban" -> the "mod" command). */
 const findCommand = (client: Client, path: string) =>
 	client.commands.get(path) ||
@@ -543,6 +646,7 @@ async function detailsCard(
 				o.type === ApplicationCommandOptionType.SubcommandGroup
 		);
 	if (entry && !groupsOnly) return entryCard(ctx, entry);
+	if (root && groupsOnly) return rootCard(ctx, root);
 	return root
 		? commandCard(ctx.client, ctx.lang, interaction, root, ctx.signature)
 		: null;

@@ -789,6 +789,9 @@ export default {
 	help_newftrs_dsc:
 		"> *¡Aquí tienes nuevas características muy interesantes!*",
 	help_not_for_you: "Esta interacción no es para ti",
+	help_root_more: "y ${count} más: ${command} muestra un subcomando.",
+	help_root_tip:
+		"Detalles de un subcomando (cómo usarlo, quién puede): ${command}",
 	help_home_title: "${botName} · Ayuda",
 	help_home_intro:
 		"Todos los comandos, ordenados por categoría. Elige una categoría en el menú de abajo.",
