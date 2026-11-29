@@ -110,6 +110,8 @@ function fakeGuild(disabled = false) {
 		createdTimestamp: Number(id.slice(-1)),
 		parentId: null,
 		parent: null,
+		// Channel level: what the actor mock says for this channel.
+		permissionsFor: (m: GuildMember) => m.permissionsIn(id),
 		permissionOverwrites: {
 			cache: new Map(overwrites.map((o) => [o.id, o]))
 		}
@@ -206,19 +208,21 @@ describe("tickets: data helpers", () => {
 	});
 
 	test("ticket staff = author, administrators, channel managers", () => {
-		expect(canManageTicket(actor(AUTHOR), T1, AUTHOR)).toBe(true);
-		expect(canManageTicket(actor(OTHER), T1, AUTHOR)).toBe(false);
+		const { guild } = fakeGuild();
+		const t1 = guild.channels.cache.get(T1) as never;
+		expect(canManageTicket(actor(AUTHOR), t1, AUTHOR)).toBe(true);
+		expect(canManageTicket(actor(OTHER), t1, AUTHOR)).toBe(false);
 		expect(
 			canManageTicket(
 				actor(OTHER, PermissionFlagsBits.ManageChannels),
-				T1,
+				t1,
 				AUTHOR
 			)
 		).toBe(true);
 		expect(
 			canManageTicket(
 				actor(OTHER, PermissionFlagsBits.Administrator),
-				T1,
+				t1,
 				AUTHOR
 			)
 		).toBe(true);
@@ -295,7 +299,7 @@ describe("tickets: actions", () => {
 	test("every action mirrors an existing /ticket subcommand", () => {
 		for (const def of Object.values(ticketsActions)) {
 			expect(def.command).toMatch(
-				/^ticket (transcript|close|open|delete|rename|add-member|remove-member|remind)$/
+				/^ticket (transcript|close|open|delete|rename|add-member|remove-member|remind|panel)$/
 			);
 		}
 	});
@@ -448,20 +452,154 @@ describe("tickets: thread tickets", () => {
 		).toEqual({ closed: true, members: [OTHER] });
 	});
 
-	test("thread staff manage threads on its channel", () => {
-		const member = {
-			...actor(OTHER, PermissionFlagsBits.ManageThreads),
-			guild: {
-				channels: { cache: new Map([[T1, { isThread: () => true }]]) }
-			}
-		} as unknown as GuildMember;
-		expect(canManageTicket(member, T1, AUTHOR)).toBe(true);
+	test("thread staff manage threads on its channel, even archived (not cached)", () => {
+		const member = actor(OTHER);
+		const archived = thread(true, [OTHER]);
+		expect(canManageTicket(member, archived as never, AUTHOR)).toBe(true);
 		const notThread = {
-			...actor(OTHER, PermissionFlagsBits.ManageThreads),
-			guild: {
-				channels: { cache: new Map([[T1, { isThread: () => false }]]) }
+			isThread: () => false,
+			permissionsFor: () =>
+				new PermissionsBitField(PermissionFlagsBits.ManageThreads)
+		};
+		expect(canManageTicket(member, notThread as never, AUTHOR)).toBe(false);
+	});
+});
+
+describe("tickets: author, staff and staff-only actions", () => {
+	test("close, rename and the member actions: the author or the staff", async () => {
+		for (const [name, params] of [
+			["tickets.close", {}],
+			["tickets.rename", { name: "x" }],
+			["tickets.add-member", { userId: OTHER }],
+			["tickets.remove-member", { userId: OTHER }],
+			["tickets.reopen", {}],
+			["tickets.delete", {}]
+		] as const) {
+			expect(
+				await refused(
+					run(name, { channelId: T1, ...params }, actor(OTHER))
+				),
+				name
+			).toContain("forbidden");
+		}
+	});
+
+	test("remind: staff only, not even the author", async () => {
+		expect(
+			await refused(run("tickets.remind", { channelId: T1 }, actor(AUTHOR)))
+		).toContain("only staff");
+	});
+});
+
+describe("tickets.panel-send: the bot posts the panel", () => {
+	const CH = "650000000000000000";
+	const lang = {
+		event_ticket_button_name: "Open a ticket",
+		ticket_panel_simple_default_title: "Support",
+		ticket_panel_simple_default_desc: "Need help?"
+	};
+	function setup(panel: unknown, actorPerms = PermissionFlagsBits.SendMessages) {
+		const writes: [string, unknown][] = [];
+		const sent: { components: { toJSON(): unknown }[] }[] = [];
+		const db = {
+			get: async (key: string) =>
+				key === `${GUILD}.GUILD.TICKET_PANEL.ABCDEF1234` ? panel : null,
+			set: async (key: string, value: unknown) =>
+				void writes.push([key, value])
+		};
+		const client = {
+			db,
+			user: { id: BOT },
+			iHorizon_Emojis: {}
+		};
+		const allPerms = (bits: bigint) => ({
+			has: (wanted: bigint[]) =>
+				wanted.every((w) => (bits & w) === w)
+		});
+		const channel = {
+			id: CH,
+			type: 0,
+			guildId: GUILD,
+			client,
+			permissionsFor: (m: { id: string }) =>
+				allPerms(
+					m.id === BOT
+						? PermissionFlagsBits.ViewChannel |
+								PermissionFlagsBits.SendMessages |
+								PermissionFlagsBits.EmbedLinks
+						: PermissionFlagsBits.ViewChannel | actorPerms
+				),
+			send: async (payload: (typeof sent)[number]) => {
+				sent.push(payload);
+				return { id: "660000000000000000" };
 			}
-		} as unknown as GuildMember;
-		expect(canManageTicket(notThread, T1, AUTHOR)).toBe(false);
+		};
+		const guild = {
+			id: GUILD,
+			client,
+			members: { me: { id: BOT } },
+			channels: { cache: new Map([[CH, channel]]) }
+		};
+		Object.assign(channel, { guild });
+		const go = (params: Record<string, unknown>) =>
+			ticketsActions["tickets.panel-send"].run({
+				client: client as never,
+				guild: guild as never,
+				actor: { id: STAFF } as never,
+				params: new Params(params),
+				lang: lang as never
+			});
+		return { go, writes, sent };
+	}
+
+	test("posts the bot's own button and writes the message link", async () => {
+		const { go, writes, sent } = setup({
+			panelCode: "ABCDEF1234",
+			mode: "simple",
+			relatedEmbedId: null,
+			placeholder: "Pick",
+			config: { optionFields: [], rolesToPing: [], form: [] }
+		});
+		expect(await go({ code: "ABCDEF1234", channelId: CH })).toEqual({
+			messageId: "660000000000000000",
+			channelId: CH,
+			code: "ABCDEF1234"
+		});
+		expect(sent[0].components[0].toJSON()).toMatchObject({
+			components: [
+				{ custom_id: "ticket-open-button-v2", label: "Open a ticket" }
+			]
+		});
+		expect(writes).toEqual([
+			[`${GUILD}.GUILD.TICKET_PANEL.660000000000000000`, "ABCDEF1234"]
+		]);
+	});
+
+	test("refused: unknown panel, no option, a channel the actor can't write in", async () => {
+		expect(
+			await refused(
+				setup(null).go({ code: "ABCDEF1234", channelId: CH })
+			)
+		).toContain("not found");
+		expect(
+			await refused(
+				setup({
+					panelCode: "ABCDEF1234",
+					placeholder: "Pick",
+					config: { optionFields: [] }
+				}).go({ code: "ABCDEF1234", channelId: CH })
+			)
+		).toContain("at least 1 option");
+		expect(
+			await refused(
+				setup({ panelCode: "ABCDEF1234" }, 0n).go({
+					code: "ABCDEF1234",
+					channelId: CH
+				})
+			)
+		).toContain("forbidden");
+		expect(
+			await refused(setup(null).go({ code: "../x", channelId: CH }))
+		).toContain("invalid panel code");
 	});
 });

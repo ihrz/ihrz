@@ -226,7 +226,7 @@ export default {
 	transript_title_sourcebin: "نسخة محادثة التذكرة لـ ${channelName}",
 	transript_command_error: "حدث خطأ، يرجى المحاولة مرة أخرى!",
 	transript_command_work:
-		"لقد قمت بإغلاق تذكرتك. لقد أرسل لك iHorizon النسخة المترجمة",
+		"إليك النسخة المكتوبة من التذكرة. أرسل لك iHorizon نسخة من محتواها.",
 	transript_not_in_ticket: "لا يمكنك استخدام هذا الأمر خارج قناة التذاكر!",
 
 	// /disableticket
@@ -433,6 +433,14 @@ export default {
 	ticket_remind_embed_fields_1_name: "آخر رد",
 	ticket_remind_command_ok: "لقد أرسلت رسالة تذكير إلى المستخدم.",
 	var_never: "أبدًا",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "لا يوجد رد بعد",
+	ticket_select_user_not_author:
+		"صاحب هذه التذكرة وحده يمكنه اختيار أعضائها بهذه القائمة. يمكن للطاقم استخدام `/ticket add-member` و`/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"لوحة التذاكر هذه لم تعد موجودة. اطلب من طاقم الخادم نشر لوحة جديدة.",
+	ticket_panel_limit_reached:
+		"لدى هذا الخادم بالفعل ${panelCount} لوحة تذاكر، وهو الحد الأقصى. احذف واحدة قبل إنشاء أخرى جديدة.",
 
 	// Ranks commands
 	// /level, /setxpchannels, /disablexp

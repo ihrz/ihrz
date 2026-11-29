@@ -234,7 +234,7 @@ export default {
 		"Trascrizione della chat ticket per ${channelName}",
 	transript_command_error: "Si è verificato un errore, per favore riprova!",
 	transript_command_work:
-		"Hai chiuso il tuo ticket. iHorizon ti ha inviato la trascrizione",
+		"Ecco la trascrizione del ticket. iHorizon ti ha inviato una copia del suo contenuto.",
 	transript_not_in_ticket:
 		"Non puoi utilizzare questo comando al di fuori di un canale ticket!",
 
@@ -463,6 +463,14 @@ export default {
 	ticket_remind_command_ok:
 		"Ho inviato un messaggio di promemoria all'utente.",
 	var_never: "Mai",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Ancora nessuna risposta",
+	ticket_select_user_not_author:
+		"Solo l'autore di questo ticket può scegliere i suoi membri con questo menu. Lo staff può usare `/ticket add-member` e `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"Questo pannello dei ticket non esiste più. Chiedi allo staff del server di pubblicarne uno nuovo.",
+	ticket_panel_limit_reached:
+		"Questo server ha già ${panelCount} pannelli dei ticket, il massimo. Eliminane uno prima di crearne uno nuovo.",
 
 	// Ranks commands
 	// /xp, /setxpchannels, /disablexp

@@ -22,14 +22,10 @@
 import { CreateTicketChannel } from "../../../core/modules/ticketsManager.js";
 import { StringSelectMenuInteraction } from "discord.js";
 
+// Menu of an old (v1) panel. A deleted panel is answered there
+// (CreateTicketChannel).
 export default async function (
 	interaction: StringSelectMenuInteraction<"cached">
 ) {
-	if (
-		!(await interaction.client.db.get(
-			`${interaction.guildId}.GUILD.TICKET.${interaction.message.id}`
-		))
-	)
-		return;
-	CreateTicketChannel(interaction);
+	await CreateTicketChannel(interaction);
 }

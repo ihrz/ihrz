@@ -239,7 +239,7 @@ export default {
 	transript_command_error:
 		"Es ist ein Fehler aufgetreten, bitte versuche es erneut!",
 	transript_command_work:
-		"Du hast dein Ticket geschlossen. iHorizon hat dir das Protokoll gesendet.",
+		"Hier ist das Protokoll des Tickets. iHorizon hat dir eine Kopie seines Inhalts gesendet.",
 	transript_not_in_ticket:
 		"Du kannst diesen Befehl außerhalb eines Ticket-Kanals nicht verwenden!",
 
@@ -472,6 +472,14 @@ export default {
 	ticket_remind_command_ok:
 		"Ich habe dem Benutzer eine Erinnerungsnachricht gesendet.",
 	var_never: "Nie",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Noch keine Antwort",
+	ticket_select_user_not_author:
+		"Nur der Ersteller dieses Tickets kann mit diesem Menü seine Mitglieder auswählen. Das Team kann `/ticket add-member` und `/ticket remove-member` verwenden.",
+	ticket_panel_no_longer_exists:
+		"Dieses Ticket-Panel existiert nicht mehr. Bitte das Team des Servers, ein neues zu veröffentlichen.",
+	ticket_panel_limit_reached:
+		"Dieser Server hat bereits ${panelCount} Ticket-Panels, das Maximum. Lösche eines, bevor du ein neues erstellst.",
 
 	// Ranks commands
 	// /xp, /setxpchannels, /disablexp

@@ -231,7 +231,7 @@ export default {
 	transript_title_sourcebin: "Транскрипт чата тикета для ${channelName}",
 	transript_command_error: "Произошла ошибка, пожалуйста, попробуйте снова!",
 	transript_command_work:
-		"Вы закрыли свой тикет. iHorizon отправил вам транскрипт",
+		"Вот транскрипт тикета. iHorizon отправил вам копию его содержимого.",
 	transript_not_in_ticket:
 		"Вы не можете использовать эту команду вне канала для тикета!",
 
@@ -461,6 +461,14 @@ export default {
 	ticket_remind_command_ok:
 		"Я отправил пользователю сообщение с напоминанием.",
 	var_never: "Никогда",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Ответа пока нет",
+	ticket_select_user_not_author:
+		"Только автор этого тикета может выбирать его участников в этом меню. Персонал может использовать `/ticket add-member` и `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"Эта панель тикетов больше не существует. Попросите персонал сервера опубликовать новую.",
+	ticket_panel_limit_reached:
+		"На этом сервере уже ${panelCount} панелей тикетов — это максимум. Удалите одну, прежде чем создавать новую.",
 
 	// Команды для рангов
 	// /level, /setxpchannels, /disablexp

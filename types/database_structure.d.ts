@@ -146,6 +146,12 @@ export namespace DatabaseStructure {
 		type?: "channel" | "thread";
 		/** Thread ticket: its staff roles (kept in the thread whatever the author's member menu says). */
 		staffRoles?: string[];
+		/**
+		 * Set by a close, removed by a reopen: a closed ticket does not stop its author from opening a new one.
+		 * Absent on entries written before it existed: closed is then read from the channel (the author denied
+		 * ViewChannel) or the thread (locked), ticketsManager.isTicketClosed.
+		 */
+		closed?: boolean;
 	}
 
 	export interface ProtectionRuleData {

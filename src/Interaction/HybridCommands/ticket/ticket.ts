@@ -90,9 +90,8 @@ export const command: Command = {
 				}
 			],
 
-			permission: PermissionFlagsBits.ManageChannels,
-			// Thread tickets: their staff manage threads, not channels.
-			threadPermission: PermissionFlagsBits.ManageThreads
+			// Checked by the subcommand: the author or the ticket's staff (ticketsManager.hasTicketRight).
+			permission: null
 		},
 		{
 			name: "close",
@@ -113,9 +112,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageChannels,
-			// Thread tickets: their staff manage threads, not channels.
-			threadPermission: PermissionFlagsBits.ManageThreads
+			// Checked by the subcommand: the author or the ticket's staff (ticketsManager.hasTicketRight).
+			permission: null
 		},
 		{
 			name: "rename",
@@ -161,9 +159,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageChannels,
-			// Thread tickets: their staff manage threads, not channels.
-			threadPermission: PermissionFlagsBits.ManageThreads
+			// Checked by the subcommand: the author or the ticket's staff (ticketsManager.hasTicketRight).
+			permission: null
 		},
 		{
 			name: "remind",
@@ -187,9 +184,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: [PermissionFlagsBits.ManageChannels],
-			// Thread tickets: their staff manage threads, not channels.
-			threadPermission: PermissionFlagsBits.ManageThreads
+			// Checked by the subcommand: the ticket's staff only (ticketsManager.hasTicketRight).
+			permission: null
 		},
 		{
 			name: "delete",
@@ -413,9 +409,8 @@ export const command: Command = {
 				}
 			],
 
-			permission: PermissionFlagsBits.ManageChannels,
-			// Thread tickets: their staff manage threads, not channels.
-			threadPermission: PermissionFlagsBits.ManageThreads
+			// Checked by the subcommand: the author or the ticket's staff (ticketsManager.hasTicketRight).
+			permission: null
 		},
 		{
 			name: "panel",
@@ -552,9 +547,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageChannels,
-			// Thread tickets: their staff manage threads, not channels.
-			threadPermission: PermissionFlagsBits.ManageThreads
+			// Checked by the subcommand: the ticket's staff only (ticketsManager.hasTicketRight).
+			permission: null
 		}
 	],
 	thinking: true,

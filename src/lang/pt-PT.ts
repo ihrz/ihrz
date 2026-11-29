@@ -232,7 +232,7 @@ export default {
 		"Transcrição do chat do ticket para ${channelName}",
 	transript_command_error: "Ocorreu um erro, por favor tente novamente!",
 	transript_command_work:
-		"Você fechou o seu ticket. O iHorizon enviou-lhe a transcrição",
+		"Aqui está a transcrição do ticket. O iHorizon enviou-lhe uma cópia do seu conteúdo.",
 	transript_not_in_ticket:
 		"Você não pode usar este comando fora de um canal de ticket!",
 
@@ -463,6 +463,14 @@ export default {
 	ticket_remind_embed_fields_1_name: "Última resposta",
 	ticket_remind_command_ok: "Enviei uma mensagem de lembrete ao utilizador.",
 	var_never: "Nunca",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Ainda sem resposta",
+	ticket_select_user_not_author:
+		"Só o autor deste ticket pode escolher os seus membros com este menu. A equipa pode usar `/ticket add-member` e `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"Este painel de tickets já não existe. Peça à equipa do servidor que publique um novo.",
+	ticket_panel_limit_reached:
+		"Este servidor já tem ${panelCount} painéis de tickets, o máximo. Elimine um antes de criar um novo.",
 
 	// Comandos de Níveis
 	// /level, /setxpchannels, /disablexp

@@ -22,13 +22,8 @@
 import { CreateTicketChannelV2 } from "../../../core/modules/ticketsManager.js";
 import { ButtonInteraction } from "discord.js";
 
-// Button of a simple-mode ticket panel (see /ticket panel).
+// Button of a simple-mode ticket panel (see /ticket panel). A deleted panel is
+// answered there (CreateTicketChannelV2).
 export default async function (interaction: ButtonInteraction<"cached">) {
-	if (
-		!(await interaction.client.db.get(
-			`${interaction.guildId}.GUILD.TICKET_PANEL.${interaction.message.id}`
-		))
-	)
-		return;
-	CreateTicketChannelV2(interaction);
+	await CreateTicketChannelV2(interaction);
 }

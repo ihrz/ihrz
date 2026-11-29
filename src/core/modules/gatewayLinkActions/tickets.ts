@@ -24,6 +24,7 @@ import {
 	AnyThreadChannel,
 	Guild,
 	GuildMember,
+	ChannelType,
 	Message,
 	OverwriteType,
 	PermissionFlagsBits,
@@ -31,9 +32,11 @@ import {
 } from "discord.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import {
+	TicketRightOptions,
 	addTicketMember,
-	canManageTicket,
 	closeTicketChannel,
+	hasTicketRight,
+	sendTicketPanel,
 	deleteTicketChannel,
 	findTicketByChannel,
 	listTicketEntries,
@@ -49,6 +52,8 @@ import {
 	isThreadStaff
 } from "../ticketThreads.js";
 import { ActionContext, ActionGroup, fail } from "./types.js";
+import { postableChannel } from "./community.js";
+import { TicketPanel } from "../../../Interaction/HybridCommands/ticket/!panel.js";
 
 export interface TicketMember {
 	id: string;
@@ -65,7 +70,8 @@ export interface TicketSummary {
 	thread: boolean;
 	categoryId: string | null;
 	categoryName: string | null;
-	// The author was locked out by /ticket close (no "closed" state is stored).
+	// Closed by /ticket close: the entry's `closed` flag, else (older
+	// entries) the author locked out of the channel or a locked thread.
 	closed: boolean;
 	// Members given access to the ticket (author and bot excluded).
 	members: TicketMember[];
@@ -216,19 +222,25 @@ async function resolveTicket(ctx: ActionContext): Promise<{
 	};
 }
 
-// /ticket delete, transcript and open: the author, administrators or
-// whoever can manage the ticket channel.
-function requireTicketStaff(
+// The rule of the /ticket subcommand (ticketsManager.hasTicketRight): the
+// author (unless staff only), the ticket's staff, or a /perm rule of the
+// command the actor passes.
+async function requireTicketRight(
 	ctx: ActionContext,
 	channel: TicketChannel,
-	authorId: string
+	authorId: string,
+	opts: TicketRightOptions & { command: string }
 ) {
-	if (!canManageTicket(ctx.actor, channel.id, authorId)) {
+	if (!(await hasTicketRight(ctx.actor, channel, authorId, opts))) {
 		fail(
-			"forbidden: only the ticket author or staff who can manage the channel can do this"
+			opts.staffOnly
+				? "forbidden: only staff who can manage the ticket channel can do this"
+				: "forbidden: only the ticket author or staff who can manage the ticket channel can do this"
 		);
 	}
 }
+
+const PANEL_CODE = /^[A-Za-z0-9_-]{1,64}$/;
 
 async function targetUser(ctx: ActionContext) {
 	const userId = ctx.params.id("userId");
@@ -366,7 +378,7 @@ export const ticketsActions: ActionGroup = {
 						thread: channel.isThread(),
 						categoryId: channel.parentId,
 						categoryName: channel.parent?.name ?? null,
-						closed: access.closed,
+						closed: data.closed === true || access.closed,
 						members: access.members.map((id) =>
 							memberSummary(guild, id)
 						)
@@ -392,7 +404,9 @@ export const ticketsActions: ActionGroup = {
 		command: "ticket transcript",
 		run: async (ctx) => {
 			const { channel, ticket } = await resolveTicket(ctx);
-			requireTicketStaff(ctx, channel, ticket.author);
+			await requireTicketRight(ctx, channel, ticket.author, {
+				command: "ticket transcript"
+			});
 			// The history is what Discord would let the actor scroll through.
 			if (
 				!channel
@@ -427,6 +441,9 @@ export const ticketsActions: ActionGroup = {
 		command: "ticket close",
 		run: async (ctx) => {
 			const { channel, ticket } = await resolveTicket(ctx);
+			await requireTicketRight(ctx, channel, ticket.author, {
+				command: "ticket close"
+			});
 			const ok = await closeTicketChannel(
 				channel,
 				ticket.author,
@@ -444,7 +461,9 @@ export const ticketsActions: ActionGroup = {
 		command: "ticket open",
 		run: async (ctx) => {
 			const { channel, ticket } = await resolveTicket(ctx);
-			requireTicketStaff(ctx, channel, ticket.author);
+			await requireTicketRight(ctx, channel, ticket.author, {
+				command: "ticket open"
+			});
 			await reopenTicketChannel(
 				channel,
 				ticket.author,
@@ -459,7 +478,9 @@ export const ticketsActions: ActionGroup = {
 		command: "ticket delete",
 		run: async (ctx) => {
 			const { channel, key, ticket } = await resolveTicket(ctx);
-			requireTicketStaff(ctx, channel, ticket.author);
+			await requireTicketRight(ctx, channel, ticket.author, {
+				command: "ticket delete"
+			});
 			const deleted = await deleteTicketChannel(
 				channel,
 				key,
@@ -475,7 +496,10 @@ export const ticketsActions: ActionGroup = {
 	"tickets.rename": {
 		command: "ticket rename",
 		run: async (ctx) => {
-			const { channel } = await resolveTicket(ctx);
+			const { channel, ticket } = await resolveTicket(ctx);
+			await requireTicketRight(ctx, channel, ticket.author, {
+				command: "ticket rename"
+			});
 			const name = ctx.params.str("name", { max: 100 }).trim();
 			if (!name) return fail("missing parameter: name");
 			if (!(await renameTicketChannel(channel, name))) {
@@ -488,7 +512,10 @@ export const ticketsActions: ActionGroup = {
 	"tickets.add-member": {
 		command: "ticket add-member",
 		run: async (ctx) => {
-			const { channel } = await resolveTicket(ctx);
+			const { channel, ticket } = await resolveTicket(ctx);
+			await requireTicketRight(ctx, channel, ticket.author, {
+				command: "ticket add-member"
+			});
 			const user = await targetUser(ctx);
 			if (!(await ctx.guild.members.fetch(user.id).catch(() => null))) {
 				return fail("member not found");
@@ -506,7 +533,10 @@ export const ticketsActions: ActionGroup = {
 	"tickets.remove-member": {
 		command: "ticket remove-member",
 		run: async (ctx) => {
-			const { channel } = await resolveTicket(ctx);
+			const { channel, ticket } = await resolveTicket(ctx);
+			await requireTicketRight(ctx, channel, ticket.author, {
+				command: "ticket remove-member"
+			});
 			const user = await targetUser(ctx);
 			// The bot would lock itself out of the ticket.
 			if (user.id === ctx.client.user?.id) {
@@ -526,6 +556,10 @@ export const ticketsActions: ActionGroup = {
 		command: "ticket remind",
 		run: async (ctx) => {
 			const { channel, ticket } = await resolveTicket(ctx);
+			await requireTicketRight(ctx, channel, ticket.author, {
+				command: "ticket remind",
+				staffOnly: true
+			});
 			const result = await remindTicketOwner(
 				channel,
 				ticket.author,
@@ -534,6 +568,51 @@ export const ticketsActions: ActionGroup = {
 			if (!result) return fail("could not read the ticket messages");
 			if (!result.owner) return fail("ticket author not found");
 			return { sent: result.sent };
+		}
+	},
+
+	// The dashboard's "send the panel": posted by the bot, exactly as /ticket
+	// panel does (sendTicketPanel: its button or menu in the server's
+	// language, the message link, the threads' channels hubs).
+	"tickets.panel-send": {
+		command: "ticket panel",
+		run: async (ctx) => {
+			await refuseIfDisabled(ctx);
+			const code = ctx.params.str("code", { max: 64 });
+			if (!PANEL_CODE.test(code)) return fail("invalid panel code");
+			// The bot posts in the actor's name: they must see and write there.
+			const channel = await postableChannel(
+				ctx.guild,
+				ctx.actor,
+				ctx.params.id("channelId"),
+				[PermissionFlagsBits.EmbedLinks]
+			);
+			if (channel.type !== ChannelType.GuildText) {
+				return fail("a ticket panel goes in a text channel");
+			}
+			const panel = (await ctx.client.db.get(
+				`${ctx.guild.id}.GUILD.TICKET_PANEL.${code}`
+			)) as TicketPanel | string | null;
+			if (!panel || typeof panel !== "object") {
+				return fail("panel not found");
+			}
+			const sent = await sendTicketPanel(
+				channel,
+				{ ...panel, panelCode: code },
+				ctx.lang
+			).catch(() => fail("could not send the panel in this channel"));
+			if ("error" in sent) {
+				return fail(
+					sent.error === "no_option"
+						? "panel needs at least 1 option"
+						: "related embed no longer exists"
+				);
+			}
+			return {
+				messageId: sent.message.id,
+				channelId: channel.id,
+				code
+			};
 		}
 	}
 };

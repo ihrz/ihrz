@@ -16649,9 +16649,6 @@
                         "commandFullName": "ticket add-member user"
                     }
                 ],
-                "permissions": [
-                    "ManageChannels"
-                ],
                 "commandFullName": "ticket add-member"
             },
             {
@@ -16670,9 +16667,6 @@
                     "pl": "Zamknij ticket!"
                 },
                 "type": 1,
-                "permissions": [
-                    "ManageChannels"
-                ],
                 "commandFullName": "ticket close"
             },
             {
@@ -16899,9 +16893,6 @@
                     "pl": "Przypomnij autorowi ticketu, że od dawna nie odpowiada!"
                 },
                 "type": 1,
-                "permissions": [
-                    "ManageChannels"
-                ],
                 "commandFullName": "ticket remind"
             },
             {
@@ -16940,9 +16931,6 @@
                         "required": true,
                         "commandFullName": "ticket remove-member user"
                     }
-                ],
-                "permissions": [
-                    "ManageChannels"
                 ],
                 "commandFullName": "ticket remove-member"
             },
@@ -16983,9 +16971,6 @@
                     }
                 ],
                 "type": 1,
-                "permissions": [
-                    "ManageChannels"
-                ],
                 "commandFullName": "ticket rename"
             },
             {
@@ -17067,9 +17052,6 @@
                     "pl": "Odłącza ticket!"
                 },
                 "type": 1,
-                "permissions": [
-                    "ManageChannels"
-                ],
                 "commandFullName": "ticket unlink"
             }
         ],
