@@ -5473,6 +5473,14 @@ export default {
 		"Votre candidature **${name}** sur **${guild}** a été acceptée.",
 	gforms_review_dm_refused:
 		"Votre candidature **${name}** sur **${guild}** a été refusée.",
+	gforms_blacklist_refused:
+		"❌ Refusée automatiquement : liste noire (${list})",
+	gforms_blacklist_no_roles: "Rôles non donnés : liste noire (${list})",
+	gforms_blacklist_form: "ce formulaire",
+	gforms_blacklist_server: "serveur",
+	gforms_blacklist_bot: "globale iHorizon",
+	gforms_blacklist_by: "Automatique (liste noire)",
+	gforms_blacklist_reason: "Candidat sur une liste noire (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "Se confesser",

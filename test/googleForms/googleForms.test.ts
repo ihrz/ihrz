@@ -390,6 +390,15 @@ describe("roleRefusal", () => {
 });
 
 describe("handleFormSubmitted", () => {
+	// Every response is checked against the blacklists (the bot's own is a table).
+	beforeEach(async () => {
+		resetTables();
+		await initTables({ db: new Memory() } as never, [
+			"googleFormsTable",
+			"blacklistTable"
+		]);
+	});
+
 	test("posts the card and gives the role: ack shape", async () => {
 		const alice = fakeMember(USER, "alice");
 		const g = fakeGuild({ members: [alice], roles: [fakeRole(ROLE, 5)] });

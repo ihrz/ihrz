@@ -5296,6 +5296,13 @@ const enUS = {
 		"Your application **${name}** on **${guild}** was accepted.",
 	gforms_review_dm_refused:
 		"Your application **${name}** on **${guild}** was refused.",
+	gforms_blacklist_refused: "❌ Refused automatically: blacklist (${list})",
+	gforms_blacklist_no_roles: "Roles not given: blacklist (${list})",
+	gforms_blacklist_form: "this form",
+	gforms_blacklist_server: "server",
+	gforms_blacklist_bot: "iHorizon global",
+	gforms_blacklist_by: "Automatic (blacklist)",
+	gforms_blacklist_reason: "Applicant on a blacklist (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "Confess",

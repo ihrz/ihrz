@@ -4452,6 +4452,14 @@ export default {
 		"Вашу заявку **${name}** на сервері **${guild}** прийнято.",
 	gforms_review_dm_refused:
 		"Вашу заявку **${name}** на сервері **${guild}** відхилено.",
+	gforms_blacklist_refused:
+		"❌ Відхилено автоматично: чорний список (${list})",
+	gforms_blacklist_no_roles: "Ролі не видано: чорний список (${list})",
+	gforms_blacklist_form: "ця форма",
+	gforms_blacklist_server: "сервер",
+	gforms_blacklist_bot: "глобальний iHorizon",
+	gforms_blacklist_by: "Автоматично (чорний список)",
+	gforms_blacklist_reason: "Заявник у чорному списку (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "Зізнатися",

@@ -5330,6 +5330,14 @@ export default {
 		"Ваша заявка **${name}** на сервере **${guild}** принята.",
 	gforms_review_dm_refused:
 		"Ваша заявка **${name}** на сервере **${guild}** отклонена.",
+	gforms_blacklist_refused:
+		"❌ Отклонено автоматически: чёрный список (${list})",
+	gforms_blacklist_no_roles: "Роли не выданы: чёрный список (${list})",
+	gforms_blacklist_form: "эта форма",
+	gforms_blacklist_server: "сервер",
+	gforms_blacklist_bot: "глобальный iHorizon",
+	gforms_blacklist_by: "Автоматически (чёрный список)",
+	gforms_blacklist_reason: "Заявитель в чёрном списке (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "Признаться",

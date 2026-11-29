@@ -32,6 +32,8 @@ Les e-mails qu'iHorizon envoie à son propriétaire (bot en ligne, ajouté à un
 
 Un formulaire Google lié peut maintenant servir de **candidatures** : à activer pour chaque formulaire dans le dashboard. Chaque réponse arrive en carte avec les boutons **Accepter** et **Refuser**, pour le **rôle examinateurs** du formulaire, les administrateurs et l'owner. Le rôle n'est donné **qu'à l'acceptation** ; un refus peut donner un **rôle « refusé »** à la place, ou rien. Le candidat reçoit un **message privé** avec la décision et, en cas de refus, la raison écrite (facultative, et le message peut être désactivé). La carte affiche ensuite qui a décidé et quand, à la place des boutons. Dans le dashboard, les dernières réponses montrent l'état de chaque candidature (en attente, acceptée ou refusée, par qui, avec la raison), et on peut aussi les accepter ou les refuser de là. Les formulaires sans candidatures marchent comme avant : le rôle est donné tout de suite.
 
+**Liste noire** : chaque formulaire a aussi sa propre liste noire (des membres, ou l'ID d'utilisateur de quelqu'un qui n'est pas sur le serveur, 200 au plus), et la blacklist du serveur et la blacklist globale d'iHorizon comptent aussi. La candidature d'une personne de l'une de ces listes est **refusée tout de suite** : la carte arrive déjà décidée et indique au staff quelle liste correspond, les rôles « refusé » sont donnés et le message de refus habituel part sans aucune raison (le candidat n'apprend jamais l'existence de la liste noire). Sans candidatures, la carte est quand même publiée mais aucun rôle n'est donné. Les réponses de test ne sont jamais refusées.
+
 ---
 
 ## 💎 Messages de boost — remerciez vos boosters
@@ -363,6 +365,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **discord.wf** : un lien personnalisé enregistré avec des majuscules (`discord.wf/RecubeSerie`) mène maintenant à son serveur, quelle que soit la casse tapée ; deux liens ne peuvent plus différer seulement par la casse.
 - **Musique** : un lien de playlist ou d'album (Spotify, Apple Music, Deezer, SoundCloud…) charge maintenant jusqu'à 10 000 titres au lieu de 100, dans `/music play` comme à l'import : une playlist Spotify arrive entière depuis le nœud audio au lieu de ses 100 premiers titres.
 - **Gel du vocal** : `wlvc` sans membre (`+wlvc`, `/util wlvc`) montre qui peut encore parler dans le salon vocal gelé : le salon, qui l'a gelé et quand, et les membres autorisés.
 - **Aide** : l'aide d'une commande faite de sous-commandes (`help fun`, `help mod`…) liste chaque sous-commande sous son groupe (animals, image…), une par ligne avec un séparateur entre elles : sa description, sa forme préfixe avec ses arguments et qui peut l'utiliser, en pages (Précédent / Suivant) quand il y en a beaucoup. Les formes préfixes montrent aussi leurs arguments dans les catégories (`+ban [member] <reason>`).
