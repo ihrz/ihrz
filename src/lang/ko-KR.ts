@@ -223,7 +223,7 @@ export default {
 	transript_title_sourcebin: "${channelName}의 티켓 대화 기록",
 	transript_command_error: "오류가 발생했어요. 다시 시도해 주세요!",
 	transript_command_work:
-		"티켓을 닫았어요. iHorizon이 티켓 내용의 대화 기록을 보내 드렸어요.",
+		"티켓의 대화 기록이에요. iHorizon이 내용의 사본을 보내 드렸어요.",
 	transript_not_in_ticket: "티켓 채널 밖에서는 이 명령어를 사용할 수 없어요!",
 
 	// /disableticket
@@ -434,6 +434,14 @@ export default {
 	ticket_remind_embed_fields_1_name: "마지막 답장",
 	ticket_remind_command_ok: "사용자에게 알림 메시지를 보냈어요.",
 	var_never: "없음",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "아직 답장이 없어요",
+	ticket_select_user_not_author:
+		"이 메뉴로 멤버를 고를 수 있는 건 티켓 작성자뿐이에요. 스태프는 `/ticket add-member`와 `/ticket remove-member`를 사용할 수 있어요.",
+	ticket_panel_no_longer_exists:
+		"이 티켓 패널은 더 이상 존재하지 않아요. 서버 스태프에게 새 패널을 올려 달라고 요청하세요.",
+	ticket_panel_limit_reached:
+		"이 서버에는 이미 티켓 패널이 ${panelCount}개 있어요. 최대치예요. 새로 만들기 전에 하나를 삭제하세요.",
 
 	// Ranks commands
 	// /level, /setxpchannels, /disablexp

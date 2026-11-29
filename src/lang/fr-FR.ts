@@ -471,6 +471,14 @@ export default {
 	ticket_remind_command_ok:
 		"J'ai envoyé le message de rappel à l'utilisateur.",
 	var_never: "Jamais",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Pas encore de réponse",
+	ticket_select_user_not_author:
+		"Seul l'auteur de ce ticket peut choisir ses membres avec ce menu. Le staff peut utiliser `/ticket add-member` et `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"Ce panel de tickets n'existe plus. Demandez au staff du serveur d'en publier un nouveau.",
+	ticket_panel_limit_reached:
+		"Ce serveur a déjà ${panelCount} panels de tickets, le maximum. Supprimez-en un avant d'en créer un nouveau.",
 
 	// Ranks commands
 	// /xp, /setxpchannels, /disablexp

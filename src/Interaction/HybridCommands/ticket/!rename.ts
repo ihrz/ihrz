@@ -26,7 +26,11 @@ import {
 	Message
 } from "discord.js";
 
-import { renameTicketChannel } from "../../../core/modules/ticketsManager.js";
+import {
+	denyUnlessTicketStaff,
+	findTicketByChannel,
+	renameTicketChannel
+} from "../../../core/modules/ticketsManager.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
@@ -60,6 +64,20 @@ export const subCommand: SubCommand = {
 			});
 			return;
 		}
+		const ticket = await findTicketByChannel(
+			client,
+			interaction.guildId!,
+			interaction.channel.id
+		);
+		if (
+			!(await denyUnlessTicketStaff(
+				interaction,
+				ticket?.data.author,
+				lang,
+				{ command: "ticket rename" }
+			))
+		)
+			return;
 
 		const renamed = await renameTicketChannel(
 			interaction.channel as BaseGuildTextChannel,

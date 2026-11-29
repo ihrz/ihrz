@@ -206,7 +206,7 @@ export default {
 	transript_title_sourcebin: "Transkrypcja ticketu dla ${channelName}",
 	transript_command_error: "Wystąpił błąd, spróbuj ponownie!",
 	transript_command_work:
-		"Zamknąłeś swój ticket. iHorizon wysłał Ci transkrypcję zawartości Twojego ticketu.",
+		"Oto transkrypcja ticketu. iHorizon wysłał Ci kopię jego zawartości.",
 	transript_not_in_ticket:
 		"Nie możesz użyć tej komendy poza kanałem ticketu!",
 	disableticket_not_admin:
@@ -410,6 +410,14 @@ export default {
 	ticket_remind_command_ok:
 		"Wysłałem użytkownikowi wiadomość z przypomnieniem.",
 	var_never: "Nigdy",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Brak odpowiedzi",
+	ticket_select_user_not_author:
+		"Tylko autor tego ticketu może wybierać jego członków w tym menu. Administracja może użyć `/ticket add-member` i `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"Ten panel ticketów już nie istnieje. Poproś administrację serwera o opublikowanie nowego.",
+	ticket_panel_limit_reached:
+		"Ten serwer ma już ${panelCount} paneli ticketów, czyli maksimum. Usuń jeden, zanim utworzysz nowy.",
 	disablexp_not_admin:
 		":x: | Musisz być administratorem tego serwera, aby użyć tej komendy!",
 	disablexp_logs_embed_title_disable: "Wyłączenie logów XP",

@@ -225,7 +225,7 @@ export default {
 	transript_title_sourcebin: "${channelName} のチケットチャットの転記",
 	transript_command_error: "エラーが発生しました。もう一度お試しください。",
 	transript_command_work:
-		"チケットを閉じました。iHorizonが転記を送信しました。",
+		"チケットの転記です。iHorizonがその内容のコピーを送信しました。",
 	transript_not_in_ticket:
 		"このコマンドはチケットチャンネル以外では使用できません！",
 
@@ -448,6 +448,14 @@ export default {
 	ticket_remind_command_ok:
 		"ユーザーにリマインダーメッセージを送信しました。",
 	var_never: "なし",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "まだ返信はありません",
+	ticket_select_user_not_author:
+		"このメニューでメンバーを選べるのはチケットの作成者だけです。スタッフは `/ticket add-member` と `/ticket remove-member` を使えます。",
+	ticket_panel_no_longer_exists:
+		"このチケットパネルはもう存在しません。サーバーのスタッフに新しいパネルの投稿を依頼してください。",
+	ticket_panel_limit_reached:
+		"このサーバーにはすでに ${panelCount} 個のチケットパネルがあり、これが上限です。新しく作成する前に1つ削除してください。",
 
 	// Ranks commands
 	// /xp, /setxpchannels, /disablexp

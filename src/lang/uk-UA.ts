@@ -210,7 +210,7 @@ export default {
 	transript_title_sourcebin: "Транскрипт чату тікета для ${channelName}",
 	transript_command_error: "Сталася помилка, будь ласка, спробуйте ще раз!",
 	transript_command_work:
-		"Ви закрили свій тікет. iHorizon надіслав вам транскрипт.",
+		"Ось транскрипт тікета. iHorizon надіслав вам копію його вмісту.",
 	transript_not_in_ticket:
 		"Ви не можете використовувати цю команду поза каналом для тікетів!",
 	disableticket_not_admin:
@@ -417,6 +417,14 @@ export default {
 	ticket_remind_embed_fields_1_name: "Остання відповідь",
 	ticket_remind_command_ok: "Я надіслав користувачеві нагадування.",
 	var_never: "Ніколи",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Відповіді ще немає",
+	ticket_select_user_not_author:
+		"Лише автор цього тікета може обирати його учасників у цьому меню. Персонал може використовувати `/ticket add-member` і `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"Ця панель тікетів більше не існує. Попросіть персонал сервера опублікувати нову.",
+	ticket_panel_limit_reached:
+		"На цьому сервері вже ${panelCount} панелей тікетів — це максимум. Видаліть одну, перш ніж створювати нову.",
 	disablexp_not_admin:
 		":x: | Ви повинні бути адміністратором цього сервера, щоб використовувати цю команду!",
 	disablexp_logs_embed_title_disable: "Логи xp вимкнення",

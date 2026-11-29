@@ -232,7 +232,7 @@ export default {
 	transript_command_error:
 		"¡Ha ocurrido un error, por favor intente nuevamente!",
 	transript_command_work:
-		"Has cerrado tu ticket. iHorizon te envió la transcripción.",
+		"Aquí tienes la transcripción del ticket. iHorizon te envió una copia de su contenido.",
 	transript_not_in_ticket:
 		"¡No puedes usar este comando fuera de un canal de ticket!",
 
@@ -463,6 +463,14 @@ export default {
 	ticket_remind_command_ok:
 		"He enviado un mensaje de recordatorio al usuario.",
 	var_never: "Nunca",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Aún sin respuesta",
+	ticket_select_user_not_author:
+		"Solo el autor de este ticket puede elegir sus miembros con este menú. El staff puede usar `/ticket add-member` y `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"Este panel de tickets ya no existe. Pide al staff del servidor que publique uno nuevo.",
+	ticket_panel_limit_reached:
+		"Este servidor ya tiene ${panelCount} paneles de tickets, el máximo. Elimina uno antes de crear uno nuevo.",
 
 	// Ranks commands
 	// /xp, /setxpchannels, /disablexp

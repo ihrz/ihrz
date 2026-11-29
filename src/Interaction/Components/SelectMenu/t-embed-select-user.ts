@@ -25,6 +25,5 @@ import { UserSelectMenuInteraction } from "discord.js";
 export default async function (
 	interaction: UserSelectMenuInteraction<"cached">
 ) {
-	TicketAddMember_2(interaction);
-	return;
+	await TicketAddMember_2(interaction);
 }

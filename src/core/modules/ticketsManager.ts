@@ -32,6 +32,8 @@ import {
 	ButtonBuilder,
 	ButtonStyle,
 	ActionRowBuilder,
+	StringSelectMenuBuilder,
+	StringSelectMenuOptionBuilder,
 	ChannelType,
 	UserSelectMenuBuilder,
 	ChatInputCommandInteraction,
@@ -54,8 +56,13 @@ import {
 	Client,
 	Guild,
 	GuildMember,
-	OverwriteType
+	OverwriteType,
+	APIActionRowComponent,
+	APIComponentInMessageActionRow,
+	ComponentType,
+	SelectMenuDefaultValueType
 } from "discord.js";
+import { checkMemberCommandPermission } from "../functions/permissonsCalculator.js";
 import { authorOf, isMessage } from "../functions/method/source.js";
 
 import { iHorizonModalResolve } from "../functions/modalHelper.js";
@@ -125,10 +132,17 @@ export interface CaseList {
 	categoryId?: string;
 }
 
-/** /ticket config off and the dashboard stop the commands; panels already posted must stop too. */
+/**
+ * /ticket config off and the dashboard stop the commands; panels already
+ * posted, the ticket buttons and the member menu must stop too. `message`:
+ * the refusal (default: the one of the ticket commands).
+ */
 async function refuseIfDisabled(
 	interaction:
-		ButtonInteraction<"cached"> | StringSelectMenuInteraction<"cached">
+		| ButtonInteraction<"cached">
+		| StringSelectMenuInteraction<"cached">
+		| UserSelectMenuInteraction<"cached">,
+	message?: (lang: LanguageData) => string
 ): Promise<boolean> {
 	if (
 		!(await isModuleDisabled(
@@ -142,109 +156,171 @@ async function refuseIfDisabled(
 		interaction.guildId
 	);
 	await interaction.reply({
-		content: lang.open_disabled_command,
+		content: message ? message(lang) : lang.ticket_disabled_command,
 		flags: [1 << 6]
 	});
 	return true;
+}
+
+/** A published copy of a panel that was deleted: said, instead of nothing. */
+async function replyPanelGone(
+	interaction:
+		| ButtonInteraction<"cached">
+		| StringSelectMenuInteraction<"cached">
+): Promise<void> {
+	const lang = await interaction.client.func.getLanguageData(
+		interaction.guildId
+	);
+	await interaction
+		.reply({
+			content: lang.ticket_panel_no_longer_exists,
+			flags: MessageFlags.Ephemeral
+		})
+		.catch(() => {});
 }
 
 async function CreateTicketChannel(
 	interaction:
 		ButtonInteraction<"cached"> | StringSelectMenuInteraction<"cached">
 ) {
-	if (await refuseIfDisabled(interaction)) return;
+	if (await refuseIfDisabled(interaction, (l) => l.open_disabled_command))
+		return;
 
-	if (interaction.isButton()) {
-		const result = await interaction.client.db.get(
-			`${interaction.guildId}.GUILD.TICKET.${interaction.message.id}`
-		);
-		let userTickets = (await interaction.client.db.get(
-			`${interaction.guildId}.TICKET_ALL.${interaction.user.id}`
-		)) as DatabaseStructure.TicketUserData | null;
+	const result = await interaction.client.db.get(
+		`${interaction.guildId}.GUILD.TICKET.${interaction.message.id}`
+	);
+	if (
+		!result ||
+		result.channel !== interaction.message.channelId ||
+		result.messageID !== interaction.message.id
+	)
+		return replyPanelGone(interaction);
 
-		if (
-			!result ||
-			result.channel !== interaction.message.channelId ||
-			result.messageID !== interaction.message.id
-		)
-			return;
+	if (await replyIfTicketOpen(interaction)) return;
+	await CreateChannel(interaction, result);
+}
 
-		const channelId = userTickets && Object.values(userTickets)[0]?.channel;
-		const channel = channelId
-			? interaction.guild?.channels.cache.get(channelId) ||
-				(await interaction.guild.channels
-					.fetch(channelId)
-					.catch(() => null))
-			: null;
+/**
+ * Ticket panels per server, the dashboard's limit too (HorizonGateway
+ * `dash_tickets::MAX_PANELS_PER_GUILD`): keep both equal.
+ */
+const MAX_TICKET_PANELS = 50;
 
-		if (userTickets && !channel) {
-			await interaction.client.db.delete(
-				`${interaction.guildId}.TICKET_ALL.${interaction.user.id}`
+/** The panels of `GUILD.TICKET_PANEL` (objects), not the message -> code links (strings). */
+function countTicketPanels(subtree: unknown): number {
+	if (!subtree || typeof subtree !== "object") return 0;
+	return Object.values(subtree).filter(
+		(value) => !!value && typeof value === "object"
+	).length;
+}
+
+const PANEL_ACCENT = 0x397c16;
+
+/** The button of a simple panel, as /ticket panel posts it. */
+function openTicketButton(
+	client: Client,
+	lang: LanguageData,
+	customId: string
+): ButtonBuilder {
+	const button = new ButtonBuilder()
+		.setCustomId(customId)
+		.setLabel(lang.event_ticket_button_name)
+		.setStyle(ButtonStyle.Primary);
+	const emoji = (
+		client.iHorizon_Emojis as unknown as Record<string, string | undefined>
+	).Ticket;
+	if (emoji) button.setEmoji(emoji);
+	return button;
+}
+
+/** The embed of a simple panel without an embed of its own. */
+function defaultSimpleEmbed(lang: LanguageData): EmbedBuilder {
+	return new EmbedBuilder()
+		.setColor(PANEL_ACCENT)
+		.setTitle(lang.ticket_panel_simple_default_title)
+		.setDescription(lang.ticket_panel_simple_default_desc);
+}
+
+export type TicketPanelSendResult =
+	| { message: Message }
+	| { error: "no_option" | "embed_missing" };
+
+/**
+ * Posts a saved panel in `channel`, for /ticket panel and the dashboard
+ * (`tickets.panel-send`): its embed with the button (simple) or the options
+ * menu (advanced), in the server's language, then the link
+ * `GUILD.TICKET_PANEL.{messageId}` = code, then, in thread mode, the hub of
+ * every threads' channel other than this one.
+ */
+async function sendTicketPanel(
+	channel: BaseGuildTextChannel,
+	panel: TicketPanel,
+	lang: LanguageData
+): Promise<TicketPanelSendResult> {
+	const client = channel.client;
+	// Saved before the mode existed: advanced.
+	const simple = (panel.mode ?? "advanced") === "simple";
+	const options = panel.config?.optionFields ?? [];
+	if (!simple && options.length === 0) return { error: "no_option" };
+
+	const embedData = panel.relatedEmbedId
+		? ((await metasTable.get(`EMBED.${panel.relatedEmbedId}`)) as {
+				embedSource?: APIEmbed;
+			} | null)
+		: null;
+	// Simple panels work without a custom embed.
+	if (!embedData?.embedSource && !simple) return { error: "embed_missing" };
+
+	const embed = embedData?.embedSource
+		? EmbedBuilder.from(embedData.embedSource)
+		: defaultSimpleEmbed(lang);
+	const component = simple
+		? new ActionRowBuilder<ButtonBuilder>().addComponents(
+				openTicketButton(client, lang, "ticket-open-button-v2")
+			)
+		: new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
+				new StringSelectMenuBuilder()
+					.setCustomId("ticket-open-selection-v2")
+					.setPlaceholder(panel.placeholder.substring(0, 150))
+					.addOptions(
+						options.map((opt) => {
+							const builder = new StringSelectMenuOptionBuilder()
+								.setLabel(opt.name.substring(0, 100))
+								.setValue(opt.value);
+							if (opt.desc)
+								builder.setDescription(
+									opt.desc.substring(0, 100)
+								);
+							if (opt.emoji) builder.setEmoji(opt.emoji);
+							return builder;
+						})
+					)
 			);
-			userTickets = null;
-		}
 
-		if (userTickets) {
-			await interaction.reply({
-				flags: [1 << 6],
-				content: (
-					await getLanguageData(interaction.guildId)
-				).event_ticket_already_opened.replace(
-					"${channelId}",
-					channelId!
-				)
-			});
-			return;
-		} else {
-			await CreateChannel(interaction, result);
-			return;
-		}
-	} else {
-		const result = await interaction.client.db.get(
-			`${interaction.guildId}.GUILD.TICKET.${interaction.message.id}`
+	const message = await channel.send({
+		embeds: [embed],
+		components: [component]
+	});
+	await client.db.set(
+		`${channel.guildId}.GUILD.TICKET_PANEL.${message.id}`,
+		panel.panelCode
+	);
+
+	// Threads' channels other than the panel's: their summary button, now.
+	if (panel.ticketType === "thread") {
+		const threadChannels = new Set(
+			[
+				panel.threadChannel,
+				...(simple ? [] : options.map((o) => o.threadChannelId))
+			].filter((id): id is string => !!id && id !== channel.id)
 		);
-		let userTickets = (await interaction.client.db.get(
-			`${interaction.guildId}.TICKET_ALL.${interaction.user.id}`
-		)) as DatabaseStructure.TicketUserData | null;
-
-		if (
-			!result ||
-			result.channel !== interaction.message.channelId ||
-			result.messageID !== interaction.message.id
-		)
-			return;
-
-		const channelId = userTickets && Object.values(userTickets)[0]?.channel;
-		const channel = channelId
-			? interaction.guild?.channels.cache.get(channelId) ||
-				(await interaction.guild.channels
-					.fetch(channelId)
-					.catch(() => null))
-			: null;
-
-		if (userTickets && !channel) {
-			await interaction.client.db.delete(
-				`${interaction.guildId}.TICKET_ALL.${interaction.user.id}`
-			);
-			userTickets = null;
-		}
-
-		if (userTickets) {
-			await interaction.reply({
-				flags: [1 << 6],
-				content: (
-					await getLanguageData(interaction.guildId)
-				).event_ticket_already_opened.replace(
-					"${channelId}",
-					channelId!
-				)
-			});
-			return;
-		} else {
-			await CreateChannel(interaction, result);
-			return;
+		for (const id of threadChannels) {
+			const parent = channel.guild.channels.cache.get(id);
+			if (parent?.type === ChannelType.GuildText)
+				void ensureThreadHub(parent, lang);
 		}
 	}
+	return { message };
 }
 
 type ModalResultArray = {
@@ -256,45 +332,23 @@ async function CreateTicketChannelV2(
 	interaction:
 		StringSelectMenuInteraction<"cached"> | ButtonInteraction<"cached">
 ) {
-	if (await refuseIfDisabled(interaction)) return;
+	if (await refuseIfDisabled(interaction, (l) => l.open_disabled_command))
+		return;
 
 	const panelCode = (await interaction.client.db.get(
 		`${interaction.guildId}.GUILD.TICKET_PANEL.${interaction.message.id}`
 	)) as string | null;
-	const result = (await interaction.client.db.get(
-		`${interaction.guildId}.GUILD.TICKET_PANEL.${panelCode}`
-	)) as TicketPanel | null;
-	if (!result) return;
-	let userTickets = (await interaction.client.db.get(
-		`${interaction.guildId}.TICKET_ALL.${interaction.user.id}`
-	)) as DatabaseStructure.TicketUserData | null;
+	const result =
+		typeof panelCode === "string"
+			? ((await interaction.client.db.get(
+					`${interaction.guildId}.GUILD.TICKET_PANEL.${panelCode}`
+				)) as TicketPanel | null)
+			: null;
+	if (!result || typeof result !== "object")
+		return replyPanelGone(interaction);
 
-	const channelId = userTickets && Object.values(userTickets)[0]?.channel;
-	const channel = channelId
-		? interaction.guild?.channels.cache.get(channelId) ||
-			(await interaction.guild.channels
-				.fetch(channelId)
-				.catch(() => null))
-		: null;
-
-	if (userTickets && !channel) {
-		await interaction.client.db.delete(
-			`${interaction.guildId}.TICKET_ALL.${interaction.user.id}`
-		);
-		userTickets = null;
-	}
-
-	if (userTickets) {
-		await interaction.reply({
-			flags: [1 << 6],
-			content: (
-				await getLanguageData(interaction.guildId)
-			).event_ticket_already_opened.replace("${channelId}", channelId!)
-		});
-		return;
-	} else {
-		await CreateChannelV2(interaction, result);
-	}
+	if (await replyIfTicketOpen(interaction)) return;
+	await CreateChannelV2(interaction, result);
 }
 
 interface ResultButton {
@@ -579,7 +633,14 @@ async function CreateChannelV2(
 		? result.config.optionFields?.find((item) => item.value === selected)
 		: undefined;
 
-	const category = chosenCategory?.categoryId || result.category;
+	// Neither the option nor the panel: the ticket category of the general settings (/ticket set-category).
+	const category =
+		chosenCategory?.categoryId ||
+		result.category ||
+		((await interaction.client.db.get(
+			`${interaction.guildId}.GUILD.TICKET.category`
+		)) as string | null) ||
+		undefined;
 
 	if ((chosenCategory?.form?.length ?? 0) >= 1) {
 		const modalFields = chosenCategory?.form!.map((field) => {
@@ -779,7 +840,11 @@ async function CreateChannelV2(
 					simple
 						? welcome
 						: lang.sethereticket_panel_select_embed_desc
-								.replace("${panelName}", result.placeholder)
+								// The option chosen, never the menu's placeholder text.
+								.replace(
+									"${panelName}",
+									chosenCategory?.name ?? result.panelCode
+								)
 								.replace("{msg}", welcome)
 								.replace(
 									"{category}",
@@ -1133,6 +1198,104 @@ function interactionUser(interaction: Interaction<"cached"> | Message): User {
 	return authorOf(interaction);
 }
 
+/** `closed` on the ticket's entry: set by a close, removed by a reopen. Never throws. */
+async function setTicketClosed(
+	channel: TicketChannel,
+	closed: boolean
+): Promise<void> {
+	const found = await findTicketByChannel(
+		channel.client,
+		channel.guildId,
+		channel.id
+	).catch(() => null);
+	if (!found) return;
+	const key = `${channel.guildId}.TICKET_ALL.${found.key}.${channel.id}.closed`;
+	await (
+		closed ? channel.client.db.set(key, true) : channel.client.db.delete(key)
+	).catch((err: unknown) => logger.warn(err));
+}
+
+/**
+ * Whether a ticket is closed: its `closed` flag, else (entries written before
+ * the flag) the author locked out of the channel, or a locked thread.
+ */
+function isTicketClosed(
+	data: Pick<DatabaseStructure.TicketChannelData, "author" | "closed">,
+	channel: TicketChannel
+): boolean {
+	if (data.closed === true) return true;
+	if (channel.isThread()) return channel.locked === true;
+	const overwrite = channel.permissionOverwrites.cache.get(data.author);
+	return (
+		!!overwrite &&
+		overwrite.type === OverwriteType.Member &&
+		overwrite.deny.has(PermissionFlagsBits.ViewChannel)
+	);
+}
+
+/**
+ * The member's open ticket, if any: every one of their entries is checked
+ * (a closed ticket does not count). An entry whose channel no longer exists
+ * is removed, that entry only.
+ */
+async function findOpenTicket(
+	guild: Guild,
+	userId: string
+): Promise<TicketChannel | null> {
+	const tickets = (await guild.client.db.get(
+		`${guild.id}.TICKET_ALL.${userId}`
+	)) as DatabaseStructure.TicketUserData | null;
+	if (!tickets || typeof tickets !== "object") return null;
+
+	for (const [channelId, data] of Object.entries(tickets)) {
+		if (!data || typeof data !== "object") continue;
+		let gone = false;
+		const found =
+			guild.channels.cache.get(channelId) ??
+			(await guild.channels.fetch(channelId).catch((err: unknown) => {
+				// Unknown Channel: deleted. Any other error says nothing.
+				if ((err as { code?: unknown })?.code === 10003) gone = true;
+				return null;
+			}));
+		if (!found) {
+			if (gone)
+				await guild.client.db
+					.delete(`${guild.id}.TICKET_ALL.${userId}.${channelId}`)
+					.catch((err: unknown) => logger.warn(err));
+			continue;
+		}
+		if (
+			found.type !== ChannelType.GuildText &&
+			found.type !== ChannelType.PrivateThread
+		)
+			continue;
+		const channel = found as TicketChannel;
+		if (!isTicketClosed({ ...data, author: data.author ?? userId }, channel))
+			return channel;
+	}
+	return null;
+}
+
+/**
+ * Opening a ticket: the member's open ticket stops it, with a link to it.
+ * True when the member was told so.
+ */
+async function replyIfTicketOpen(
+	interaction:
+		| ButtonInteraction<"cached">
+		| StringSelectMenuInteraction<"cached">
+): Promise<boolean> {
+	const open = await findOpenTicket(interaction.guild, interaction.user.id);
+	if (!open) return false;
+	await interaction.reply({
+		flags: MessageFlags.Ephemeral,
+		content: (
+			await getLanguageData(interaction.guildId)
+		).event_ticket_already_opened.replace("${channelId}", open.id)
+	});
+	return true;
+}
+
 /**
  * /ticket close and the dashboard: full transcript, the author loses access,
  * `notify` gets the transcript, then the log entry. False if the channel
@@ -1195,6 +1358,8 @@ async function closeTicketChannel(
 	} catch {
 		return false;
 	}
+	// Closed is stored: a closed ticket no longer stops its author from opening another one.
+	await setTicketClosed(channel, true);
 
 	await notify({
 		content: lang.close_command_work_notify_channel,
@@ -1233,6 +1398,12 @@ async function CloseTicket(
 		interaction.channel?.id
 	);
 	if (!ticket) return;
+	if (
+		!(await denyUnlessTicketStaff(interaction, ticket.data.author, lang, {
+			command: "ticket close"
+		}))
+	)
+		return;
 
 	const ok = await closeTicketChannel(
 		interaction.channel as TicketChannel,
@@ -1251,34 +1422,68 @@ async function CloseTicket(
 }
 
 /**
- * Who may delete, transcript or reopen a ticket: its author, administrators
- * and anyone who can manage the ticket channel.
+ * Staff of a ticket, the one rule of every ticket operation (commands,
+ * buttons, dashboard): administrators, whoever has Manage Channels on the
+ * ticket channel itself (channel level: a role allowed in one category is not
+ * staff of the others), and whoever has Manage Threads on a thread ticket.
+ * Takes the channel, not its id: an archived thread is not in the cache.
  */
+function isTicketStaff(
+	member: GuildMember,
+	channel: TicketChannel | null | undefined
+): boolean {
+	if (member.permissions.has(PermissionFlagsBits.Administrator)) return true;
+	if (!channel) return false;
+	const perms = channel.permissionsFor(member);
+	if (!perms) return false;
+	if (perms.has(PermissionFlagsBits.ManageChannels)) return true;
+	return channel.isThread() && perms.has(PermissionFlagsBits.ManageThreads);
+}
+
+/** The ticket's author or its staff (`isTicketStaff`). */
 function canManageTicket(
 	member: GuildMember,
-	channelId: string | null | undefined,
+	channel: TicketChannel | null | undefined,
 	authorId: string | undefined
 ): boolean {
-	if (
-		member.id === authorId ||
-		member.permissions.has(PermissionFlagsBits.Administrator)
-	)
-		return true;
-	if (!channelId) return false;
-	const perms = member.permissionsIn(channelId);
-	if (perms.has(PermissionFlagsBits.ManageChannels)) return true;
-	// A thread ticket's staff manage threads on its channel.
-	return (
-		!!member.guild?.channels.cache.get(channelId)?.isThread() &&
-		perms.has(PermissionFlagsBits.ManageThreads)
-	);
+	return member.id === authorId || isTicketStaff(member, channel);
+}
+
+export interface TicketRightOptions {
+	/**
+	 * The /ticket subcommand the operation belongs to ("ticket close"): a
+	 * /perm rule configured for it that the member passes grants the staff
+	 * right. No rule grants nothing.
+	 */
+	command?: string;
+	/** remind, unlink: staff only, being the author is not enough. */
+	staffOnly?: boolean;
 }
 
 /**
- * Delete, transcript and reopen actions: ticket author, administrators and
- * staff (anyone who can manage the ticket channel) only, whatever the source
- * (button, slash command or prefix command).
- * Replies with the permission-denied message and returns false otherwise.
+ * Whether `member` may run a ticket operation: its author (unless
+ * `staffOnly`), its staff, or a member a /perm rule of `command` lets through.
+ */
+async function hasTicketRight(
+	member: GuildMember,
+	channel: TicketChannel | null | undefined,
+	authorId: string | undefined,
+	opts: TicketRightOptions = {}
+): Promise<boolean> {
+	if (!opts.staffOnly && member.id === authorId) return true;
+	if (isTicketStaff(member, channel)) return true;
+	if (!opts.command) return false;
+	const rule = await checkMemberCommandPermission(member, opts.command).catch(
+		() => null
+	);
+	return rule?.allowed === true;
+}
+
+/**
+ * The guard of every ticket operation, whatever the source (button, slash
+ * command or prefix command): see `hasTicketRight`. Replies with the
+ * permission-denied message (the permission the staff would need) and returns
+ * false otherwise.
  */
 async function denyUnlessTicketStaff(
 	interaction:
@@ -1287,11 +1492,13 @@ async function denyUnlessTicketStaff(
 		| Interaction<"cached">
 		| Message,
 	authorId: string | undefined,
-	lang: LanguageData
+	lang: LanguageData,
+	opts: TicketRightOptions = {}
 ): Promise<boolean> {
-	const channel = interaction.channel;
+	const channel = interaction.channel as TicketChannel | null;
 	const member = interaction.member;
-	const allowed = !!member && canManageTicket(member, channel?.id, authorId);
+	const allowed =
+		!!member && (await hasTicketRight(member, channel, authorId, opts));
 
 	if (allowed) return true;
 
@@ -1343,7 +1550,8 @@ async function TicketTranscript(interaction: ButtonInteraction<"cached">) {
 					!(await denyUnlessTicketStaff(
 						interaction,
 						fetch[user][channel]?.author,
-						data
+						data,
+						{ command: "ticket transcript" }
 					))
 				)
 					return;
@@ -1440,6 +1648,18 @@ async function TicketRemoveMember(
 	const data = await interaction.client.func.getLanguageData(
 		interaction.guildId
 	);
+	const ticket = await findTicketByChannel(
+		interaction.client,
+		interaction.guildId!,
+		interaction.channel?.id
+	);
+	if (!ticket) return;
+	if (
+		!(await denyUnlessTicketStaff(interaction, ticket.data.author, data, {
+			command: "ticket remove-member"
+		}))
+	)
+		return;
 
 	try {
 		await removeTicketMember(
@@ -1502,6 +1722,18 @@ async function TicketAddMember(
 		});
 		return;
 	}
+	const ticket = await findTicketByChannel(
+		interaction.client,
+		interaction.guildId!,
+		interaction.channel?.id
+	);
+	if (!ticket) return;
+	if (
+		!(await denyUnlessTicketStaff(interaction, ticket.data.author, data, {
+			command: "ticket add-member"
+		}))
+	)
+		return;
 
 	try {
 		await addTicketMember(
@@ -1549,6 +1781,7 @@ async function reopenTicketChannel(
 			{ type: OverwriteType.Member }
 		);
 	}
+	await setTicketClosed(channel, false);
 	await sendTicketLog(channel.guild, {
 		kind: "reopened",
 		title: lang.event_ticket_logsChannel_onReopen_embed_title,
@@ -1568,7 +1801,11 @@ async function TicketReOpen(
 		interaction.channel?.id
 	);
 	if (!ticket) return;
-	if (!(await denyUnlessTicketStaff(interaction, ticket.data.author, lang)))
+	if (
+		!(await denyUnlessTicketStaff(interaction, ticket.data.author, lang, {
+			command: "ticket open"
+		}))
+	)
 		return;
 
 	try {
@@ -1631,41 +1868,44 @@ async function deleteTicketChannel(
 
 	try {
 		const TicketLogsChannel = await getLogChannel(guild, "ticket");
+		const logs = !!TicketLogsChannel?.isSendable();
 
-		if (TicketLogsChannel?.isSendable()) {
-			// The link replaces the HTML file when there is a web transcript.
-			const attachment = webUrl
+		// The link replaces the HTML file when there is a web transcript. The
+		// file is made for the log and the owner's DM, whichever is sent.
+		const attachment =
+			webUrl || (!logs && !shouldSendOwnerDm)
 				? null
-				: await channel.client.transcripts.attachment(channel.id, {
-						filename: `${guild.id}-transcript.html`,
-						footer: lang.ticket_transcript_footer
-					});
-
-			if (shouldSendOwnerDm) {
-				await ticketOwner
-					.send(
-						transcriptDmPayload({
-							channel,
-							title: lang.close_title_sourcebin,
-							text: lang.ticket_deleted
-								.replace(
-									"${ticketOwnerMention}",
-									ticketOwnerMention
-								)
-								.replace("${deletedByUserId}", deletedByUserId),
-							file: attachment,
-							webUrl,
-							buttonLabel: lang.ticket_module_button_transcript
+				: await channel.client.transcripts
+						.attachment(channel.id, {
+							filename: `${guild.id}-transcript.html`,
+							footer: lang.ticket_transcript_footer
 						})
-					)
-					.catch(() => null);
-			}
+						.catch(() => null);
 
-			const deleted = await channel.delete().then(
-				() => true,
-				() => false
-			);
+		// The owner gets the transcript, log channel or not.
+		if (shouldSendOwnerDm) {
+			await ticketOwner
+				.send(
+					transcriptDmPayload({
+						channel,
+						title: lang.close_title_sourcebin,
+						text: lang.ticket_deleted
+							.replace("${ticketOwnerMention}", ticketOwnerMention)
+							.replace("${deletedByUserId}", deletedByUserId),
+						file: attachment,
+						webUrl,
+						buttonLabel: lang.ticket_module_button_transcript
+					})
+				)
+				.catch(() => null);
+		}
 
+		const deleted = await channel.delete().then(
+			() => true,
+			() => false
+		);
+
+		if (logs) {
 			await sendTicketLog(guild, {
 				kind: "deleted",
 				title: lang.event_ticket_logsChannel_onDelete_embed_title,
@@ -1675,12 +1915,8 @@ async function deleteTicketChannel(
 				files: attachment ? [attachment] : [],
 				link: transcriptLink
 			});
-			return deleted;
 		}
-		return await channel.delete().then(
-			() => true,
-			() => false
-		);
+		return deleted;
 	} catch {
 		return false;
 	}
@@ -1696,7 +1932,11 @@ async function TicketDelete(interaction: Interaction<"cached"> | Message) {
 		interaction.channel?.id
 	);
 	if (!ticket) return;
-	if (!(await denyUnlessTicketStaff(interaction, ticket.data.author, lang)))
+	if (
+		!(await denyUnlessTicketStaff(interaction, ticket.data.author, lang, {
+			command: "ticket delete"
+		}))
+	)
 		return;
 
 	await deleteTicketChannel(
@@ -1708,53 +1948,124 @@ async function TicketDelete(interaction: Interaction<"cached"> | Message) {
 	);
 }
 
+/**
+ * The members let into a ticket by hand (the member menu's selection): member
+ * overwrites that allow viewing a channel, members of a thread. Never the
+ * author, the bot or a thread's staff (in it by their roles).
+ */
+async function handPickedMembers(
+	channel: TicketChannel,
+	authorId: string,
+	botId: string,
+	staffRoles: readonly string[]
+): Promise<string[]> {
+	if (channel.isThread()) {
+		const threadMembers = await channel.members.fetch().catch(() => null);
+		return [...(threadMembers?.keys() ?? [])].filter(
+			(id) =>
+				id !== botId &&
+				id !== authorId &&
+				!isThreadStaff(channel, id, staffRoles)
+		);
+	}
+	return channel.permissionOverwrites.cache
+		.filter(
+			(o) =>
+				o.type === OverwriteType.Member &&
+				o.id !== authorId &&
+				o.id !== botId &&
+				o.allow.has(PermissionFlagsBits.ViewChannel)
+		)
+		.map((o) => o.id);
+}
+
+/** Discord's ceiling for a user select menu (selected and default users). */
+const MEMBER_MENU_MAX = 25;
+
+/**
+ * The ticket message's rows with the member menu (`t-embed-select-user`)
+ * showing `memberIds` as its default users: opened again, it starts from who
+ * is really in the ticket, so applying it never removes someone silently.
+ */
+function memberMenuWithDefaults(
+	rows: readonly { toJSON(): unknown }[],
+	memberIds: readonly string[]
+): APIActionRowComponent<APIComponentInMessageActionRow>[] {
+	const defaults = memberIds.slice(0, MEMBER_MENU_MAX);
+	return rows.map((row) => {
+		const json = row.toJSON() as APIActionRowComponent<APIComponentInMessageActionRow>;
+		return {
+			...json,
+			components: json.components.map((component) =>
+				component.type === ComponentType.UserSelect &&
+				component.custom_id === "t-embed-select-user"
+					? {
+							...component,
+							max_values: Math.min(
+								MEMBER_MENU_MAX,
+								Math.max(
+									component.max_values ?? 1,
+									defaults.length
+								)
+							),
+							default_values: defaults.map((id) => ({
+								id,
+								type: SelectMenuDefaultValueType.User
+							}))
+						}
+					: component
+			)
+		};
+	});
+}
+
 async function TicketAddMember_2(
 	interaction: UserSelectMenuInteraction<"cached">
 ) {
+	if (await refuseIfDisabled(interaction)) return;
 	const data = await interaction.client.func.getLanguageData(
 		interaction.guildId
 	);
-	const owner_ticket = await interaction.client.db.get(
+	const owner_ticket = (await interaction.client.db.get(
 		`${interaction.guildId}.TICKET_ALL.${interaction.user.id}.${interaction.channel?.id}`
-	);
+	)) as DatabaseStructure.TicketChannelData | null;
 
+	// The menu is the author's: anyone else is told so, privately.
 	if (!owner_ticket) {
-		await interaction.deferUpdate();
+		await interaction
+			.reply({
+				content: data.ticket_select_user_not_author,
+				flags: MessageFlags.Ephemeral
+			})
+			.catch(() => {});
 		return;
 	}
+	await interaction.deferUpdate();
 
 	const channel = interaction.channel as TicketChannel;
 	const membersArray = [...interaction.members.keys()];
+	const authorId = owner_ticket.author ?? interaction.user.id;
+	const botId = interaction.client.user.id;
 
-	// Members let in by hand: member overwrites of a channel; members of a thread
-	// except the bot and the staff (who are in it by their roles, not by this menu).
-	const staffRoles = channel.isThread()
-		? ((owner_ticket as DatabaseStructure.TicketChannelData).staffRoles ??
-			[])
-		: [];
-	let listmembersArray: string[];
-	if (channel.isThread()) {
-		const threadMembers = await channel.members.fetch().catch(() => null);
-		listmembersArray = [...(threadMembers?.keys() ?? [])].filter(
-			(id) =>
-				id !== interaction.client.user.id &&
-				!isThreadStaff(channel, id, staffRoles)
-		);
-	} else {
-		listmembersArray = channel.permissionOverwrites.cache
-			.filter((i) => i.type === OverwriteType.Member)
-			.map((i) => i.id);
-	}
+	// Staff of a thread ticket are kept whatever the menu says.
+	const staffRoles = channel.isThread() ? (owner_ticket.staffRoles ?? []) : [];
+	const listmembersArray = await handPickedMembers(
+		channel,
+		authorId,
+		botId,
+		staffRoles
+	);
 
 	// Staff are already in a thread ticket: picking one adds nothing.
 	const toAdd = membersArray.filter(
 		(id) =>
 			!listmembersArray.includes(id) &&
-			owner_ticket.author !== id &&
+			authorId !== id &&
+			id !== botId &&
 			!(channel.isThread() && isThreadStaff(channel, id, staffRoles))
 	);
 	const toRemove = listmembersArray.filter(
-		(id) => !membersArray.includes(id) && owner_ticket.author !== id
+		(id) => !membersArray.includes(id)
 	);
 
 	// Only what really changed is announced and logged.
@@ -1788,6 +2099,20 @@ async function TicketAddMember_2(
 		if (ok) addedMembers.push(id);
 	}
 
+	// The menu now shows who is in the ticket by hand.
+	const current = [
+		...listmembersArray.filter((id) => !removedMembers.includes(id)),
+		...addedMembers
+	];
+	await interaction
+		.editReply({
+			components: memberMenuWithDefaults(
+				interaction.message.components,
+				current
+			)
+		})
+		.catch((err: unknown) => logger.warn(err));
+
 	if (addedMembers.length > 0) {
 		interaction.client.func.method.channelSend(interaction, {
 			content: data.event_ticket_add_member
@@ -1811,8 +2136,8 @@ async function TicketAddMember_2(
 				.replace("${channel}", interaction.channel!.toString())
 		});
 	}
-	await interaction.deferUpdate();
 
+	if (addedMembers.length === 0 && removedMembers.length === 0) return;
 	await sendTicketLog(interaction.guild, {
 		kind: "members",
 		title: data.event_ticket_logsChannel_onAddMember2_embed_title,
@@ -1875,23 +2200,25 @@ async function remindTicketOwner(
 		.first();
 
 	const timestamp = lastOwnerMessage?.createdTimestamp;
-	const time = timestamp
-		? guild.client.timeCalculator.to_beautiful_string(
-				Date.now() - timestamp,
+	const ticketUrl = `https://discord.com/channels/${guild.id}/${channel.id}`;
+	// Never written in the ticket: the ticket itself, never a link to `undefined`.
+	const lastReply = lastOwnerMessage
+		? `[${guild.client.timeCalculator.to_beautiful_string(
+				Date.now() - timestamp!,
 				lang
-			)
-		: lang.var_never;
+			)}](${ticketUrl}/${lastOwnerMessage.id})`
+		: `[${lang.ticket_remind_no_reply_yet}](${ticketUrl})`;
 
 	const sent = !!(await ticketOwner
 		?.send({
-			content: `https://discord.com/channels/${guild.id}/${channel.id}`,
+			content: ticketUrl,
 			embeds: [
 				new EmbedBuilder()
 					.setTitle(lang.ticket_remind_embed_title)
 					.setDescription(lang.ticket_remind_embed_desc)
 					.setFields({
 						name: lang.ticket_remind_embed_fields_1_name,
-						value: `[${time}](https://discord.com/channels/${guild.id}/${channel.id}/${lastOwnerMessage?.id})`
+						value: lastReply
 					})
 					.setColor("Red")
 					.setFooter(
@@ -1926,6 +2253,13 @@ async function TicketRemind(
 		});
 		return;
 	}
+	if (
+		!(await denyUnlessTicketStaff(interaction, owner_ticket.author, lang, {
+			command: "ticket remind",
+			staffOnly: true
+		}))
+	)
+		return;
 
 	const result = await remindTicketOwner(
 		interaction.channel as TicketChannel,
@@ -1973,6 +2307,21 @@ export {
 	listTicketEntries,
 	findTicketByChannel,
 	canManageTicket,
+	isTicketStaff,
+	hasTicketRight,
+	denyUnlessTicketStaff,
+	isTicketClosed,
+	findOpenTicket,
+	handPickedMembers,
+	memberMenuWithDefaults,
+	refuseIfDisabled as refuseIfTicketModuleDisabled,
+	replyPanelGone,
+	sendTicketPanel,
+	countTicketPanels,
+	MAX_TICKET_PANELS,
+	PANEL_ACCENT,
+	openTicketButton,
+	defaultSimpleEmbed,
 	closeTicketChannel,
 	addTicketMember,
 	removeTicketMember,

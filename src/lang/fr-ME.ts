@@ -236,7 +236,7 @@ export default {
 		"Transcription du chat de ticket pour ${channelName}",
 	transript_command_error: "Erreur de merde , ressaie dans 1 ans.",
 	transript_command_work:
-		"T'a fermé ton ticket. Jvais t'envoyé la transcription.",
+		"Tiens, la transcription du ticket. Jte l'ai envoyée.",
 	transript_not_in_ticket:
 		"Fait la commande dans un ticket ou jte fracasse !",
 
@@ -475,6 +475,14 @@ export default {
 	ticket_remind_command_ok:
 		"J'ai envoyer à l'utilisateur le message de rappel.",
 	var_never: "Jamais",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "Toujours pas de réponse",
+	ticket_select_user_not_author:
+		"Y'a que celui qu'a ouvert le ticket qui peut choisir qui rentre avec ce menu. Le staff, vous avez `/ticket add-member` et `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"Ce panel de tickets existe plus, frérot. Va demander au staff d'en balancer un nouveau.",
+	ticket_panel_limit_reached:
+		"Ce serveur a déjà ${panelCount} panels de tickets, c'est le max. Vire-en un avant d'en refaire un.",
 
 	// Ranks commandsa
 	// /xp, /setxpchannels, /disablexp

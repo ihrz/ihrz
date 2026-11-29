@@ -231,7 +231,7 @@ const enUS = {
 	transript_title_sourcebin: "Ticket transcript for ${channelName}",
 	transript_command_error: "An error occurred, please try again!",
 	transript_command_work:
-		"You closed your ticket. iHorizon sent you a transcript of the content of your ticket.",
+		"Here is the transcript of the ticket. iHorizon sent you a copy of its content.",
 	transript_not_in_ticket:
 		"You cannot use this command outside of a ticket channel!",
 
@@ -450,6 +450,14 @@ const enUS = {
 	ticket_remind_embed_fields_1_name: "Last reply",
 	ticket_remind_command_ok: "I have sent a reminder message to the user.",
 	var_never: "Never",
+	// /ticket remind, the member menu, panels
+	ticket_remind_no_reply_yet: "No reply yet",
+	ticket_select_user_not_author:
+		"Only the author of this ticket can choose its members with this menu. Staff can use `/ticket add-member` and `/ticket remove-member`.",
+	ticket_panel_no_longer_exists:
+		"This ticket panel no longer exists. Ask the server's staff to post a new one.",
+	ticket_panel_limit_reached:
+		"This server already has ${panelCount} ticket panels, the most it can have. Delete one before creating a new one.",
 
 	// Ranks commands
 	// /level, /setxpchannels, /disablexp

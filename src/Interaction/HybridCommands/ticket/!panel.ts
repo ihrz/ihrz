@@ -55,10 +55,15 @@ import {
 import { metasTable } from "../../../Events/client/ready.js";
 import { readSavedEmbed } from "../../../core/functions/embedHelper.js";
 import { SubCommand } from "../../../../types/command.js";
+import { threadStaffCheck } from "../../../core/modules/ticketThreads.js";
 import {
-	ensureThreadHub,
-	threadStaffCheck
-} from "../../../core/modules/ticketThreads.js";
+	MAX_TICKET_PANELS,
+	PANEL_ACCENT,
+	countTicketPanels,
+	defaultSimpleEmbed as sharedSimpleEmbed,
+	openTicketButton as sharedOpenTicketButton,
+	sendTicketPanel
+} from "../../../core/modules/ticketsManager.js";
 
 /**
  * Answers the "ticket channel embed" modal ONCE and returns the code to keep.
@@ -168,6 +173,24 @@ export const subCommand: SubCommand = {
 			`${interaction.guildId}.GUILD.TICKET_PANEL.${panel_id}`
 		);
 
+		// A new panel past the server's limit (the dashboard's too): refused.
+		if (!rawData || typeof rawData !== "object") {
+			const panels = countTicketPanels(
+				await client.db.get(
+					`${interaction.guildId}.GUILD.TICKET_PANEL`
+				)
+			);
+			if (panels >= MAX_TICKET_PANELS) {
+				await client.func.method.interactionSend(interaction, {
+					content: lang.ticket_panel_limit_reached.replace(
+						"${panelCount}",
+						String(MAX_TICKET_PANELS)
+					)
+				});
+				return;
+			}
+		}
+
 		const baseData = {
 			panelCode:
 				rawData?.panelCode ||
@@ -197,9 +220,12 @@ export const subCommand: SubCommand = {
 
 		const panelCode = baseData.panelCode;
 		let isSaved = false;
+		// Channel tickets of a panel without a category open in the general one (/ticket set-category).
+		const generalCategory = (await client.db.get(
+			`${interaction.guildId}.GUILD.TICKET.category`
+		)) as string | null;
 
 		// Components V2 builders for the panel message
-		const PANEL_ACCENT = 0x397c16;
 		const V2_FLAGS: [MessageFlags.IsComponentsV2] = [
 			MessageFlags.IsComponentsV2
 		];
@@ -319,21 +345,13 @@ export const subCommand: SubCommand = {
 			return container;
 		}
 
+		// Shared with the dashboard's send (ticketsManager.sendTicketPanel).
 		function defaultSimpleEmbed(): EmbedBuilder {
-			return new EmbedBuilder()
-				.setColor(PANEL_ACCENT)
-				.setTitle(lang.ticket_panel_simple_default_title)
-				.setDescription(lang.ticket_panel_simple_default_desc);
+			return sharedSimpleEmbed(lang);
 		}
 
 		function openTicketButton(customId: string): ButtonBuilder {
-			const button = new ButtonBuilder()
-				.setCustomId(customId)
-				.setLabel(lang.event_ticket_button_name)
-				.setStyle(ButtonStyle.Primary);
-			const emoji = ticketEmoji("Ticket");
-			if (emoji) button.setEmoji(emoji);
-			return button;
+			return sharedOpenTicketButton(client, lang, customId);
 		}
 
 		function buildPromptContainer(text: string): ContainerBuilder {
@@ -434,11 +452,11 @@ export const subCommand: SubCommand = {
 			if (!isThread()) {
 				lines.push(
 					`• ${
-						baseData.category
+						baseData.category || generalCategory
 							? lang.ticket_panel_who_channel_category.replace(
 									"${category}",
 									formatCategory(
-										baseData.category,
+										baseData.category || generalCategory!,
 										interaction.guild!
 									)
 								)
@@ -1026,82 +1044,28 @@ export const subCommand: SubCommand = {
 						content: lang.help_not_for_you
 					});
 				const channel = await i.guild?.channels.fetch(i.values[0]);
-				if (!channel?.isSendable())
+				if (
+					!channel?.isSendable() ||
+					channel.type !== ChannelType.GuildText
+				)
 					return i.reply({
 						flags: [1 << 6],
 						content: lang.ticket_panel_channel_error
 					});
 
-				const embedData = baseData.relatedEmbedId
-					? await metasTable.get(`EMBED.${baseData.relatedEmbedId}`)
-					: null;
-				// Simple panels work without a custom embed.
-				if (!embedData?.embedSource && !isSimple())
+				// The same posting as the dashboard's (tickets.panel-send).
+				const sent = await sendTicketPanel(channel, baseData, lang);
+				if ("error" in sent)
 					return i.reply({
 						flags: [1 << 6],
-						content: lang.ticket_panel_related_embed_dont_exist
+						content:
+							sent.error === "no_option"
+								? lang.ticket_panel_need_1_option
+								: lang.ticket_panel_related_embed_dont_exist
 					});
-
-				const embed = embedData?.embedSource
-					? EmbedBuilder.from(embedData.embedSource)
-					: defaultSimpleEmbed();
-				const selectMenu = new StringSelectMenuBuilder()
-					.setCustomId("ticket-open-selection-v2")
-					.setPlaceholder(baseData.placeholder)
-					.addOptions(
-						baseData.config.optionFields.map((opt) => {
-							const builder = new StringSelectMenuOptionBuilder()
-								.setLabel(opt.name.substring(0, 100))
-								.setValue(opt.value);
-							if (opt.desc)
-								builder.setDescription(
-									opt.desc.substring(0, 100)
-								);
-							if (opt.emoji) builder.setEmoji(opt.emoji);
-							return builder;
-						})
-					);
-
-				const sentPanel = await channel.send({
-					embeds: [embed],
-					components: [
-						isSimple()
-							? new ActionRowBuilder<ButtonBuilder>().addComponents(
-									openTicketButton("ticket-open-button-v2")
-								)
-							: new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
-									selectMenu
-								)
-					]
-				});
-				await client.db.set(
-					`${interaction.guildId}.GUILD.TICKET_PANEL.${sentPanel.id}`,
-					panelCode
-				);
 
 				collector.stop("legitEnd");
 				selectCollector.stop("legitEnd");
-				// Threads' channels other than the panel's: their summary button, now.
-				if (isThread()) {
-					const threadChannels = new Set(
-						[
-							baseData.threadChannel,
-							...(isSimple()
-								? []
-								: baseData.config.optionFields.map(
-										(o) => o.threadChannelId
-									))
-						].filter(
-							(id): id is string => !!id && id !== channel.id
-						)
-					);
-					for (const id of threadChannels) {
-						const parent =
-							interaction.guild!.channels.cache.get(id);
-						if (parent?.type === ChannelType.GuildText)
-							void ensureThreadHub(parent, lang);
-					}
-				}
 				// Threads opened in the panel's own channel: checked now that it is known.
 				const staffWarning = baseData.threadChannel
 					? threadStaffWarning
