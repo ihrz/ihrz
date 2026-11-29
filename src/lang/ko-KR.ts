@@ -5153,6 +5153,13 @@ export default {
 		"**${guild}**의 **${name}** 지원서가 수락되었습니다.",
 	gforms_review_dm_refused:
 		"**${guild}**의 **${name}** 지원서가 거절되었습니다.",
+	gforms_blacklist_refused: "❌ 자동으로 거절됨: 블랙리스트 (${list})",
+	gforms_blacklist_no_roles: "역할이 지급되지 않음: 블랙리스트 (${list})",
+	gforms_blacklist_form: "이 양식",
+	gforms_blacklist_server: "서버",
+	gforms_blacklist_bot: "iHorizon 전역",
+	gforms_blacklist_by: "자동 (블랙리스트)",
+	gforms_blacklist_reason: "블랙리스트에 있는 지원자 (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "고백하기",

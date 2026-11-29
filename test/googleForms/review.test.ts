@@ -13,13 +13,18 @@ import {
 import enUS from "../../src/lang/en-US.ts";
 import { Memory } from "../../src/core/database/driver/memory.ts";
 import {
+	blacklistTable,
 	googleFormsTable,
 	initTables,
 	resetTables
 } from "../../src/core/database/tables.ts";
 import {
+	applicantBlacklisted,
+	applicantId,
+	BLACKLIST_MAX,
 	decideReview,
 	deleteGuildForms,
+	formBlacklist,
 	handleFormReview,
 	handleFormSubmitted,
 	isReviewer,
@@ -152,12 +157,19 @@ const link = (o: Record<string, unknown> = {}) => ({
 	...o
 });
 
-function fakeClient(guild: Guild, l: ReturnType<typeof link>) {
+function fakeClient(
+	guild: Guild,
+	l: ReturnType<typeof link>,
+	stored: Record<string, unknown> = {}
+) {
 	return {
 		db: {
 			get: async (k: string) =>
-				k === `${GUILD}.GUILD.GOOGLE_FORMS` ? { links: [l] } : null
+				k === `${GUILD}.GUILD.GOOGLE_FORMS`
+					? { links: [l] }
+					: (stored[k] ?? null)
 		},
+		user: { id: BOT },
 		guilds: { cache: new Collection([[GUILD, guild]]) },
 		func: {
 			getLanguageData: async () => enUS,
@@ -200,7 +212,10 @@ function reviewIdOf(payload: { components: unknown[] }): string {
 describe("applications (Google Forms review mode)", () => {
 	beforeEach(async () => {
 		resetTables();
-		await initTables({ db: new Memory() } as never, ["googleFormsTable"]);
+		await initTables({ db: new Memory() } as never, [
+			"googleFormsTable",
+			"blacklistTable"
+		]);
 	});
 
 	test("a response is pending: buttons on the card, no role yet, the review stored with its response id", async () => {
@@ -472,5 +487,284 @@ describe("applications (Google Forms review mode)", () => {
 			submitted()
 		);
 		expect(bob.added).toEqual([ROLE]);
+	});
+});
+
+type StoredReview = {
+	status: string;
+	memberId: string | null;
+	decidedBy?: string;
+	decidedByName?: string;
+	decidedAt?: number;
+	reason?: string | null;
+	blacklist?: string;
+	messageId?: string | null;
+};
+
+async function storedReviews(): Promise<StoredReview[]> {
+	const reviews = (await googleFormsTable.get(
+		reviewsKey(GUILD, LINK)
+	)) as Record<string, StoredReview> | null;
+	return Object.values(reviews ?? {});
+}
+
+describe("blacklisted applicants (Google Forms)", () => {
+	beforeEach(async () => {
+		resetTables();
+		await initTables({ db: new Memory() } as never, [
+			"googleFormsTable",
+			"blacklistTable"
+		]);
+	});
+
+	test("on the form's list: refused at once, no buttons, the refused roles, the usual DM without the reason", async () => {
+		const applicant = fakeMember(APPLICANT, "alice");
+		const staff = fakeMember(STAFF, "staff", { roles: [REVIEWERS] });
+		const g = fakeGuild([applicant, staff]);
+		const l = link({ blacklist: [APPLICANT] });
+		const client = fakeClient(g, l);
+		const ack = await handleFormSubmitted(client, submitted());
+		expect(ack).toEqual({
+			posted: true,
+			roleGiven: false,
+			memberId: APPLICANT,
+			autoRefused: true
+		});
+		expect(customIds(g.sent[0])).toEqual([]);
+		const card = JSON.stringify(g.sent[0].components);
+		expect(card).toContain("Refused automatically: blacklist (this form)");
+		expect(card).not.toContain(enUS.gforms_review_pending);
+
+		const [review] = await storedReviews();
+		expect(review).toMatchObject({
+			status: "refused",
+			memberId: APPLICANT,
+			decidedBy: BOT,
+			decidedByName: "Automatic (blacklist)",
+			reason: "Applicant on a blacklist (this form)",
+			blacklist: "form",
+			messageId: "700000000000000000"
+		});
+		expect(typeof review.decidedAt).toBe("number");
+
+		expect(applicant.added).toEqual([REFUSED]);
+		expect(applicant.dms.length).toBe(1);
+		const dm = JSON.stringify(applicant.dms[0]);
+		expect(dm).toContain("was refused");
+		expect(dm.toLowerCase()).not.toContain("blacklist");
+		expect(dm).not.toContain("Reason");
+
+		// Decided: neither the dashboard nor a reviewer can accept it afterwards.
+		await expect(
+			handleFormReview(client, {
+				op: "event",
+				id: "e2",
+				type: "guild.form.review",
+				guildId: GUILD,
+				linkId: LINK,
+				responseId: "resp-1",
+				decision: "accept",
+				actorId: STAFF
+			} as never)
+		).rejects.toBe("already decided");
+		expect(applicant.added).toEqual([REFUSED]);
+	});
+
+	test("on the server's blacklist (/blacklist): refused; an entry that is not blacklisted is not", async () => {
+		const applicant = fakeMember(APPLICANT, "alice");
+		const g = fakeGuild([applicant]);
+		const ack = await handleFormSubmitted(
+			fakeClient(g, link(), {
+				[`${GUILD}.BLACKLIST.${APPLICANT}`]: {
+					blacklisted: true,
+					reason: "spam",
+					owner: OWNER,
+					createdAt: 1
+				}
+			}),
+			submitted()
+		);
+		expect(ack.autoRefused).toBe(true);
+		expect(JSON.stringify(g.sent[0].components)).toContain(
+			"Refused automatically: blacklist (server)"
+		);
+		expect((await storedReviews())[0]).toMatchObject({
+			status: "refused",
+			blacklist: "server"
+		});
+
+		resetTables();
+		await initTables({ db: new Memory() } as never, [
+			"googleFormsTable",
+			"blacklistTable"
+		]);
+		const g2 = fakeGuild([fakeMember(APPLICANT, "alice")]);
+		const ack2 = await handleFormSubmitted(
+			fakeClient(g2, link(), {
+				[`${GUILD}.BLACKLIST.${APPLICANT}`]: { blacklisted: false }
+			}),
+			submitted()
+		);
+		expect(ack2.autoRefused).toBeUndefined();
+		expect(customIds(g2.sent[0]).length).toBe(2);
+	});
+
+	test("on the bot's global blacklist: refused", async () => {
+		await blacklistTable.set(APPLICANT, {
+			blacklisted: true,
+			reason: "raid",
+			owner: OWNER,
+			createdAt: 1
+		});
+		const applicant = fakeMember(APPLICANT, "alice");
+		const g = fakeGuild([applicant]);
+		const ack = await handleFormSubmitted(
+			fakeClient(g, link()),
+			submitted()
+		);
+		expect(ack.autoRefused).toBe(true);
+		expect(JSON.stringify(g.sent[0].components)).toContain(
+			"Refused automatically: blacklist (iHorizon global)"
+		);
+		expect((await storedReviews())[0].blacklist).toBe("bot");
+		expect(applicant.added).toEqual([REFUSED]);
+	});
+
+	test("not on the server: the id given as the answer is checked (no role, no DM: nobody to reach)", async () => {
+		const g = fakeGuild([]);
+		const ack = await handleFormSubmitted(
+			fakeClient(g, link({ blacklist: [APPLICANT] })),
+			submitted({ memberQuery: `<@${APPLICANT}>` })
+		);
+		expect(ack).toEqual({
+			posted: true,
+			roleGiven: false,
+			memberId: null,
+			autoRefused: true
+		});
+		const card = JSON.stringify(g.sent[0].components);
+		expect(card).toContain("not found on the server");
+		expect(card).toContain("Refused automatically: blacklist (this form)");
+		expect((await storedReviews())[0]).toMatchObject({
+			status: "refused",
+			memberId: null,
+			blacklist: "form"
+		});
+	});
+
+	test("the username of someone not on the server cannot be checked: the application waits", async () => {
+		const g = fakeGuild([]);
+		const ack = await handleFormSubmitted(
+			fakeClient(g, link({ blacklist: [APPLICANT] })),
+			submitted({ memberQuery: "ghost" })
+		);
+		expect(ack.autoRefused).toBeUndefined();
+		expect(customIds(g.sent[0]).length).toBe(2);
+		expect((await storedReviews())[0].status).toBe("pending");
+		expect(applicantId(null, "ghost")).toBeNull();
+		expect(applicantId(null, ` <@!${APPLICANT}> `)).toBe(APPLICANT);
+		expect(applicantId(fakeMember(STAFF, "staff"), APPLICANT)).toBe(STAFF);
+	});
+
+	test("the form turns the message off: no DM, the refused roles still given", async () => {
+		const applicant = fakeMember(APPLICANT, "alice");
+		const g = fakeGuild([applicant]);
+		await handleFormSubmitted(
+			fakeClient(
+				g,
+				link({ blacklist: [APPLICANT], notifyApplicant: false })
+			),
+			submitted()
+		);
+		expect(applicant.dms).toEqual([]);
+		expect(applicant.added).toEqual([REFUSED]);
+	});
+
+	test("without review mode: the roles are not given, the card says why, nothing stored", async () => {
+		const applicant = fakeMember(APPLICANT, "alice");
+		const g = fakeGuild([applicant]);
+		const ack = await handleFormSubmitted(
+			fakeClient(g, link({ review: false, blacklist: [APPLICANT] })),
+			submitted()
+		);
+		expect(ack).toEqual({
+			posted: true,
+			roleGiven: false,
+			memberId: APPLICANT,
+			autoRefused: true
+		});
+		expect(applicant.added).toEqual([]);
+		expect(applicant.dms).toEqual([]);
+		expect(customIds(g.sent[0])).toEqual([]);
+		expect(JSON.stringify(g.sent[0].components)).toContain(
+			"Roles not given: blacklist (this form)"
+		);
+		expect(await googleFormsTable.get(reviewsKey(GUILD, LINK))).toBeNull();
+	});
+
+	test("a test response is never refused", async () => {
+		const applicant = fakeMember(APPLICANT, "alice");
+		const g = fakeGuild([applicant]);
+		for (const l of [
+			link({ blacklist: [APPLICANT] }),
+			link({ review: false, blacklist: [APPLICANT] })
+		]) {
+			const ack = await handleFormSubmitted(
+				fakeClient(g, l),
+				submitted({ test: true })
+			);
+			expect(ack.autoRefused).toBeUndefined();
+		}
+		for (const sent of g.sent)
+			expect(JSON.stringify(sent.components)).not.toContain("blacklist");
+		expect(applicant.added).toEqual([]);
+		expect(applicant.dms).toEqual([]);
+		expect(await googleFormsTable.get(reviewsKey(GUILD, LINK))).toBeNull();
+	});
+
+	test("the link's list: ids only, deduplicated, 200 at most; which list matched", async () => {
+		const many = Array.from(
+			{ length: BLACKLIST_MAX + 5 },
+			(_, i) => `4${String(i).padStart(17, "0")}`
+		);
+		expect(
+			formBlacklist(
+				link({
+					blacklist: [
+						APPLICANT,
+						APPLICANT,
+						"alice",
+						42,
+						OTHER_APPLICANT
+					]
+				}) as never
+			)
+		).toEqual([APPLICANT, OTHER_APPLICANT]);
+		expect(formBlacklist(link({ blacklist: many }) as never)).toHaveLength(
+			BLACKLIST_MAX
+		);
+		expect(formBlacklist(link() as never)).toEqual([]);
+
+		const g = fakeGuild([]);
+		const l = link({ blacklist: [APPLICANT] });
+		const client = fakeClient(g, l, {
+			[`${GUILD}.BLACKLIST.${OTHER_APPLICANT}`]: { blacklisted: true }
+		});
+		await blacklistTable.set(STAFF, { blacklisted: true });
+		expect(
+			await applicantBlacklisted(client, g, l as never, APPLICANT)
+		).toBe("form");
+		expect(
+			await applicantBlacklisted(client, g, l as never, OTHER_APPLICANT)
+		).toBe("server");
+		expect(await applicantBlacklisted(client, g, l as never, STAFF)).toBe(
+			"bot"
+		);
+		expect(
+			await applicantBlacklisted(client, g, l as never, NOBODY)
+		).toBeNull();
+		expect(
+			await applicantBlacklisted(client, g, l as never, null)
+		).toBeNull();
 	});
 });

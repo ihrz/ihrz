@@ -140,6 +140,9 @@ export namespace GatewayLink {
 		// The member holds the role now (given, or already had it).
 		roleGiven: boolean;
 		memberId: string | null;
+		// The applicant is on a blacklist (the link's, the server's, the bot's): the application was refused
+		// at once (review mode), or no role was given. Absent otherwise (and from older bots).
+		autoRefused?: true;
 	}
 
 	export type Event =

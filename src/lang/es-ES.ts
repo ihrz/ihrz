@@ -5445,6 +5445,14 @@ export default {
 		"Tu solicitud **${name}** en **${guild}** ha sido aceptada.",
 	gforms_review_dm_refused:
 		"Tu solicitud **${name}** en **${guild}** ha sido rechazada.",
+	gforms_blacklist_refused:
+		"❌ Rechazada automáticamente: lista negra (${list})",
+	gforms_blacklist_no_roles: "Roles no dados: lista negra (${list})",
+	gforms_blacklist_form: "este formulario",
+	gforms_blacklist_server: "servidor",
+	gforms_blacklist_bot: "global de iHorizon",
+	gforms_blacklist_by: "Automático (lista negra)",
+	gforms_blacklist_reason: "Solicitante en una lista negra (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "Confesar",

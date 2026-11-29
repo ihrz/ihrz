@@ -954,6 +954,12 @@ export namespace DatabaseStructure {
 		refusedRoleIds?: string[];
 		/** Private message to the applicant with the decision (and the refusal reason). Absent = true. */
 		notifyApplicant?: boolean;
+		/**
+		 * Applicants refused automatically: user ids (17-20 digits, deduplicated, 200 at most). The server's
+		 * blacklist (`BLACKLIST`) and the bot's (`blacklist` table) count too (googleForms.applicantBlacklisted):
+		 * in review mode the application is refused at once, otherwise no role is given. Absent = empty.
+		 */
+		blacklist?: string[];
 		createdBy: string;
 		/** Unix ms. */
 		createdAt: number;
@@ -1344,6 +1350,11 @@ export namespace DatabaseStructure {
 		/** The card with the buttons, when one was posted. */
 		channelId?: string | null;
 		messageId?: string | null;
+		/**
+		 * Refused at once by the bot (decidedBy = the bot): the blacklist the applicant was on (the link's own
+		 * list, the server's, the bot's). The applicant is never told why.
+		 */
+		blacklist?: "form" | "server" | "bot";
 	}
 
 	/** `S_{guildId}_{linkId}`. */

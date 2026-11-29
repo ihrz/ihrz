@@ -5482,6 +5482,13 @@ export default {
 		"Deine Bewerbung **${name}** auf **${guild}** wurde angenommen.",
 	gforms_review_dm_refused:
 		"Deine Bewerbung **${name}** auf **${guild}** wurde abgelehnt.",
+	gforms_blacklist_refused: "❌ Automatisch abgelehnt: Blacklist (${list})",
+	gforms_blacklist_no_roles: "Rollen nicht vergeben: Blacklist (${list})",
+	gforms_blacklist_form: "dieses Formular",
+	gforms_blacklist_server: "Server",
+	gforms_blacklist_bot: "iHorizon global",
+	gforms_blacklist_by: "Automatisch (Blacklist)",
+	gforms_blacklist_reason: "Bewerber auf einer Blacklist (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "Gestehen",

@@ -33,11 +33,12 @@ async function VanityCodeAlreadyExist(
 	AllVanityGuild: Record<string, { vanity?: string } | null | undefined>,
 	code: string
 ): Promise<boolean> {
-	let _ = false;
-	for (const guildId in AllVanityGuild) {
-		if (AllVanityGuild[guildId]?.vanity === code) _ = true;
-	}
-	return _;
+	// Without case: discord.wf resolves a code whatever the case typed, so two
+	// codes differing only by case would be the same link.
+	const wanted = code.toLowerCase();
+	return Object.values(AllVanityGuild ?? {}).some(
+		(entry) => entry?.vanity?.toLowerCase() === wanted
+	);
 }
 
 import { SubCommand } from "../../../../types/command.js";

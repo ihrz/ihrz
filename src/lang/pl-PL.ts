@@ -4442,6 +4442,15 @@ export default {
 		"Twoja aplikacja **${name}** na serwerze **${guild}** została zaakceptowana.",
 	gforms_review_dm_refused:
 		"Twoja aplikacja **${name}** na serwerze **${guild}** została odrzucona.",
+	gforms_blacklist_refused:
+		"❌ Odrzucone automatycznie: czarna lista (${list})",
+	gforms_blacklist_no_roles:
+		"Role nie zostały nadane: czarna lista (${list})",
+	gforms_blacklist_form: "ten formularz",
+	gforms_blacklist_server: "serwer",
+	gforms_blacklist_bot: "globalna iHorizon",
+	gforms_blacklist_by: "Automatycznie (czarna lista)",
+	gforms_blacklist_reason: "Kandydat na czarnej liście (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "Wyznaj",

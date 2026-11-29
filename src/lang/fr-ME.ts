@@ -5509,6 +5509,13 @@ export default {
 		"Ta candidature **${name}** sur **${guild}** est validée.",
 	gforms_review_dm_refused:
 		"Ta candidature **${name}** sur **${guild}** est recalée.",
+	gforms_blacklist_refused: "❌ Recalée direct : liste noire (${list})",
+	gforms_blacklist_no_roles: "Pas de rôles pour lui : liste noire (${list})",
+	gforms_blacklist_form: "ce formulaire",
+	gforms_blacklist_server: "serv",
+	gforms_blacklist_bot: "globale iHorizon",
+	gforms_blacklist_by: "Auto (liste noire)",
+	gforms_blacklist_reason: "Le zigoto est sur une liste noire (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "Balance ton truc",

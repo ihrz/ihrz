@@ -5326,6 +5326,15 @@ export default {
 		"**${guild}** の **${name}** への応募が承認されました。",
 	gforms_review_dm_refused:
 		"**${guild}** の **${name}** への応募が却下されました。",
+	gforms_blacklist_refused: "❌ 自動で却下：ブラックリスト（${list}）",
+	gforms_blacklist_no_roles:
+		"ロールは付与されませんでした：ブラックリスト（${list}）",
+	gforms_blacklist_form: "このフォーム",
+	gforms_blacklist_server: "サーバー",
+	gforms_blacklist_bot: "iHorizon グローバル",
+	gforms_blacklist_by: "自動（ブラックリスト）",
+	gforms_blacklist_reason:
+		"応募者がブラックリストに登録されています（${list}）",
 
 	// /confession panel
 	confession_panel_button_default_label: "告白する",

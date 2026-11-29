@@ -5080,6 +5080,13 @@ export default {
 	gforms_review_dm_title: "طلبك",
 	gforms_review_dm_accepted: "طلبك **${name}** في **${guild}** اتقبل.",
 	gforms_review_dm_refused: "طلبك **${name}** في **${guild}** اترفض.",
+	gforms_blacklist_refused: "❌ اترفضت أوتوماتيك: القائمة السودا (${list})",
+	gforms_blacklist_no_roles: "الرتب ما اتدتش: القائمة السودا (${list})",
+	gforms_blacklist_form: "الفورم ده",
+	gforms_blacklist_server: "السيرفر",
+	gforms_blacklist_bot: "العامة بتاعة iHorizon",
+	gforms_blacklist_by: "أوتوماتيك (القائمة السودا)",
+	gforms_blacklist_reason: "المتقدم على قائمة سودا (${list})",
 
 	// /confession panel
 	confession_panel_button_default_label: "اعترف",

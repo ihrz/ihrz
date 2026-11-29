@@ -22,7 +22,8 @@
 // Google Forms linked to a server (`{guildId}.GUILD.GOOGLE_FORMS`). An Apps
 // Script in the form posts each response to the gateway, which checks the
 // signature, stores it (table `google_forms`) and sends
-// `guild.form.submitted` here: the bot posts the card and gives the role.
+// `guild.form.submitted` here: the bot posts the card and gives the role
+// (none to an applicant on a blacklist: applicantBlacklisted).
 
 import {
 	ActionRowBuilder,
@@ -43,7 +44,7 @@ import { randomBytes } from "node:crypto";
 import { DatabaseStructure } from "../../../types/database_structure.js";
 import { GatewayLink } from "../../../types/gateway_link.js";
 import { LanguageData } from "../../../types/languageData.js";
-import { googleFormsTable } from "../database/tables.js";
+import { blacklistTable, googleFormsTable } from "../database/tables.js";
 import logger from "../logger.js";
 import { ACCENT, botSignature, buildCard, cardPayload } from "./uiCard.js";
 
@@ -158,6 +159,83 @@ export function acceptRoles(link: Link): string[] {
 /** Given when an application is refused. */
 export function refuseRoles(link: Link): string[] {
 	return rolesOf(link.refusedRoleIds, link.refusedRoleId);
+}
+
+// ---------------------------------------------------------------- blacklists ---
+// An applicant on a blacklist is refused at once (review mode) or gets no role. Three lists: the link's own
+// (`GoogleFormLink.blacklist`), the server's (`/blacklist`, `{guildId}.BLACKLIST`) and the bot's global one.
+
+/** User ids on a link's own blacklist, at most (gateway: dash_gforms::MAX_BLACKLIST). */
+export const BLACKLIST_MAX = 200;
+
+/** Which blacklist the applicant is on. */
+export type BlacklistHit = NonNullable<Review["blacklist"]>;
+
+/** The link's own blacklist: user ids, deduplicated, 200 at most. */
+export function formBlacklist(link: Link): string[] {
+	const ids = Array.isArray(link.blacklist)
+		? link.blacklist.filter(
+				(id): id is string =>
+					typeof id === "string" && SNOWFLAKE.test(id)
+			)
+		: [];
+	return [...new Set(ids)].slice(0, BLACKLIST_MAX);
+}
+
+/**
+ * The applicant's user id: the member found, else the id the answer gives (an id or a mention). The username
+ * of someone who is not on the server gives nothing: it cannot be checked.
+ */
+export function applicantId(
+	member: GuildMember | null,
+	query: string | null | undefined
+): string | null {
+	if (member) return member.id;
+	const q = (query ?? "").trim();
+	const id = q.match(/^<@!?(\d{17,20})>$/)?.[1] ?? q;
+	return SNOWFLAKE.test(id) ? id : null;
+}
+
+/** A lookup that fails counts as "not listed": the response is still posted. */
+async function lookup(key: string, read: () => Promise<unknown>) {
+	try {
+		return await read();
+	} catch (error) {
+		logger.warn(`Google Forms blacklist lookup (${key}): ${error}`);
+		return null;
+	}
+}
+
+/**
+ * Which blacklist `userId` is on, null for none: the link's own list, then the server's (an entry with
+ * `blacklisted: true`, like the ban on join), then the bot's global one.
+ */
+export async function applicantBlacklisted(
+	client: Client,
+	guild: Guild,
+	link: Link,
+	userId: string | null
+): Promise<BlacklistHit | null> {
+	if (!userId || !SNOWFLAKE.test(userId)) return null;
+	if (formBlacklist(link).includes(userId)) return "form";
+	const key = `${guild.id}.BLACKLIST.${userId}`;
+	const server = (await lookup(key, () => client.db.get(key))) as {
+		blacklisted?: unknown;
+	} | null;
+	if (server?.blacklisted === true) return "server";
+	const global = await lookup(`${userId}.blacklisted`, () =>
+		blacklistTable.get(`${userId}.blacklisted`)
+	);
+	return global === true ? "bot" : null;
+}
+
+/** The list's name on the card, in the server's language. */
+export function blacklistName(hit: BlacklistHit, lang: LanguageData): string {
+	return hit === "form"
+		? lang.gforms_blacklist_form
+		: hit === "server"
+			? lang.gforms_blacklist_server
+			: lang.gforms_blacklist_bot;
 }
 
 /**
@@ -316,10 +394,21 @@ export async function handleFormSubmitted(
 		: null;
 	const lang = await client.func.getLanguageData(guild.id);
 	const name = link.name || event.name;
+	const memberQuery = link.memberQuestion ? event.memberQuery : null;
 
 	// Applications: no role now, a reviewer decides (a test response is never reviewed).
 	const reviewing = link.review === true && !test;
 	const reviewId = reviewing ? randomBytes(6).toString("hex") : null;
+	// An applicant on a blacklist: refused at once, or no role. A test response is never checked.
+	const blacklisted = test
+		? null
+		: await applicantBlacklisted(
+				client,
+				guild,
+				link,
+				applicantId(member, memberQuery)
+			);
+	const listName = blacklisted ? blacklistName(blacklisted, lang) : "";
 
 	let posted = false;
 	let messageId: string | null = null;
@@ -331,9 +420,9 @@ export async function handleFormSubmitted(
 			submittedAt: event.submittedAt,
 			answers: event.answers,
 			member,
-			memberQuery: link.memberQuestion ? event.memberQuery : null,
+			memberQuery,
 			test,
-			pending: reviewing,
+			pending: reviewing && !blacklisted,
 			lang,
 			emojis: client.iHorizon_Emojis,
 			signature: await botSignature(client, guild.id)
@@ -341,7 +430,17 @@ export async function handleFormSubmitted(
 		const payload = cardPayload(card) as {
 			components: unknown[];
 		};
-		if (reviewId)
+		// Already decided: the line a decision puts under the card, never the buttons.
+		if (blacklisted)
+			payload.components.push(
+				new TextDisplayBuilder().setContent(
+					(reviewing
+						? lang.gforms_blacklist_refused
+						: lang.gforms_blacklist_no_roles
+					).replace("${list}", listName)
+				)
+			);
+		else if (reviewId)
 			payload.components.push(
 				reviewButtons(link.id, reviewId, lang, client.iHorizon_Emojis)
 			);
@@ -352,7 +451,7 @@ export async function handleFormSubmitted(
 
 	if (reviewId) {
 		await withReviews(event.guildId, link.id, (reviews) => {
-			reviews[reviewId] = {
+			const review: Review = {
 				responseId: event.responseId ?? "",
 				memberId: member?.id ?? null,
 				status: "pending",
@@ -360,13 +459,25 @@ export async function handleFormSubmitted(
 				channelId: posted ? link.channelId : null,
 				messageId
 			};
+			if (blacklisted) {
+				review.status = "refused";
+				review.decidedBy = client.user?.id ?? guild.members.me?.id;
+				review.decidedByName = lang.gforms_blacklist_by;
+				review.decidedAt = Date.now();
+				review.reason = lang.gforms_blacklist_reason.replace(
+					"${list}",
+					listName
+				);
+				review.blacklist = blacklisted;
+			}
+			reviews[reviewId] = review;
 		});
 	}
 
 	let roleGiven = false;
 	// A test response never gives the roles: its answers are made up. An application waits for a reviewer.
 	const roles = acceptRoles(link);
-	if (roles.length && member && !test && !reviewing) {
+	if (roles.length && member && !test && !reviewing && !blacklisted) {
 		roleGiven = await giveRoles(
 			guild,
 			member,
@@ -374,8 +485,17 @@ export async function handleFormSubmitted(
 			lang.gforms_role_reason.replace("${name}", name)
 		);
 	}
+	// Refused at once: what a reviewer's refusal does (the refused roles, the usual message without a reason).
+	if (reviewing && blacklisted) {
+		await applyDecision(client, guild, link, lang, "refuse", member, null);
+	}
 
-	return { posted, roleGiven, memberId: member?.id ?? null };
+	return {
+		posted,
+		roleGiven,
+		memberId: member?.id ?? null,
+		...(blacklisted ? { autoRefused: true as const } : {})
+	};
 }
 
 /** Erases the stored responses of every link of a server (the bot left it). */
@@ -507,6 +627,56 @@ export function reviewStatusText(review: Review, lang: LanguageData): string {
 		: line;
 }
 
+/**
+ * What a decision does to the applicant (a reviewer's, or the bot's own refusal of a blacklisted applicant):
+ * the roles of the decision (accept: acceptRoles, refuse: refuseRoles) and the private message, unless the link
+ * turns it off. `reason` is shown in the message (the bot's own refusal passes none: never the blacklist).
+ */
+async function applyDecision(
+	client: Client,
+	guild: Guild,
+	link: Link,
+	lang: LanguageData,
+	decision: "accept" | "refuse",
+	member: GuildMember | null,
+	reason: string | null
+): Promise<{ roleGiven: boolean; dmSent: boolean }> {
+	const roles = decision === "accept" ? acceptRoles(link) : refuseRoles(link);
+	let roleGiven = false;
+	if (roles.length && member) {
+		roleGiven = await giveRoles(
+			guild,
+			member,
+			roles,
+			lang.gforms_role_reason.replace("${name}", link.name)
+		);
+	}
+
+	let dmSent = false;
+	if (member && link.notifyApplicant !== false) {
+		const text = (
+			decision === "accept"
+				? lang.gforms_review_dm_accepted
+				: lang.gforms_review_dm_refused
+		)
+			.replace("${name}", escapeMarkdown(link.name))
+			.replace("${guild}", escapeMarkdown(guild.name));
+		const card = buildCard({
+			accent: decision === "accept" ? ACCENT.success : ACCENT.danger,
+			title: lang.gforms_review_dm_title,
+			description: reason
+				? `${text}\n> ${lang.gforms_review_reason.replace("${reason}", escapeMarkdown(reason))}`
+				: text,
+			signature: await botSignature(client, guild.id)
+		});
+		dmSent = await member
+			.send(cardPayload(card) as never)
+			.then(() => true)
+			.catch(() => false);
+	}
+	return { roleGiven, dmSent };
+}
+
 export interface DecideInput {
 	guild: Guild;
 	link: Link;
@@ -559,39 +729,15 @@ export async function decideReview(
 	const member = decided.memberId
 		? await guild.members.fetch(decided.memberId).catch(() => null)
 		: null;
-	const roles = decision === "accept" ? acceptRoles(link) : refuseRoles(link);
-	let roleGiven = false;
-	if (roles.length && member) {
-		roleGiven = await giveRoles(
-			guild,
-			member,
-			roles,
-			lang.gforms_role_reason.replace("${name}", link.name)
-		);
-	}
-
-	let dmSent = false;
-	if (member && link.notifyApplicant !== false) {
-		const text = (
-			decision === "accept"
-				? lang.gforms_review_dm_accepted
-				: lang.gforms_review_dm_refused
-		)
-			.replace("${name}", escapeMarkdown(link.name))
-			.replace("${guild}", escapeMarkdown(guild.name));
-		const card = buildCard({
-			accent: decision === "accept" ? ACCENT.success : ACCENT.danger,
-			title: lang.gforms_review_dm_title,
-			description: reason
-				? `${text}\n> ${lang.gforms_review_reason.replace("${reason}", escapeMarkdown(reason))}`
-				: text,
-			signature: await botSignature(client, guild.id)
-		});
-		dmSent = await member
-			.send(cardPayload(card) as never)
-			.then(() => true)
-			.catch(() => false);
-	}
+	const { roleGiven, dmSent } = await applyDecision(
+		client,
+		guild,
+		link,
+		lang,
+		decision,
+		member,
+		reason
+	);
 
 	// The card: its buttons replaced by the decision.
 	if (decided.channelId && decided.messageId) {

@@ -32,6 +32,8 @@ The e-mails iHorizon sends to its owner (bot online, added to a server, removed 
 
 A linked Google Form can now run **applications**: turn it on per form in the dashboard. Each response arrives as a card with **Accept** and **Refuse** buttons, for the form's **reviewer role**, administrators and the owner. The role is given **only when the application is accepted**; a refusal can give a **refused role** instead, or nothing. The applicant gets a **private message** with the decision and, when refused, the reason you wrote (optional, and the message can be turned off). The card then shows who decided and when, in place of the buttons. In the dashboard, the latest responses show each application's state (waiting, accepted or refused, by whom, with the reason) and can be accepted or refused from there too. Forms without applications work as before: the role is given at once.
 
+**Blacklist**: each form also has its own blacklist (members, or the user ID of someone who isn't on the server, 200 at most), and the server's blacklist and iHorizon's global blacklist count too. An application from someone on one of them is **refused at once**: the card arrives already decided, telling the staff which list matched, the refused roles are given and the usual refusal message is sent without any reason (the applicant never learns about the blacklist). Without applications, the card is still posted but no role is given. Test responses are never refused.
+
 ---
 
 ## 💎 Boost messages — thank your boosters
@@ -363,6 +365,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **discord.wf**: a custom link saved with capital letters (`discord.wf/RecubeSerie`) now leads to its server, whatever the case typed; two links can no longer differ only by case.
 - **Music**: a playlist or album link (Spotify, Apple Music, Deezer, SoundCloud…) now loads up to 10 000 tracks instead of 100, in `/music play` as in an import: a Spotify playlist comes whole from the audio node instead of its first 100 tracks.
 - **Voice freeze**: `wlvc` without a member (`+wlvc`, `/util wlvc`) shows who may still talk in the frozen voice channel: the channel, who froze it and when, and the members allowed.
 - **Help**: the help of a command made of subcommands (`help fun`, `help mod`…) lists each subcommand under its group (animals, image…), one per row with a line between them: its description, its prefix form with its arguments and who can use it, in pages (Previous / Next) when there are many. Prefix forms show their arguments in the categories too (`+ban [member] <reason>`).
