@@ -1169,8 +1169,9 @@ export namespace DatabaseStructure {
 
 	// Music library of each user, table `music_library`
 	// (src/core/modules/musicLibrary.ts). Keys never hold a dot (a dot is a
-	// path): `PL_{userId}`, `PT_{userId}_{playlistId}`, `FI_{userId}`,
-	// `FP_{userId}_{page}`, `SHARE_{shareId}`.
+	// path): `PL_{userId}`, `PT_{userId}_{playlistId}`,
+	// `PP_{userId}_{playlistId}_{page}`, `FI_{userId}`, `FP_{userId}_{page}`,
+	// `SHARE_{shareId}`.
 
 	/** A track kept in a library: enough to play it again without a search. */
 	export interface LibraryTrack {
@@ -1193,7 +1194,7 @@ export namespace DatabaseStructure {
 		at: number;
 	}
 
-	/** One playlist, as listed (its tracks live in `PT_{userId}_{id}`). */
+	/** One playlist, as listed (its tracks: `PT_{userId}_{id}` and its pages). */
 	export interface LibraryPlaylist {
 		// 8 lowercase hex characters
 		id: string;
@@ -1201,7 +1202,7 @@ export namespace DatabaseStructure {
 		name: string;
 		createdAt: number;
 		updatedAt: number;
-		// Up to 400 tracks.
+		// Up to 10000 tracks.
 		count: number;
 		// Total duration (ms, streams count 0).
 		duration: number;
@@ -1227,6 +1228,18 @@ export namespace DatabaseStructure {
 	/** `PL_{userId}`: up to 20 playlists, in the user's order. */
 	export interface LibraryPlaylists {
 		playlists: LibraryPlaylist[];
+	}
+
+	/**
+	 * `PT_{userId}_{playlistId}`: a playlist's tracks (up to 10000), in the
+	 * playlist's order, in pages of up to 250 keys (40 pages at most); page n's
+	 * tracks are `PP_{userId}_{playlistId}_{n}` (`LibraryTrack[]`, same order).
+	 * A page in the middle may be empty (removals), never one at the end.
+	 * Older form, still read: `PT_` is the `LibraryTrack[]` itself (up to 400),
+	 * rewritten as pages by the next write.
+	 */
+	export interface LibraryPlaylistIndex {
+		pages: string[][];
 	}
 
 	/**

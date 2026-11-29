@@ -1146,6 +1146,13 @@ export default {
 		"${author} zezwolił ${member} na dołączenie do zamrożonego kanału głosowego.",
 	util_wlvc_command_work:
 		"${member} może teraz dołączyć do zamrożonego kanału głosowego.",
+	util_wlvc_list_title: "Biała lista zamrożenia głosowego",
+	util_wlvc_list_desc:
+		"Członkowie, którzy mogą mówić na ${channel}, gdy jest zamrożony.",
+	util_wlvc_list_by: "Zamroził(a)",
+	util_wlvc_list_count: "Dozwoleni",
+	util_wlvc_list_empty:
+		"Jeszcze nikt: dodaj kogoś przez `wlvc @członek`, usuń przez `unwlvc @członek`.",
 	util_unwlvc_no_member:
 		"Musisz wskazać członka, którego chcesz usunąć z białej listy zamrożonego kanału głosowego.",
 	util_unwlvc_no_freeze:

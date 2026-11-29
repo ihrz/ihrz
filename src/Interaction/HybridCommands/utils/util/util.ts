@@ -1232,7 +1232,7 @@ export const command: Command = {
 						pl: "Członek, któremu zezwolić"
 					},
 					type: ApplicationCommandOptionType.User,
-					required: true,
+					required: false,
 					permission: null
 				}
 			],

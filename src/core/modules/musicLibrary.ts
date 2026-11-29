@@ -26,9 +26,11 @@
  * `music.library*` actions run as the actor). Tracks are kept with their
  * encoded form, so a playlist plays without searching each track again.
  *
- * Limits: 20 playlists, 400 tracks each, 5000 liked tracks. The writes of one
- * user are queued (one shard); the liked keys are cached a minute, they are
- * read on every poll of the dashboard's player.
+ * Limits: 20 playlists, 10000 tracks each, 5000 liked tracks. A playlist's
+ * tracks and the liked tracks are kept in pages of 250, listed by an index
+ * (no read ever loads a whole list it does not need). The writes of one user
+ * are queued (one shard); the liked keys are cached a minute, they are read on
+ * every poll of the dashboard's player.
  */
 
 import { randomBytes } from "node:crypto";
@@ -42,13 +44,18 @@ type LibraryTrack = DatabaseStructure.LibraryTrack;
 type LibraryPlaylist = DatabaseStructure.LibraryPlaylist;
 
 export const MAX_PLAYLISTS = 20;
-export const MAX_PLAYLIST_TRACKS = 400;
+export const MAX_PLAYLIST_TRACKS = 10_000;
+// A playlist's tracks are kept in pages of 250 (`PP_`), listed by its index (`PT_`).
+export const PLAYLIST_PAGE = 250;
+export const MAX_PLAYLIST_PAGES = MAX_PLAYLIST_TRACKS / PLAYLIST_PAGE;
 export const MAX_FAVORITES = 5000;
 export const FAVORITES_PAGE = 250;
 export const NAME_MAX = 50;
 
 const plKey = (user: string) => `PL_${user}`;
 const ptKey = (user: string, id: string) => `PT_${user}_${id}`;
+const ppKey = (user: string, id: string, page: number) =>
+	`PP_${user}_${id}_${page}`;
 const fiKey = (user: string) => `FI_${user}`;
 const fpKey = (user: string, page: number) => `FP_${user}_${page}`;
 const shareKey = (shareId: string) => `SHARE_${shareId}`;
@@ -204,10 +211,202 @@ export async function listPlaylists(user: string): Promise<LibraryPlaylist[]> {
 const savePlaylists = (user: string, playlists: LibraryPlaylist[]) =>
 	musicLibraryTable.set(plKey(user), { playlists });
 
+/*
+ * A playlist's tracks, while one operation runs: `PT_{user}_{id}` is the
+ * index (the keys, page by page), page n is `PP_{user}_{id}_{n}`. A `PT_`
+ * that is still one array (kept before the pages) is read as the same pages
+ * and rewritten in full by the next write. Pages are read once per operation
+ * and only when needed.
+ */
+interface PlaylistStore {
+	user: string;
+	id: string;
+	pages: string[][];
+	// The old array form, until the next write rewrites it as pages.
+	legacy: boolean;
+	loaded: Map<number, LibraryTrack[]>;
+	// Pages to write, and pages to delete (past the end), on commit.
+	touched: Set<number>;
+	dropped: Set<number>;
+	indexChanged: boolean;
+}
+
+function chunk<T>(list: T[], size = PLAYLIST_PAGE): T[][] {
+	const out: T[][] = [];
+	for (let i = 0; i < list.length; i += size)
+		out.push(list.slice(i, i + size));
+	return out;
+}
+
+async function openStore(user: string, id: string): Promise<PlaylistStore> {
+	const doc = (await musicLibraryTable.get(ptKey(user, id))) as
+		DatabaseStructure.LibraryPlaylistIndex | LibraryTrack[] | null;
+	const store: PlaylistStore = {
+		user,
+		id,
+		pages: [],
+		legacy: false,
+		loaded: new Map(),
+		touched: new Set(),
+		dropped: new Set(),
+		indexChanged: false
+	};
+	if (Array.isArray(doc)) {
+		const pages = chunk(
+			dedupe(doc.filter((t) => t && typeof t.key === "string"))
+		);
+		store.legacy = true;
+		store.pages = pages.map((p) => p.map((t) => t.key));
+		pages.forEach((p, n) => store.loaded.set(n, p));
+	} else if (Array.isArray(doc?.pages)) {
+		store.pages = doc.pages.map((p) =>
+			Array.isArray(p) ? p.filter((k) => typeof k === "string") : []
+		);
+	}
+	return store;
+}
+
+const sizeOf = (s: PlaylistStore) => s.pages.reduce((n, p) => n + p.length, 0);
+
+/** Page n's tracks, in the index's order (a track the index lacks is left out). */
+async function readPage(s: PlaylistStore, n: number): Promise<LibraryTrack[]> {
+	const hit = s.loaded.get(n);
+	if (hit) return hit;
+	const keys = s.pages[n] ?? [];
+	let page: LibraryTrack[] = [];
+	if (keys.length) {
+		const stored = (await musicLibraryTable.get(ppKey(s.user, s.id, n))) as
+			LibraryTrack[] | null;
+		const byKey = new Map(
+			(Array.isArray(stored) ? stored : []).map((t) => [t.key, t])
+		);
+		page = keys
+			.map((k) => byKey.get(k))
+			.filter((t): t is LibraryTrack => !!t);
+		// A key without its track (a write cut short): the index follows.
+		if (page.length !== keys.length) {
+			s.pages[n] = page.map((t) => t.key);
+			s.indexChanged = true;
+		}
+	}
+	s.loaded.set(n, page);
+	return page;
+}
+
+/** `limit` tracks from `offset`, in the playlist's order. */
+async function sliceOf(
+	s: PlaylistStore,
+	offset: number,
+	limit: number
+): Promise<LibraryTrack[]> {
+	const out: LibraryTrack[] = [];
+	let skip = Math.max(0, offset);
+	for (let n = 0; n < s.pages.length && out.length < limit; n++) {
+		const size = s.pages[n]!.length;
+		if (skip >= size) {
+			skip -= size;
+			continue;
+		}
+		const page = await readPage(s, n);
+		out.push(...page.slice(skip, skip + (limit - out.length)));
+		skip = 0;
+	}
+	return out;
+}
+
+const allOf = (s: PlaylistStore) => sliceOf(s, 0, Number.POSITIVE_INFINITY);
+
+/** Where the track at `at` (over the whole playlist) is: page and place in it. */
+function locate(s: PlaylistStore, at: number): { n: number; i: number } {
+	let left = at;
+	for (let n = 0; n < s.pages.length; n++) {
+		const size = s.pages[n]!.length;
+		if (left < size) return { n, i: left };
+		left -= size;
+	}
+	return refuse("track not found");
+}
+
+/** Every track again, in full pages (the old array, too many pages). */
+function repage(s: PlaylistStore, tracks: LibraryTrack[]): void {
+	const pages = chunk(tracks);
+	for (let n = pages.length; n < s.pages.length; n++) s.dropped.add(n);
+	s.pages = pages.map((p) => p.map((t) => t.key));
+	s.loaded = new Map(pages.map((p, n) => [n, p]));
+	s.touched = new Set(pages.map((_, n) => n));
+	for (const n of s.touched) s.dropped.delete(n);
+	s.indexChanged = true;
+}
+
+// Empty pages at the end go (an empty page in the middle stays: no key moves).
+function trimEnd(s: PlaylistStore): void {
+	while (s.pages.length && !s.pages.at(-1)!.length) {
+		const n = s.pages.length - 1;
+		s.pages.pop();
+		s.loaded.delete(n);
+		s.touched.delete(n);
+		s.dropped.add(n);
+	}
+}
+
+/** Writes what changed: the pages first, then the index, then the leftovers go. */
+async function commit(s: PlaylistStore): Promise<void> {
+	if (s.legacy) repage(s, await allOf(s));
+	for (const n of s.touched)
+		await musicLibraryTable.set(
+			ppKey(s.user, s.id, n),
+			s.loaded.get(n) ?? []
+		);
+	if (s.indexChanged || s.touched.size || s.dropped.size) {
+		const index: DatabaseStructure.LibraryPlaylistIndex = {
+			pages: s.pages
+		};
+		await musicLibraryTable.set(ptKey(s.user, s.id), index);
+	}
+	for (const n of s.dropped)
+		if (n >= s.pages.length)
+			await musicLibraryTable.delete(ppKey(s.user, s.id, n));
+	s.legacy = false;
+	s.touched.clear();
+	s.dropped.clear();
+	s.indexChanged = false;
+}
+
+/** The cover mosaic, read from the first pages only (as far as needed). */
+async function coversFromStore(s: PlaylistStore): Promise<string[]> {
+	const out: string[] = [];
+	for (let n = 0; n < s.pages.length && out.length < MOSAIC; n++) {
+		if (!s.pages[n]!.length) continue;
+		for (const url of coversOf(await readPage(s, n)))
+			if (!out.includes(url) && out.length < MOSAIC) out.push(url);
+	}
+	return out;
+}
+
+/** The playlist's summary after a change (`duration`: the new total). */
+async function resummarise(
+	s: PlaylistStore,
+	playlist: LibraryPlaylist,
+	duration: number,
+	covers?: string[]
+): Promise<LibraryPlaylist> {
+	const mosaic = covers ?? (await coversFromStore(s));
+	return {
+		...playlist,
+		updatedAt: Date.now(),
+		count: sizeOf(s),
+		duration: Math.max(0, duration),
+		cover: mosaic[0] ?? null,
+		covers: mosaic
+	};
+}
+
+const playTime = (t: LibraryTrack) => (t.isStream ? 0 : t.duration);
+
 /**
  * listPlaylists, with the mosaic of the playlists kept before `covers`
- * existed: computed from their tracks and saved once (in the user's write
- * queue, so a write in progress is not undone).
+ * existed: computed from their first tracks and saved once (in the user's
+ * write queue, so a write in progress is not undone).
  */
 export async function listPlaylistsWithCovers(
 	user: string
@@ -219,9 +418,7 @@ export async function listPlaylistsWithCovers(
 		let changed = false;
 		for (const p of fresh) {
 			if (Array.isArray(p.covers)) continue;
-			const stored = (await musicLibraryTable.get(ptKey(user, p.id))) as
-				LibraryTrack[] | null;
-			p.covers = coversOf(Array.isArray(stored) ? stored : []);
+			p.covers = await coversFromStore(await openStore(user, p.id));
 			changed = true;
 		}
 		if (changed) await savePlaylists(user, fresh);
@@ -236,14 +433,56 @@ async function findPlaylist(user: string, id: string) {
 	return { playlists, index, playlist: playlists[index]! };
 }
 
+/** Every track of a playlist (to play or copy it: up to 40 page reads). */
 export async function playlistTracks(
 	user: string,
 	id: string
 ): Promise<{ playlist: LibraryPlaylist; tracks: LibraryTrack[] }> {
 	const { playlist } = await findPlaylist(user, id);
-	const tracks = (await musicLibraryTable.get(ptKey(user, id))) as
-		LibraryTrack[] | null;
-	return { playlist, tracks: Array.isArray(tracks) ? tracks : [] };
+	return { playlist, tracks: await allOf(await openStore(user, id)) };
+}
+
+/** `limit` tracks of a playlist from `offset`, and how many it holds. */
+export async function playlistSlice(
+	user: string,
+	id: string,
+	offset: number,
+	limit: number
+): Promise<{
+	playlist: LibraryPlaylist;
+	total: number;
+	tracks: LibraryTrack[];
+}> {
+	const { playlist } = await findPlaylist(user, id);
+	const store = await openStore(user, id);
+	return {
+		playlist,
+		total: sizeOf(store),
+		tracks: await sliceOf(store, offset, limit)
+	};
+}
+
+/** One track of a playlist by its key (reads its page only), or null. */
+export async function findPlaylistTrack(
+	user: string,
+	id: string,
+	key: string
+): Promise<LibraryTrack | null> {
+	await findPlaylist(user, id);
+	const store = await openStore(user, id);
+	const n = store.pages.findIndex((p) => p.includes(key));
+	if (n < 0) return null;
+	return (await readPage(store, n)).find((t) => t.key === key) ?? null;
+}
+
+async function writeTracks(
+	user: string,
+	id: string,
+	tracks: LibraryTrack[]
+): Promise<void> {
+	const store = await openStore(user, id);
+	repage(store, tracks);
+	await commit(store);
 }
 
 export function createPlaylist(
@@ -264,7 +503,7 @@ export function createPlaylist(
 		while (playlists.some((p) => p.id === id));
 		const tracks = dedupe(first).slice(0, MAX_PLAYLIST_TRACKS);
 		const playlist = summary({ id, name, createdAt: Date.now() }, tracks);
-		await musicLibraryTable.set(ptKey(user, id), tracks);
+		await writeTracks(user, id, tracks);
 		await savePlaylists(user, [...playlists, playlist]);
 		return playlist;
 	});
@@ -299,10 +538,14 @@ export function renamePlaylist(
 export function deletePlaylist(user: string, id: string): Promise<void> {
 	return serial(user, async () => {
 		const { playlists, playlist } = await findPlaylist(user, id);
+		const store = await openStore(user, id);
 		await savePlaylists(
 			user,
 			playlists.filter((p) => p.id !== id)
 		);
+		if (!store.legacy)
+			for (let n = 0; n < store.pages.length; n++)
+				await musicLibraryTable.delete(ppKey(user, id, n));
 		await musicLibraryTable.delete(ptKey(user, id));
 		if (playlist.shareId)
 			await musicLibraryTable.delete(shareKey(playlist.shareId));
@@ -314,20 +557,24 @@ function dedupe(tracks: LibraryTrack[]): LibraryTrack[] {
 	return tracks.filter((t) => !seen.has(t.key) && seen.add(t.key));
 }
 
-// Changes the tracks of a playlist and keeps its summary in step.
+// Changes the tracks of a playlist (in the user's queue) and keeps its
+// summary in step. `edit` answers the new summary, or null when nothing
+// changed (nothing is written then).
 function editTracks<T>(
 	user: string,
 	id: string,
-	edit: (tracks: LibraryTrack[]) => { tracks: LibraryTrack[]; result: T }
+	edit: (
+		store: PlaylistStore,
+		playlist: LibraryPlaylist
+	) => Promise<{ playlist: LibraryPlaylist | null; result: T }>
 ): Promise<{ playlist: LibraryPlaylist; result: T }> {
 	return serial(user, async () => {
 		const { playlists, index, playlist } = await findPlaylist(user, id);
-		const stored = (await musicLibraryTable.get(ptKey(user, id))) as
-			LibraryTrack[] | null;
-		const { tracks, result } = edit(Array.isArray(stored) ? stored : []);
-		const next = summary(playlist, tracks);
+		const store = await openStore(user, id);
+		const { playlist: next, result } = await edit(store, playlist);
+		if (!next) return { playlist, result };
+		await commit(store);
 		playlists[index] = next;
-		await musicLibraryTable.set(ptKey(user, id), tracks);
 		await savePlaylists(user, playlists);
 		return { playlist: next, result };
 	});
@@ -338,19 +585,52 @@ export function addToPlaylist(user: string, id: string, add: LibraryTrack[]) {
 	return editTracks<{ added: number; skipped: number }>(
 		user,
 		id,
-		(tracks) => {
-			const have = new Set(tracks.map((t) => t.key));
+		async (s, playlist) => {
+			const have = new Set(s.pages.flat());
 			const fresh = dedupe(add).filter((t) => !have.has(t.key));
 			if (!fresh.length)
-				return { tracks, result: { added: 0, skipped: 0 } };
-			if (tracks.length >= MAX_PLAYLIST_TRACKS)
+				return { playlist: null, result: { added: 0, skipped: 0 } };
+			const count = sizeOf(s);
+			if (count >= MAX_PLAYLIST_TRACKS)
 				refuse(
 					`a playlist holds at most ${MAX_PLAYLIST_TRACKS} tracks`
 				);
-			const room = MAX_PLAYLIST_TRACKS - tracks.length;
-			const kept = fresh.slice(0, room);
+			const kept = fresh.slice(0, MAX_PLAYLIST_TRACKS - count);
+			// Too many pages for what is added (half empty after removals):
+			// everything is written again in full pages first.
+			const lastSize = s.pages.at(-1)?.length ?? PLAYLIST_PAGE;
+			const free = PLAYLIST_PAGE - lastSize;
+			const extra = Math.ceil(
+				Math.max(0, kept.length - free) / PLAYLIST_PAGE
+			);
+			if (s.pages.length + extra > MAX_PLAYLIST_PAGES)
+				repage(s, await allOf(s));
+			let last = s.pages.length - 1;
+			if (last >= 0) await readPage(s, last);
+			for (const t of kept) {
+				if (last < 0 || s.pages[last]!.length >= PLAYLIST_PAGE) {
+					s.pages.push([]);
+					last++;
+					s.loaded.set(last, []);
+					s.dropped.delete(last);
+				}
+				s.pages[last]!.push(t.key);
+				s.loaded.get(last)!.push(t);
+				s.touched.add(last);
+			}
+			// Added at the end: the mosaic only grows from them.
+			const covers = Array.isArray(playlist.covers)
+				? coversOf([
+						...playlist.covers.map(
+							(url) => ({ artworkUrl: url }) as LibraryTrack
+						),
+						...kept
+					])
+				: undefined;
+			const duration =
+				playlist.duration + kept.reduce((n, t) => n + playTime(t), 0);
 			return {
-				tracks: [...tracks, ...kept],
+				playlist: await resummarise(s, playlist, duration, covers),
 				result: {
 					added: kept.length,
 					skipped: fresh.length - kept.length
@@ -361,26 +641,89 @@ export function addToPlaylist(user: string, id: string, add: LibraryTrack[]) {
 }
 
 export function removeFromPlaylist(user: string, id: string, key: string) {
-	return editTracks(user, id, (tracks) => {
-		const next = tracks.filter((t) => t.key !== key);
-		if (next.length === tracks.length) refuse("track not found");
-		return { tracks: next, result: null };
+	return editTracks(user, id, async (s, playlist) => {
+		const n = s.pages.findIndex((p) => p.includes(key));
+		if (n < 0) refuse("track not found");
+		const page = await readPage(s, n);
+		const gone = page.find((t) => t.key === key);
+		s.loaded.set(
+			n,
+			page.filter((t) => t.key !== key)
+		);
+		s.pages[n] = s.pages[n]!.filter((k) => k !== key);
+		s.touched.add(n);
+		trimEnd(s);
+		const affectsCovers =
+			!Array.isArray(playlist.covers) ||
+			(!!gone?.artworkUrl && playlist.covers.includes(gone.artworkUrl));
+		return {
+			playlist: await resummarise(
+				s,
+				playlist,
+				playlist.duration - (gone ? playTime(gone) : 0),
+				affectsCovers ? undefined : playlist.covers
+			),
+			result: null
+		};
 	});
 }
 
+/** Moves the track at `from` to `to` (places over the whole playlist). */
 export function movePlaylistTrack(
 	user: string,
 	id: string,
 	from: number,
 	to: number
 ) {
-	return editTracks(user, id, (tracks) => {
-		if (from >= tracks.length || to >= tracks.length)
-			refuse("track not found");
-		const next = [...tracks];
-		const [moved] = next.splice(from, 1);
-		next.splice(to, 0, moved!);
-		return { tracks: next, result: null };
+	return editTracks(user, id, async (s, playlist) => {
+		const total = sizeOf(s);
+		if (from >= total || to >= total) refuse("track not found");
+		const a = locate(s, from);
+		const b = locate(s, to);
+		let moved: LibraryTrack | undefined;
+		if (a.n === b.n) {
+			const page = [...(await readPage(s, a.n))];
+			[moved] = page.splice(a.i, 1);
+			page.splice(b.i, 0, moved!);
+			s.loaded.set(a.n, page);
+			s.pages[a.n] = page.map((t) => t.key);
+			s.touched.add(a.n);
+		} else {
+			// Across pages: the pages between are read, reordered, and keep
+			// their sizes.
+			const lo = Math.min(a.n, b.n);
+			const hi = Math.max(a.n, b.n);
+			const sizes: number[] = [];
+			const span: LibraryTrack[] = [];
+			let base = 0;
+			for (let n = 0; n < lo; n++) base += s.pages[n]!.length;
+			for (let n = lo; n <= hi; n++) {
+				const page = await readPage(s, n);
+				sizes.push(page.length);
+				span.push(...page);
+			}
+			[moved] = span.splice(from - base, 1);
+			span.splice(to - base, 0, moved!);
+			let at = 0;
+			sizes.forEach((size, k) => {
+				const page = span.slice(at, at + size);
+				at += size;
+				s.loaded.set(lo + k, page);
+				s.pages[lo + k] = page.map((t) => t.key);
+				s.touched.add(lo + k);
+			});
+		}
+		return {
+			playlist: await resummarise(
+				s,
+				playlist,
+				playlist.duration,
+				moved?.artworkUrl || !Array.isArray(playlist.covers)
+					? undefined
+					: playlist.covers
+			),
+			result: null
+		};
 	});
 }
 
@@ -585,13 +928,10 @@ export async function sharedPlaylist(shareId: string): Promise<{
 		(p) => p.id === link.playlistId && p.shareId === shareId
 	);
 	if (!playlist) return null;
-	const tracks = (await musicLibraryTable.get(
-		ptKey(link.userId, playlist.id)
-	)) as LibraryTrack[] | null;
 	return {
 		userId: link.userId,
 		playlist,
-		tracks: Array.isArray(tracks) ? tracks : []
+		tracks: await allOf(await openStore(link.userId, playlist.id))
 	};
 }
 

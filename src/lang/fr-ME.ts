@@ -1513,6 +1513,13 @@ export default {
 		"${author} a autorisé ${member} à rejoindre le salon vocal gelé.",
 	util_wlvc_command_work:
 		"${member} est maintenant autorisé à rejoindre le salon vocal gelé.",
+	util_wlvc_list_title: "Liste blanche du gel vocal",
+	util_wlvc_list_desc:
+		"Les gars qui peuvent encore parler dans ${channel} pendant le gel.",
+	util_wlvc_list_by: "Gelé par",
+	util_wlvc_list_count: "Autorisés",
+	util_wlvc_list_empty:
+		"Personne pour l'instant : ajoute quelqu'un avec `wlvc @membre`, vire-le avec `unwlvc @membre`.",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

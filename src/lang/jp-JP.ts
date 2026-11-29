@@ -1447,6 +1447,12 @@ export default {
 		"${author} が ${member} に凍結されたボイスチャンネルへの参加を許可しました。",
 	util_wlvc_command_work:
 		"${member} は凍結されたボイスチャンネルに参加できるようになりました。",
+	util_wlvc_list_title: "ボイスフリーズの許可リスト",
+	util_wlvc_list_desc: "フリーズ中でも ${channel} で話せるメンバーです。",
+	util_wlvc_list_by: "フリーズした人",
+	util_wlvc_list_count: "許可済み",
+	util_wlvc_list_empty:
+		"まだいません。`wlvc @メンバー` で追加、`unwlvc @メンバー` で削除できます。",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

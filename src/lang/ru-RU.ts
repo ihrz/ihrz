@@ -1458,6 +1458,13 @@ export default {
 		"${author} разрешил(а) ${member} войти в замороженный голосовой канал.",
 	util_wlvc_command_work:
 		"${member} теперь может войти в замороженный голосовой канал.",
+	util_wlvc_list_title: "Белый список заморозки голоса",
+	util_wlvc_list_desc:
+		"Участники, которые могут говорить в ${channel}, пока он заморожен.",
+	util_wlvc_list_by: "Заморозил",
+	util_wlvc_list_count: "Разрешено",
+	util_wlvc_list_empty:
+		"Пока никого: добавьте участника через `wlvc @участник`, уберите через `unwlvc @участник`.",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

@@ -18819,7 +18819,7 @@
                             "pl": "Członek, któremu zezwolić"
                         },
                         "type": 6,
-                        "required": true,
+                        "required": false,
                         "commandFullName": "util wlvc member"
                     }
                 ],

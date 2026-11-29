@@ -1435,6 +1435,13 @@ const enUS = {
 		"${author} has allowed ${member} to join the frozen voice channel.",
 	util_wlvc_command_work:
 		"${member} is now allowed to join the frozen voice channel.",
+	util_wlvc_list_title: "Voice freeze whitelist",
+	util_wlvc_list_desc:
+		"Members who may still talk in ${channel} while it is frozen.",
+	util_wlvc_list_by: "Frozen by",
+	util_wlvc_list_count: "Allowed",
+	util_wlvc_list_empty:
+		"Nobody yet: add someone with `wlvc @member`, remove with `unwlvc @member`.",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

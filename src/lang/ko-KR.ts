@@ -1407,6 +1407,12 @@ export default {
 		"${author} 님이 ${member} 님의 동결된 음성 채널 입장을 허용했어요.",
 	util_wlvc_command_work:
 		"이제 ${member} 님은 동결된 음성 채널에 들어갈 수 있어요.",
+	util_wlvc_list_title: "음성 동결 허용 목록",
+	util_wlvc_list_desc: "동결 중에도 ${channel}에서 말할 수 있는 멤버예요.",
+	util_wlvc_list_by: "동결한 사람",
+	util_wlvc_list_count: "허용됨",
+	util_wlvc_list_empty:
+		"아직 없어요: `wlvc @멤버`로 추가하고 `unwlvc @멤버`로 빼세요.",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

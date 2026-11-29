@@ -40,6 +40,7 @@ import {
 	favoriteKeys,
 	favoritesPage,
 	findFavorite,
+	findPlaylistTrack,
 	freeName,
 	listPlaylistsWithCovers,
 	MAX_FAVORITES,
@@ -47,6 +48,7 @@ import {
 	MAX_PLAYLISTS,
 	movePlaylistTrack,
 	NAME_MAX,
+	playlistSlice,
 	playlistTracks,
 	removeFavorite,
 	removeFromPlaylist,
@@ -66,6 +68,8 @@ type LibraryTrack = DatabaseStructure.LibraryTrack;
 
 const KEY_MAX = 300;
 const PLAYLIST_ID = /^[0-9a-f]{8}$/;
+// Tracks of a playlist per music.playlist answer.
+export const PLAYLIST_READ_PAGE = 100;
 
 /** What the dashboard shows of a kept track. */
 export const libraryTrackView = (t: LibraryTrack) => ({
@@ -107,10 +111,11 @@ async function targetTrack(ctx: ActionContext): Promise<LibraryTrack> {
 	if (params.has("key")) {
 		const key = params.str("key", { max: KEY_MAX });
 		if (params.has("from")) {
-			const { tracks } = await lib(() =>
-				playlistTracks(actor.id, playlistId(ctx, "from"))
+			const from = playlistId(ctx, "from");
+			return (
+				(await lib(() => findPlaylistTrack(actor.id, from, key))) ??
+				fail("track not found")
 			);
-			return tracks.find((t) => t.key === key) ?? fail("track not found");
 		}
 		return (await findFavorite(actor.id, key)) ?? fail("track not found");
 	}
@@ -187,20 +192,51 @@ export const musicLibraryActions: ActionGroup = {
 		}
 	},
 
+	// One page of a playlist's tracks: `page` (from 0, PLAYLIST_READ_PAGE
+	// tracks each), or `offset` (+ `limit`, up to 250) to load more after
+	// tracks removed on the page. `total`, `pages`: the whole playlist.
 	"music.playlist": {
 		read: true,
 		command: "music play",
 		run: async (ctx) => {
-			const { playlist, tracks } = await lib(() =>
-				playlistTracks(ctx.actor.id, playlistId(ctx))
+			const { params } = ctx;
+			const id = playlistId(ctx);
+			const limit = params.int("limit", {
+				min: 1,
+				max: 250,
+				def: PLAYLIST_READ_PAGE
+			});
+			const byOffset = params.has("offset");
+			let start = byOffset
+				? params.int("offset", { min: 0, max: MAX_PLAYLIST_TRACKS })
+				: params.int("page", {
+						min: 0,
+						max: MAX_PLAYLIST_TRACKS,
+						def: 0
+					}) * limit;
+			let read = await lib(() =>
+				playlistSlice(ctx.actor.id, id, start, limit)
 			);
+			const pages = Math.max(1, Math.ceil(read.total / limit));
+			// A page past the end (tracks removed since): the last one.
+			if (!byOffset && start >= read.total && read.total) {
+				start = (pages - 1) * limit;
+				read = await lib(() =>
+					playlistSlice(ctx.actor.id, id, start, limit)
+				);
+			}
 			const liked = await favoriteKeys(ctx.actor.id);
 			return {
-				playlist,
-				tracks: tracks.map((t) => ({
+				playlist: read.playlist,
+				tracks: read.tracks.map((t) => ({
 					...libraryTrackView(t),
 					liked: liked.has(t.key)
-				}))
+				})),
+				offset: start,
+				page: Math.floor(start / limit),
+				pages,
+				pageSize: limit,
+				total: read.total
 			};
 		}
 	},

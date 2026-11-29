@@ -66,6 +66,7 @@ import {
 	listPlaylists,
 	MAX_PLAYLIST_TRACKS,
 	MAX_PLAYLISTS,
+	playlistSlice,
 	playlistTracks
 } from "./musicLibrary.js";
 import { playLibraryTracks } from "./musicLibraryPlay.js";
@@ -105,6 +106,8 @@ type View =
 	| {
 			kind: "playlist";
 			playlist: LibraryPlaylist;
+			// The page shown only (a playlist holds up to 10000 tracks).
+			count: number;
 			tracks: LibraryTrack[];
 	  };
 
@@ -170,9 +173,26 @@ export async function openLibraryPanel(
 	};
 	const playlist = async (id: string): Promise<View> => {
 		try {
-			const { playlist, tracks } = await playlistTracks(userId, id);
-			page = clampPage(page, tracks.length);
-			return { kind: "playlist", playlist, tracks };
+			const read = (at: number) =>
+				playlistSlice(
+					userId,
+					id,
+					at * LIBRARY_PAGE_SIZE,
+					LIBRARY_PAGE_SIZE
+				);
+			let shown = await read(page);
+			// The list shrank (removed elsewhere): back to its last page.
+			const fixed = clampPage(page, shown.total);
+			if (fixed !== page) {
+				page = fixed;
+				shown = await read(page);
+			}
+			return {
+				kind: "playlist",
+				playlist: shown.playlist,
+				count: shown.total,
+				tracks: shown.tracks
+			};
 		} catch (error) {
 			if (!hasErrorName(error, "LibraryError")) throw error;
 			note = lang.music_playlist_gone;
@@ -279,13 +299,10 @@ export async function openLibraryPanel(
 			return container;
 		}
 
-		const total = view.kind === "liked" ? view.count : view.tracks.length;
+		const total = view.count;
 		const pages = pageCount(total);
 		const start = page * LIBRARY_PAGE_SIZE;
-		const shown =
-			view.kind === "liked"
-				? view.tracks
-				: view.tracks.slice(start, start + LIBRARY_PAGE_SIZE);
+		const shown = view.tracks;
 		if (view.kind === "liked") {
 			add(
 				header(
