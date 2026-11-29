@@ -23,7 +23,11 @@
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
 
 import { Memory } from "../../src/core/database/driver/memory.ts";
-import { initTables, resetTables } from "../../src/core/database/tables.ts";
+import {
+	initTables,
+	musicLibraryTable,
+	resetTables
+} from "../../src/core/database/tables.ts";
 import * as lib from "../../src/core/modules/musicLibrary.ts";
 
 const U = "300000000000000000";
@@ -105,7 +109,7 @@ describe("playlists", () => {
 		);
 	});
 
-	test("at most 20 playlists, 400 tracks each", async () => {
+	test("at most 20 playlists, 10000 tracks each", async () => {
 		for (let i = 0; i < lib.MAX_PLAYLISTS; i++)
 			await lib.createPlaylist(U, `P${i}`);
 		await expect(lib.createPlaylist(U, "one more")).rejects.toThrow(
@@ -113,16 +117,204 @@ describe("playlists", () => {
 		);
 
 		const [first] = await lib.listPlaylists(U);
-		const many = Array.from({ length: 450 }, (_, i) => track(i + 1));
+		const many = Array.from({ length: 10_050 }, (_, i) => track(i + 1));
 		const r = await lib.addToPlaylist(U, first!.id, many);
-		expect(r.result).toEqual({ added: 400, skipped: 50 });
+		expect(r.result).toEqual({ added: 10_000, skipped: 50 });
+		expect(r.playlist.count).toBe(10_000);
 		await expect(
-			lib.addToPlaylist(U, first!.id, [track(999)])
-		).rejects.toThrow("at most 400 tracks");
+			lib.addToPlaylist(U, first!.id, [track(20_000)])
+		).rejects.toThrow("at most 10000 tracks");
 		// Already there: nothing to refuse.
 		expect(
 			(await lib.addToPlaylist(U, first!.id, [track(1)])).result.added
 		).toBe(0);
+		// 40 full pages, nothing past them.
+		const index = (await musicLibraryTable.get(`PT_${U}_${first!.id}`)) as {
+			pages: string[][];
+		};
+		expect(index.pages).toHaveLength(lib.MAX_PLAYLIST_PAGES);
+		expect(index.pages.every((p) => p.length === lib.PLAYLIST_PAGE)).toBe(
+			true
+		);
+		expect(
+			await musicLibraryTable.get(`PP_${U}_${first!.id}_40`)
+		).toBeFalsy();
+	});
+});
+
+describe("playlist pages", () => {
+	const ids = (list: { identifier: string }[]) =>
+		list.map((t) => Number(t.identifier.slice(2)));
+	const range = (from: number, to: number) =>
+		Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+	test("an old playlist (one array) is read as it is, then rewritten in pages", async () => {
+		const p = await lib.createPlaylist(U, "Old");
+		const old = range(1, 300).map((n) => track(n));
+		// The form kept before the pages: PT_ is the tracks themselves.
+		await musicLibraryTable.set(`PT_${U}_${p.id}`, old);
+
+		expect(ids((await lib.playlistTracks(U, p.id)).tracks)).toEqual(
+			range(1, 300)
+		);
+		const slice = await lib.playlistSlice(U, p.id, 245, 10);
+		expect(slice.total).toBe(300);
+		expect(ids(slice.tracks)).toEqual(range(246, 255));
+		expect(
+			(await lib.findPlaylistTrack(U, p.id, "deezer:id280"))?.title
+		).toBe("Song 280");
+		// Reads leave it alone.
+		expect(
+			Array.isArray(await musicLibraryTable.get(`PT_${U}_${p.id}`))
+		).toBe(true);
+
+		// The next write: pages, nothing lost.
+		await lib.addToPlaylist(U, p.id, [track(301)]);
+		const index = (await musicLibraryTable.get(`PT_${U}_${p.id}`)) as {
+			pages: string[][];
+		};
+		expect(index.pages.map((x) => x.length)).toEqual([250, 51]);
+		expect(
+			((await musicLibraryTable.get(`PP_${U}_${p.id}_1`)) as unknown[])
+				.length
+		).toBe(51);
+		expect(ids((await lib.playlistTracks(U, p.id)).tracks)).toEqual(
+			range(1, 301)
+		);
+		const listed = (await lib.listPlaylists(U))[0]!;
+		expect(listed.count).toBe(301);
+	});
+
+	test("adding across a page boundary, and a paginated read", async () => {
+		const p = await lib.createPlaylist(
+			U,
+			"Big",
+			range(1, 240).map((n) => track(n))
+		);
+		const r = await lib.addToPlaylist(
+			U,
+			p.id,
+			range(241, 520).map((n) => track(n))
+		);
+		expect(r.result.added).toBe(280);
+		expect(r.playlist.count).toBe(520);
+		expect(r.playlist.duration).toBe(
+			range(1, 520).reduce((n, x) => n + 1000 * x, 0)
+		);
+		const index = (await musicLibraryTable.get(`PT_${U}_${p.id}`)) as {
+			pages: string[][];
+		};
+		expect(index.pages.map((x) => x.length)).toEqual([250, 250, 20]);
+
+		const read = await lib.playlistSlice(U, p.id, 240, 20);
+		expect(read.total).toBe(520);
+		expect(ids(read.tracks)).toEqual(range(241, 260));
+		expect(
+			ids((await lib.playlistSlice(U, p.id, 510, 100)).tracks)
+		).toEqual(range(511, 520));
+		expect((await lib.playlistSlice(U, p.id, 600, 10)).tracks).toEqual([]);
+		// Dedupe holds across every page.
+		expect(
+			(await lib.addToPlaylist(U, p.id, [track(3), track(260)])).result
+		).toEqual({ added: 0, skipped: 0 });
+	});
+
+	test("remove and move across pages", async () => {
+		const p = await lib.createPlaylist(
+			U,
+			"Moves",
+			range(1, 600).map((n) => track(n))
+		);
+		await lib.removeFromPlaylist(U, p.id, "deezer:id300");
+		let all = ids((await lib.playlistTracks(U, p.id)).tracks);
+		expect(all).toHaveLength(599);
+		expect(all.includes(300)).toBe(false);
+
+		// From page 0 to page 2, and back.
+		await lib.movePlaylistTrack(U, p.id, 0, 550);
+		all = ids((await lib.playlistTracks(U, p.id)).tracks);
+		expect(all[550]).toBe(1);
+		expect(all[0]).toBe(2);
+		expect(all).toHaveLength(599);
+		await lib.movePlaylistTrack(U, p.id, 550, 0);
+		all = ids((await lib.playlistTracks(U, p.id)).tracks);
+		expect(all.slice(0, 3)).toEqual([1, 2, 3]);
+		// Over a page's edge (249 is the last of page 0).
+		const moved = await lib.movePlaylistTrack(U, p.id, 250, 249);
+		all = ids((await lib.playlistTracks(U, p.id)).tracks);
+		expect(all.slice(248, 252)).toEqual([249, 251, 250, 252]);
+		expect(moved.playlist.count).toBe(599);
+		// Page sizes kept by a move.
+		const index = (await musicLibraryTable.get(`PT_${U}_${p.id}`)) as {
+			pages: string[][];
+		};
+		expect(index.pages.map((x) => x.length)).toEqual([250, 249, 100]);
+		await expect(lib.movePlaylistTrack(U, p.id, 599, 0)).rejects.toThrow(
+			"track not found"
+		);
+
+		// The whole last page removed: the page goes.
+		for (const n of range(501, 600))
+			await lib.removeFromPlaylist(U, p.id, `deezer:id${n}`);
+		const after = (await musicLibraryTable.get(`PT_${U}_${p.id}`)) as {
+			pages: string[][];
+		};
+		expect(after.pages.map((x) => x.length)).toEqual([250, 249]);
+		expect(await musicLibraryTable.get(`PP_${U}_${p.id}_2`)).toBeFalsy();
+	});
+
+	test("half empty pages are packed again before going past 40", async () => {
+		const p = await lib.createPlaylist(
+			U,
+			"Full",
+			range(1, 10_000).map((n) => track(n))
+		);
+		// Page 0 emptied (stays, in the middle), then 250 more: no 41st page.
+		for (const n of range(1, 250))
+			await lib.removeFromPlaylist(U, p.id, `deezer:id${n}`);
+		const r = await lib.addToPlaylist(
+			U,
+			p.id,
+			range(10_001, 10_250).map((n) => track(n))
+		);
+		expect(r.playlist.count).toBe(10_000);
+		const index = (await musicLibraryTable.get(`PT_${U}_${p.id}`)) as {
+			pages: string[][];
+		};
+		expect(index.pages).toHaveLength(40);
+		const all = ids((await lib.playlistTracks(U, p.id)).tracks);
+		expect(all[0]).toBe(251);
+		expect(all.at(-1)).toBe(10_250);
+	});
+
+	test("delete removes every page", async () => {
+		const p = await lib.createPlaylist(
+			U,
+			"Gone",
+			range(1, 700).map((n) => track(n))
+		);
+		expect(await musicLibraryTable.get(`PP_${U}_${p.id}_2`)).toBeTruthy();
+		await lib.deletePlaylist(U, p.id);
+		for (const key of [
+			`PT_${U}_${p.id}`,
+			`PP_${U}_${p.id}_0`,
+			`PP_${U}_${p.id}_1`,
+			`PP_${U}_${p.id}_2`
+		])
+			expect(await musicLibraryTable.get(key)).toBeFalsy();
+	});
+
+	test("covers come from the first pages and follow removals", async () => {
+		const p = await lib.createPlaylist(U, "Art", [
+			track(2),
+			track(1),
+			track(3)
+		]);
+		expect(p.covers).toEqual(["https://img/1.jpg", "https://img/3.jpg"]);
+		const r = await lib.removeFromPlaylist(U, p.id, "deezer:id1");
+		expect(r.playlist.covers).toEqual(["https://img/3.jpg"]);
+		expect(r.playlist.cover).toBe("https://img/3.jpg");
+		expect(r.playlist.duration).toBe(5000);
 	});
 });
 

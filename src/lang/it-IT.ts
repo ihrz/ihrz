@@ -1479,6 +1479,13 @@ export default {
 		"${author} ha autorizzato ${member} a unirsi al canale vocale congelato.",
 	util_wlvc_command_work:
 		"${member} ora può unirsi al canale vocale congelato.",
+	util_wlvc_list_title: "Whitelist del blocco vocale",
+	util_wlvc_list_desc:
+		"Membri che possono ancora parlare in ${channel} durante il blocco.",
+	util_wlvc_list_by: "Bloccato da",
+	util_wlvc_list_count: "Autorizzati",
+	util_wlvc_list_empty:
+		"Ancora nessuno: aggiungi qualcuno con `wlvc @membro`, rimuovilo con `unwlvc @membro`.",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

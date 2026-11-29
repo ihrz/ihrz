@@ -28,6 +28,11 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
+import {
+	ACCENT,
+	buildCard,
+	sendCard
+} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -46,8 +51,12 @@ export const subCommand: SubCommand = {
 
 		const opts = client.func.method.options(interaction, args);
 		const target = opts.member("member", 0);
+		// Without a member: the list of who may talk in the frozen voice channel.
+		const named = client.func.method.isMessage(interaction)
+			? !!args?.[0]
+			: !!interaction.options.get("member");
 
-		if (!target) {
+		if (!target && named) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_wlvc_no_member
 			});
@@ -56,12 +65,56 @@ export const subCommand: SubCommand = {
 
 		const baseData = (await client.db.get(
 			`${interaction.guildId}.UTILS.VOICE_FREEZE`
-		)) as { channelId?: string; allowedUsers?: string[] } | null;
+		)) as {
+			channelId?: string;
+			allowedUsers?: string[];
+			enabledBy?: string;
+			createdAt?: number;
+		} | null;
 
 		if (!baseData?.channelId) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_wlvc_no_freeze
 			});
+			return;
+		}
+
+		if (!target) {
+			const allowed = baseData.allowedUsers ?? [];
+			await sendCard(
+				client,
+				interaction,
+				buildCard({
+					accent: ACCENT.info,
+					emoji: client.iHorizon_Emojis.Micro,
+					title: lang.util_wlvc_list_title,
+					description: lang.util_wlvc_list_desc.replace(
+						"${channel}",
+						`<#${baseData.channelId}>`
+					),
+					fields: [
+						!!baseData.enabledBy && {
+							label: lang.util_wlvc_list_by,
+							value: `<@${baseData.enabledBy}>${
+								baseData.createdAt
+									? ` · <t:${Math.floor(baseData.createdAt / 1000)}:R>`
+									: ""
+							}`
+						},
+						{
+							label: lang.util_wlvc_list_count,
+							value: String(allowed.length)
+						}
+					],
+					blocks: [
+						allowed.length
+							? allowed
+									.map((id, i) => `\`${i + 1}\` <@${id}>`)
+									.join("\n")
+							: lang.util_wlvc_list_empty
+					]
+				})
+			);
 			return;
 		}
 

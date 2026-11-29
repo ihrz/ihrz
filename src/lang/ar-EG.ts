@@ -1380,6 +1380,13 @@ export default {
 		"${author} سمح لـ ${member} بالانضمام إلى القناة الصوتية المجمدة.",
 	util_wlvc_command_work:
 		"${member} مسموح له الآن بالانضمام إلى القناة الصوتية المجمدة.",
+	util_wlvc_list_title: "القائمة البيضاء لتجميد الصوت",
+	util_wlvc_list_desc:
+		"الأعضاء الذين يمكنهم التحدث في ${channel} أثناء التجميد.",
+	util_wlvc_list_by: "جمّده",
+	util_wlvc_list_count: "المسموح لهم",
+	util_wlvc_list_empty:
+		"لا أحد بعد: أضف عضوًا عبر `wlvc @عضو` وأزله عبر `unwlvc @عضو`.",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

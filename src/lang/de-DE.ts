@@ -1498,6 +1498,13 @@ export default {
 		"${author} hat ${member} erlaubt, dem eingefrorenen Sprachkanal beizutreten.",
 	util_wlvc_command_work:
 		"${member} darf jetzt dem eingefrorenen Sprachkanal beitreten.",
+	util_wlvc_list_title: "Whitelist der Sprach-Sperre",
+	util_wlvc_list_desc:
+		"Mitglieder, die in ${channel} während der Sperre weiter sprechen dürfen.",
+	util_wlvc_list_by: "Gesperrt von",
+	util_wlvc_list_count: "Erlaubt",
+	util_wlvc_list_empty:
+		"Noch niemand: Füge jemanden mit `wlvc @Mitglied` hinzu, entferne ihn mit `unwlvc @Mitglied`.",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

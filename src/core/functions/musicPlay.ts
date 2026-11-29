@@ -182,12 +182,43 @@ async function fallbackPlaylistName(
 	return l.music_playlist_fallback_name.replace("${platform}", platform);
 }
 
+/** A playlist link loads at most this many tracks (the node pages through its source up to the same). */
+export const LINK_PLAYLIST_MAX = 10_000;
+/** Searches in flight when a playlist is matched track by track. */
+const LINK_SEARCHES = 8;
+
+/**
+ * A playlist or album link loaded whole by the node, when it has that source: Wavyzon pages through
+ * Spotify or Apple Music (with its credentials) up to 10 000 tracks and mirrors each track only when it
+ * plays, so nothing is searched track by track. Null when the node can't (no such source, a single
+ * track, an error): the link is then matched track by track as before.
+ */
+export async function playlistFromNode(
+	node: LavalinkNode,
+	query: string,
+	requester: User
+): Promise<SearchResult | null> {
+	try {
+		const res = await node.search({ query }, requester);
+		if (res?.loadType === "playlist" && res.tracks.length > 1) {
+			res.tracks = res.tracks.slice(0, LINK_PLAYLIST_MAX);
+			return res;
+		}
+	} catch {
+		// No such source on the node: matched track by track below.
+	}
+	return null;
+}
+
 export async function handleSpotify(
 	requester: User,
 	node: LavalinkNode,
 	query: string,
 	lang?: LanguageData
 ): Promise<SearchResult | undefined> {
+	const whole = await playlistFromNode(node, query, requester);
+	if (whole) return whole;
+
 	const spotifyRes = await spotify.getDetails(query);
 
 	if (!spotifyRes?.tracks?.length) {
@@ -207,25 +238,23 @@ export async function handleSpotify(
 	}
 
 	// Spotify album / playlist
-	const tracks = spotifyRes.tracks.slice(0, 100);
+	const tracks = spotifyRes.tracks.slice(0, LINK_PLAYLIST_MAX);
 
-	const results = await Promise.all(
-		tracks.map(async (track) => {
-			try {
-				const res = await node.search(
-					{
-						query: `${track.artist} ${track.name}`,
-						source: "deezer"
-					},
-					requester
-				);
+	const results = await mapLimit(tracks, LINK_SEARCHES, async (track) => {
+		try {
+			const res = await node.search(
+				{
+					query: `${track.artist} ${track.name}`,
+					source: "deezer"
+				},
+				requester
+			);
 
-				return res?.tracks?.[0] ?? undefined;
-			} catch {
-				return undefined;
-			}
-		})
-	);
+			return res?.tracks?.[0] ?? undefined;
+		} catch {
+			return undefined;
+		}
+	});
 
 	const foundTracks = results.filter(
 		(track): track is Track => track !== undefined
@@ -341,7 +370,7 @@ export async function handleYoutube(
 			if (playlist?.tracks.length) {
 				const found = (
 					await mapLimit(
-						playlist.tracks.slice(0, 100),
+						playlist.tracks.slice(0, LINK_PLAYLIST_MAX),
 						8,
 						async (t) =>
 							(await deezer(t.title, t.artist.name))?.tracks?.[0]
@@ -382,6 +411,9 @@ export async function handleAppleMusic(
 	lang?: LanguageData
 ): Promise<SearchResult | undefined> {
 	try {
+		const whole = await playlistFromNode(node, query, requester);
+		if (whole) return whole;
+
 		const res = await appleMusic(query);
 		if (!res) {
 			return undefined;
@@ -403,10 +435,12 @@ export async function handleAppleMusic(
 			(res.type === "album" || res.type === "playlist") &&
 			res.tracks?.length
 		) {
-			const tracks = res.tracks.slice(0, 100);
+			const tracks = res.tracks.slice(0, LINK_PLAYLIST_MAX);
 
-			const results = await Promise.all(
-				tracks.map(async (track) => {
+			const results = await mapLimit(
+				tracks,
+				LINK_SEARCHES,
+				async (track) => {
 					try {
 						const search = await node.search(
 							{
@@ -420,7 +454,7 @@ export async function handleAppleMusic(
 					} catch {
 						return undefined;
 					}
-				})
+				}
 			);
 
 			const foundTracks = results.filter(
@@ -506,9 +540,9 @@ export async function handleTidalMusic(
 			(res.type === "album" || res.type === "playlist") &&
 			res.tracks?.length
 		) {
-			const tracks = res.tracks.slice(0, 100);
+			const tracks = res.tracks.slice(0, LINK_PLAYLIST_MAX);
 
-			// A few at a time: a 100-track playlist in one burst slowed the
+			// A few at a time: a long playlist in one burst slowed the
 			// node down and could outlast the dashboard's wait.
 			const results = await mapLimit(tracks, 8, async (track) => {
 				try {
@@ -589,10 +623,12 @@ export async function handleAmazonMusic(
 			(res.type === "album" || res.type === "playlist") &&
 			res.tracks?.length
 		) {
-			const tracks = res.tracks.slice(0, 100);
+			const tracks = res.tracks.slice(0, LINK_PLAYLIST_MAX);
 
-			const results = await Promise.all(
-				tracks.map(async (track) => {
+			const results = await mapLimit(
+				tracks,
+				LINK_SEARCHES,
+				async (track) => {
 					try {
 						const search = await node.search(
 							{
@@ -606,7 +642,7 @@ export async function handleAmazonMusic(
 					} catch {
 						return undefined;
 					}
-				})
+				}
 			);
 
 			const foundTracks = results.filter(

@@ -1472,6 +1472,13 @@ export default {
 		"${author} permitiu que ${member} entrasse no canal de voz congelado.",
 	util_wlvc_command_work:
 		"${member} pode agora entrar no canal de voz congelado.",
+	util_wlvc_list_title: "Lista branca do congelamento de voz",
+	util_wlvc_list_desc:
+		"Membros que ainda podem falar em ${channel} enquanto está congelado.",
+	util_wlvc_list_by: "Congelado por",
+	util_wlvc_list_count: "Autorizados",
+	util_wlvc_list_empty:
+		"Ninguém ainda: adiciona alguém com `wlvc @membro` e remove com `unwlvc @membro`.",
 
 	// /util unwlvc
 	util_unwlvc_no_member:

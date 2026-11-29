@@ -207,6 +207,13 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - Every slash, context-menu and prefix command is logged through `commandLogs(client)` / `logPrefixCommand` (`src/Events/logs/slashCommandLogger.ts`) into the `slash_logs` table (`src/core/modules/slashLogStore.ts`, schema `DatabaseStructure.SlashLogEntry`). HorizonGateway reads it for the owner-only explorer of the dashboard: changing a field or a key breaks it, update both sides.
 - Keys never contain a dot (HorizonDB stores the first dotted segment as one document): `h{YYYYMMDDHH}_s{shard}`, `d{YYYYMMDD}_s{shard}`, `shards`. A shard only writes its own keys. Kept 90 days (`SLASH_LOG_RETENTION_DAYS`).
 
+## Music library (`music_library`)
+
+- Each user's playlists and liked tracks: `src/core/modules/musicLibrary.ts`, format in `types/database_structure.d.ts` ("Music library"). Keys never hold a dot. 20 playlists of up to 10000 tracks (`MAX_PLAYLIST_TRACKS`), 5000 liked tracks.
+- A playlist's tracks are pages of 250 (`PLAYLIST_PAGE`): `PT_{user}_{playlist}` is the index (`LibraryPlaylistIndex`, keys page by page, 40 pages at most), page n is `PP_{user}_{playlist}_{n}`. An old `PT_` that is still the `LibraryTrack[]` itself is read as the same pages and rewritten as pages by the next write: never assume either form, go through `openStore`.
+- Every write of a user goes through `serial` (one queue per user). Pages are written first, then the index, then `PL_` (count, duration, cover, covers): the mosaic and the counts never need every page. Reads take what they show (`playlistSlice`, `findPlaylistTrack`); only playing, sharing and copying a playlist read it whole (`playlistTracks`, `sharedPlaylist`).
+- HorizonGateway reads `SHARE_`, `PL_`, `PT_` and the `PP_` pages of the page it shows (`wiring::playlist_public`): changing a key or a shape breaks the public playlist page, update both sides.
+
 ## Database
 
 - Access via `client.db.get()` / `client.db.set()`.
