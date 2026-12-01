@@ -178,7 +178,7 @@ export const command: Command = {
 				"es-ES": "Levantar un baneo con el código de la confesión!",
 				ko: "차단의 원인이 된 고백 코드로 차단을 해제해요!",
 				uk: "Зняти бан за кодом зізнання, через яке його було накладено!",
-				de: "Hebe einen Bann mit dem Code des auslösenden Geständnisses auf!",
+				de: "Entferne einen Bann mit dem Code des Geständnisses, das ihn ausgelöst hat!",
 				it: "Revoca un ban usando il codice della confessione che l'ha causato!",
 				"pt-BR":
 					"Revogue um banimento usando o código da confissão que o causou!",
