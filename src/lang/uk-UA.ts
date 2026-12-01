@@ -707,7 +707,7 @@ export default {
 	help_back_to_menu: "Основне меню",
 	help_back_to_menu_desc: "Повернутися в основне меню",
 	help_confession_dsc:
-		"Хочете зробити сповідь? Дуже добре, яка б вона не була відразливою, iHorizon тут для вас!",
+		"> *Дозвольте учасникам ділитися анонімними зізнаннями, з інструментами модерації, щоб усе залишалося шанобливим.*",
 	help_confession_fields: "Сповідь",
 	help_antispam_dsc:
 		"Набрид спам? Відмінно! iHorizon тут, щоб модерувати спам!",
@@ -3159,7 +3159,8 @@ export default {
 		"Немає учасників для повторного бану. Спершу скористайтеся командою розбану всіх.",
 	confession_module_modal_title: "Надіслати сповідь",
 	confession_module_modal_components1_label: "Що ви хочете сповідати?",
-	confession_module_modal_components1_placeholder: "Ммхх",
+	confession_module_modal_components1_placeholder:
+		"Напишіть своє зізнання тут...",
 	confession_module_modal_components2_label: "Це приватно?",
 	even_mp_playerStart_tip:
 		"> ${emoji_LastFM_Logo} А ви знали, що в iHorizon можна скроблити музику через `/lastfm`? ${emoji_Sunglass}",

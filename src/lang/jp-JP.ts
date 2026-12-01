@@ -808,7 +808,7 @@ export default {
 	help_back_to_menu: "メインメニュー",
 	help_back_to_menu_desc: "初期メニューに戻る",
 	help_confession_dsc:
-		"> *告白したいことがありますか？ とてもいいでしょう、それがどんなに陰惨であっても、iHorizon はあなたのためにここにいます！*",
+		"> *メンバーが匿名で告白を共有できます。モデレーションツールで、敬意ある場を保てます。*",
 	help_confession_fields: "告白",
 	help_antispam_dsc:
 		"> *スパムにうんざり？大丈夫！iHorizonがスパムをモデレートします！*",
@@ -3868,7 +3868,8 @@ export default {
 	// 告白モジュールイベント
 	confession_module_modal_title: "告白を送る",
 	confession_module_modal_components1_label: "何を告白しますか？",
-	confession_module_modal_components1_placeholder: "うーん",
+	confession_module_modal_components1_placeholder:
+		"ここに告白を書いてください...",
 	confession_module_modal_components2_label: "これはプライベートですか？",
 
 	// Music Player Events

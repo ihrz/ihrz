@@ -697,7 +697,7 @@ export default {
 	help_back_to_menu: "Menu główne",
 	help_back_to_menu_desc: "Wróć do menu początkowego",
 	help_confession_dsc:
-		"> *Masz coś do wyznania? Świetnie, nieważne jak haniebne, iHorizon jest tu dla Ciebie!*",
+		"> *Pozwól członkom dzielić się anonimowymi wyznaniami, z narzędziami moderacji, by wszystko pozostało pełne szacunku.*",
 	help_confession_fields: "Wyznania",
 	help_antispam_dsc:
 		"> *Masz dość spamu? Świetnie! iHorizon jest tu, aby moderować spam!*",
@@ -3155,7 +3155,8 @@ export default {
 		"Brak członków do ponownego zbanowania. Najpierw użyj komendy odbanowania wszystkich.",
 	confession_module_modal_title: "Wyślij wyznanie",
 	confession_module_modal_components1_label: "Co chcesz wyznać?",
-	confession_module_modal_components1_placeholder: "Mmhh",
+	confession_module_modal_components1_placeholder:
+		"Napisz tutaj swoje wyznanie...",
 	confession_module_modal_components2_label: "Czy jest prywatne?",
 	even_mp_playerStart_tip:
 		"> ${emoji_LastFM_Logo} Wiesz, że możesz scrobblować swoją muzykę komendą `/lastfm` w iHorizon? ${emoji_Sunglass}",

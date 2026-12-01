@@ -768,7 +768,7 @@ export default {
 	help_back_to_menu: "العودة إلى القائمة الرئيسية",
 	help_back_to_menu_desc: "العودة إلى القائمة الأولية",
 	help_confession_dsc:
-		"> *هل لديك اعتراف لتقديمه؟ حسنًا، مهما كان مريعًا، iHorizon هنا من أجلك!*",
+		"> *دع أعضاءك يشاركون اعترافات مجهولة الهوية، مع أدوات إشراف للحفاظ على الاحترام.*",
 	help_confession_fields: "اعتراف",
 	help_antispam_dsc:
 		"> *هل سئمت من الرسائل المزعجة؟ حسنًا! iHorizon هنا، لمراقبة بعض الرسائل المزعجة!*",
@@ -3676,7 +3676,7 @@ export default {
 	// Confession Module Events
 	confession_module_modal_title: "أرسل اعترافاً",
 	confession_module_modal_components1_label: "ماذا تريد أن تعترف؟",
-	confession_module_modal_components1_placeholder: "ممم",
+	confession_module_modal_components1_placeholder: "اكتب اعترافك هنا...",
 	confession_module_modal_components2_label: "هل هذا خاص؟",
 
 	// أحداث مشغل الموسيقى

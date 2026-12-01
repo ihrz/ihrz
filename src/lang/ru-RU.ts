@@ -820,7 +820,7 @@ export default {
 	help_back_to_menu: "Основное меню",
 	help_back_to_menu_desc: "Вернуться в основное меню",
 	help_confession_dsc:
-		"> *Хотите сделать признание? Очень хорошо, каким бы мерзким оно ни было, iHorizon здесь для вас!*",
+		"> *Позвольте участникам делиться анонимными признаниями, с инструментами модерации, чтобы всё оставалось уважительным.*",
 	help_confession_fields: "Исповедь",
 	help_antispam_dsc:
 		"> *Надоел спам? Отлично! iHorizon здесь, чтобы модерировать спам!*",
@@ -3875,7 +3875,8 @@ export default {
 	// События Модуля Исповедей
 	confession_module_modal_title: "Отправить исповедь",
 	confession_module_modal_components1_label: "Что вы хотите исповедать?",
-	confession_module_modal_components1_placeholder: "Ммхх",
+	confession_module_modal_components1_placeholder:
+		"Напишите своё признание здесь...",
 	confession_module_modal_components2_label: "Это приватно?",
 
 	// События проигрывателя музыки

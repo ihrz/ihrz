@@ -365,6 +365,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Confessions** : la description du module dans `/help` n'invite plus aux confessions « sordides » (ni « sales », « répugnantes »… selon les langues) : elle présente des confessions anonymes qui restent respectueuses grâce aux outils de modération, dans toutes les langues ; le champ du formulaire de confession affiche « Écrivez votre confession ici... » au lieu de « Mmhh ».
 - **discord.wf** : un lien personnalisé enregistré avec des majuscules (`discord.wf/RecubeSerie`) mène maintenant à son serveur, quelle que soit la casse tapée ; deux liens ne peuvent plus différer seulement par la casse.
 - **Musique** : un lien de playlist ou d'album (Spotify, Apple Music, Deezer, SoundCloud…) charge maintenant jusqu'à 10 000 titres au lieu de 100, dans `/music play` comme à l'import : une playlist Spotify arrive entière depuis le nœud audio au lieu de ses 100 premiers titres.
 - **Gel du vocal** : `wlvc` sans membre (`+wlvc`, `/util wlvc`) montre qui peut encore parler dans le salon vocal gelé : le salon, qui l'a gelé et quand, et les membres autorisés.
