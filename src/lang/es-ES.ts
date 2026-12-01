@@ -833,7 +833,7 @@ export default {
 	help_back_to_menu: "Menú principal",
 	help_back_to_menu_desc: "Volver al menú principal",
 	help_confession_dsc:
-		"> *¿Tienes una confesión que hacer? Muy bien, no importa lo sórdida que sea, ¡iHorizon está aquí para ti!*",
+		"> *Deja que tus miembros compartan confesiones anónimas, con herramientas de moderación para que todo siga siendo respetuoso.*",
 	help_confession_fields: "Confesión",
 	help_antispam_dsc:
 		"> *¿Aburrido del spam? ¡Genial! iHorizon está aquí para moderar el spam.*",
@@ -3973,7 +3973,8 @@ export default {
 	// Eventos del Módulo de Confesión
 	confession_module_modal_title: "Enviar una confesión",
 	confession_module_modal_components1_label: "¿Qué quieres confesar?",
-	confession_module_modal_components1_placeholder: "Mmhh",
+	confession_module_modal_components1_placeholder:
+		"Escribe tu confesión aquí...",
 	confession_module_modal_components2_label: "¿Es privado?",
 
 	// Music Player Events

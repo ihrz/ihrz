@@ -841,7 +841,7 @@ export default {
 	help_back_to_menu: "Hauptmenü",
 	help_back_to_menu_desc: "Zurück zum Hauptmenü",
 	help_confession_dsc:
-		"> *Möchtest du ein Geständnis ablegen? Sehr gut, egal wie schmutzig es ist, iHorizon ist für dich da!*",
+		"> *Lass deine Mitglieder anonyme Geständnisse teilen, mit Moderationswerkzeugen, damit alles respektvoll bleibt.*",
 	help_confession_fields: "Beichte",
 	help_antispam_dsc:
 		"> *Genervt von Spam? Kein Problem! iHorizon ist da, um Spam zu moderieren!*",
@@ -3992,7 +3992,8 @@ export default {
 	// Bekenntnismodul Ereignisse
 	confession_module_modal_title: "Ein Geständnis ablegen",
 	confession_module_modal_components1_label: "Was möchten Sie gestehen?",
-	confession_module_modal_components1_placeholder: "Mmhh",
+	confession_module_modal_components1_placeholder:
+		"Schreib dein Geständnis hier...",
 	confession_module_modal_components2_label: "Ist das privat?",
 
 	// Music Player Events

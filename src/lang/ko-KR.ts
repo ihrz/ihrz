@@ -787,7 +787,7 @@ export default {
 	help_back_to_menu: "메인 메뉴",
 	help_back_to_menu_desc: "처음 메뉴로 돌아가기",
 	help_confession_dsc:
-		"> *고백할 게 있으신가요? 좋아요, 아무리 부끄러운 이야기라도 iHorizon이 들어 드릴게요!*",
+		"> *멤버들이 익명으로 고백을 나눌 수 있어요. 모더레이션 도구로 서로 존중하는 분위기를 지켜요.*",
 	help_confession_fields: "고백",
 	help_antispam_dsc:
 		"> *스팸에 질리셨나요? 좋아요! iHorizon이 스팸을 관리해 드릴게요!*",
@@ -3726,7 +3726,8 @@ export default {
 	// Confession Module Events
 	confession_module_modal_title: "고백 보내기",
 	confession_module_modal_components1_label: "무엇을 고백하고 싶나요?",
-	confession_module_modal_components1_placeholder: "음...",
+	confession_module_modal_components1_placeholder:
+		"여기에 고백을 적어 주세요...",
 	confession_module_modal_components2_label: "비공개인가요?",
 
 	// Music Player Events

@@ -800,7 +800,7 @@ const enUS = {
 	help_back_to_menu: "Main menu",
 	help_back_to_menu_desc: "Go back to initial menu",
 	help_confession_dsc:
-		"> *Do you have a confession to make? Very well, no matter how sordid it is, iHorizon is here for you!*",
+		"> *Let your members share anonymous confessions, with moderation tools to keep it respectful.*",
 	help_confession_fields: "Confession",
 	help_antispam_dsc:
 		"> *Bored of spamming? Nice! iHorizon is here, to moderate some spamming!*",
@@ -3844,7 +3844,8 @@ const enUS = {
 	// Confession Module Events
 	confession_module_modal_title: "Send a confession",
 	confession_module_modal_components1_label: "What do you want to confess?",
-	confession_module_modal_components1_placeholder: "Mmhh",
+	confession_module_modal_components1_placeholder:
+		"Write your confession here...",
 	confession_module_modal_components2_label: "Is this private?",
 
 	// Music Player Events
