@@ -365,7 +365,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
-- **Confessions**: the module's description in `/help` no longer invites "sordid" confessions (nor "dirty", "vile"… depending on the language): it now presents anonymous confessions kept respectful by the moderation tools, in every language; the confession form's placeholder reads "Write your confession here..." instead of "Mmhh".
+- **Confessions**: Discord's Discovery no longer flags `/confession`: the German description of `/confession unban` began with a word that its filter reads as an English slur, it is reworded. The module's description in `/help` no longer invites "sordid" confessions (nor "dirty", "vile"… depending on the language): it now presents anonymous confessions kept respectful by the moderation tools, in every language; the confession form's placeholder reads "Write your confession here..." instead of "Mmhh".
 - **discord.wf**: a custom link saved with capital letters (`discord.wf/RecubeSerie`) now leads to its server, whatever the case typed; two links can no longer differ only by case.
 - **Music**: a playlist or album link (Spotify, Apple Music, Deezer, SoundCloud…) now loads up to 10 000 tracks instead of 100, in `/music play` as in an import: a Spotify playlist comes whole from the audio node instead of its first 100 tracks.
 - **Voice freeze**: `wlvc` without a member (`+wlvc`, `/util wlvc`) shows who may still talk in the frozen voice channel: the channel, who froze it and when, and the members allowed.
