@@ -21,25 +21,16 @@
 
 // Regression tests for the log channels:
 // - /guildconfig setup created ihorizon-logs without an overwrite for the bot (a bot that is not an
-//   administrator could never post there) and reported a success even when the creation failed;
-// - the unban and channel update logs required the bot to be an administrator (the ban/kick/roles
-//   logs only need View Audit Log + Manage Server), so they were silently never posted.
+//   administrator could never post there) and reported a success even when the creation failed.
+// The audit log based logs (ban, kick, roles, channels) are covered by logsEngine.test.ts.
 
-import * as logChannelModule from "../../src/core/functions/logChannel.ts";
 import { describe, expect, test } from "bun:test";
-import {
-	AuditLogEvent,
-	OverwriteType,
-	PermissionFlagsBits,
-	PermissionsBitField
-} from "discord.js";
+import { OverwriteType, PermissionFlagsBits } from "discord.js";
 
 import {
 	ihorizonLogsOverwrites,
 	subCommand as setup
 } from "../../src/Interaction/SlashCommands/guildconfig/!setup.ts";
-import { event as unbanLogs } from "../../src/Events/logs/removeBanLogs.ts";
-import { event as channelLogs } from "../../src/Events/logs/channelUpdateLogs.ts";
 
 const BOT = "100";
 const lang = {
@@ -119,102 +110,5 @@ describe("/guildconfig setup", () => {
 		});
 		await setup.run!(client, interaction, lang);
 		expect(replies).toEqual([{ content: "setup error" }]);
-	});
-});
-
-// A bot with View Audit Log + Manage Server, not Administrator.
-const NOT_ADMIN = new PermissionsBitField([
-	PermissionFlagsBits.ViewAuditLog,
-	PermissionFlagsBits.ManageGuild,
-	PermissionFlagsBits.ViewChannel,
-	PermissionFlagsBits.SendMessages
-]);
-
-function logGuild(entry: Record<string, unknown>, sent: unknown[]) {
-	const logChannel = {
-		id: "logs",
-		guildId: "g",
-		isTextBased: () => true,
-		isSendable: () => true,
-		send: async (payload: unknown) => {
-			sent.push(payload);
-			return {};
-		},
-		client: {
-			func: {
-				displayBotName: {
-					footerBuilder: async () => ({ text: "iHorizon" })
-				}
-			}
-		}
-	};
-	const db = new Map<string, string>([
-		["g.GUILD.SERVER_LOGS.moderation", "logs"],
-		["g.GUILD.SERVER_LOGS.channel", "logs"]
-	]);
-	const client = {
-		user: { id: BOT },
-		iHorizon_Emojis: new Proxy({}, { get: () => "" }),
-		db: { get: async (key: string) => db.get(key) ?? null },
-		// Each text is its key: never empty, like the real ones.
-		func: {
-			getLanguageData: async () =>
-				new Proxy({}, { get: (_, key) => String(key) }),
-			logChannel: logChannelModule
-		}
-	} as never;
-	(globalThis as { client?: unknown }).client = client;
-	const guild = {
-		id: "g",
-		client,
-		members: { me: { permissions: NOT_ADMIN } },
-		channels: { cache: new Map([["logs", logChannel]]) },
-		fetchAuditLogs: async () => ({
-			entries: [
-				{
-					id: `entry-${Math.random()}`,
-					executorId: "mod",
-					executor: { id: "mod", displayAvatarURL: () => "" },
-					createdTimestamp: Date.now(),
-					reason: null,
-					changes: [],
-					...entry
-				}
-			]
-		})
-	};
-	return { client, guild };
-}
-
-describe("audit log based logs without Administrator", () => {
-	test("an unban is logged", async () => {
-		const sent: unknown[] = [];
-		const { client, guild } = logGuild(
-			{
-				targetId: "target",
-				target: { username: "milo" },
-				action: AuditLogEvent.MemberBanRemove
-			},
-			sent
-		);
-		const user = { id: "target", displayAvatarURL: () => "" };
-		await unbanLogs.run(client, { guild, user } as never);
-		expect(sent).toHaveLength(1);
-	});
-
-	test("a channel rename is logged", async () => {
-		const sent: unknown[] = [];
-		const { client, guild } = logGuild({ targetId: "chan" }, sent);
-		const channel = (name: string) =>
-			({
-				id: "chan",
-				guildId: "g",
-				guild,
-				name,
-				permissionOverwrites: { cache: new Map() },
-				toString: () => "<#chan>"
-			}) as never;
-		await channelLogs.run(client, channel("general"), channel("chat"));
-		expect(sent).toHaveLength(1);
 	});
 });

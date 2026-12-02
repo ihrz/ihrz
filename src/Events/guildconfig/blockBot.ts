@@ -20,14 +20,13 @@
 */
 
 import {
-	AuditLogEvent,
 	Client,
 	EmbedBuilder,
 	GuildMember,
 	PermissionsBitField
 } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { getLogs } from "../protection/auditLogs.js";
+import { whoAddedBot } from "../../core/modules/botAdditions.js";
 import { holdArrival, markRejected } from "../../core/modules/memberArrival.js";
 
 export const event: BotEvent = {
@@ -42,7 +41,6 @@ export const event: BotEvent = {
 			const data =
 				(await client.db.get(`${member.guild.id}.GUILD.BLOCK_BOT`)) ||
 				false;
-			// Disabled: skip the REST audit log fetch below.
 			if (data !== true) return;
 
 			if (
@@ -52,23 +50,10 @@ export const event: BotEvent = {
 			)
 				return;
 
-			const fetchLog = () =>
-				getLogs({
-					guild: member.guild,
-					target: member.id,
-					type: "NONE",
-					actionType: AuditLogEvent.BotAdd
-				});
-
-			let filteredLog = await fetchLog();
-
-			// The audit log entry can be written after the member add event
-			if (!filteredLog) {
-				await new Promise((resolve) => setTimeout(resolve, 1500));
-				filteredLog = await fetchLog();
-			}
-
-			if (!filteredLog) {
+			// Who added it comes with the BotAdd audit log entry Discord pushes
+			// (`botAdditions`), before or after this member add: no REST fetch.
+			const executorId = await whoAddedBot(member.guild.id, member.id);
+			if (!executorId) {
 				logger.warn(
 					`[BlockBot] No audit log entry for bot ${member.id} in ${member.guild.id}, not banned`
 				);
@@ -77,14 +62,12 @@ export const event: BotEvent = {
 
 			// Trusted: the Discord owner and the server owner list (`/owner`),
 			// like Protection. Anyone else adding a bot is deranked.
-			const executorId = filteredLog.executorId;
 			const trusted =
-				!!executorId &&
-				(executorId === member.guild.ownerId ||
-					(await client.func.ownerHelper.isGuildOwner(
-						executorId,
-						member.guild
-					)));
+				executorId === member.guild.ownerId ||
+				(await client.func.ownerHelper.isGuildOwner(
+					executorId,
+					member.guild
+				));
 
 			if (!trusted) {
 				if (member.bannable) markRejected(member);
@@ -95,9 +78,7 @@ export const event: BotEvent = {
 							`[BlockBot] Ban failed in ${member.guild.id}: ${String(error)}`
 						);
 					});
-				const executor = member.guild.members.cache.get(
-					filteredLog.executorId!
-				);
+				const executor = member.guild.members.cache.get(executorId);
 
 				if (executor) {
 					await client.func.method.punish(
@@ -124,9 +105,7 @@ export const event: BotEvent = {
 					.setFields(
 						{
 							name: lang.var_user,
-							value:
-								filteredLog?.executor?.toString() ||
-								`\`${lang.var_not_detected}\``,
+							value: `<@${executorId}>`,
 							inline: true
 						},
 						{

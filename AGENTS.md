@@ -181,6 +181,15 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - `getConfiguredLogChannel` is the configured channel itself (a forum stays a forum): for checks such as "the channel was deleted".
 - A new log type = a `LogType` + its `POST_NAME` label; its setting accepts `ChannelType.GuildForum`.
 
+## Server logs from audit log entries (`logsEngine.ts`)
+
+- The moderation (kick, ban, unban), roles and channel logs are built from `guildAuditLogEntryCreate` entries (`src/core/modules/logsEngine.ts`, event `src/Events/logs/logsAuditLogEntry.ts`), like protection (`protectionEngine.ts`). Never answer a gateway event (member remove, member update, channel update) with `guild.fetchAuditLogs` to learn who did it: the entry Discord pushes already carries the executor, target, reason and changes. The only REST audit reads left are one-offs (`guildCreate`: who added iHorizon; `moderationOps`: the ban list).
+- Cost order, keep it: an action no log is about, the bot's own entries (it logs its actions itself through `ihorizon_logs`) and entries without executor are dropped before any read; then `hasLogChannel` (cached `getCachedGuildValue`) before `getLogChannel`; `client.users.fetch` only for a user Discord sent without a name (`fullUser`).
+- Channel entries are gathered per `guild:channel:executor` (1.5 s quiet, 5 s at most) into one card. Shown: name changes, overwrites added and changed (allow/deny diff); not shown: overwrite deletions and other channel fields.
+- Shared with protection: `auditEntry.ts` (`changesOf`, `roleIdsOf`, `overwriteTarget`) and `expiringStore.ts` (`ExpiringStore`, whose `wait` resolves when a key is written later: gateway events and entries arrive in any order).
+- BlockBot (`GUILD.BLOCK_BOT`): `botAdditions.ts` remembers who added each bot from `BotAdd` entries (`Events/guildconfig/blockBotAuditLogEntry.ts`); `blockBot.ts` waits for it with `whoAddedBot` (5 s, under `memberArrival`'s 10 s hold cap).
+- A new audit-log based log = its action in `LOG_TYPE` + its renderer, tested in `test/logs/logsEngine.test.ts` (the fake guild has no `fetchAuditLogs`).
+
 ## HTML transcripts (sweety-html-transcripts)
 
 - One instance, `client.transcripts` (`createTranscripts(discordjs(client))` in `core.ts`: whole channel, no "Powered by"). A file: `await client.transcripts.attachment(channel.id, { filename, footer })` (an `AttachmentPayload`; `footer` takes `{count}`, the lang key `ticket_transcript_footer`). Never the deprecated `DiscordJSTranscript` / `createTranscript`.
