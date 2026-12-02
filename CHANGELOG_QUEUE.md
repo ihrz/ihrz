@@ -242,6 +242,17 @@ Protection now reacts to Discord's audit log events as they happen, instead of f
 - An attacker can no longer get their removed roles back, and a mass role deletion no longer slows the bot down for other servers
 - The `/protect` panel gets an **All rules** choice: it shows how many rules are enabled, sets the bypass and the sanction of every enabled rule at once, and turns every rule on or off with **Enable all** / **Disable all**
 
+
+---
+
+## 📋 Logs — the same real-time engine
+
+The moderation, roles and channel logs now come straight from Discord's audit log events, like protection, instead of fetching the audit log each time something happened (once per member leaving the server, twice per channel moved). They are posted as soon as the action is done, never mix up two actions made at the same moment, and cost iHorizon almost no requests to Discord.
+
+- Kicks, bans, unbans and role changes are logged as before; the bot only needs **View Audit Log** (Manage Server is no longer required)
+- **Channel logs**: everything one person changes on a channel at once (its name, several permissions) arrives as **one card** instead of one per change, and **permissions added for a role or a member** are now logged too (they were often missed)
+- **Bot blocker** (`/guildconfig block bot`): who added a bot is known as soon as Discord says so, with no extra wait
+
 ---
 
 ## 🛡️ Anti-spam & anti-advertising — rewritten

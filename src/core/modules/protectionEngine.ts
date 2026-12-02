@@ -37,7 +37,6 @@
 
 import {
 	AuditLogEvent,
-	AuditLogOptionsType,
 	Guild,
 	GuildAuditLogsEntry,
 	GuildMember,
@@ -50,7 +49,13 @@ import {
 	type RESTPostAPIGuildChannelJSONBody,
 	type RESTPostAPIGuildRoleJSONBody
 } from "discord.js";
-import { isGuildMember, isRole } from "../functions/typeGuards.js";
+import { ExpiringStore } from "./expiringStore.js";
+import {
+	type AuditChange,
+	changesOf,
+	overwriteTarget,
+	roleIdsOf
+} from "./auditEntry.js";
 
 import { DatabaseStructure } from "../../../types/database_structure.js";
 
@@ -69,7 +74,6 @@ type ProtectionRuleKey =
 	| "unbanmembers"
 	| "add_admin_roles";
 
-type AuditChange = { key: string; old?: unknown; new?: unknown };
 type RawBody = Record<string, unknown>;
 
 interface ProtectionContext {
@@ -188,75 +192,6 @@ const ONBOARDING_ROLES_TTL_MS = 5 * 60_000;
 // Max parallel bulk requests (member role re-adds, overwrites) per guild,
 // so one restore can never monopolise the bot-wide REST rate limit.
 const BULK_CONCURRENCY = 4;
-
-/**
- * Map whose entries expire, with the ability to wait for a key that has not
- * been written yet (gateway events and audit entries can arrive in any order).
- */
-class ExpiringStore<T> {
-	private readonly entries = new Map<
-		string,
-		{ value: T; expiresAt: number }
-	>();
-	private readonly waiters = new Map<string, Set<(value: T) => void>>();
-
-	constructor(private readonly ttlMs: number) {}
-
-	set(key: string, value: T): void {
-		this.entries.set(key, { value, expiresAt: Date.now() + this.ttlMs });
-		const waiting = this.waiters.get(key);
-		if (!waiting) return;
-		this.waiters.delete(key);
-		for (const resolve of waiting) resolve(value);
-	}
-
-	get(key: string): T | undefined {
-		const entry = this.entries.get(key);
-		if (!entry) return undefined;
-		if (entry.expiresAt <= Date.now()) {
-			this.entries.delete(key);
-			return undefined;
-		}
-		return entry.value;
-	}
-
-	has(key: string): boolean {
-		return this.get(key) !== undefined;
-	}
-
-	delete(key: string): void {
-		this.entries.delete(key);
-	}
-
-	wait(key: string, timeoutMs: number): Promise<T | undefined> {
-		const current = this.get(key);
-		if (current !== undefined) return Promise.resolve(current);
-
-		return new Promise((resolve) => {
-			let waiting = this.waiters.get(key);
-			if (!waiting) {
-				waiting = new Set();
-				this.waiters.set(key, waiting);
-			}
-			const done = (value: T | undefined) => {
-				clearTimeout(timer);
-				waiting.delete(done);
-				if (waiting.size === 0 && this.waiters.get(key) === waiting) {
-					this.waiters.delete(key);
-				}
-				resolve(value);
-			};
-			const timer = setTimeout(() => done(undefined), timeoutMs);
-			waiting.add(done);
-		});
-	}
-
-	sweep(now: number): void {
-		for (const [key, entry] of this.entries) {
-			if (entry.expiresAt <= now) this.entries.delete(key);
-		}
-	}
-}
 
 const contexts = new ExpiringStore<Promise<ProtectionContext | null>>(
 	CONTEXT_TTL_MS
@@ -494,17 +429,6 @@ export function rememberDeletedRole(role: Role): void {
 /* ------------------------------------------------------------------ */
 /* Decision                                                           */
 /* ------------------------------------------------------------------ */
-
-function changesOf(entry: GuildAuditLogsEntry): AuditChange[] {
-	return entry.changes as unknown as AuditChange[];
-}
-
-function roleIdsOf(changes: AuditChange[], key: "$add" | "$remove"): string[] {
-	return changes
-		.filter((change) => change.key === key)
-		.flatMap((change) => (change.new as { id: string }[] | undefined) ?? [])
-		.map((role) => role.id);
-}
 
 const ADMINISTRATOR = PermissionFlagsBits.Administrator;
 
@@ -756,24 +680,6 @@ async function resolveId(
 ): Promise<string | null> {
 	if (exists) return id;
 	return (await recreated.wait(keyOf(guild.id, id), REMAP_WAIT_MS)) ?? null;
-}
-
-function overwriteTarget(
-	entry: GuildAuditLogsEntry
-): { id: string; type: OverwriteType } | null {
-	const extra = entry.extra as
-		Role | GuildMember | { id?: string; type?: AuditLogOptionsType } | null;
-	if (!extra?.id) return null;
-	if (isRole(extra)) return { id: extra.id, type: OverwriteType.Role };
-	if (isGuildMember(extra))
-		return { id: extra.id, type: OverwriteType.Member };
-	return {
-		id: extra.id,
-		type:
-			extra.type === AuditLogOptionsType.Member
-				? OverwriteType.Member
-				: OverwriteType.Role
-	};
 }
 
 async function restoreOverwrite(

@@ -22,11 +22,13 @@
 import { describe, expect, mock, test } from "bun:test";
 
 import {
+	AuditLogEvent,
 	AutoModerationRuleTriggerType,
 	Collection,
 	type AutoModerationRule,
 	type Client,
 	type Guild,
+	type GuildAuditLogsEntry,
 	type GuildMember
 } from "discord.js";
 
@@ -35,16 +37,34 @@ import {
 	setNativeRuleEnabled
 } from "../../src/core/modules/automodRules.ts";
 import { event as blockBot } from "../../src/Events/guildconfig/blockBot.ts";
+import {
+	rememberBotAddition,
+	whoAddedBot
+} from "../../src/core/modules/botAdditions.ts";
 import { event as tooNewAccount } from "../../src/Events/guildconfig/tooNewAccount.ts";
 
 const GUILD = "100000000000000001";
 const DISCORD_OWNER = "200000000000000001";
 const LISTED_OWNER = "200000000000000002";
 const STRANGER = "200000000000000003";
-const BOT = "300000000000000001";
+let botSeq = 0;
 
 describe("bot blocker", () => {
+	// The BotAdd audit log entry Discord pushes (guildAuditLogEntryCreate).
+	function botAdd(guild: Guild, botId: string, executorId: string) {
+		rememberBotAddition(
+			{
+				action: AuditLogEvent.BotAdd,
+				targetId: botId,
+				executorId
+			} as unknown as GuildAuditLogsEntry,
+			guild
+		);
+	}
+
 	function setup(executorId: string) {
+		// A bot per test: the store keeps who added a bot for a minute.
+		const BOT = `30000000000000000${++botSeq}`;
 		const ban = mock(async () => {});
 		const punish = mock(async () => {});
 		const isGuildOwner = mock(
@@ -56,25 +76,12 @@ describe("bot blocker", () => {
 			id: GUILD,
 			name: "Test",
 			ownerId: DISCORD_OWNER,
+			// No fetchAuditLogs: the blocker must not fetch the audit log.
 			members: {
 				me: { permissions: { has: () => true } },
 				cache: new Collection([[executorId, executor]])
-			},
-			fetchAuditLogs: async () => ({
-				entries: new Collection([
-					[
-						"1",
-						{
-							id: "1",
-							targetId: BOT,
-							executorId,
-							executor: { toString: () => `<@${executorId}>` },
-							createdTimestamp: Date.now()
-						}
-					]
-				])
-			})
-		};
+			}
+		} as unknown as Guild;
 		const member = {
 			id: BOT,
 			user: { bot: true },
@@ -97,27 +104,45 @@ describe("bot blocker", () => {
 			}
 		} as unknown as Client;
 		globalThis.client = client;
-		return { client, member, ban, punish };
+		return { client, member, ban, punish, guild, BOT };
 	}
 
 	test("a member of the server owner list may add a bot", async () => {
-		const { client, member, ban, punish } = setup(LISTED_OWNER);
+		const { client, member, ban, punish, guild, BOT } = setup(LISTED_OWNER);
+		botAdd(guild, BOT, LISTED_OWNER);
 		await blockBot.run(client, member);
 		expect(ban).not.toHaveBeenCalled();
 		expect(punish).not.toHaveBeenCalled();
 	});
 
 	test("the Discord owner may add a bot", async () => {
-		const { client, member, ban } = setup(DISCORD_OWNER);
+		const { client, member, ban, guild, BOT } = setup(DISCORD_OWNER);
+		botAdd(guild, BOT, DISCORD_OWNER);
 		await blockBot.run(client, member);
 		expect(ban).not.toHaveBeenCalled();
 	});
 
 	test("anyone else gets the bot banned and is deranked", async () => {
-		const { client, member, ban, punish } = setup(STRANGER);
+		const { client, member, ban, punish, guild, BOT } = setup(STRANGER);
+		botAdd(guild, BOT, STRANGER);
 		await blockBot.run(client, member);
 		expect(ban).toHaveBeenCalledTimes(1);
 		expect(punish).toHaveBeenCalledTimes(1);
+	});
+
+	test("the entry arriving after the member add is waited for", async () => {
+		const { client, member, ban, guild, BOT } = setup(STRANGER);
+		const run = blockBot.run(client, member);
+		await Bun.sleep(50);
+		botAdd(guild, BOT, STRANGER);
+		await run;
+		expect(ban).toHaveBeenCalledTimes(1);
+	});
+
+	test("no entry in time: who added the bot stays unknown", async () => {
+		expect(
+			await whoAddedBot(GUILD, "300000000000000099", 30)
+		).toBeUndefined();
 	});
 });
 

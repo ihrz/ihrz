@@ -242,6 +242,17 @@ La protection réagit maintenant aux événements du journal d'audit de Discord 
 - Un attaquant ne peut plus récupérer ses rôles retirés, et une suppression massive de rôles ne ralentit plus le bot sur les autres serveurs
 - Le panneau `/protect` propose un choix **Toutes les règles** : il indique combien de règles sont activées, règle d'un coup le contournement et la sanction de toutes les règles actives, et allume ou éteint toutes les règles avec **Tout activer** / **Tout désactiver**
 
+
+---
+
+## 📋 Logs — le même moteur en temps réel
+
+Les logs de modération, de rôles et de salons viennent maintenant directement des événements du journal d'audit de Discord, comme la protection, au lieu de relire le journal à chaque fois que quelque chose se passait (une fois par membre qui quitte le serveur, deux fois par salon déplacé). Ils arrivent dès que l'action est faite, ne confondent plus deux actions faites au même moment, et ne coûtent presque plus aucune requête à Discord.
+
+- Expulsions, bannissements, débannissements et changements de rôles sont logués comme avant ; le bot n'a besoin que de **Voir les logs du serveur** (Gérer le serveur n'est plus requis)
+- **Logs des salons** : tout ce qu'une personne change d'un coup sur un salon (son nom, plusieurs permissions) arrive en **une seule carte** au lieu d'une par changement, et les **permissions ajoutées pour un rôle ou un membre** sont maintenant loguées aussi (elles passaient souvent à la trappe)
+- **Blocage des bots** (`/guildconfig block bot`) : qui a ajouté un bot est connu dès que Discord le signale, sans attente supplémentaire
+
 ---
 
 ## 🛡️ Anti-spam & anti-pub — réécrits
