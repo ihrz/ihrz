@@ -109,7 +109,9 @@ export async function playLibraryTracks({
 					firstResult: result.firstResult,
 					requester: member.user,
 					send: (payload) =>
-						(panelChannel as BaseGuildTextChannel).send(payload)
+						(panelChannel as BaseGuildTextChannel).send(payload),
+					// A panel still open there shows it instead of a new one.
+					reuse: { channelId: panelId }
 				})
 			: recordMusicPlay(client, result.player, result.firstResult);
 	after.catch((error) => logger.err(error));

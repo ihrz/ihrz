@@ -183,6 +183,14 @@ export async function updateSuggestion(
 			: data.replied
 	};
 	const embed = new EmbedBuilder(message.embeds[0].data);
+	// The fetched footer icon is the attachment's signed CDN URL: kept as is, the edit stops
+	// referencing footer_icon.png and Discord shows the bot avatar as a stray file. Point it back
+	// at the attachment (kept by the edit), like the giveaway entries do.
+	if (message.attachments.some((file) => file.name === "footer_icon.png")) {
+		embed.setFooter(
+			await client.func.displayBotName.footerBuilder(guild.id)
+		);
+	}
 	const username = update.moderator.globalName || update.moderator.username;
 
 	if (update.status) {

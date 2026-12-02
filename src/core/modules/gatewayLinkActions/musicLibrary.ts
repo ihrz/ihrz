@@ -130,6 +130,11 @@ async function targetTrack(ctx: ActionContext): Promise<LibraryTrack> {
 	} else {
 		track = player?.queue.current;
 		if (!track) fail("nothing is playing");
+		// `current`: the key of the track the dashboard shows as playing. It may have changed
+		// since (end of a track, a skip from Discord): never act on another track.
+		const shown = params.optStr("current", KEY_MAX);
+		if (shown && track && trackKey(track) !== shown)
+			fail("the track has changed");
 	}
 	return toLibraryTrack(track) ?? fail("this track can't be kept");
 }
@@ -261,10 +266,16 @@ export const musicLibraryActions: ActionGroup = {
 		command: "music play",
 		run: async (ctx) => {
 			const liked = ctx.params.bool("liked", true);
-			if (!liked && ctx.params.has("key") && !ctx.params.has("from")) {
-				const key = ctx.params.str("key", { max: KEY_MAX });
-				await lib(() => removeFavorite(ctx.actor.id, key));
-				return { key, liked: false };
+			// Unliking by key (a liked track, or `current`: the one the dashboard shows as
+			// playing) removes exactly that key, whatever plays now.
+			if (!liked && !ctx.params.has("from")) {
+				const key = ctx.params.has("key")
+					? ctx.params.str("key", { max: KEY_MAX })
+					: ctx.params.optStr("current", KEY_MAX);
+				if (key) {
+					await lib(() => removeFavorite(ctx.actor.id, key));
+					return { key, liked: false };
+				}
 			}
 			const track = await targetTrack(ctx);
 			const now = await lib(() =>

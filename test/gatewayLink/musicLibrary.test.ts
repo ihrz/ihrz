@@ -126,3 +126,74 @@ describe("music.playlist", () => {
 		);
 	});
 });
+
+// music.like on the track the dashboard shows as playing (`current`): the track may have
+// changed since the heart was drawn.
+describe("music.like on the playing track", () => {
+	const playing = (n: number) => ({
+		encoded: `enc-${n}`,
+		info: {
+			identifier: `id${n}`,
+			title: `Song ${n}`,
+			author: "Artist",
+			uri: null,
+			artworkUrl: null,
+			duration: 1000,
+			isStream: false,
+			isSeekable: true,
+			sourceName: "deezer",
+			isrc: null
+		}
+	});
+	const like = (current: number | null, params: Record<string, unknown>) =>
+		musicLibraryActions["music.like"]!.run({
+			actor: { id: U },
+			guild: { id: "100000000000000000" },
+			client: {
+				player: {
+					getPlayer: () =>
+						current === null
+							? undefined
+							: {
+									queue: {
+										current: playing(current),
+										tracks: []
+									}
+								}
+				}
+			},
+			params: new Params(params)
+		} as never) as Promise<{ key: string; liked: boolean }>;
+
+	test("likes the track shown, refuses once another one plays", async () => {
+		expect(await like(1, { current: "deezer:id1", liked: true })).toEqual({
+			key: "deezer:id1",
+			liked: true
+		});
+		expect((await lib.favoriteKeys(U)).has("deezer:id1")).toBe(true);
+
+		await expect(
+			like(2, { current: "deezer:id1", liked: true })
+		).rejects.toThrow("the track has changed");
+		expect((await lib.favoriteKeys(U)).has("deezer:id2")).toBe(false);
+	});
+
+	test("unliking the track shown removes that key, whatever plays now", async () => {
+		await lib.setFavorite(U, track(1), true);
+		expect(await like(2, { current: "deezer:id1", liked: false })).toEqual({
+			key: "deezer:id1",
+			liked: false
+		});
+		expect((await lib.favoriteKeys(U)).has("deezer:id1")).toBe(false);
+	});
+
+	test("without `current`, the track playing as before", async () => {
+		expect(await like(3, { liked: true })).toEqual({
+			key: "deezer:id3",
+			liked: true
+		});
+		await expect(like(null, { liked: true })).rejects.toThrow(
+			"nothing is playing"
+		);
+	});
+});

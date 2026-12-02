@@ -233,6 +233,11 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - A playlist's tracks are pages of 250 (`PLAYLIST_PAGE`): `PT_{user}_{playlist}` is the index (`LibraryPlaylistIndex`, keys page by page, 40 pages at most), page n is `PP_{user}_{playlist}_{n}`. An old `PT_` that is still the `LibraryTrack[]` itself is read as the same pages and rewritten as pages by the next write: never assume either form, go through `openStore`.
 - Every write of a user goes through `serial` (one queue per user). Pages are written first, then the index, then `PL_` (count, duration, cover, covers): the mosaic and the counts never need every page. Reads take what they show (`playlistSlice`, `findPlaylistTrack`); only playing, sharing and copying a playlist read it whole (`playlistTracks`, `sharedPlaylist`).
 - HorizonGateway reads `SHARE_`, `PL_`, `PT_` and the `PP_` pages of the page it shows (`wiring::playlist_public`): changing a key or a shape breaks the public playlist page, update both sides.
+- The heart of the track playing travels with every music state sent to the dashboard (`gatewayLinkActions/music.ts::heartOf`: `currentKey`, `liked`, `null` when the library can't be read), not only `music.state`: a control that changes the track answers with the new track's heart. `music.like` takes `current` (the key of the track the dashboard shows as playing): liking is refused with `the track has changed` when another track plays, unliking removes exactly that key.
+
+## Now playing panel (`nowPlayingPanel.ts`)
+
+- One live panel per guild (`activePanels`); opening a new one closes the previous one. A play posted in a channel rather than in answer to someone (dashboard `music.play`, library plays, panel buttons) passes `reuse: { channelId }` to `announceMusicPlay` / `openNowPlayingPanel`: the guild's live panel in that channel shows the notes (`renew`) and no new message is posted. A command's reply (`/music play`, `/music nowplaying`) never reuses: it must answer its interaction.
 
 ## Database
 
