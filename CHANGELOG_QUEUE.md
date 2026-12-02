@@ -376,6 +376,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Welcome on busy servers**: when many members joined at once through a vanity link, iHorizon asked Discord for the vanity link once per member and waited for each answer before the welcome, so join roles, welcome messages and join DMs stopped coming. One lookup now serves the whole wave and the welcome never waits more than about a second for it; every member of the wave is credited (vanity link or invite), not only the first one
 - **Music player (dashboard and Discord Activity)**: the heart of the track playing is reliable: it turns at once when clicked, shows the right state as soon as the track changes (skip, previous, a new track), is never put back by an older answer, and can no longer like a track that has just changed.
 - **Music panel**: adding tracks from the dashboard or the Discord Activity no longer posts a new now playing panel each time: the session's panel in the channel is updated instead.
 - **Suggestions**: accepting, denying, replying to or changing the status of a suggestion no longer leaves the bot's avatar as a separate file under the message: the footer keeps its icon (which also no longer disappears after a day). Suggestions already affected are repaired at their next action.
