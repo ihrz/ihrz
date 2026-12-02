@@ -131,6 +131,11 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - The ShardingManager (`src/index.ts`) only checks them (`checkExports`) and warns when stale, it never writes in prod.
 - It then builds the shard bundle once (`src/core/modules/shardBundle.ts`: `Bun.build` of `src/core/bot.ts`, packages external, linked sourcemap) into `dist/shard/bot.js`, which every shard runs. Inside the bundle `import.meta.dir` / `__dirname` point at `dist/shard`: resolve paths from `process.cwd()`, and never `import()` a computed path (add an export instead, like `src/exports/lang.ts`). `IHORIZON_NO_BUNDLE=1` runs `src` directly.
 
+## Member arrival lookups (`joinMessage.ts::trackArrivalInvite`)
+
+- The welcome side waits for the arrival's invite lookup: never one Discord request per member. Invites (`fetchInvitesOnce`) and the vanity link (`fetchVanityOnce`) are fetched once per guild for the arrivals of `LOOKUP_REUSE_MS`, and awaited at most `INVITE_RESOLVE_TIMEOUT_MS` (a vanity fetch per member used to stall every welcome of a burst behind its rate-limited route).
+- Each shared lookup turns the counts that went up since the snapshot into credits (one per new use, kept `CREDIT_TTL_MS`); each arrival takes one (`takeCredit`), so a burst credits every member, not only the first. Tests: `test/memberArrival/inviteBurst.test.ts`.
+
 ## Modules a server can turn off (fun, economy, tickets)
 
 - Whether a module is off is read in ONE place: `src/core/functions/moduleToggle.ts` (`SWITCHES`: the stored key and the value that means off; `isModuleDisabled`, `replyIfModuleDisabled`).

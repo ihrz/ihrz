@@ -50,22 +50,147 @@ import { sendJoinDm } from "./joinDm.js";
 import { ghostPingNewMember } from "./ghostPingModule.js";
 import { restoreSavedRoles } from "../rolesaver/onMemberJoin.js";
 
+// The welcome never waits longer than this for its invite (or vanity) lookup.
 const INVITE_RESOLVE_TIMEOUT_MS = 1200;
+// Arrivals close together share one lookup per guild (a raid, an event).
+const LOOKUP_REUSE_MS = 1500;
+// Uses Discord counted but no arrival took yet are forgotten after this.
+const CREDIT_TTL_MS = 60_000;
+
+/*
+ * Credits: an invite (or vanity) lookup shared by a burst of arrivals sees the
+ * uses of the whole burst at once. Each lookup turns the counts that went up
+ * since the snapshot into credits (one per new use), and each arrival takes
+ * one, so every member of the burst gets an inviter instead of the first one
+ * only. Before, every vanity arrival also sent its own vanity request (one
+ * per member on a rate-limited route), awaited without a timeout before the
+ * whole welcome side: a burst queued them and the welcomes never came.
+ */
+interface Credits<T> {
+	left: Map<string, number>;
+	data: Map<string, T>;
+	expires: number;
+}
+
+function addCredits<T>(
+	store: Map<string, Credits<T>>,
+	guildId: string,
+	key: string,
+	count: number,
+	data: T
+): void {
+	if (count <= 0) return;
+	const now = Date.now();
+	let credits = store.get(guildId);
+	if (!credits || credits.expires <= now) {
+		credits = { left: new Map(), data: new Map(), expires: 0 };
+		store.set(guildId, credits);
+	}
+	credits.left.set(key, (credits.left.get(key) ?? 0) + count);
+	credits.data.set(key, data);
+	credits.expires = now + CREDIT_TTL_MS;
+}
+
+/** One credit of `guildId` (and how many of that key are left after it), or null. */
+function takeCredit<T>(
+	store: Map<string, Credits<T>>,
+	guildId: string
+): { data: T; left: number } | null {
+	const credits = store.get(guildId);
+	if (!credits || credits.expires <= Date.now()) return null;
+	for (const [key, left] of credits.left) {
+		if (left <= 0) continue;
+		credits.left.set(key, left - 1);
+		return { data: credits.data.get(key)!, left: left - 1 };
+	}
+	return null;
+}
+
+const inviteCredits = new Map<string, Credits<Invite>>();
+const vanityCredits = new Map<string, Credits<Vanity>>();
 
 const pendingInviteFetch = new Map<
 	string,
 	Promise<Collection<string, Invite>>
 >();
 
-function fetchInvitesOnce(guild: Guild): Promise<Collection<string, Invite>> {
+/**
+ * The guild's invites, fetched once for arrivals close together. The counts
+ * that went up since `before` (the snapshot the first of them read) become
+ * credits; the snapshot is then replaced.
+ */
+function fetchInvitesOnce(
+	guild: Guild,
+	before: Collection<string, InviteCacheData> | undefined
+): Promise<Collection<string, Invite>> {
 	const cached = pendingInviteFetch.get(guild.id);
 	if (cached) return cached;
 
-	const promise = guild.invites.fetch().finally(() => {
-		setTimeout(() => pendingInviteFetch.delete(guild.id), 1500);
-	});
+	const promise = guild.invites
+		.fetch()
+		.then((invites) => {
+			if (before) {
+				for (const invite of invites.values()) {
+					const used =
+						(invite.uses ?? 0) -
+						(before.get(invite.code)?.uses ?? 0);
+					addCredits(
+						inviteCredits,
+						guild.id,
+						invite.code,
+						used,
+						invite
+					);
+				}
+			}
+			clientInviteCache(guild, invites);
+			return invites;
+		})
+		.finally(() => {
+			setTimeout(
+				() => pendingInviteFetch.delete(guild.id),
+				LOOKUP_REUSE_MS
+			);
+		});
 
 	pendingInviteFetch.set(guild.id, promise);
+	return promise;
+}
+
+const pendingVanityFetch = new Map<string, Promise<Vanity | null>>();
+
+/** The guild's vanity link, fetched once for arrivals close together (same credits). */
+function fetchVanityOnce(guild: Guild): Promise<Vanity | null> {
+	const cached = pendingVanityFetch.get(guild.id);
+	if (cached) return cached;
+
+	const before = guild.client.vanityInvites.get(guild.id);
+	const promise = guild
+		.fetchVanityData()
+		.then((vanity) => {
+			if (before?.uses != null && vanity.uses != null)
+				addCredits(
+					vanityCredits,
+					guild.id,
+					"vanity",
+					vanity.uses - before.uses,
+					vanity
+				);
+			guild.client.vanityInvites.set(guild.id, {
+				code: vanity.code,
+				uses: vanity.uses
+			});
+			return vanity;
+		})
+		.catch(() => null)
+		.finally(() => {
+			setTimeout(
+				() => pendingVanityFetch.delete(guild.id),
+				LOOKUP_REUSE_MS
+			);
+		});
+
+	pendingVanityFetch.set(guild.id, promise);
 	return promise;
 }
 
@@ -255,25 +380,13 @@ export async function resolveInvite(
 	guild: Guild,
 	oldInvites: Collection<string, InviteCacheData> | undefined
 ): Promise<Invite | null> {
-	const invites = await fetchInvitesOnce(guild);
-
 	// No snapshot of the counts yet (iHorizon lacked Manage Server or View
 	// Audit Log at startup): every invite ever used looked "new", and the
-	// first one got the credit. Take the snapshot, credit nobody this time.
-	if (!oldInvites) {
-		clientInviteCache(guild, invites);
-		return null;
-	}
-
-	const invite = invites.find((i: Invite) => {
-		const oldInvite = oldInvites.get(i.code);
-		return i.uses && i.uses > (oldInvite?.uses || 0);
-	});
-
-	if (!invite) return null;
-
-	clientInviteCache(guild, invites);
-	return invite;
+	// first one got the credit. The fetch takes the snapshot, nobody is
+	// credited this time.
+	await fetchInvitesOnce(guild, oldInvites);
+	if (!oldInvites) return null;
+	return takeCredit(inviteCredits, guild.id)?.data ?? null;
 }
 
 function clientInviteCache(guild: Guild, invites: Collection<string, Invite>) {
@@ -392,18 +505,18 @@ export async function trackArrivalInvite(
 	);
 	if (!wChan) return {};
 
-	const VanityURL: Vanity | null = await member.guild
-		.fetchVanityData()
-		.catch(() => null);
-	if (!VanityURL) return {};
-	const vanityInviteCache = client.vanityInvites.get(member.guild.id);
-	client.vanityInvites.set(member.guild.id, VanityURL);
-	if (vanityInviteCache && vanityInviteCache.uses! < VanityURL.uses!) {
-		return {
-			vanity: { code: VanityURL.code!, uses: VanityURL.uses ?? 0 }
-		};
-	}
-	return {};
+	// Shared by the arrivals of a burst and never waited for long: it used to
+	// be one request per member, each awaited before the welcome side.
+	await withTimeout(fetchVanityOnce(member.guild), INVITE_RESOLVE_TIMEOUT_MS);
+	const credit = takeCredit(vanityCredits, member.guild.id);
+	if (!credit?.data.code) return {};
+	// Each member of the burst gets its own count: the last one the total.
+	return {
+		vanity: {
+			code: credit.data.code,
+			uses: (credit.data.uses ?? 0) - credit.left
+		}
+	};
 }
 
 // Long enough for a gateway retry (svg2png), short enough not to be noticed.
