@@ -365,6 +365,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Suggestions** : accepter, refuser, répondre à une suggestion ou changer son statut ne laisse plus l'avatar du bot en fichier séparé sous le message : le pied de page garde son icône (qui ne disparaît plus non plus au bout d'un jour). Les suggestions déjà touchées sont réparées à leur prochaine action.
 - **Confessions** : la Discovery de Discord ne signale plus `/confession` : la description allemande de `/confession unban` commençait par un mot que son filtre lit comme une insulte anglaise, elle est reformulée. La description du module dans `/help` n'invite plus aux confessions « sordides » (ni « sales », « répugnantes »… selon les langues) : elle présente des confessions anonymes qui restent respectueuses grâce aux outils de modération, dans toutes les langues ; le champ du formulaire de confession affiche « Écrivez votre confession ici... » au lieu de « Mmhh ».
 - **discord.wf** : un lien personnalisé enregistré avec des majuscules (`discord.wf/RecubeSerie`) mène maintenant à son serveur, quelle que soit la casse tapée ; deux liens ne peuvent plus différer seulement par la casse.
 - **Musique** : un lien de playlist ou d'album (Spotify, Apple Music, Deezer, SoundCloud…) charge maintenant jusqu'à 10 000 titres au lieu de 100, dans `/music play` comme à l'import : une playlist Spotify arrive entière depuis le nœud audio au lieu de ses 100 premiers titres.
