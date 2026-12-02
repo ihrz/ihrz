@@ -19,7 +19,7 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { describe, expect, mock, test } from "bun:test";
+import { afterAll, beforeEach, describe, expect, mock, test } from "bun:test";
 import {
 	type Client,
 	type Guild,
@@ -34,6 +34,7 @@ import type { MusicPlayer } from "../../src/core/modules/musicControls.ts";
 const calls: string[] = [];
 let ttsEnabled = false;
 let enqueueResult: unknown = { ok: false, reason: "no_result" };
+let announceArgs: { reuse?: { channelId: string } } | null = null;
 let enqueueArgs: {
 	textChannelId?: string | null;
 	sourceChannelId?: string | null;
@@ -51,7 +52,10 @@ mock.module("../../src/core/functions/musicPlay.js", () => ({
 		enqueueArgs = args as typeof enqueueArgs;
 		return enqueueResult;
 	},
-	announceMusicPlay: async () => calls.push("announce"),
+	announceMusicPlay: async (args: unknown) => {
+		announceArgs = args as typeof announceArgs;
+		calls.push("announce");
+	},
 	recordMusicPlay: async () => calls.push("record"),
 	isUrlQuery: (q: string) => /^https?:\/\//.test(q),
 	stripChoiceDuration: (q: string) => q,
@@ -528,6 +532,26 @@ describe("music.play", () => {
 		await Promise.resolve();
 		expect(calls).toEqual(["record"]);
 	});
+
+	test("posted in the voice channel's chat: reuses the session's live panel", async () => {
+		const { ctx, guild } = setup(BOT_VC);
+		const chat = guild.channels.cache.get(BOT_VC)!;
+		chat.permissionsFor = () => ({ has: () => true });
+		calls.length = 0;
+		announceArgs = null;
+		enqueueResult = {
+			ok: true,
+			player: makePlayer(),
+			firstResult: { loadType: "track", tracks: [track("n")] }
+		};
+		const r = (await musicActions["music.play"].run(
+			ctx({ query: "song" })
+		)) as { panelChannelId: string | null };
+		expect(r.panelChannelId).toBe(BOT_VC);
+		await Promise.resolve();
+		expect(calls).toEqual(["announce"]);
+		expect(announceArgs!.reuse).toEqual({ channelId: BOT_VC });
+	});
 });
 
 describe("music.search / music.lyrics", () => {
@@ -585,5 +609,55 @@ describe("music.search / music.lyrics", () => {
 		};
 		expect(r.text).toBe("la la");
 		expect(r.track.title).toBe("Title a");
+	});
+});
+
+// The actor's heart travels with every state (music.state and the controls): a control
+// that changes the track answers with the new track's heart, read in their library.
+const { Memory } = await import("../../src/core/database/driver/memory.ts");
+const tables = await import("../../src/core/database/tables.ts");
+const library = await import("../../src/core/modules/musicLibrary.ts");
+type Heart = { currentKey: string | null; liked: boolean | null };
+
+describe("the heart in every state", () => {
+	beforeEach(async () => {
+		tables.resetTables();
+		await tables.initTables({ db: new Memory() } as never, [
+			"musicLibraryTable"
+		]);
+		library.__libraryTest.keysCache.clear();
+		library.__libraryTest.keysGen.clear();
+	});
+	afterAll(() => tables.resetTables());
+
+	test("music.state and a control carry the playing track's heart", async () => {
+		const player = makePlayer();
+		const { ctx, actor } = setup(BOT_VC, player);
+		await library.setFavorite(
+			actor.id,
+			library.toLibraryTrack(track("a") as never)!,
+			true
+		);
+
+		const s = (await musicActions["music.state"].run(ctx())) as Heart;
+		expect(s).toMatchObject({ currentKey: "deezer:a", liked: true });
+
+		// The track changes (end of a track, a skip): the next control's state says so.
+		player.queue.current = track("b");
+		const r = (await musicActions["music.pause"].run(ctx())) as {
+			state: Heart;
+		};
+		expect(r.state).toMatchObject({ currentKey: "deezer:b", liked: false });
+
+		player.queue.current = null;
+		const none = (await musicActions["music.state"].run(ctx())) as Heart;
+		expect(none).toMatchObject({ currentKey: null, liked: false });
+	});
+
+	test("an unreadable library: liked is null, never a wrong false", async () => {
+		tables.resetTables();
+		const { ctx } = setup(BOT_VC, makePlayer());
+		const s = (await musicActions["music.state"].run(ctx())) as Heart;
+		expect(s).toMatchObject({ currentKey: "deezer:a", liked: null });
 	});
 });

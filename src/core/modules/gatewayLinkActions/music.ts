@@ -262,8 +262,25 @@ async function stateOf({ client, guild, actor }: ActionContext) {
 		audio: {
 			available: audioAvailable(client),
 			downSince: audioDownSince(client)
-		}
+		},
+		...(await heartOf(actor.id, player))
 	};
+}
+
+// The actor's heart on the track playing (their own library), in every state: a control
+// that changes the track (skip, previous, play...) answers with the new track's heart.
+// `liked: null` = the library could not be read (the dashboard keeps what it knew).
+async function heartOf(
+	user: string,
+	player: MusicPlayer | undefined
+): Promise<{ currentKey: string | null; liked: boolean | null }> {
+	const current = player?.queue.current;
+	const currentKey = current ? trackKey(current) : null;
+	if (!currentKey) return { currentKey, liked: false };
+	const liked = await favoriteKeys(user)
+		.then((keys) => keys.has(currentKey))
+		.catch(() => null);
+	return { currentKey, liked };
 }
 
 // Runs a control and answers with the new state.
@@ -302,18 +319,8 @@ export const musicActions: ActionGroup = {
 	"music.state": {
 		read: true,
 		command: "music queue",
-		run: async (ctx) => {
-			// The actor's heart on the track playing (their own library).
-			const current = ctx.client.player.getPlayer(ctx.guild.id)?.queue
-				.current;
-			const key = current ? trackKey(current) : null;
-			const liked = key
-				? await favoriteKeys(ctx.actor.id)
-						.then((keys) => keys.has(key))
-						.catch(() => false)
-				: false;
-			return { ...(await stateOf(ctx)), currentKey: key, liked };
-		}
+		// With the actor's heart on the track playing, like every state (heartOf).
+		run: (ctx) => stateOf(ctx)
 	},
 
 	"music.pause": {
@@ -528,7 +535,10 @@ export const musicActions: ActionGroup = {
 							send: (payload) =>
 								(panelChannel as BaseGuildTextChannel).send(
 									payload
-								)
+								),
+							// The session's live panel shows the new track: no new
+							// panel at every track added from the dashboard.
+							reuse: { channelId: panelId }
 						})
 					: recordMusicPlay(client, player, firstResult);
 			// The panel renders a card: not waited for.

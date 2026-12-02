@@ -1166,14 +1166,16 @@ export async function enqueueMusicQueries({
 }
 
 // After a successful play: the live now playing panel (sent with `send`)
-// and the music history entries.
+// and the music history entries. `reuse`: posted in a channel (dashboard,
+// buttons), the guild's live panel there shows it instead of a new one.
 export async function announceMusicPlay({
 	client,
 	lang,
 	player,
 	firstResult,
 	requester,
-	send
+	send,
+	reuse
 }: {
 	client: Client;
 	lang: LanguageData;
@@ -1181,6 +1183,7 @@ export async function announceMusicPlay({
 	firstResult: SearchResult;
 	requester: User;
 	send: (payload: NowPlayingPayload) => Promise<Message>;
+	reuse?: { channelId: string };
 }): Promise<void> {
 	// When the requested track was queued behind another one, the panel
 	// shows what plays now plus a note.
@@ -1216,7 +1219,8 @@ export async function announceMusicPlay({
 		lang,
 		guildId: player.guildId,
 		send,
-		notes
+		notes,
+		reuse
 	});
 
 	await recordMusicPlay(client, player, firstResult);

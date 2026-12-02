@@ -89,6 +89,12 @@ export interface NowPlayingPanelOptions {
 	send: (payload: NowPlayingPayload) => Promise<Message>;
 	/** Lines shown under the details until the first track change. */
 	notes?: string[];
+	/**
+	 * Sent in a channel, not in answer to someone (dashboard, buttons): the
+	 * guild's live panel, when it is in that channel, shows the change (its
+	 * notes) and no new message is posted. A command's reply never reuses.
+	 */
+	reuse?: { channelId: string };
 }
 
 // Close to the old card refresh; stays under the per-channel edit limit.
@@ -127,8 +133,20 @@ export const SOURCES: Record<string, { name: string; emoji?: string }> = {
 	http: { name: "HTTP" }
 };
 
-/** Closes the live panel of a guild (a newer one replaces it). */
-const activePanels = new Map<string, () => void>();
+/**
+ * The live panel of each guild: `finish` closes it (a newer one replaces it),
+ * `renew` shows new notes on it (a reuse, see NowPlayingPanelOptions).
+ */
+interface ActivePanel {
+	finish: () => void;
+	renew: (notes: string[]) => Promise<unknown>;
+	channelId: string;
+	message: Message;
+}
+const activePanels = new Map<string, ActivePanel>();
+
+/** Tests only: the live panels. */
+export const __panelTest = { activePanels };
 
 /** Markdown link label: escaped, brackets included. */
 function linkLabel(value: string): string {
@@ -202,6 +220,14 @@ export async function openNowPlayingPanel(
 	const player = client.player.getPlayer(guildId);
 	const current = player?.queue.current;
 	if (!player || !current) return null;
+
+	// The live panel already follows the player (track, queue, progress): it
+	// only shows the notes, instead of a new panel at every dashboard action.
+	const active = options.reuse ? activePanels.get(guildId) : undefined;
+	if (active && active.channelId === options.reuse!.channelId) {
+		await active.renew(options.notes?.filter(Boolean) ?? []);
+		return active.message;
+	}
 
 	let view = await loadTrackView(client, current);
 	let notes = options.notes?.filter(Boolean) ?? [];
@@ -482,12 +508,21 @@ export async function openNowPlayingPanel(
 		finished = true;
 		clearInterval(refresh);
 		collector.stop();
-		if (activePanels.get(guildId) === finish) activePanels.delete(guildId);
+		if (activePanels.get(guildId)?.finish === finish)
+			activePanels.delete(guildId);
 		void update();
 	}
 
-	activePanels.get(guildId)?.();
-	activePanels.set(guildId, finish);
+	activePanels.get(guildId)?.finish();
+	activePanels.set(guildId, {
+		finish,
+		renew: (next) => {
+			notes = next;
+			return update();
+		},
+		channelId: response.channelId,
+		message: response
+	});
 	collector.on("end", () => finish());
 
 	const announce = (content: string) => {
