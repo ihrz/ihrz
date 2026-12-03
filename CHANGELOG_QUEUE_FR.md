@@ -4,6 +4,14 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## ℹ️ `/about` et `/shards` — le bot en une carte, chaque shard sur sa page
+
+`/botinfo`, `/status`, `/ping`, `/invite` et `+updates` ne font plus qu'une commande, **`/about`** : une carte à quatre onglets. **Aperçu** : les serveurs, membres et salons de tous les shards, le nombre de shards et celui de votre serveur, quand et par qui le bot a été créé. **Système** : qui héberge le bot et où, en lien Google Maps (en auto-hébergement, avec `HOSTER_NAME`, `HOSTER_LOCATION`, `HOSTER_URL` et `HOSTER_LOCATION_URL` dans le `.env`), puis processeur, mémoire, système d'exploitation avec son noyau, démarrage de la machine et du bot, version. **Latence** : la passerelle Discord, puis Discord, Cloudflare, Google et le site d'iHorizon, tous mesurés en même temps à la première ouverture de l'onglet puis gardés pendant que vous parcourez les autres, avec la moyenne de tous (passerelle comprise) et un bouton **Mesurer à nouveau**. **Mises à jour** : version, commit et branche, les liens GitLab, releases et commit, le bouton de la newsletter, et le changelog en PDF, envoyé seulement à qui le demande. Les boutons d'invitation, du dashboard, de la documentation et du support restent sur chaque onglet. Les anciens noms en commande textuelle marchent toujours et ouvrent l'onglet correspondant : `+ping` ou `+speed` la latence, `+status` le système, `+updates` ou `+changes` les mises à jour, `+botinfo` ou `+invite` l'aperçu.
+
+**`/shards`** (aussi `+shard`) est nouvelle et ouverte à tous : une première page avec l'image de tous les shards et les totaux, puis une page par shard avec son état, son ping, ses serveurs et leur part du total, ses membres, ses salons, ses connexions vocales, sa mémoire et son uptime ; le shard de votre serveur est signalé. Elle remplace `+shardinfo`, réservée à l'équipe d'iHorizon (qui y retrouve ses diagnostics).
+
+---
+
 ## 📖 `/help` — une nouvelle carte d'aide
 
 `/help` est refait avec les nouveaux composants de Discord. L'accueil montre la bannière d'iHorizon dans la langue de votre serveur, le nombre de catégories et de commandes, qui a créé le bot, comment changer sa langue, les menus des catégories, et des boutons pour chercher une commande sur le site, ouvrir le dashboard, la documentation et le serveur support. Une catégorie liste ses commandes 6 par page, toutes de la même façon : la commande (un clic remplit la commande slash), ce qu'elle fait, puis sa forme préfixe et son cadenas ; **Détails** affiche la description, l'usage (avec ce que signifient `[...]` et `<...>`), la permission et les alias d'une commande, à vous seul. `/help command-name` utilise la même carte. Les commandes qui ne font que regrouper des sous-commandes (comme `/honeypot`) ne sont plus listées seules.
@@ -376,6 +384,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Latence** : un hôte qui ne répond pas ne transforme plus la moyenne en `NaN` ; il est affiché injoignable et la moyenne se fait sur les autres
 - **Éditeur du profil public sur téléphone** (dashboard, Réglages › Profil public) : onglets **Modifier** et **Aperçu** au lieu d'un aperçu de la carte haut de deux écrans au-dessus des réglages ; la page s'ouvre en haut (elle s'ouvrait bien plus bas), plus de défilement de côté sur les petits téléphones, et la barre **Enregistrer** n'apparaît que s'il y a quelque chose à enregistrer
 - **Lecteur musical à plusieurs** (dashboard, Activité Discord) : chacun voit maintenant tout de suite un titre passé, une pause ou un titre ajouté par quelqu'un d'autre, où que ce soit fait (le lecteur, une commande, un bouton dans Discord) ; il fallait jusqu'à 10 secondes
 - **`/music skip`** nomme la piste passée, et non celle qui joue maintenant

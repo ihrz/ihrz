@@ -649,25 +649,53 @@ export default {
 		"${author} قام بحذف جميع بيانات مدير الدعوات!",
 
 	// Bot commands
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "انقر على الروابط أدناه للتعرف علي!",
 	links_website: "موقعي الإلكتروني",
 	links_gitlab: "حسابي على GitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "اسمي:",
-	botinfo_embed_fields_mychannels: "قنواتي:",
-	botinfo_embed_fields_myservers: "خوادمي:",
-	botinfo_embed_fields_members: "الأعضاء:",
-	botinfo_embed_fields_libraires: "المكتبات:",
-	botinfo_embed_fields_created_at: "أنشأت في:",
-	botinfo_embed_fields_created_by: "أنشأه:",
-
-	// /invite
-	invite_embed_title: "شكراً لإضافة iHorizon!",
-	invite_embed_description: "أحبك، أظهر لي محبتك بالمقابل! دعني في خادمك!",
+	// /about
+	about_tagline:
+		"الإشراف والحماية والموسيقى والتذاكر وأكثر: يعتني ${botName} بخوادم Discord منذ 2020.",
+	about_tab_overview: "نظرة عامة",
+	about_tab_system: "النظام",
+	about_tab_latency: "زمن الاستجابة",
+	about_tab_updates: "التحديثات",
+	about_servers: "الخوادم",
+	about_members: "الأعضاء",
+	about_channels: "القنوات",
+	about_shards: "الشاردات",
+	about_shards_value: "${shardCount} (هذا الخادم على الشارد ${shardId})",
+	about_created: "تاريخ الإنشاء",
+	about_creator: "أنشأه",
+	about_library: "مبني باستخدام",
+	about_invite_text: "هل أعجبك ${botName}؟ أضفه إلى خادمك مجانًا.",
+	about_btn_invite: "إضافة إلى خادم",
+	about_hoster: "المستضيف",
+	about_cpu: "المعالج",
+	about_memory: "الذاكرة",
+	about_os: "نظام التشغيل",
+	about_machine_started: "تشغيل الجهاز",
+	about_bot_started: "تشغيل البوت",
+	about_version: "نسخة البوت",
+	about_bun: "نسخة Bun",
+	about_latency_text: "مدى سرعة وصول ${botName} إلى Discord والويب، تم قياسه للتو.",
+	about_latency_measuring: "جارٍ القياس…",
+	about_latency_gateway: "بوابة Discord",
+	about_latency_website: "موقع iHorizon",
+	about_latency_average: "المتوسط",
+	about_latency_down: "غير متاح",
+	about_latency_again: "القياس مجددًا",
+	about_updates_text: "هذه هي أحدث التغييرات والتحديثات لـ iHorizon.",
+	about_release: "الإصدار",
+	about_commit: "آخر Commit",
+	about_branch: "الفرع",
+	about_btn_releases: "الإصدارات",
+	about_btn_commit: "الكوميت",
+	about_btn_changelog: "سجل التغييرات (PDF)",
+	about_changelog_missing: "لا يوجد ملف سجل تغييرات لهذا الإصدار بعد.",
 
 	// /kisakay
 	kisakay_message:
@@ -683,12 +711,6 @@ export default {
 
 	// /Irisweb
 	irisweb_message: "😼 IrisWeb هو مطور/مساهم الثاني لي، IrisWeb x Kisakay ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev: ":x: | **يجب أن تكون مطور البوت للقيام بذلك!**",
 
 	// /help
 	help_mod_fields: "إدارة",
@@ -806,11 +828,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\nأُرسل من `/say` بواسطة ${author}",
-
-	// /ping
-	ping_down_msg: "**غير متصل**",
-	ping_embed_desc:
-		"# بونج! إحصائيات الشبكة لـ ${botName}:\n\n**[Ping موقع Discord]** >> `${_net03}` مللي ثانية.\n**[Ping Cloudflare]** >> `${_net02}` مللي ثانية.\n**[Ping Google]** >> `${_net01}` مللي ثانية.\n\n${emoji_Crown} **[Ping موقع iHorizon]** >> `${_net04}` مللي ثانية.\n${emoji_Crown} **[Websocket Ping]** `${ping}` مللي ثانية.\n\n## ${emoji_Pointer} **[المتوسط]** >> (avg)`${averagePing}` مللي ثانية.",
 
 	// /custom
 	custom_avatar_reset:
@@ -2812,13 +2829,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "تحديثات iHorizon",
-	updates_embed_description: "هذه هي أحدث التغييرات والتحديثات لـ iHorizon.",
-	updates_field_version: "الإصدار",
-	updates_field_commit: "آخر Commit",
-	updates_field_branch: "الفرع",
-	updates_field_links: "روابط",
-	updates_changelog_attached: "سجل التغييرات الكامل مرفق بصيغة PDF.",
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
 		"مرحباً {owner},\n\nتم نشر نسخة رئيسية جديدة من iHorizon.\n\n**الإصدار**: {version}\n**الرابط**: {releaseUrl}\n\nسجل التغييرات الكامل مرفق بصيغة PDF.\n\nتحتاج مساعدة؟ انضم إلى خادم الدعم: https://discord.gg/ihorizon\n-# استخدم +updates أو الزر أدناه لإدارة اشتراكك.",
@@ -4849,7 +4859,17 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} يمكن فقط لـ ${user} أو مالكي السيرفر أو البوت إلغاء تجميده.",
 	music_apo_saved: "${emoji} تم حفظ **${name}** (${stages} مراحل).",
-	// +shardinfo
+	// /shards
+	shards_title: "الشاردات",
+	shards_description:
+		"يعمل ${botName} على ${shardCount} شاردات: كل واحد منها عملية تتولى جزءًا من الخوادم.",
+	shards_state: "الحالة",
+	shards_here: "هذا الخادم على الشارد **${shardId}**.",
+	shards_browse: "قلّب الصفحات لرؤية كل شارد.",
+	shards_this_server: "شارد هذا الخادم",
+	shards_share: "${percent}% من الخوادم",
+	shards_offline: "هذا الشارد لا يستجيب: إنه يعيد التشغيل أو متوقف.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "معلومات الشاردات",
 	shardinfo_location:
 		"هذا السيرفر موجود على الشارد **${shardId}**. نفذ الأمر الشارد **${handlerShardId}**، العملية `${pid}`.",
@@ -4936,13 +4956,6 @@ export default {
 	command_error_report: "**بلّغ عن المشكلة دي بـ `/report` لو سمحت.**",
 	guild_blacklisted_leave_desc:
 		"أهلًا <@${ownerId}>، آسف بس إنت في البلاك ليست بتاعة iHorizon.\nعشان كده هسيب السيرفر بتاعك. لو عندك أي سؤال كلّم المطورين بتوعي.\n\nشكرًا لتفهمك.",
-	status_field_cpu: "المعالج",
-	status_field_memory: "الذاكرة",
-	status_field_machine_uptime: "وقت تشغيل الجهاز",
-	status_field_bot_uptime: "وقت تشغيل البوت",
-	status_field_os: "نظام التشغيل",
-	status_field_bot_version: "نسخة البوت",
-	status_field_bun_version: "نسخة Bun",
 	owner_guild_title: "أصحاب السيرفر",
 	var_discord_permission: "صلاحية Discord",
 	rate_nothing: "ولا حاجة",
@@ -5001,8 +5014,6 @@ export default {
 	guildconfig_list_react_title: "الريأكشنات الأوتوماتيك",
 
 	// hard-coded strings
-	updates_button_releases: "الإصدارات",
-	updates_button_commit: "الكوميت",
 	warn_reason_piconly: "عقوبة تلقائية: القناة دي للصور بس",
 	warn_reason_antiexe: "Anti-Exe: بعت ملف تنفيذي",
 	warn_reason_punishpub: "عقوبة تلقائية: إعلانات",

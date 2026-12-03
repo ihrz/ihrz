@@ -238,6 +238,18 @@ export interface PaginatedOptions {
 	render: (page: number) => ContainerBuilder | Promise<ContainerBuilder>;
 	/** How long the buttons work (default 5 min). */
 	timeoutMs?: number;
+	/**
+	 * Files of page `page` (images shown with `attachment://name`). Sent again
+	 * with every page and the previous ones dropped, so a page never points at
+	 * a file another page left behind.
+	 */
+	pageFiles?: (
+		page: number
+	) =>
+		| (AttachmentBuilder | { attachment: unknown; name: string })[]
+		| Promise<
+				(AttachmentBuilder | { attachment: unknown; name: string })[]
+		  >;
 }
 
 /**
@@ -249,6 +261,8 @@ export async function sendPaginatedCard(o: PaginatedOptions): Promise<Message> {
 	const { client, interaction, lang, pages } = o;
 	const authorId = authorOf(interaction).id;
 	let page = 0;
+	const filesOf = async (p: number) =>
+		o.pageFiles ? { files: await o.pageFiles(p), attachments: [] } : {};
 
 	const withNav = async (
 		p: number,
@@ -274,11 +288,15 @@ export async function sendPaginatedCard(o: PaginatedOptions): Promise<Message> {
 		return container;
 	};
 
-	const message = await sendCard(
-		client,
-		interaction,
-		await withNav(0, false)
-	);
+	const first = await withNav(page, false);
+	const message = o.pageFiles
+		? await sendCardWithFiles(
+				client,
+				interaction,
+				await o.pageFiles(page),
+				first
+			)
+		: await sendCard(client, interaction, first);
 	if (pages < 2) return message;
 
 	const collector = message.createMessageComponentCollector({
@@ -296,7 +314,10 @@ export async function sendPaginatedCard(o: PaginatedOptions): Promise<Message> {
 		if (i.customId === NAV.previous) page = (page - 1 + pages) % pages;
 		else if (i.customId === NAV.next) page = (page + 1) % pages;
 		else return;
-		await i.update({ components: [await withNav(page, false)] });
+		await i.update({
+			components: [await withNav(page, false)],
+			...(await filesOf(page))
+		} as never);
 	});
 	collector.on("end", async () => {
 		await message

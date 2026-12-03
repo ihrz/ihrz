@@ -680,26 +680,52 @@ export default {
 		"${author} がInvite Managerのすべてのデータを削除しました！",
 
 	// Bot commands
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "私に関する下記のリンクをクリックしてください！",
 	links_website: "私のウェブサイト",
 	links_gitlab: "私のGitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "私の名前：",
-	botinfo_embed_fields_mychannels: "私のチャンネル：",
-	botinfo_embed_fields_myservers: "私のサーバー：",
-	botinfo_embed_fields_members: "メンバー数：",
-	botinfo_embed_fields_libraires: "ライブラリ：",
-	botinfo_embed_fields_created_at: "作成日：",
-	botinfo_embed_fields_created_by: "作成者：",
-
-	// /invite
-	invite_embed_title: "iHorizonを追加していただきありがとうございます！",
-	invite_embed_description:
-		"私はあなたを愛しています、私に対するあなたの愛を見せてください！私を招待してください！",
+	// /about
+	about_tagline: "モデレーション、保護、音楽、チケットなど：${botName}は2020年からDiscordサーバーを見守っています。",
+	about_tab_overview: "概要",
+	about_tab_system: "システム",
+	about_tab_latency: "レイテンシ",
+	about_tab_updates: "アップデート",
+	about_servers: "サーバー",
+	about_members: "メンバー",
+	about_channels: "チャンネル",
+	about_shards: "シャード",
+	about_shards_value: "${shardCount}（このサーバーはシャード${shardId}）",
+	about_created: "作成日",
+	about_creator: "作成者",
+	about_library: "使用技術",
+	about_invite_text: "${botName}を気に入りましたか？無料でサーバーに追加できます。",
+	about_btn_invite: "サーバーに追加",
+	about_hoster: "ホスト",
+	about_cpu: "CPU",
+	about_memory: "メモリ",
+	about_os: "OS",
+	about_machine_started: "マシン起動",
+	about_bot_started: "ボット起動",
+	about_version: "ボットのバージョン",
+	about_bun: "Bun のバージョン",
+	about_latency_text: "${botName}がDiscordとWebに届く速さ（たった今測定）。",
+	about_latency_measuring: "測定中…",
+	about_latency_gateway: "Discordゲートウェイ",
+	about_latency_website: "iHorizonのサイト",
+	about_latency_average: "平均",
+	about_latency_down: "到達不可",
+	about_latency_again: "再測定",
+	about_updates_text: "iHorizonの最新の変更とアップデートです。",
+	about_release: "バージョン",
+	about_commit: "最新コミット",
+	about_branch: "ブランチ",
+	about_btn_releases: "リリース",
+	about_btn_commit: "コミット",
+	about_btn_changelog: "変更履歴（PDF）",
+	about_changelog_missing: "このバージョンの変更履歴ファイルはまだありません。",
 
 	// /kisakay
 	kisakay_message:
@@ -716,12 +742,6 @@ export default {
 	// /Irisweb
 	irisweb_message:
 		"😼ナヤウェブは私の2番目の開発者/貢献者 , ナヤウェブ x キサケイ ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev: ":x: | **Botの開発者である必要があります！**",
 
 	// /help
 	help_mod_fields: "モデレーション",
@@ -848,11 +868,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\n`${author}` から `/say` から送信",
-
-	// /ping
-	ping_down_msg: "**ダウン**",
-	ping_embed_desc:
-		"# Pong！${botName}のネットワーク統計:\n\n**[Discord ウェブサイトの Ping]** >> `${_net03}` ms\n**[Cloudflare の Ping]** >> `${_net02}` ms\n**[Google の Ping]** >> `${_net01}` ms\n\n${emoji_Crown} **[iHorizon ウェブサイトの Ping]** >> `${_net04}` ms\n${emoji_Crown} **[Websocket の Ping]** `${ping}` ms\n\n## ${emoji_Pointer} **[平均]** >> (平均)`${averagePing}` ms",
 
 	// /custom
 	custom_avatar_reset:
@@ -2968,13 +2983,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "iHorizon アップデート",
-	updates_embed_description: "iHorizonの最新の変更とアップデートです。",
-	updates_field_version: "バージョン",
-	updates_field_commit: "最新コミット",
-	updates_field_branch: "ブランチ",
-	updates_field_links: "リンク",
-	updates_changelog_attached: "完全なチェンジログはPDFで添付されています。",
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
 		"{owner}さん、こんにちは。\n\niHorizonの新しいメジャーバージョンがデプロイされました。\n\n**バージョン**: {version}\n**リリース**: {releaseUrl}\n\n完全なチェンジログはPDFで添付されています。\n\nヘルプが必要ですか？サポートサーバーに参加してください: https://discord.gg/ihorizon\n-# +updates を使用するか、下のボタンで購読を管理してください。",
@@ -5089,7 +5097,16 @@ export default {
 		"${emoji} 凍結を解除できるのは ${user}、サーバーのオーナー、ボットのオーナーだけです。",
 	music_apo_saved:
 		"${emoji} **${name}** を保存しました（${stages} ステージ）。",
-	// +shardinfo
+	// /shards
+	shards_title: "シャード",
+	shards_description: "${botName}は${shardCount}個のシャードで動いています：それぞれがサーバーの一部を担当するプロセスです。",
+	shards_state: "状態",
+	shards_here: "このサーバーはシャード **${shardId}** にあります。",
+	shards_browse: "ページをめくって各シャードを確認できます。",
+	shards_this_server: "このサーバーのシャード",
+	shards_share: "サーバーの${percent}%",
+	shards_offline: "このシャードは応答していません：再起動中か停止しています。",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "シャード情報",
 	shardinfo_location:
 		"このサーバーはシャード **${shardId}** にあります。コマンドの処理：シャード **${handlerShardId}**、プロセス `${pid}`。",
@@ -5177,13 +5194,6 @@ export default {
 	command_error_report: "**`/report` でこの問題を報告してください。**",
 	guild_blacklisted_leave_desc:
 		"<@${ownerId}> さん、申し訳ありませんが、あなたは iHorizon のブラックリストに登録されています。\nそのため、サーバーから退出します。ご質問があれば開発者までご連絡ください。\n\nご理解ありがとうございます。",
-	status_field_cpu: "CPU",
-	status_field_memory: "メモリ",
-	status_field_machine_uptime: "マシンの稼働時間",
-	status_field_bot_uptime: "ボットの稼働時間",
-	status_field_os: "OS",
-	status_field_bot_version: "ボットのバージョン",
-	status_field_bun_version: "Bun のバージョン",
 	owner_guild_title: "サーバーのオーナー",
 	var_discord_permission: "Discord の権限",
 	rate_nothing: "なし",
@@ -5243,8 +5253,6 @@ export default {
 	guildconfig_list_react_title: "自動リアクション",
 
 	// hard-coded strings
-	updates_button_releases: "リリース",
-	updates_button_commit: "コミット",
 	warn_reason_piconly: "自動処罰: 画像専用チャンネル",
 	warn_reason_antiexe: "Anti-Exe: 実行ファイルを送信しました",
 	warn_reason_punishpub: "自動処罰: 宣伝行為",

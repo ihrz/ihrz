@@ -4,6 +4,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## ℹ️ `/about` and `/shards` — the bot in one card, every shard on its own page
+
+`/botinfo`, `/status`, `/ping`, `/invite` and `+updates` are now one command, **`/about`**: a card with four tabs. **Overview**: the servers, members and channels of every shard, how many shards there are and which one your server is on, when and by whom the bot was made. **System**: who hosts the bot and where, as a Google Maps link (self-hosters set it with `HOSTER_NAME`, `HOSTER_LOCATION`, `HOSTER_URL` and `HOSTER_LOCATION_URL` in the `.env`), then processor, memory, operating system with its kernel, when the machine and the bot started, version. **Latency**: the Discord gateway, then Discord, Cloudflare, Google and the iHorizon website, all measured at once the first time you open the tab and kept while you browse the others, with the average of them all (the gateway included) and a **Measure again** button. **Updates**: version, commit and branch, the GitLab, releases and commit links, the newsletter button, and the changelog PDF, sent only to whoever asks for it. The invite, dashboard, documentation and support buttons stay on every tab. The old text names still work and open the matching tab: `+ping` or `+speed` the latency, `+status` the system, `+updates` or `+changes` the updates, `+botinfo` or `+invite` the overview.
+
+**`/shards`** (also `+shard`) is new and open to everyone: a first page with the image of every shard and the totals, then one page per shard with its state, ping, servers and their share of the total, members, channels, voice connections, memory and uptime; your server's shard is marked. It replaces `+shardinfo`, which only iHorizon's team could use (they still get its diagnostics there).
+
+---
+
 ## 📖 `/help` — a new help card
 
 `/help` is redesigned with Discord's new components. The home card shows the iHorizon banner in your server's language, how many categories and commands there are, who made the bot, how to change its language, the category menus, and buttons to search a command on the website, open the dashboard, the documentation and the support server. A category lists its commands 6 per page, each on the same layout: the command (click it to fill in the slash command), what it does, then its prefix form and its padlock; **Details** shows a command's description, usage (with what `[...]` and `<...>` mean), permission and aliases, only to you. `/help command-name` uses the same card. Commands that only group subcommands (such as `/honeypot`) are no longer listed on their own.
@@ -376,6 +384,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Latency**: a host that does not answer no longer turns the average into `NaN`; it shows as unreachable and the average is made of the others
 - **Public profile editor on phones** (dashboard, Settings › Public profile): **Edit** and **Preview** tabs instead of a card preview two screens tall above the settings; the page opens at the top (it opened far down), no more sideways scrolling on small phones, and the **Save** bar only shows when there is something to save
 - **Music player with several people** (dashboard, Discord Activity): everyone now sees a skip, a pause or a track added by someone else at once, wherever it was done (the player, a command, a button in Discord); it used to take up to 10 seconds
 - **`/music skip`** names the track it skipped, not the one now playing

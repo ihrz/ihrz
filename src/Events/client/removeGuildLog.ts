@@ -25,7 +25,7 @@ import { Client, Guild, EmbedBuilder } from "discord.js";
 import logger from "../../core/logger.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { getShardStats } from "../../Interaction/HybridCommands/bot/botinfo.js";
+import { getShardStats } from "../../core/functions/shard_helper.js";
 
 export const event: BotEvent = {
 	name: "guildDelete",

@@ -694,26 +694,54 @@ export default {
 		"${author} excluiu todos os dados do Invite Manager!",
 
 	// Comandos do Bot
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "Clique nos links abaixo sobre mim!",
 	links_website: "Meu Website",
 	links_gitlab: "Meu GitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "Meu Nome:",
-	botinfo_embed_fields_mychannels: "Meus Canais:",
-	botinfo_embed_fields_myservers: "Meus Servidores:",
-	botinfo_embed_fields_members: "Membros:",
-	botinfo_embed_fields_libraires: "Bibliotecas:",
-	botinfo_embed_fields_created_at: "Criado em:",
-	botinfo_embed_fields_created_by: "Criado por:",
-
-	// /invite
-	invite_embed_title: "Obrigado por adicionar o iHorizon!",
-	invite_embed_description:
-		"Eu te amo, me mostre seu amor de volta! Me convide!",
+	// /about
+	about_tagline:
+		"Moderação, proteção, música, tickets e muito mais: o ${botName} cuida de servidores Discord desde 2020.",
+	about_tab_overview: "Visão geral",
+	about_tab_system: "Sistema",
+	about_tab_latency: "Latência",
+	about_tab_updates: "Novidades",
+	about_servers: "Servidores",
+	about_members: "Membros",
+	about_channels: "Canais",
+	about_shards: "Shards",
+	about_shards_value: "${shardCount} (este servidor está no shard ${shardId})",
+	about_created: "Criado",
+	about_creator: "Criado por",
+	about_library: "Feito com",
+	about_invite_text: "Gosta do ${botName}? Adicione-o ao seu servidor, é grátis.",
+	about_btn_invite: "Adicionar a um servidor",
+	about_hoster: "Hospedado por",
+	about_cpu: "CPU",
+	about_memory: "Memória",
+	about_os: "SO",
+	about_machine_started: "Máquina iniciada",
+	about_bot_started: "Bot iniciado",
+	about_version: "Versão do bot",
+	about_bun: "Versão do Bun",
+	about_latency_text:
+		"A rapidez com que o ${botName} chega ao Discord e à web, medida agora mesmo.",
+	about_latency_measuring: "Medindo…",
+	about_latency_gateway: "Gateway do Discord",
+	about_latency_website: "Site do iHorizon",
+	about_latency_average: "Média",
+	about_latency_down: "inacessível",
+	about_latency_again: "Medir outra vez",
+	about_updates_text: "Aqui estão as últimas alterações e atualizações do iHorizon.",
+	about_release: "Versão",
+	about_commit: "Último commit",
+	about_branch: "Ramo",
+	about_btn_releases: "Versões",
+	about_btn_commit: "Commit",
+	about_btn_changelog: "Changelog (PDF)",
+	about_changelog_missing: "Ainda não há arquivo de changelog para esta versão.",
 
 	// /kisakay
 	kisakay_message:
@@ -730,13 +758,6 @@ export default {
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb é minha segunda desenvolvedora/contribuidora, IrisWeb x Kisakay ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev:
-		":x: | **Você precisa ser o desenvolvedor do bot para fazer isso!**",
 
 	// /help
 	help_mod_fields: "Moderação",
@@ -866,11 +887,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\nEnviado de `/say` por ${author}",
-
-	// /ping
-	ping_down_msg: "**FORA DO AR**",
-	ping_embed_desc:
-		"# Pong! Estatísticas de Rede do ${botName}:\n\n**[Ping do site do Discord]** >> `${_net03}` ms.\n**[Ping do Cloudflare]** >> `${_net02}` ms.\n**[Ping do Google]** >> `${_net01}` ms.\n\n${emoji_Crown} **[Ping do site do iHorizon]** >> `${_net04}` ms.\n${emoji_Crown} **[Ping do Websocket]** `${ping}` ms.\n\n## ${emoji_Pointer} **[Média]** >> (avg)`${averagePing}` ms.",
 
 	// /custom
 	custom_avatar_reset:
@@ -2999,14 +3015,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "Atualizações do iHorizon",
-	updates_embed_description:
-		"Aqui estão as últimas alterações e atualizações do iHorizon.",
-	updates_field_version: "Versão",
-	updates_field_commit: "Último commit",
-	updates_field_branch: "Ramo",
-	updates_field_links: "Links",
-	updates_changelog_attached: "O changelog completo está anexado como PDF.",
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
 		"Olá {owner},\n\nUma nova versão major do iHorizon foi lançada.\n\n**Versão**: {version}\n**Release**: {releaseUrl}\n\nO changelog completo está em anexo como PDF.\n\nPrecisas de ajuda? Junta-te ao nosso servidor de suporte: https://discord.gg/ihorizon\n-# Usa +updates para gerir a tua subscrição ou o botão abaixo para cancelar.",
@@ -5141,7 +5149,17 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} Só ${user}, os donos do servidor ou do bot podem descongelá-la.",
 	music_apo_saved: "${emoji} **${name}** guardada (${stages} etapas).",
-	// +shardinfo
+	// /shards
+	shards_title: "Shards",
+	shards_description:
+		"O ${botName} roda em ${shardCount} shards: cada um é um processo que cuida de uma parte dos servidores.",
+	shards_state: "Estado",
+	shards_here: "Este servidor está no shard **${shardId}**.",
+	shards_browse: "Passe as páginas para ver cada shard.",
+	shards_this_server: "Shard deste servidor",
+	shards_share: "${percent}% dos servidores",
+	shards_offline: "Este shard não responde: está reiniciando ou travado.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "Informações dos shards",
 	shardinfo_location:
 		"Este servidor está no shard **${shardId}**. Comando tratado pelo shard **${handlerShardId}**, processo `${pid}`.",
@@ -5230,13 +5248,6 @@ export default {
 	command_error_report: "**Por favor, reporta este problema com `/report`.**",
 	guild_blacklisted_leave_desc:
 		"Olá <@${ownerId}>, lamento, mas estás na lista negra do iHorizon.\nPor isso, vou sair do teu servidor. Se tiveres dúvidas, contacta os meus programadores.\n\nObrigado pela compreensão.",
-	status_field_cpu: "CPU",
-	status_field_memory: "Memória",
-	status_field_machine_uptime: "Tempo ativo da máquina",
-	status_field_bot_uptime: "Tempo ativo do bot",
-	status_field_os: "SO",
-	status_field_bot_version: "Versão do bot",
-	status_field_bun_version: "Versão do Bun",
 	owner_guild_title: "Donos do servidor",
 	var_discord_permission: "Permissão do Discord",
 	rate_nothing: "nada",
@@ -5298,8 +5309,6 @@ export default {
 	guildconfig_list_react_title: "Reações automáticas",
 
 	// hard-coded strings
-	updates_button_releases: "Versões",
-	updates_button_commit: "Commit",
 	warn_reason_piconly: "Sanção automática: canal só de imagens",
 	warn_reason_antiexe: "Anti-Exe: enviou um ficheiro executável",
 	warn_reason_punishpub: "Sanção automática: publicidade",

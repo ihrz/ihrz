@@ -89,7 +89,8 @@ import {
 import {
 	CommunityGuildData,
 	DetailedGuildData,
-	GuildData
+	GuildData,
+	ShardStats
 } from "../src/core/functions/shard_helper.ts";
 import {
 	BatchProcessorOptions,
@@ -1071,6 +1072,9 @@ declare namespace Client_Functions {
 			client: Client<boolean>,
 			guildId: string
 		): Promise<GuildData | null>;
+		export function getShardStats(
+			client: Client<boolean>
+		): Promise<ShardStats>;
 	}
 
 	// From svg2png.ts

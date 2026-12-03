@@ -22,7 +22,7 @@
 import type { LanguageData } from "../../../types/languageData.js";
 import type { ShardData, ShardProbe } from "../functions/shard_helper.ts";
 
-type ShardState = "online" | "starting" | "offline";
+export type ShardState = "online" | "starting" | "offline";
 
 export interface ShardTotals {
 	shardCount: number;
@@ -61,7 +61,7 @@ const GRID_Y = CHARTS_Y + CHART_H + GAP;
 const CARD_H = 176;
 const LARGE_SHARD_COUNT = 32;
 
-function stateOf(probe: ShardProbe): ShardState {
+export function stateOf(probe: ShardProbe): ShardState {
 	if (!probe.data) return "offline";
 	return probe.data.status === 0 ? "online" : "starting";
 }
@@ -101,7 +101,7 @@ export function summarizeShards(probes: ShardProbe[]): ShardTotals {
 	};
 }
 
-function formatBytes(bytes: number): string {
+export function formatBytes(bytes: number): string {
 	const megabytes = bytes / 1024 / 1024;
 	return megabytes >= 1024
 		? `${(megabytes / 1024).toFixed(1)} GB`
@@ -112,7 +112,10 @@ function formatPing(ping: number | null): string {
 	return ping === null || ping < 0 ? "-" : `${ping} ms`;
 }
 
-function formatDuration(milliseconds: number, lang: LanguageData): string {
+export function formatDuration(
+	milliseconds: number,
+	lang: LanguageData
+): string {
 	const minutes = Math.floor(milliseconds / 60_000);
 	const days = Math.floor(minutes / 1440);
 	const hours = Math.floor((minutes % 1440) / 60);

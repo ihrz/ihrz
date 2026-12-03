@@ -706,26 +706,55 @@ export default {
 		"${author} a supprimé toutes les données du Gestionnaire d'Invitations !",
 
 	// Bot commands
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "Cliquez sur les liens ci-dessous me concernant !",
 	links_website: "Mon Site Web",
 	links_gitlab: "Mon GitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "Mon nom :",
-	botinfo_embed_fields_mychannels: "Mes salons :",
-	botinfo_embed_fields_myservers: "Mes serveurs :",
-	botinfo_embed_fields_members: "Membres :",
-	botinfo_embed_fields_libraires: "Bibliothèques :",
-	botinfo_embed_fields_created_at: "Créé le :",
-	botinfo_embed_fields_created_by: "Créé par :",
-
-	// /invite
-	invite_embed_title: "Merci d'avoir ajouté iHorizon !",
-	invite_embed_description:
-		"Je vous aime, montrez-moi votre amour en retour en m'invitant !",
+	// /about
+	about_tagline:
+		"Modération, protection, musique, tickets et bien plus : ${botName} veille sur les serveurs Discord depuis 2020.",
+	about_tab_overview: "Aperçu",
+	about_tab_system: "Système",
+	about_tab_latency: "Latence",
+	about_tab_updates: "Mises à jour",
+	about_servers: "Serveurs",
+	about_members: "Membres",
+	about_channels: "Salons",
+	about_shards: "Shards",
+	about_shards_value: "${shardCount} (ce serveur est sur le shard ${shardId})",
+	about_created: "Créé",
+	about_creator: "Créé par",
+	about_library: "Fait avec",
+	about_invite_text: "${botName} vous plaît ? Ajoutez-le à votre serveur, c'est gratuit.",
+	about_btn_invite: "Ajouter à un serveur",
+	about_hoster: "Hébergeur",
+	about_cpu: "Processeur",
+	about_memory: "Mémoire",
+	about_os: "Système",
+	about_machine_started: "Machine démarrée",
+	about_bot_started: "Bot démarré",
+	about_version: "Version du bot",
+	about_bun: "Version de Bun",
+	about_latency_text:
+		"La vitesse à laquelle ${botName} joint Discord et le web, mesurée à l'instant.",
+	about_latency_measuring: "Mesure en cours…",
+	about_latency_gateway: "Passerelle Discord",
+	about_latency_website: "Site d'iHorizon",
+	about_latency_average: "Moyenne",
+	about_latency_down: "injoignable",
+	about_latency_again: "Mesurer à nouveau",
+	about_updates_text: "Voici les derniers changements et mises à jour d'iHorizon.",
+	about_release: "Version",
+	about_commit: "Dernier commit",
+	about_branch: "Branche",
+	about_btn_releases: "Versions",
+	about_btn_commit: "Commit",
+	about_btn_changelog: "Changelog (PDF)",
+	about_changelog_missing:
+		"Il n'y a pas encore de fichier de changelog pour cette version.",
 
 	// /kisakay
 	kisakay_message:
@@ -742,13 +771,6 @@ export default {
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb est ma seconde développeuse/contributrice, IrisWeb x Kisakay ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev:
-		":x: | **Vous devez être la développeuse du bot pour faire cela !**",
 
 	// /help
 	help_mod_fields: "Modération",
@@ -879,11 +901,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\nEnvoyé depuis `/say` par ${author}",
-
-	// /ping
-	ping_down_msg: "**INDISPONIBLE**",
-	ping_embed_desc:
-		"# Pong ! Statistiques du réseau de ${botName} :\n\n**[Ping du site web Discord]** >> `${_net03}` ms.\n**[Ping Cloudflare]** >> `${_net02}` ms.\n**[Ping Google]** >> `${_net01}` ms.\n\n${emoji_Crown} **[Ping du site web iHorizon]** >> `${_net04}` ms.\n${emoji_Crown} **[Ping du Websocket]** `${ping}` ms.\n\n## ${emoji_Pointer} **[Moyenne]** >> (moy)`${averagePing}` ms.",
 
 	// /custom
 	custom_avatar_reset:
@@ -3046,14 +3063,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "Mises à jour iHorizon",
-	updates_embed_description:
-		"Voici les derniers changements et mises à jour d'iHorizon.",
-	updates_field_version: "Version",
-	updates_field_commit: "Dernier commit",
-	updates_field_branch: "Branche",
-	updates_field_links: "Liens",
-	updates_changelog_attached: "Le changelog complet est joint en PDF.",
 	newsletter_dm_title: "iHorizon {version} - Notes de version",
 	newsletter_dm_body:
 		"Bonjour {owner},\n\nUne nouvelle version majeure d'iHorizon vient d'être déployée.\n\n**Version**: {version}\n**Release**: {releaseUrl}\n\nLe changelog complet est joint en PDF.\n\nBesoin d'aide ? Rejoignez notre serveur support : https://discord.gg/ihorizon\n-# Utilisez +updates pour gérer votre abonnement ou le bouton ci-dessous pour vous désabonner.",
@@ -5232,7 +5241,17 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} Seuls ${user}, les propriétaires du serveur ou du bot peuvent la dégeler.",
 	music_apo_saved: "${emoji} **${name}** enregistrée (${stages} étapes).",
-	// +shardinfo
+	// /shards
+	shards_title: "Shards",
+	shards_description:
+		"${botName} tourne sur ${shardCount} shards : chacun est un processus qui s'occupe d'une partie des serveurs.",
+	shards_state: "État",
+	shards_here: "Ce serveur est sur le shard **${shardId}**.",
+	shards_browse: "Tournez les pages pour voir chaque shard.",
+	shards_this_server: "Le shard de ce serveur",
+	shards_share: "${percent} % des serveurs",
+	shards_offline: "Ce shard ne répond pas : il redémarre ou il est bloqué.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "Informations sur les shards",
 	shardinfo_location:
 		"Ce serveur est sur le shard **${shardId}**. Commande traitée par le shard **${handlerShardId}**, processus `${pid}`.",
@@ -5321,13 +5340,6 @@ export default {
 	command_error_report: "**Merci de signaler ce problème avec `/report`.**",
 	guild_blacklisted_leave_desc:
 		"Cher·e <@${ownerId}>, désolé, mais vous avez été blacklisté d'iHorizon.\nJe quitte donc votre serveur. Pour toute question, contactez mes développeurs.\n\nMerci de votre compréhension.",
-	status_field_cpu: "Processeur",
-	status_field_memory: "Mémoire",
-	status_field_machine_uptime: "Disponibilité de la machine",
-	status_field_bot_uptime: "Disponibilité du bot",
-	status_field_os: "Système",
-	status_field_bot_version: "Version du bot",
-	status_field_bun_version: "Version de Bun",
 	owner_guild_title: "Propriétaires du serveur",
 	var_discord_permission: "Permission Discord",
 	rate_nothing: "rien",
@@ -5390,8 +5402,6 @@ export default {
 	guildconfig_list_react_title: "Réactions automatiques",
 
 	// hard-coded strings
-	updates_button_releases: "Versions",
-	updates_button_commit: "Commit",
 	warn_reason_piconly: "Sanction automatique : salon réservé aux images",
 	warn_reason_antiexe: "Anti-Exe : envoi d'un fichier exécutable",
 	warn_reason_punishpub: "Sanction automatique : publicité",

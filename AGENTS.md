@@ -128,6 +128,7 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 
 - Shards never scan the source tree: every handler in `src/core/handlers/` loads its generated `src/exports/<name>.ts` (static imports, keyed by path). Generator and rules (which files, `!name.ts` subcommands): `src/core/modules/exportsManifest.ts`.
 - Adding, renaming or deleting a command, subcommand, `init.json`, event, button, select menu, `src/core/functions` file or SVG template: run `bun run gen:exports` (or `bun run dev`, which rewrites the changed ones) and commit `src/exports` with the change. Never edit them by hand.
+- Only files git knows are exported (`git ls-files --cached`): a new, untracked file is skipped without a word, and `check:exports` still says up to date. Run `git add -N <file>` (or stage it) before `gen:exports`.
 - The ShardingManager (`src/index.ts`) only checks them (`checkExports`) and warns when stale, it never writes in prod.
 - It then builds the shard bundle once (`src/core/modules/shardBundle.ts`: `Bun.build` of `src/core/bot.ts`, packages external, linked sourcemap) into `dist/shard/bot.js`, which every shard runs. Inside the bundle `import.meta.dir` / `__dirname` point at `dist/shard`: resolve paths from `process.cwd()`, and never `import()` a computed path (add an export instead, like `src/exports/lang.ts`). `IHORIZON_NO_BUNDLE=1` runs `src` directly.
 
@@ -256,6 +257,12 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 ## Now playing panel (`nowPlayingPanel.ts`)
 
 - One live panel per guild (`activePanels`); opening a new one closes the previous one. A play posted in a channel rather than in answer to someone (dashboard `music.play`, library plays, panel buttons) passes `reuse: { channelId }` to `announceMusicPlay` / `openNowPlayingPanel`: the guild's live panel in that channel shows the notes (`renew`) and no new message is posted. A command's reply (`/music play`, `/music nowplaying`) never reuses: it must answer its interaction.
+
+## `/about` and `/shards` (bot category)
+
+- `/about` (`HybridCommands/bot/about.ts`, cards in `src/core/modules/aboutCards.ts`) replaced `/botinfo`, `/status`, `/ping`, `/invite` and `+updates`: one card, four tabs (overview, system, latency, updates). Their prefix names are aliases of `/about` and each opens its tab (`ABOUT_ALIASES`: `+speed` the latency, `+changes` the updates...). `+updates` stays valid: the newsletter DM (`newsletter_dm_body`) names it. A new tab = a member of `AboutTab`, its card, its `about_tab_*` key.
+- Servers, channels and members across the shards: `client.func.shard_helper.getShardStats` (also used by `guildCreate`, `removeGuildLog`, `ready`), never a copy of it in a command.
+- `/shards` (`HybridCommands/bot/shards.ts`) replaced the owner-only `+shardinfo` and is public: never a server name or id in it, except in the bot owners' block (`isBotOwner`). First page = the shard card image (`shardInfoCard.ts`) and the totals, then one page per shard (`collectShardProbes`). Pages with an image go through `sendPaginatedCard`'s `pageFiles`: the files are sent again with every page and the previous ones dropped, so a page never points at an attachment another page left.
 
 ## Database
 

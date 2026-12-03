@@ -37,7 +37,7 @@ import {
 import logger from "../../core/logger.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { getShardStats } from "../../Interaction/HybridCommands/bot/botinfo.js";
+import { getShardStats } from "../../core/functions/shard_helper.js";
 import { blacklistTable } from "./ready.js";
 import { Expressions } from "../../core/functions/randomExpression.js";
 import { cancelPendingGuildDataDeletion } from "./deleteDatabaseDataOnGuildLeave.js";

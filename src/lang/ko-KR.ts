@@ -660,25 +660,52 @@ export default {
 		"${author}님이 초대 관리자의 모든 데이터를 삭제했어요!",
 
 	// Bot commands
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "아래 링크를 눌러 저에 대해 더 알아보세요!",
 	links_website: "내 웹사이트",
 	links_gitlab: "내 GitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "내 이름:",
-	botinfo_embed_fields_mychannels: "내 채널:",
-	botinfo_embed_fields_myservers: "내 서버:",
-	botinfo_embed_fields_members: "멤버:",
-	botinfo_embed_fields_libraires: "라이브러리:",
-	botinfo_embed_fields_created_at: "생성일:",
-	botinfo_embed_fields_created_by: "제작자:",
-
-	// /invite
-	invite_embed_title: "iHorizon을 추가해 주셔서 감사해요!",
-	invite_embed_description: "사랑해요! 저를 초대해서 사랑을 보여 주세요!",
+	// /about
+	about_tagline: "모더레이션, 보호, 음악, 티켓 등: ${botName}은(는) 2020년부터 Discord 서버를 지켜 왔어요.",
+	about_tab_overview: "개요",
+	about_tab_system: "시스템",
+	about_tab_latency: "지연 시간",
+	about_tab_updates: "업데이트",
+	about_servers: "서버",
+	about_members: "멤버",
+	about_channels: "채널",
+	about_shards: "샤드",
+	about_shards_value: "${shardCount}개 (이 서버는 샤드 ${shardId})",
+	about_created: "만든 날",
+	about_creator: "만든 사람",
+	about_library: "사용 기술",
+	about_invite_text: "${botName}이(가) 마음에 드나요? 무료로 서버에 추가하세요.",
+	about_btn_invite: "서버에 추가",
+	about_hoster: "호스팅",
+	about_cpu: "CPU",
+	about_memory: "메모리",
+	about_os: "OS",
+	about_machine_started: "머신 시작",
+	about_bot_started: "봇 시작",
+	about_version: "봇 버전",
+	about_bun: "Bun 버전",
+	about_latency_text: "${botName}이(가) Discord와 웹에 닿는 속도예요. 방금 측정했어요.",
+	about_latency_measuring: "측정 중…",
+	about_latency_gateway: "Discord 게이트웨이",
+	about_latency_website: "iHorizon 웹사이트",
+	about_latency_average: "평균",
+	about_latency_down: "연결 불가",
+	about_latency_again: "다시 측정",
+	about_updates_text: "iHorizon의 최신 변경 사항과 업데이트예요.",
+	about_release: "버전",
+	about_commit: "최신 커밋",
+	about_branch: "브랜치",
+	about_btn_releases: "릴리스",
+	about_btn_commit: "커밋",
+	about_btn_changelog: "변경 사항 (PDF)",
+	about_changelog_missing: "이 버전의 변경 사항 파일은 아직 없어요.",
 
 	// /kisakay
 	kisakay_message:
@@ -695,12 +722,6 @@ export default {
 	// /Irisweb
 	irisweb_message:
 		"😼 IrisWeb은 저의 두 번째 개발자/기여자예요, IrisWeb x Kisakay ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev: ":x: | **이 작업은 봇 개발자만 할 수 있어요!**",
 
 	// /help
 	help_mod_fields: "모더레이션",
@@ -825,11 +846,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\n${author}님이 `/say`로 보냄",
-
-	// /ping
-	ping_down_msg: "**다운**",
-	ping_embed_desc:
-		"# Pong! ${botName}의 네트워크 상태:\n\n**[Discord 웹사이트 핑]** >> `${_net03}` ms.\n**[Cloudflare 핑]** >> `${_net02}` ms.\n**[Google 핑]** >> `${_net01}` ms.\n\n${emoji_Crown} **[iHorizon 웹사이트 핑]** >> `${_net04}` ms.\n${emoji_Crown} **[웹소켓 핑]** `${ping}` ms.\n\n## ${emoji_Pointer} **[평균]** >> (avg)`${averagePing}` ms.",
 
 	// /custom
 	custom_avatar_reset:
@@ -2853,13 +2869,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "iHorizon 업데이트",
-	updates_embed_description: "iHorizon의 최신 변경 사항과 업데이트예요.",
-	updates_field_version: "버전",
-	updates_field_commit: "최신 커밋",
-	updates_field_branch: "브랜치",
-	updates_field_links: "링크",
-	updates_changelog_attached: "전체 변경 내역은 PDF로 첨부되어 있어요.",
 	newsletter_dm_title: "iHorizon {version} - 릴리스 노트",
 	newsletter_dm_body:
 		"안녕하세요 {owner}님,\n\niHorizon의 새로운 메이저 버전이 배포되었어요.\n\n**버전**: {version}\n**릴리스**: {releaseUrl}\n\n전체 변경 내역은 PDF로 첨부되어 있어요.\n\n도움이 필요하신가요? 서포트 서버에 참여하세요: https://discord.gg/ihorizon\n-# 구독 관리는 +updates를, 구독 취소는 아래 버튼을 사용하세요.",
@@ -4918,7 +4927,16 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} ${user}님, 서버 소유자 또는 봇 소유자만 고정을 해제할 수 있어요.",
 	music_apo_saved: "${emoji} **${name}** 저장 완료 (${stages}단계).",
-	// +shardinfo
+	// /shards
+	shards_title: "샤드",
+	shards_description: "${botName}은(는) ${shardCount}개의 샤드에서 실행돼요. 각 샤드는 서버 일부를 맡는 프로세스예요.",
+	shards_state: "상태",
+	shards_here: "이 서버는 샤드 **${shardId}**에 있어요.",
+	shards_browse: "페이지를 넘겨 각 샤드를 확인하세요.",
+	shards_this_server: "이 서버의 샤드",
+	shards_share: "전체 서버의 ${percent}%",
+	shards_offline: "이 샤드가 응답하지 않아요. 재시작 중이거나 멈췄어요.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "샤드 정보",
 	shardinfo_location:
 		"이 서버는 샤드 **${shardId}**에 있어요. 명령어는 샤드 **${handlerShardId}**, 프로세스 `${pid}`에서 처리했어요.",
@@ -5006,13 +5024,6 @@ export default {
 	command_error_report: "**`/report`로 이 문제를 신고해 주세요.**",
 	guild_blacklisted_leave_desc:
 		"<@${ownerId}> 님, 죄송하지만 iHorizon 블랙리스트에 등록되어 있어요.\n그래서 서버를 떠날게요. 궁금한 점은 개발자에게 문의해 주세요.\n\n양해해 주셔서 감사해요.",
-	status_field_cpu: "CPU",
-	status_field_memory: "메모리",
-	status_field_machine_uptime: "머신 가동 시간",
-	status_field_bot_uptime: "봇 가동 시간",
-	status_field_os: "OS",
-	status_field_bot_version: "봇 버전",
-	status_field_bun_version: "Bun 버전",
 	owner_guild_title: "서버 소유자",
 	var_discord_permission: "Discord 권한",
 	rate_nothing: "없음",
@@ -5072,8 +5083,6 @@ export default {
 	guildconfig_list_react_title: "자동 반응",
 
 	// hard-coded strings
-	updates_button_releases: "릴리스",
-	updates_button_commit: "커밋",
 	warn_reason_piconly: "자동 처벌: 이미지 전용 채널",
 	warn_reason_antiexe: "Anti-Exe: 실행 파일 전송",
 	warn_reason_punishpub: "자동 처벌: 홍보",

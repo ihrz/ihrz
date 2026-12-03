@@ -603,16 +603,48 @@ export default {
 	links_message: "Натисніть на посилання нижче про мене!",
 	links_website: "Мій веб-сайт",
 	links_gitlab: "Мій GitLab",
-	botinfo_embed_fields_myname: "Моє ім'я:",
-	botinfo_embed_fields_mychannels: "Мої канали:",
-	botinfo_embed_fields_myservers: "Мої сервери:",
-	botinfo_embed_fields_members: "Учасники:",
-	botinfo_embed_fields_libraires: "Бібліотеки:",
-	botinfo_embed_fields_created_at: "Створений:",
-	botinfo_embed_fields_created_by: "Створено:",
-	invite_embed_title: "Дякую за довіру iHorizon!",
-	invite_embed_description:
-		"Я вас люблю, покажіть мені свою любов до мене! Запросіть мене!",
+	// /about
+	about_tagline:
+		"Модерація, захист, музика, тікети й багато іншого: ${botName} піклується про сервери Discord з 2020 року.",
+	about_tab_overview: "Огляд",
+	about_tab_system: "Система",
+	about_tab_latency: "Затримка",
+	about_tab_updates: "Оновлення",
+	about_servers: "Сервери",
+	about_members: "Учасники",
+	about_channels: "Канали",
+	about_shards: "Шарди",
+	about_shards_value: "${shardCount} (цей сервер на шарді ${shardId})",
+	about_created: "Створено",
+	about_creator: "Автор",
+	about_library: "Зроблено на",
+	about_invite_text:
+		"Подобається ${botName}? Додайте його на свій сервер, це безкоштовно.",
+	about_btn_invite: "Додати на сервер",
+	about_hoster: "Хостинг",
+	about_cpu: "ЦП",
+	about_memory: "Пам'ять",
+	about_os: "ОС",
+	about_machine_started: "Машину запущено",
+	about_bot_started: "Бота запущено",
+	about_version: "Версія бота",
+	about_bun: "Версія Bun",
+	about_latency_text:
+		"Як швидко ${botName} дістається до Discord і інтернету, виміряно щойно.",
+	about_latency_measuring: "Вимірюємо…",
+	about_latency_gateway: "Шлюз Discord",
+	about_latency_website: "Сайт iHorizon",
+	about_latency_average: "Середнє",
+	about_latency_down: "недоступний",
+	about_latency_again: "Виміряти знову",
+	about_updates_text: "Ось останні зміни та оновлення iHorizon.",
+	about_release: "Версія",
+	about_commit: "Останній коміт",
+	about_branch: "Гілка",
+	about_btn_releases: "Релізи",
+	about_btn_commit: "Коміт",
+	about_btn_changelog: "Список змін (PDF)",
+	about_changelog_missing: "Для цієї версії ще немає файлу зі списком змін.",
 	kisakay_message:
 		"${emoji_Sparkles} Kisakay - і мій творець і розробник. Завдяки їй та її клавіатурі я з'явився в цьому світі. Я глибоко вдячний їй!✨ ❤️❤️",
 	andru_message:
@@ -621,9 +653,6 @@ export default {
 		"${emoji_Sparkles} Ether був контриб'ютором і членом команди проєкту iHorizon. Він створив документацію iHorizon та iHorizon Installation Script, а також керував перекладами бота, щоб зробити їх (майже) досконалими! Він пішов <t:1785567600:f>.",
 	irisweb_message:
 		"😼IrisWeb - мій другий розробник/співавтор , IrisWeb и Kisakay ❤️",
-	pong_message: "【:ballot_box_with_check:】__**Понг**__ : ",
-	status_be_bot_dev:
-		":x: | **Ви маєте бути розробником бота, щоб виконати це!**",
 	help_mod_fields: "Модерація",
 	help_ranks_fields: "Ранги",
 	help_fun_fields: "Розваги",
@@ -743,9 +772,6 @@ export default {
 	helpall_no_access:
 		"На цьому сервері у вас немає доступу до жодної команди, захищеної дозволами.",
 	say_footer_msg: "\n\nВідправлено з команди `/say` від ${author}",
-	ping_down_msg: "**НЕДОСТУПНО**",
-	ping_embed_desc:
-		"# Понг! Статистика мережі ${botName}:\n\n**[Пінг веб-сайту Discord]** >> `${_net03}` мс.\n**[Пінг Cloudflare]** >> `${_net02}` мс.\n**[Пінг Google]** >> `${_net01}` мс.\n\n${emoji_Crown} **[Пінг веб-сайту iHorizon]** >> `${_net04}` мс.\n${emoji_Crown} **[Пінг веб-сокету]** `${ping}` мс.\n\n## ${emoji_Pointer} **[Середнє]** >> (ср)`${averagePing}` мс.",
 	custom_avatar_reset:
 		"Ви вирішили скинути аватар бота на сервері. Футери ембедів повернуться до стандартного вигляду, як і аватар бота на сервері.",
 	custom_avatar_set:
@@ -2435,13 +2461,6 @@ export default {
 	support_command_not_type:
 		":x: | Ви не вказали, який тип підтримки в профілі користувача вам потрібен (bio = біо, напр. посилання на сервер; tag = Discord-тег сервера)!",
 	support_command_guild_not_have_tag: ":x: | Наразі сервер не має тегів.",
-	updates_embed_title: "Оновлення iHorizon",
-	updates_embed_description: "Ось останні зміни та оновлення iHorizon.",
-	updates_field_version: "Версія",
-	updates_field_commit: "Останній коміт",
-	updates_field_branch: "Гілка",
-	updates_field_links: "Посилання",
-	updates_changelog_attached: "Повний список змін додано у форматі PDF.",
 	newsletter_dm_title: "iHorizon {version} — примітки до випуску",
 	newsletter_dm_body:
 		"Вітаю, {owner}!\n\nРозгорнуто нову основну версію iHorizon.\n\n**Версія**: {version}\n**Випуск**: {releaseUrl}\n\nПовний список змін додано у форматі PDF.\n\nПотрібна допомога? Приєднуйтеся до нашого сервера підтримки: https://discord.gg/ihorizon\n-# Використовуйте +updates, щоб керувати підпискою, або кнопку нижче, щоб відписатися.",
@@ -4214,6 +4233,17 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} Розморозити її можуть лише ${user}, власники сервера або власники бота.",
 	music_apo_saved: "${emoji} **${name}** збережено (етапів: ${stages}).",
+	// /shards
+	shards_title: "Шарди",
+	shards_description:
+		"${botName} працює на ${shardCount} шардах: кожен — це процес, що обслуговує частину серверів.",
+	shards_state: "Стан",
+	shards_here: "Цей сервер на шарді **${shardId}**.",
+	shards_browse: "Гортайте сторінки, щоб побачити кожен шард.",
+	shards_this_server: "Шард цього сервера",
+	shards_share: "${percent}% серверів",
+	shards_offline: "Цей шард не відповідає: він перезапускається або завис.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "Інформація про шард",
 	shardinfo_location:
 		"Цей сервер на шарді **${shardId}**. Команду обробив шард **${handlerShardId}**, процес `${pid}`.",
@@ -4302,13 +4332,6 @@ export default {
 		"**Будь ласка, повідомте про цю проблему через `/report`.**",
 	guild_blacklisted_leave_desc:
 		"Вітаємо, <@${ownerId}>. На жаль, ви в чорному списку iHorizon.\nТому я залишаю ваш сервер. Якщо маєте запитання, зверніться до моїх розробників.\n\nДякуємо за розуміння.",
-	status_field_cpu: "ЦП",
-	status_field_memory: "Пам'ять",
-	status_field_machine_uptime: "Час роботи машини",
-	status_field_bot_uptime: "Час роботи бота",
-	status_field_os: "ОС",
-	status_field_bot_version: "Версія бота",
-	status_field_bun_version: "Версія Bun",
 	owner_guild_title: "Власники сервера",
 	var_discord_permission: "Дозвіл Discord",
 	rate_nothing: "нічого",
@@ -4369,8 +4392,6 @@ export default {
 	guildconfig_list_react_title: "Автоматичні реакції",
 
 	// hard-coded strings
-	updates_button_releases: "Релізи",
-	updates_button_commit: "Коміт",
 	warn_reason_piconly: "Автоматичне покарання: канал лише для зображень",
 	warn_reason_antiexe: "Anti-Exe: надіслано виконуваний файл",
 	warn_reason_punishpub: "Автоматичне покарання: реклама",

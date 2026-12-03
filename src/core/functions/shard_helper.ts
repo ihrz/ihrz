@@ -291,3 +291,54 @@ export async function collectShardProbes(
 		}))
 	);
 }
+
+export interface ShardStats {
+	guilds: number;
+	availableGuilds: number;
+	channels: number;
+	users: number;
+}
+
+// Servers, channels and members across every shard. A guild counts its
+// members only when it is available and has a count (exact, else
+// approximate); the total of guilds keeps the unavailable ones.
+const countShardStats = (c: Client): ShardStats => {
+	const available = c.guilds.cache.filter(
+		(guild) =>
+			guild.available &&
+			!!(guild.memberCount || guild.approximateMemberCount) &&
+			!isNaN(guild.memberCount || guild.approximateMemberCount || 0)
+	);
+	return {
+		guilds: c.guilds.cache.size,
+		availableGuilds: available.size,
+		channels: available.reduce(
+			(total, guild) => total + guild.channels.cache.size,
+			0
+		),
+		users: available.reduce(
+			(total, guild) =>
+				total +
+				(guild.memberCount || guild.approximateMemberCount || 0),
+			0
+		)
+	};
+};
+
+export async function getShardStats(client: Client): Promise<ShardStats> {
+	if (!client.shard) {
+		const local = countShardStats(client);
+		// Without shards every cached channel counts, DMs included.
+		return { ...local, channels: client.channels.cache.size };
+	}
+	const results = await client.shard.broadcastEval(countShardStats);
+	return results.reduce(
+		(total, shard) => ({
+			guilds: total.guilds + shard.guilds,
+			availableGuilds: total.availableGuilds + shard.availableGuilds,
+			channels: total.channels + shard.channels,
+			users: total.users + shard.users
+		}),
+		{ guilds: 0, availableGuilds: 0, channels: 0, users: 0 }
+	);
+}

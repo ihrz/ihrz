@@ -198,6 +198,7 @@ export function configFromEnv(env: Env): ConfigData {
 	const lastfmSharedSecret = text(env, "LASTFM_SHARED_SECRET");
 
 	const uptimeKumaUrl = optionalText(env, "UPTIME_KUMA_URL");
+	const hosterName = optionalText(env, "HOSTER_NAME");
 
 	return {
 		discord: {
@@ -236,6 +237,14 @@ export function configFromEnv(env: Env): ConfigData {
 			lastfmApiKey && lastfmSharedSecret
 				? { apiKey: lastfmApiKey, sharedSecret: lastfmSharedSecret }
 				: undefined,
+		hoster: hosterName
+			? {
+					name: hosterName,
+					location: optionalText(env, "HOSTER_LOCATION"),
+					url: optionalText(env, "HOSTER_URL"),
+					locationUrl: optionalText(env, "HOSTER_LOCATION_URL")
+				}
+			: undefined,
 		uptimeKuma: uptimeKumaUrl
 			? {
 					url: uptimeKumaUrl,
@@ -305,6 +314,10 @@ export function configToEnv(config: ConfigData): Record<string, string> {
 		TICKET_TRANSCRIPT_URL: config.api.ticketTranscriptUrl ?? "",
 		LASTFM_API_KEY: config.lastfm?.apiKey ?? "",
 		LASTFM_SHARED_SECRET: config.lastfm?.sharedSecret ?? "",
+		HOSTER_NAME: config.hoster?.name ?? "",
+		HOSTER_LOCATION: config.hoster?.location ?? "",
+		HOSTER_URL: config.hoster?.url ?? "",
+		HOSTER_LOCATION_URL: config.hoster?.locationUrl ?? "",
 		UPTIME_KUMA_URL: config.uptimeKuma?.url ?? "",
 		UPTIME_KUMA_API_KEY: config.uptimeKuma?.apiKey ?? "",
 		UPTIME_KUMA_GROUPS: config.uptimeKuma?.groups.join(",") ?? ""
