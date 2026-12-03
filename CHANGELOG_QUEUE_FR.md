@@ -384,6 +384,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **`/schedule`** marche en MP, en groupes privés et en application installée sur votre compte. La création demande le délai dans le même formulaire que le nom et la description, la suppression choisit le rappel dans un menu (plus de code de 16 caractères à taper), tout supprimer demande **Oui** / **Non** : plus rien n'est tapé dans le salon. La limite de rappels est vérifiée avant la carte « créé », qui s'affichait même quand la limite était atteinte
 - **Latence** : un hôte qui ne répond pas ne transforme plus la moyenne en `NaN` ; il est affiché injoignable et la moyenne se fait sur les autres
 - **Éditeur du profil public sur téléphone** (dashboard, Réglages › Profil public) : onglets **Modifier** et **Aperçu** au lieu d'un aperçu de la carte haut de deux écrans au-dessus des réglages ; la page s'ouvre en haut (elle s'ouvrait bien plus bas), plus de défilement de côté sur les petits téléphones, et la barre **Enregistrer** n'apparaît que s'il y a quelque chose à enregistrer
 - **Lecteur musical à plusieurs** (dashboard, Activité Discord) : chacun voit maintenant tout de suite un titre passé, une pause ou un titre ajouté par quelqu'un d'autre, où que ce soit fait (le lecteur, une commande, un bouton dans Discord) ; il fallait jusqu'à 10 secondes

@@ -3328,9 +3328,11 @@ export default {
 	schedule_modal_title: "Gerenciador de Agenda",
 	schedule_modal_fields_1_label: "Qual é o nome da Agenda?",
 	schedule_modal_fields_2_label: "Qual é a descrição da Agenda?",
-	schedule_delete_question: "Qual é o id da Agenda que você quer deletar?",
-	schedule_deleteall_question:
-		"Você tem certeza que quer deletar todas as suas agendas? (S/n)",
+	schedule_modal_fields_3_label: "Daqui a quanto tempo? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Escolha o lembrete a apagar",
+	schedule_delete_pick: "Escolha no menu abaixo o lembrete que quer apagar.",
+	schedule_deleteall_ask: "Apagar todos os seus lembretes? Não dá para desfazer.",
 	schedule_delete_not_found: "Não há AGENDA (${arg0}) para este membro!",
 	schedule_delete_title_embed: "Deletando uma Agenda (${arg0})",
 	schedule_delete_confirm: "Agenda deletada!",
@@ -3344,8 +3346,6 @@ export default {
 		"**Terminada em**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Esta é toda a sua lista de agendas!",
 	schedule_create_title_embed: "Criando uma Agenda",
-	schedule_create_when_question:
-		"Quando você quer ser notificado sobre esta agenda? (Exemplo: 6d = 6 dias, 2h = 2 horas, 10m = 10 minutos, 10s = 10 segundos)",
 	schedule_create_not_number_time:
 		"${author}, sua resposta (o tempo que você quer ser notificado sobre esta agenda) não é um número!",
 	schedule_create_limit_reached:

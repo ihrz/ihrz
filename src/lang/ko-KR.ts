@@ -3163,8 +3163,11 @@ export default {
 	schedule_modal_title: "일정 관리",
 	schedule_modal_fields_1_label: "일정 이름은?",
 	schedule_modal_fields_2_label: "일정 설명은?",
-	schedule_delete_question: "삭제할 일정의 ID가 무엇인가요?",
-	schedule_deleteall_question: "정말 모든 일정을 삭제할까요? (Y/n)",
+	schedule_modal_fields_3_label: "언제 알릴까요? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "삭제할 알림 선택",
+	schedule_delete_pick: "아래 메뉴에서 삭제할 알림을 고르세요.",
+	schedule_deleteall_ask: "모든 알림을 삭제할까요? 되돌릴 수 없어요.",
 	schedule_delete_not_found: "이 멤버에게는 일정(${arg0})이 없어요!",
 	schedule_delete_title_embed: "일정 삭제 중 (${arg0})",
 	schedule_delete_confirm: "일정을 삭제했어요!",
@@ -3178,8 +3181,6 @@ export default {
 		"**종료 시각**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "일정 목록이에요!",
 	schedule_create_title_embed: "일정 만들기",
-	schedule_create_when_question:
-		"이 일정에 대해 언제 알림을 받을까요? (예: 6d = 6일, 2h = 2시간, 10m = 10분, 10s = 10초)",
 	schedule_create_not_number_time:
 		"${author}님, 입력한 값(이 일정의 알림을 받을 시간)이 숫자가 아니에요!",
 	schedule_create_limit_reached:

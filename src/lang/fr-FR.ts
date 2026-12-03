@@ -3385,10 +3385,11 @@ export default {
 	schedule_modal_title: "Gestionnaire de Planification",
 	schedule_modal_fields_1_label: "Le nom de la planification ?",
 	schedule_modal_fields_2_label: "La description de la planification ?",
-	schedule_delete_question:
-		"Quel est l'identifiant de la planification que vous souhaitez supprimer ?",
-	schedule_deleteall_question:
-		"Êtes-vous sûr de vouloir supprimer toutes vos planifications ? (O/n)",
+	schedule_modal_fields_3_label: "Dans combien de temps ? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Choisissez le rappel à supprimer",
+	schedule_delete_pick: "Choisissez le rappel à supprimer dans le menu ci-dessous.",
+	schedule_deleteall_ask: "Supprimer tous vos rappels ? C'est irréversible.",
 	schedule_delete_not_found:
 		"Il n'y a pas de PLANIFICATION (${arg0}) pour ce membre !",
 	schedule_delete_title_embed: "Suppression d'une planification (${arg0})",
@@ -3407,8 +3408,6 @@ export default {
 	schedule_list_content_message:
 		"Voici la liste de toutes vos planifications !",
 	schedule_create_title_embed: "Création d'une planification",
-	schedule_create_when_question:
-		"Quand souhaitez-vous être notifié de cette planification ? (Exemple : 6j = 6 jours, 2h = 2 heures, 10m = 10 minutes, 10s = 10 secondes)",
 	schedule_create_not_number_time:
 		"${author}, votre réponse (le temps pour lequel vous souhaitez être notifié de cette planification) n'est pas un nombre !",
 	schedule_create_limit_reached:

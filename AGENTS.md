@@ -89,6 +89,7 @@ bun run type:func
 
 - Location: `src/Interaction/HybridCommands/<category>/<command>.ts`.
 - Template: `src/Interaction/HybridCommands/!BlankHybridCommandTemplate.ts` (also `!BlankHybridSubCommandTemplate.ts`). Copy it. `Command` type: `types/command.d.ts`.
+- Usable in DMs and as a user-installed app (`integration_types: [0, 1]`, `contexts: [0, 1, 2]`, e.g. `/schedule`, `/profil`): no `guild` / `member` guard (the author is `authorOf(interaction)`), never read the channel (no message collector: menus, buttons and modals only) and edit a slash reply through its interaction (`editReply`, `i.update`), never `message.edit`: in a group DM or a server without the bot, the bot cannot see the channel.
 - New command: add its keys to every language file under a comment header:
 
 ```ts

@@ -3354,10 +3354,11 @@ export default {
 	schedule_modal_title: "Gestore Pianificazioni",
 	schedule_modal_fields_1_label: "Nome della Pianificazione?",
 	schedule_modal_fields_2_label: "Descrizione della Pianificazione?",
-	schedule_delete_question:
-		"Qual è l'ID della Pianificazione che vuoi eliminare?",
-	schedule_deleteall_question:
-		"Sei sicuro di voler eliminare tutte le tue pianificazioni? (S/n)",
+	schedule_modal_fields_3_label: "Tra quanto? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Scegli il promemoria da eliminare",
+	schedule_delete_pick: "Scegli nel menu qui sotto il promemoria da eliminare.",
+	schedule_deleteall_ask: "Eliminare tutti i tuoi promemoria? Non si può annullare.",
 	schedule_delete_not_found:
 		"Non esiste una PIANIFICAZIONE (${arg0}) per questo membro!",
 	schedule_delete_title_embed: "Eliminazione di una Pianificazione (${arg0})",
@@ -3376,8 +3377,6 @@ export default {
 	schedule_list_content_message:
 		"Questa è la lista di tutte le tue pianificazioni!",
 	schedule_create_title_embed: "Creazione di una Pianificazione",
-	schedule_create_when_question:
-		"Quando desideri ricevere una notifica per questa pianificazione? (Esempio: 6g = 6 giorni, 2h = 2 ore, 10m = 10 minuti, 10s = 10 secondi)",
 	schedule_create_not_number_time:
 		"${author}, la tua risposta (il tempo in cui desideri ricevere la notifica per questa pianificazione) non è un numero!",
 	schedule_create_limit_reached:

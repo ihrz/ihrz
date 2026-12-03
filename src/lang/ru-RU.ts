@@ -3295,10 +3295,11 @@ export default {
 	schedule_modal_title: "Менеджер расписаний",
 	schedule_modal_fields_1_label: "Название расписания?",
 	schedule_modal_fields_2_label: "Описание расписания?",
-	schedule_delete_question:
-		"Какой идентификатор расписания вы хотите удалить?",
-	schedule_deleteall_question:
-		"Вы уверены, что хотите удалить все ваши расписания? (Y/n)",
+	schedule_modal_fields_3_label: "Через сколько? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Выберите напоминание для удаления",
+	schedule_delete_pick: "Выберите в меню ниже напоминание, которое нужно удалить.",
+	schedule_deleteall_ask: "Удалить все ваши напоминания? Это нельзя отменить.",
 	schedule_delete_not_found:
 		"Не найдено РАСПИСАНИЕ (${arg0}) для этого участника!",
 	schedule_delete_title_embed: "Удаление расписания (${arg0})",
@@ -3313,8 +3314,6 @@ export default {
 		"**Заканчивается**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Это список всех ваших расписаний!",
 	schedule_create_title_embed: "Создание расписания",
-	schedule_create_when_question:
-		"Когда вы хотите получать уведомление об этом расписании? (Пример: 6d = 6 дней, 2h = 2 часа, 10m = 10 минут, 10s = 10 секунд)",
 	schedule_create_not_number_time:
 		"${author}, ваш ответ (время, когда вы хотите получать уведомление об этом расписании) не является числом!",
 	schedule_create_limit_reached:

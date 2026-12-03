@@ -2717,9 +2717,11 @@ export default {
 	schedule_modal_title: "Менеджер розкладів",
 	schedule_modal_fields_1_label: "Назва розкладу?",
 	schedule_modal_fields_2_label: "Опис розкладу?",
-	schedule_delete_question: "Який ідентифікатор розкладу ви хочете видалити?",
-	schedule_deleteall_question:
-		"Ви впевнені, що хочете видалити всі свої розклади? (Y/n)",
+	schedule_modal_fields_3_label: "Через скільки? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Виберіть нагадування для видалення",
+	schedule_delete_pick: "Виберіть у меню нижче нагадування, яке треба видалити.",
+	schedule_deleteall_ask: "Видалити всі ваші нагадування? Це не можна скасувати.",
 	schedule_delete_not_found:
 		"РОЗКЛАД (${arg0}) для цього учасника не знайдено!",
 	schedule_delete_title_embed: "Видалення розкладу (${arg0})",
@@ -2734,8 +2736,6 @@ export default {
 		"**Закінчується**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Це список всіх ваших розкладів!",
 	schedule_create_title_embed: "Створення розкладу",
-	schedule_create_when_question:
-		"Коли ви хочете отримувати сповіщення про цей розклад? (Приклад: 6d = 6 днів, 2h = 2 години, 10m = 10 хвилин, 10s = 10 секунд)",
 	schedule_create_not_number_time:
 		"${author}, ваша відповідь (час, коли ви хочете отримувати сповіщення про цей розклад) не є числом!",
 	schedule_create_limit_reached:

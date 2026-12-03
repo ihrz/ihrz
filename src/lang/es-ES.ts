@@ -3368,10 +3368,11 @@ export default {
 	schedule_modal_title: "Gestor de Programaciones",
 	schedule_modal_fields_1_label: "¿El nombre de la Programación?",
 	schedule_modal_fields_2_label: "¿La descripción de la Programación?",
-	schedule_delete_question:
-		"¿Cuál es el ID de la Programación que deseas eliminar?",
-	schedule_deleteall_question:
-		"¿Estás seguro de eliminar todas tus programaciones? (S/n)",
+	schedule_modal_fields_3_label: "¿Dentro de cuánto? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Elige el recordatorio que borrar",
+	schedule_delete_pick: "Elige en el menú de abajo el recordatorio que quieres borrar.",
+	schedule_deleteall_ask: "¿Borrar todos tus recordatorios? No se puede deshacer.",
 	schedule_delete_not_found:
 		"No hay una PROGRAMACIÓN (${arg0}) para este miembro.",
 	schedule_delete_title_embed: "Eliminando una Programación (${arg0})",
@@ -3389,8 +3390,6 @@ export default {
 	schedule_list_content_message:
 		"¡Esta es la lista de todas tus programaciones!",
 	schedule_create_title_embed: "Creando una Programación",
-	schedule_create_when_question:
-		"¿Cuándo deseas ser notificado acerca de esta programación? (Ejemplo: 6d = 6 días, 2h = 2 horas, 10m = 10 minutos, 10s = 10 segundos)",
 	schedule_create_not_number_time:
 		"${author}, tu respuesta (el tiempo en el que deseas ser notificado acerca de esta programación) no es un número.",
 	schedule_create_limit_reached:

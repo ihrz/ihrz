@@ -3289,9 +3289,11 @@ export default {
 	schedule_modal_title: "スケジュールマネージャー",
 	schedule_modal_fields_1_label: "スケジュールの名前？",
 	schedule_modal_fields_2_label: "スケジュールの説明？",
-	schedule_delete_question: "削除したいスケジュールのIDは何ですか？",
-	schedule_deleteall_question:
-		"すべてのスケジュールを削除してもよろしいですか？ (Y/n)",
+	schedule_modal_fields_3_label: "いつ通知する？（6d, 2h, 10m, 10s）",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "削除するリマインダーを選択",
+	schedule_delete_pick: "下のメニューから削除するリマインダーを選んでください。",
+	schedule_deleteall_ask: "すべてのリマインダーを削除しますか？元に戻せません。",
 	schedule_delete_not_found:
 		"このメンバーのSCHEDULE (${arg0}) は存在しません！",
 	schedule_delete_title_embed: "スケジュールの削除 (${arg0})",
@@ -3307,8 +3309,6 @@ export default {
 		"**終了時刻**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "これがすべてのスケジュールのリストです！",
 	schedule_create_title_embed: "スケジュールの作成",
-	schedule_create_when_question:
-		"このスケジュールについて通知を受けるタイミングはいつですか？ (例: 6d = 6日間、2h = 2時間、10m = 10分、10s = 10秒)",
 	schedule_create_not_number_time:
 		"${author}、あなたの回答（このスケジュールの通知タイミング）は数値ではありません！",
 	schedule_create_limit_reached:

@@ -3264,10 +3264,11 @@ const enUS = {
 	schedule_modal_title: "Schedule Manager",
 	schedule_modal_fields_1_label: "The Schedule name?",
 	schedule_modal_fields_2_label: "The Schedule description?",
-	schedule_delete_question:
-		"What is the ID of the Schedule you want to delete?",
-	schedule_deleteall_question:
-		"Are you sure to delete all of your schedules? (Y/n)",
+	schedule_modal_fields_3_label: "In how long? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Choose the reminder to delete",
+	schedule_delete_pick: "Pick the reminder to delete in the menu below.",
+	schedule_deleteall_ask: "Delete all of your reminders? This cannot be undone.",
 	schedule_delete_not_found:
 		"There are no SCHEDULES (${arg0}) for this member!",
 	schedule_delete_title_embed: "Deleting a Schedule (${arg0})",
@@ -3282,8 +3283,6 @@ const enUS = {
 		"**Ends at**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Here's your schedule list!",
 	schedule_create_title_embed: "Creating a Schedule",
-	schedule_create_when_question:
-		"When do you want to be notified about this schedule? (Example: 6d = 6 days, 2h = 2 hours, 10m = 10 minutes, 10s = 10 seconds)",
 	schedule_create_not_number_time:
 		"${author}, your response (the time you want to be notified about this schedule) is not a number!",
 	schedule_create_limit_reached:

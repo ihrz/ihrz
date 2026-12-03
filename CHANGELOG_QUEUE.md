@@ -384,6 +384,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **`/schedule`** works in DMs, group DMs and as a user-installed app. Creating asks for the delay in the same form as the name and description, deleting picks the reminder in a menu (no more 16-character code to type), deleting everything asks **Yes** / **No**: nothing is typed in the channel any more. The reminder limit is checked before the "created" card, which used to show even when the limit was reached
 - **Latency**: a host that does not answer no longer turns the average into `NaN`; it shows as unreachable and the average is made of the others
 - **Public profile editor on phones** (dashboard, Settings › Public profile): **Edit** and **Preview** tabs instead of a card preview two screens tall above the settings; the page opens at the top (it opened far down), no more sideways scrolling on small phones, and the **Save** bar only shows when there is something to save
 - **Music player with several people** (dashboard, Discord Activity): everyone now sees a skip, a pause or a track added by someone else at once, wherever it was done (the player, a command, a button in Discord); it used to take up to 10 seconds

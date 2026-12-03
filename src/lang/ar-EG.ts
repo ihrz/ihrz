@@ -3124,8 +3124,11 @@ export default {
 	schedule_modal_title: "مدير الجداول",
 	schedule_modal_fields_1_label: "اسم الجدول؟",
 	schedule_modal_fields_2_label: "وصف الجدول؟",
-	schedule_delete_question: "ما هو معرّف الجدول الذي تريد حذفه؟",
-	schedule_deleteall_question: "هل أنت متأكد من حذف جميع جداولك؟ (Y/n)",
+	schedule_modal_fields_3_label: "بعد كم من الوقت؟ (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "اختر التذكير المراد حذفه",
+	schedule_delete_pick: "اختر من القائمة أدناه التذكير الذي تريد حذفه.",
+	schedule_deleteall_ask: "حذف كل تذكيراتك؟ لا يمكن التراجع عن ذلك.",
 	schedule_delete_not_found: "لا توجد جداول (${arg0}) لهذا العضو!",
 	schedule_delete_title_embed: "حذف جدول (${arg0})",
 	schedule_delete_confirm: "تم حذف الجدول!",
@@ -3139,8 +3142,6 @@ export default {
 		"**انتهى في**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "هذه هي قائمة جميع جداولك!",
 	schedule_create_title_embed: "إنشاء جدول",
-	schedule_create_when_question:
-		"متى تريد أن يتم إعلامك بهذا الجدول؟ (مثال: 6d = 6 أيام، 2h = 2 ساعات، 10m = 10 دقائق، 10s = 10 ثواني)",
 	schedule_create_not_number_time:
 		"${author}, ردك (الوقت الذي تريد أن يتم إعلامك به بهذا الجدول) ليس رقماً!",
 	schedule_create_limit_reached:

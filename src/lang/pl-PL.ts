@@ -2726,10 +2726,11 @@ export default {
 	schedule_modal_title: "Menedżer harmonogramów",
 	schedule_modal_fields_1_label: "Nazwa harmonogramu?",
 	schedule_modal_fields_2_label: "Opis harmonogramu?",
-	schedule_delete_question:
-		"Jakie jest ID harmonogramu, który chcesz usunąć?",
-	schedule_deleteall_question:
-		"Czy na pewno chcesz usunąć wszystkie swoje harmonogramy? (Y/n)",
+	schedule_modal_fields_3_label: "Za ile? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Wybierz przypomnienie do usunięcia",
+	schedule_delete_pick: "Wybierz w menu poniżej przypomnienie do usunięcia.",
+	schedule_deleteall_ask: "Usunąć wszystkie twoje przypomnienia? Tego nie da się cofnąć.",
 	schedule_delete_not_found: "Ten użytkownik nie ma harmonogramów (${arg0})!",
 	schedule_delete_title_embed: "Usuwanie harmonogramu (${arg0})",
 	schedule_delete_confirm: "Harmonogram usunięty!",
@@ -2745,8 +2746,6 @@ export default {
 		"**Kończy się**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Oto lista Twoich harmonogramów!",
 	schedule_create_title_embed: "Tworzenie harmonogramu",
-	schedule_create_when_question:
-		"Kiedy chcesz otrzymać powiadomienie o tym harmonogramie? (Przykład: 6d = 6 dni, 2h = 2 godziny, 10m = 10 minut, 10s = 10 sekund)",
 	schedule_create_not_number_time:
 		"${author}, Twoja odpowiedź (czas, po którym chcesz otrzymać powiadomienie o harmonogramie) nie jest liczbą!",
 	schedule_create_limit_reached:

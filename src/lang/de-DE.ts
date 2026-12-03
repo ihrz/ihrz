@@ -3399,10 +3399,12 @@ export default {
 	schedule_modal_title: "Zeitplan-Manager",
 	schedule_modal_fields_1_label: "Der Name des Zeitplans?",
 	schedule_modal_fields_2_label: "Die Beschreibung des Zeitplans?",
-	schedule_delete_question:
-		"Was ist die ID des Zeitplans, den Sie löschen möchten?",
-	schedule_deleteall_question:
-		"Sind Sie sicher, dass Sie alle Ihre Zeitpläne löschen möchten? (J/n)",
+	schedule_modal_fields_3_label: "Wann? (in 6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Erinnerung zum Löschen wählen",
+	schedule_delete_pick: "Wähle unten im Menü die Erinnerung, die gelöscht werden soll.",
+	schedule_deleteall_ask:
+		"Alle deine Erinnerungen löschen? Das lässt sich nicht rückgängig machen.",
 	schedule_delete_not_found:
 		"Es gibt keinen ZEITPLAN (${arg0}) für dieses Mitglied!",
 	schedule_delete_title_embed: "Löschen eines Zeitplans (${arg0})",
@@ -3417,8 +3419,6 @@ export default {
 		"**Beendet am**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Hier ist Ihre Liste aller Zeitpläne!",
 	schedule_create_title_embed: "Erstellen eines Zeitplans",
-	schedule_create_when_question:
-		"Wann möchten Sie über diesen Zeitplan benachrichtigt werden? (Beispiel: 6t = 6 Tage, 2s = 2 Stunden, 10m = 10 Minuten, 10s = 10 Sekunden)",
 	schedule_create_not_number_time:
 		"${author}, Ihre Antwort (die Zeit, zu der Sie über diesen Zeitplan benachrichtigt werden möchten) ist keine Zahl!",
 	schedule_create_limit_reached:
