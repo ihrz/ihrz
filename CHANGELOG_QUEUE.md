@@ -376,6 +376,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Public profile editor on phones** (dashboard, Settings › Public profile): **Edit** and **Preview** tabs instead of a card preview two screens tall above the settings; the page opens at the top (it opened far down), no more sideways scrolling on small phones, and the **Save** bar only shows when there is something to save
 - **Music player with several people** (dashboard, Discord Activity): everyone now sees a skip, a pause or a track added by someone else at once, wherever it was done (the player, a command, a button in Discord); it used to take up to 10 seconds
 - **`/music skip`** names the track it skipped, not the one now playing
 - **Welcome on busy servers**: when many members joined at once through a vanity link, iHorizon asked Discord for the vanity link once per member and waited for each answer before the welcome, so join roles, welcome messages and join DMs stopped coming. One lookup now serves the whole wave and the welcome never waits more than about a second for it; every member of the wave is credited (vanity link or invite), not only the first one
