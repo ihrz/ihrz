@@ -376,6 +376,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Lecteur musical à plusieurs** (dashboard, Activité Discord) : chacun voit maintenant tout de suite un titre passé, une pause ou un titre ajouté par quelqu'un d'autre, où que ce soit fait (le lecteur, une commande, un bouton dans Discord) ; il fallait jusqu'à 10 secondes
 - **`/music skip`** nomme la piste passée, et non celle qui joue maintenant
 - **Accueil sur les serveurs très actifs** : quand beaucoup de membres arrivaient d'un coup par un lien vanity, iHorizon redemandait le lien vanity à Discord pour chaque membre et attendait chaque réponse avant l'accueil : rôles d'arrivée, messages de bienvenue et MP d'arrivée n'arrivaient plus. Une seule demande sert maintenant toute la vague, et l'accueil ne l'attend jamais plus d'une seconde environ ; chaque membre de la vague est crédité (lien vanity ou invitation), plus seulement le premier
 - **Lecteur de musique (dashboard et Activité Discord)** : le cœur du titre en cours est fiable : il change dès le clic, affiche le bon état dès que le titre change (suivant, précédent, nouveau titre), n'est plus remis en arrière par une réponse plus ancienne, et ne peut plus aimer un titre qui vient de changer.

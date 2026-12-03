@@ -249,6 +249,10 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - HorizonGateway reads `SHARE_`, `PL_`, `PT_` and the `PP_` pages of the page it shows (`wiring::playlist_public`): changing a key or a shape breaks the public playlist page, update both sides.
 - The heart of the track playing travels with every music state sent to the dashboard (`gatewayLinkActions/music.ts::heartOf`: `currentKey`, `liked`, `null` when the library can't be read), not only `music.state`: a control that changes the track answers with the new track's heart. `music.like` takes `current` (the key of the track the dashboard shows as playing): liking is refused with `the track has changed` when another track plays, unliking removes exactly that key.
 
+## Music changes (`musicChanges.ts`)
+
+- Every change of a guild's music calls `musicChanged(client, guildId)`: it tells HorizonGateway (`op: "music"`, one per 100 ms burst), which wakes the dashboard / Activity players open on that guild so they re-read `music.state` at once (several people on one player used to wait for their 10 s poll). Already wired: the queue watcher (`nextTrackSync.ts`: tracks added, removed, shuffled), the player events (`playerManager.ts`: trackStart, queueEnd, playerCreate, playerDestroy) and the controls that change no track (`musicControls.ts`: pause, resume, loop, volume). A new way of changing the music that goes through none of these calls it too.
+
 ## Now playing panel (`nowPlayingPanel.ts`)
 
 - One live panel per guild (`activePanels`); opening a new one closes the previous one. A play posted in a channel rather than in answer to someone (dashboard `music.play`, library plays, panel buttons) passes `reuse: { channelId }` to `announceMusicPlay` / `openNowPlayingPanel`: the guild's live panel in that channel shows the notes (`renew`) and no new message is posted. A command's reply (`/music play`, `/music nowplaying`) never reuses: it must answer its interaction.

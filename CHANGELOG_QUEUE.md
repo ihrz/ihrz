@@ -376,6 +376,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Music player with several people** (dashboard, Discord Activity): everyone now sees a skip, a pause or a track added by someone else at once, wherever it was done (the player, a command, a button in Discord); it used to take up to 10 seconds
 - **`/music skip`** names the track it skipped, not the one now playing
 - **Welcome on busy servers**: when many members joined at once through a vanity link, iHorizon asked Discord for the vanity link once per member and waited for each answer before the welcome, so join roles, welcome messages and join DMs stopped coming. One lookup now serves the whole wave and the welcome never waits more than about a second for it; every member of the wave is credited (vanity link or invite), not only the first one
 - **Music player (dashboard and Discord Activity)**: the heart of the track playing is reliable: it turns at once when clicked, shows the right state as soon as the track changes (skip, previous, a new track), is never put back by an older answer, and can no longer like a track that has just changed.

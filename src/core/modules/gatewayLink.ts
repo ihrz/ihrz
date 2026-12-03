@@ -82,7 +82,18 @@ export class GatewayLink {
 		);
 	}
 
-	private send(frame: Protocol.GuildsUpdate | Protocol.Ack | Protocol.Hello) {
+	/** The music of `guildId` changed (debounced by `musicChanges.ts`). */
+	notifyMusic(guildId: string): void {
+		this.send({ op: "music", guildId });
+	}
+
+	private send(
+		frame:
+			| Protocol.GuildsUpdate
+			| Protocol.Ack
+			| Protocol.Hello
+			| Protocol.MusicChanged
+	) {
 		if (this.ws?.readyState === WebSocket.OPEN) {
 			this.ws.send(JSON.stringify(frame));
 		}

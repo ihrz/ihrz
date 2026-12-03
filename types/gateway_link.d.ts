@@ -38,6 +38,14 @@ export namespace GatewayLink {
 		remove?: string[];
 	}
 
+	// The music of a guild changed (track, queue, pause, volume, loop, stop):
+	// the gateway wakes the dashboard / Activity players watching that guild,
+	// which read `music.state` again. No payload: the state stays the bot's.
+	export interface MusicChanged {
+		op: "music";
+		guildId: string;
+	}
+
 	export interface Ready {
 		op: "ready";
 		v: number;

@@ -40,6 +40,7 @@
 
 import { Client } from "discord.js";
 import { LavalinkNode, QueueChangesWatcher } from "lavalink-client";
+import { musicChanged } from "./musicChanges.js";
 
 type Player = NonNullable<ReturnType<Client["player"]["getPlayer"]>>;
 
@@ -99,6 +100,8 @@ class NextTrackQueueWatcher implements QueueChangesWatcher {
 
 	private sync(guildId: string): void {
 		void syncNextTrack(this.client.player?.getPlayer(guildId));
+		// Every queue change, whatever its source: the open players re-read it.
+		musicChanged(this.client, guildId);
 	}
 
 	tracksAdd(guildId: string): void {
