@@ -226,6 +226,7 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - Welcomer (join/leave) messages MUST be sent via `client.func.welcomerMessage` (see `src/core/functions/welcomerMessage.ts`). Never rebuild the Container + Thumbnail manually in events.
 - Thumbnails: NEVER use a raw `displayAvatarURL()` CDN URL. Always snapshot the avatar via `client.func.image64.image64` and send it as an `attachment://` file, otherwise the thumbnail shows "media lost" when the user changes their avatar.
 - Same rule for SVG images: embed avatars as buffers (`svgKit.image(await image64(url))`), never as a remote URL.
+- A plain message (content, embeds) can never be edited into a Components V2 card: Discord refuses it (`MESSAGE_CANNOT_USE_LEGACY_FIELDS_WITH_COMPONENTS_V2`). After a plain reply in slash (the `promptYesOrNo` prompt, a loading text), send the card with `interaction.followUp(cardPayload(card))`, not `sendCard` (which edits the reply); a prefix command's card is already a new reply. Examples: `economy/!add.ts`, `moderation/!clear-all-warns.ts`. Better still, make the prompt itself a card (`invitesmanager/!reset.ts`).
 
 ## Standalone binary and runtime files
 

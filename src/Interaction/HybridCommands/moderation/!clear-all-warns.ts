@@ -26,10 +26,12 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { SubCommand } from "../../../../types/command.js";
 import promptYesOrNo from "../../../core/functions/awaitingResponse.js";
+import { isSlash } from "../../../core/functions/method/source.js";
 import {
 	ACCENT,
 	botSignature,
 	buildCard,
+	cardPayload,
 	sendCard
 } from "../../../core/modules/uiCard.js";
 import { sendWarnsClearedLog } from "../../../core/modules/warnSystem.js";
@@ -75,24 +77,28 @@ export const subCommand: SubCommand = {
 			}
 
 			const e = client.iHorizon_Emojis;
-			await sendCard(
-				client,
-				interaction,
-				buildCard({
-					accent: ACCENT.success,
-					emoji: e.Yes,
-					title: lang.clear_allwarns_card_title,
-					description: lang.clear_allwarns_command_ok,
-					fields: [
-						{
-							emoji: e.Security,
-							label: lang.mod_label_moderator,
-							value: interaction.member.toString()
-						}
-					],
-					signature: await botSignature(client, interaction.guildId)
-				})
-			);
+			const card = buildCard({
+				accent: ACCENT.success,
+				emoji: e.Yes,
+				title: lang.clear_allwarns_card_title,
+				description: lang.clear_allwarns_command_ok,
+				fields: [
+					{
+						emoji: e.Security,
+						label: lang.mod_label_moderator,
+						value: interaction.member.toString()
+					}
+				],
+				signature: await botSignature(client, interaction.guildId)
+			});
+			// The confirmation prompt is a plain message, which can't become a
+			// Components V2 card on edit (Discord refuses its content): the
+			// card follows it instead.
+			if (isSlash(interaction)) {
+				await interaction.followUp(cardPayload(card));
+			} else {
+				await sendCard(client, interaction, card);
+			}
 			if (count > 0)
 				await sendWarnsClearedLog(
 					interaction.guild,

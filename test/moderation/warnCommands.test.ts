@@ -235,6 +235,27 @@ describe("clearing warnings posts a staff log", () => {
 		expect(s.store[GUILD].USER[OTHER].WARNS).toBeUndefined();
 	});
 
+	test("/mod clear-all-warns in slash: the card follows the plain prompt", async () => {
+		// Editing the prompt (a plain message) into a Components V2 card is
+		// refused by Discord (MESSAGE_CANNOT_USE_LEGACY_FIELDS_WITH_COMPONENTS_V2).
+		const s = server();
+		const followUps: (Card & { flags?: unknown })[] = [];
+		const slash = {
+			...(s.interaction() as object),
+			isRepliable: () => true,
+			isChatInputCommand: () => true,
+			followUp: async (p: Card) => followUps.push(p)
+		};
+		await clearAll.run(s.client, slash as never, enUS as LanguageData);
+		expect(s.replies).toHaveLength(0);
+		expect(followUps).toHaveLength(1);
+		expect(followUps[0]!.content).toBeUndefined();
+		expect(cardText(followUps[0]!)).toContain(
+			(enUS as LanguageData).clear_allwarns_card_title
+		);
+		expect(s.logs).toHaveLength(1);
+	});
+
 	test("the dashboard's clear action", async () => {
 		const s = server();
 		expect(
