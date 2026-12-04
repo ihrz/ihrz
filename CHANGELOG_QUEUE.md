@@ -4,6 +4,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## ℹ️ `/about` and `/shards` — the bot in one card, every shard on its own page
+
+`/botinfo`, `/status`, `/ping`, `/invite` and `+updates` are now one command, **`/about`**: a card with four tabs. **Overview**: the servers, members and channels of every shard, how many shards there are and which one your server is on, when and by whom the bot was made. **System**: who hosts the bot and where, as a Google Maps link (self-hosters set it with `HOSTER_NAME`, `HOSTER_LOCATION`, `HOSTER_URL` and `HOSTER_LOCATION_URL` in the `.env`), then processor, memory, operating system with its kernel, when the machine and the bot started, version. **Latency**: the Discord gateway, then Discord, Cloudflare, Google and the iHorizon website, all measured at once the first time you open the tab and kept while you browse the others, with the average of them all (the gateway included) and a **Measure again** button. **Updates**: version, commit and branch, the GitLab, releases and commit links, the newsletter button, and the changelog PDF, sent only to whoever asks for it. The invite, dashboard, documentation and support buttons stay on every tab. The old text names still work and open the matching tab: `+ping` or `+speed` the latency, `+status` the system, `+updates` or `+changes` the updates, `+botinfo` or `+invite` the overview.
+
+**`/shards`** (also `+shard`) is new and open to everyone: a first page with the image of every shard and the totals, then one page per shard with its state, ping, servers and their share of the total, members, channels, voice connections, memory and uptime; your server's shard is marked. It replaces `+shardinfo`, which only iHorizon's team could use (they still get its diagnostics there).
+
+---
+
 ## 📖 `/help` — a new help card
 
 `/help` is redesigned with Discord's new components. The home card shows the iHorizon banner in your server's language, how many categories and commands there are, who made the bot, how to change its language, the category menus, and buttons to search a command on the website, open the dashboard, the documentation and the support server. A category lists its commands 6 per page, each on the same layout: the command (click it to fill in the slash command), what it does, then its prefix form and its padlock; **Details** shows a command's description, usage (with what `[...]` and `<...>` mean), permission and aliases, only to you. `/help command-name` uses the same card. Commands that only group subcommands (such as `/honeypot`) are no longer listed on their own.
@@ -376,6 +384,14 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **`/music play`** takes **Ava Music** links (`heyava.fr/s/…`): a shared track plays (exactly when Ava took it from Deezer), an album or an artist plays from its own service, and a public Ava playlist plays whole (from its share or profile link); private playlists, and the link copied from your own playlist, can't be read. The same links work in the dashboard player's Add tab and in the Library's Import
+- **Dashboard after an update**: a page opened during a deployment no longer stays blank, and a tab left open before it keeps working, then moves to the new version at its next page change; a file that fails to load reloads the page by itself (up to 3 times)
+- **`/mod clear-all-warns`**: confirming with **Yes** cleared the warnings but answered with an error instead of the result card
+- **`/schedule`** works in DMs, group DMs and as a user-installed app. Creating asks for the delay in the same form as the name and description, deleting picks the reminder in a menu (no more 16-character code to type), deleting everything asks **Yes** / **No**: nothing is typed in the channel any more. The reminder limit is checked before the "created" card, which used to show even when the limit was reached
+- **Latency**: a host that does not answer no longer turns the average into `NaN`; it shows as unreachable and the average is made of the others
+- **Public profile editor on phones** (dashboard, Settings › Public profile): **Edit** and **Preview** tabs instead of a card preview two screens tall above the settings; the page opens at the top (it opened far down), no more sideways scrolling on small phones, and the **Save** bar only shows when there is something to save
+- **Music player with several people** (dashboard, Discord Activity): everyone now sees a skip, a pause or a track added by someone else at once, wherever it was done (the player, a command, a button in Discord); it used to take up to 10 seconds
+- **`/music skip`** names the track it skipped, not the one now playing
 - **Welcome on busy servers**: when many members joined at once through a vanity link, iHorizon asked Discord for the vanity link once per member and waited for each answer before the welcome, so join roles, welcome messages and join DMs stopped coming. One lookup now serves the whole wave and the welcome never waits more than about a second for it; every member of the wave is credited (vanity link or invite), not only the first one
 - **Music player (dashboard and Discord Activity)**: the heart of the track playing is reliable: it turns at once when clicked, shows the right state as soon as the track changes (skip, previous, a new track), is never put back by an older answer, and can no longer like a track that has just changed.
 - **Music panel**: adding tracks from the dashboard or the Discord Activity no longer posts a new now playing panel each time: the session's panel in the channel is updated instead.

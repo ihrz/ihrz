@@ -139,6 +139,18 @@ export interface ConfigData {
 		ticketTranscriptUrl?: string;
 	};
 
+	/** Who runs this instance and where, shown in the System tab of /about. */
+	hoster?: {
+		/** @example "Anaïs Saraiva" */
+		name: string;
+		/** A place; shown as a Google Maps link. @example "Finistère" */
+		location?: string;
+		/** http(s) page the name links to. @example "https://www.anais-saraiva.pro" */
+		url?: string;
+		/** http(s) link of the place, instead of a Google Maps search for it. */
+		locationUrl?: string;
+	};
+
 	uptimeKuma?: {
 		/** Public status page URL: https://host/status/<slug> */
 		url: string;

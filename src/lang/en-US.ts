@@ -673,25 +673,54 @@ const enUS = {
 		"${author} has deleted all data of the Invites Manager!",
 
 	// Bot commands
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "Click the links below to learn more about me!",
 	links_website: "My Website",
 	links_gitlab: "My GitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "My Name:",
-	botinfo_embed_fields_mychannels: "My Channels:",
-	botinfo_embed_fields_myservers: "My Servers:",
-	botinfo_embed_fields_members: "Members:",
-	botinfo_embed_fields_libraires: "Libraries:",
-	botinfo_embed_fields_created_at: "Created at:",
-	botinfo_embed_fields_created_by: "Created by:",
-
-	// /invite
-	invite_embed_title: "Thank you for adding iHorizon!",
-	invite_embed_description: "I love you; show your love back by inviting me!",
+	// /about
+	about_tagline:
+		"Moderation, protection, music, tickets and much more: ${botName} has looked after Discord servers since 2020.",
+	about_tab_overview: "Overview",
+	about_tab_system: "System",
+	about_tab_latency: "Latency",
+	about_tab_updates: "Updates",
+	about_servers: "Servers",
+	about_members: "Members",
+	about_channels: "Channels",
+	about_shards: "Shards",
+	about_shards_value: "${shardCount} (this server is on shard ${shardId})",
+	about_created: "Created",
+	about_creator: "Created by",
+	about_library: "Built with",
+	about_invite_text: "Like ${botName}? Add it to your server, it's free.",
+	about_btn_invite: "Add to a server",
+	about_hoster: "Hosted by",
+	about_cpu: "CPU",
+	about_memory: "Memory",
+	about_os: "OS",
+	about_machine_started: "Machine started",
+	about_bot_started: "Bot started",
+	about_version: "Bot version",
+	about_bun: "Bun version",
+	about_latency_text:
+		"How fast ${botName} reaches Discord and the web, measured just now.",
+	about_latency_measuring: "Measuring…",
+	about_latency_gateway: "Discord gateway",
+	about_latency_website: "iHorizon website",
+	about_latency_average: "Average",
+	about_latency_down: "unreachable",
+	about_latency_again: "Measure again",
+	about_updates_text: "Here are the latest changes and updates for iHorizon.",
+	about_release: "Version",
+	about_commit: "Latest Commit",
+	about_branch: "Branch",
+	about_btn_releases: "Releases",
+	about_btn_commit: "Commit",
+	about_btn_changelog: "Changelog (PDF)",
+	about_changelog_missing: "There is no changelog file for this version yet.",
 
 	// /kisakay
 	kisakay_message:
@@ -708,12 +737,6 @@ const enUS = {
 	// /Irisweb
 	irisweb_message:
 		"😼 IrisWeb is my second developer/contributor, IrisWeb x Kisakay ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev: ":x: | **You have to be the bot developer to do this!**",
 
 	// /help
 	help_mod_fields: "Moderation",
@@ -840,11 +863,6 @@ const enUS = {
 
 	// /say
 	say_footer_msg: "\n\nSent from `/say` by ${author}",
-
-	// /ping
-	ping_down_msg: "**DOWN**",
-	ping_embed_desc:
-		"# Pong! ${botName}'s Network Stats:\n\n**[Discord Website Ping]** >> `${_net03}` ms.\n**[Cloudflare Ping]** >> `${_net02}` ms.\n**[Google Ping]** >> `${_net01}` ms.\n\n${emoji_Crown} **[iHorizon Website Ping]** >> `${_net04}` ms.\n${emoji_Crown} **[Websocket Ping]** `${ping}` ms.\n\n## ${emoji_Pointer} **[Average]** >> (avg)`${averagePing}` ms.",
 
 	// /custom
 	custom_avatar_reset:
@@ -2933,14 +2951,6 @@ const enUS = {
 
 	// /setserverlang
 
-	updates_embed_title: "iHorizon Updates",
-	updates_embed_description:
-		"Here are the latest changes and updates for iHorizon.",
-	updates_field_version: "Version",
-	updates_field_commit: "Latest Commit",
-	updates_field_branch: "Branch",
-	updates_field_links: "Links",
-	updates_changelog_attached: "The full changelog is attached as PDF.",
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
 		"Hello {owner},\n\nA new major version of iHorizon has been deployed.\n\n**Version**: {version}\n**Release**: {releaseUrl}\n\nYou can find the full changelog attached as PDF.\n\nNeed help? Join our support server: https://discord.gg/ihorizon\n-# Use +updates to manage your subscription or the button below to unsubscribe.",
@@ -3254,10 +3264,11 @@ const enUS = {
 	schedule_modal_title: "Schedule Manager",
 	schedule_modal_fields_1_label: "The Schedule name?",
 	schedule_modal_fields_2_label: "The Schedule description?",
-	schedule_delete_question:
-		"What is the ID of the Schedule you want to delete?",
-	schedule_deleteall_question:
-		"Are you sure to delete all of your schedules? (Y/n)",
+	schedule_modal_fields_3_label: "In how long? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Choose the reminder to delete",
+	schedule_delete_pick: "Pick the reminder to delete in the menu below.",
+	schedule_deleteall_ask: "Delete all of your reminders? This cannot be undone.",
 	schedule_delete_not_found:
 		"There are no SCHEDULES (${arg0}) for this member!",
 	schedule_delete_title_embed: "Deleting a Schedule (${arg0})",
@@ -3272,8 +3283,6 @@ const enUS = {
 		"**Ends at**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Here's your schedule list!",
 	schedule_create_title_embed: "Creating a Schedule",
-	schedule_create_when_question:
-		"When do you want to be notified about this schedule? (Example: 6d = 6 days, 2h = 2 hours, 10m = 10 minutes, 10s = 10 seconds)",
 	schedule_create_not_number_time:
 		"${author}, your response (the time you want to be notified about this schedule) is not a number!",
 	schedule_create_limit_reached:
@@ -5059,7 +5068,17 @@ const enUS = {
 	music_apo_cannot_unfreeze:
 		"${emoji} Only ${user}, the server owners or the bot owners can unfreeze it.",
 	music_apo_saved: "${emoji} **${name}** saved (${stages} stages).",
-	// +shardinfo
+	// /shards
+	shards_title: "Shards",
+	shards_description:
+		"${botName} runs on ${shardCount} shards: each one is a process that looks after part of the servers.",
+	shards_state: "State",
+	shards_here: "This server is on shard **${shardId}**.",
+	shards_browse: "Turn the pages to see each shard.",
+	shards_this_server: "This server's shard",
+	shards_share: "${percent}% of the servers",
+	shards_offline: "This shard is not answering: it is restarting or stuck.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "Shard information",
 	shardinfo_location:
 		"This server is on shard **${shardId}**. Command handled by shard **${handlerShardId}**, process `${pid}`.",
@@ -5148,13 +5167,6 @@ const enUS = {
 	command_error_report: "**Please report this issue with `/report`.**",
 	guild_blacklisted_leave_desc:
 		"Dear <@${ownerId}>, I'm sorry, but you have been blacklisted from iHorizon.\nAs a result, I am leaving your server. If you have any questions, please contact my developers.\n\nThank you for your understanding.",
-	status_field_cpu: "CPU",
-	status_field_memory: "Memory",
-	status_field_machine_uptime: "Machine uptime",
-	status_field_bot_uptime: "Bot uptime",
-	status_field_os: "OS",
-	status_field_bot_version: "Bot version",
-	status_field_bun_version: "Bun version",
 	owner_guild_title: "Server owners",
 	var_discord_permission: "Discord permission",
 	rate_nothing: "nothing",
@@ -5215,8 +5227,6 @@ const enUS = {
 	guildconfig_list_react_title: "Automatic reactions",
 
 	// hard-coded strings
-	updates_button_releases: "Releases",
-	updates_button_commit: "Commit",
 	warn_reason_piconly: "Automatic punishment: images-only channel",
 	warn_reason_antiexe: "Anti-Exe: sent an executable file",
 	warn_reason_punishpub: "Automatic punishment: advertising",

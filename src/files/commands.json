@@ -1,5 +1,42 @@
 [
     {
+        "name": "about",
+        "description": "Everything about the bot: servers, system, latency, updates and invite link!",
+        "description_translated": {
+            "fr": "Tout sur le bot : serveurs, système, latence, mises à jour et lien d'invitation !",
+            "ja": "ボットのすべて：サーバー、システム、レイテンシ、アップデート、招待リンク！",
+            "ru": "Всё о боте: серверы, система, задержка, обновления и ссылка-приглашение!",
+            "es-ES": "Todo sobre el bot: servidores, sistema, latencia, novedades y enlace de invitación.",
+            "ko": "봇의 모든 것: 서버, 시스템, 지연 시간, 업데이트, 초대 링크!",
+            "uk": "Усе про бота: сервери, система, затримка, оновлення та посилання-запрошення!",
+            "de": "Alles über den Bot: Server, System, Latenz, Updates und Einladungslink!",
+            "it": "Tutto sul bot: server, sistema, latenza, aggiornamenti e link d'invito!",
+            "pt-BR": "Tudo sobre o bot: servidores, sistema, latência, novidades e link de convite!",
+            "pl": "Wszystko o bocie: serwery, system, opóźnienie, aktualizacje i link zaproszenia!"
+        },
+        "category": "bot",
+        "aliases": [
+            "botinfo",
+            "bi",
+            "invite",
+            "inviteme",
+            "oauth",
+            "status",
+            "server",
+            "ping",
+            "pong",
+            "speed",
+            "vitesse",
+            "latency",
+            "updates",
+            "update",
+            "changes",
+            "changelog",
+            "version"
+        ],
+        "thinking": true
+    },
+    {
         "name": "allowlist",
         "description": "Subcommand for protection category!",
         "description_translated": {
@@ -1320,27 +1357,6 @@
                     "ManageGuild"
                 ]
             }
-        ],
-        "thinking": false
-    },
-    {
-        "name": "botinfo",
-        "description": "Get information about the bot!",
-        "description_translated": {
-            "fr": "Obtenir les informations supplémentaire par rapport au bot.",
-            "ja": "ボットの情報を取得！",
-            "ru": "Получить информацию о боте!",
-            "es-ES": "Obtener información sobre el bot!",
-            "ko": "봇 정보를 확인해요!",
-            "uk": "Отримати інформацію про бота!",
-            "de": "Infos zum Bot anzeigen!",
-            "it": "Ottieni informazioni sul bot!",
-            "pt-BR": "Veja informações sobre o bot!",
-            "pl": "Pokaż informacje o bocie!"
-        },
-        "category": "bot",
-        "aliases": [
-            "bi"
         ],
         "thinking": false
     },
@@ -7202,28 +7218,6 @@
         "thinking": true
     },
     {
-        "name": "invite",
-        "description": "Get the bot invite link!",
-        "description_translated": {
-            "fr": "Obtenir le lien d'invitations du bot iHorizon",
-            "ja": "ボットの招待リンクを取得！",
-            "ru": "Получить ссылку приглашения бота!",
-            "es-ES": "Obtener el enlace de invitación del bot!",
-            "ko": "봇 초대 링크를 받아요!",
-            "uk": "Отримати посилання для запрошення бота!",
-            "de": "Zeige den Einladungslink des Bots!",
-            "it": "Ottieni il link d'invito del bot!",
-            "pt-BR": "Veja o link de convite do bot!",
-            "pl": "Pokaż link zaproszenia bota!"
-        },
-        "category": "bot",
-        "aliases": [
-            "inviteme",
-            "oauth"
-        ],
-        "thinking": false
-    },
-    {
         "name": "iris",
         "description": "Get unnecessary information about my developper Iris",
         "description_translated": {
@@ -11534,29 +11528,6 @@
         "thinking": false
     },
     {
-        "name": "ping",
-        "description": "Get the bot latency!",
-        "description_translated": {
-            "fr": "Obtenir la latence du bot",
-            "ja": "ボットのレイテンシを取得！",
-            "ru": "Получить задержку бота!",
-            "es-ES": "Obtener la latencia del bot!",
-            "ko": "봇 지연 시간을 확인해요!",
-            "uk": "Отримати затримку бота!",
-            "de": "Zeige die Latenz des Bots!",
-            "it": "Ottieni la latenza del bot!",
-            "pt-BR": "Veja a latência do bot!",
-            "pl": "Pokaż opóźnienie bota!"
-        },
-        "category": "bot",
-        "aliases": [
-            "speed",
-            "pong",
-            "vitesse"
-        ],
-        "thinking": false
-    },
-    {
         "name": "profil",
         "description": "Subcommand for profil category!",
         "description_translated": {
@@ -14047,6 +14018,27 @@
         "thinking": false
     },
     {
+        "name": "shards",
+        "description": "See every shard of the bot: state, ping, servers and members!",
+        "description_translated": {
+            "fr": "Voir chaque shard du bot : état, ping, serveurs et membres !",
+            "ja": "ボットの各シャードを表示：状態、Ping、サーバー、メンバー！",
+            "ru": "Каждый шард бота: состояние, пинг, серверы и участники!",
+            "es-ES": "Mira cada shard del bot: estado, ping, servidores y miembros.",
+            "ko": "봇의 모든 샤드 보기: 상태, 핑, 서버, 멤버!",
+            "uk": "Кожен шард бота: стан, пінг, сервери й учасники!",
+            "de": "Alle Shards des Bots: Zustand, Ping, Server und Mitglieder!",
+            "it": "Ogni shard del bot: stato, ping, server e membri!",
+            "pt-BR": "Veja cada shard do bot: estado, ping, servidores e membros!",
+            "pl": "Każdy shard bota: stan, ping, serwery i członkowie!"
+        },
+        "category": "bot",
+        "aliases": [
+            "shard"
+        ],
+        "thinking": true
+    },
+    {
         "name": "skullboard",
         "description": "SubCommand group for Starboard category",
         "description_translated": {
@@ -15016,27 +15008,6 @@
             }
         ],
         "thinking": true
-    },
-    {
-        "name": "status",
-        "description": "Get the bot status!",
-        "description_translated": {
-            "fr": "Obtenez le statut du bot !",
-            "ja": "ボットのステータスを取得！",
-            "ru": "Получить статус бота!",
-            "es-ES": "Obtener el estado del bot!",
-            "ko": "봇 상태를 확인해요!",
-            "uk": "Отримати статус бота!",
-            "de": "Zeige den Status des Bots!",
-            "it": "Ottieni lo stato del bot!",
-            "pt-BR": "Veja o status do bot!",
-            "pl": "Pokaż status bota!"
-        },
-        "category": "bot",
-        "aliases": [
-            "server"
-        ],
-        "thinking": false
     },
     {
         "name": "sticky",

@@ -20,22 +20,19 @@
 */
 
 import {
-	Client,
-	StringSelectMenuBuilder,
-	StringSelectMenuOptionBuilder,
+	ActionRowBuilder,
+	ApplicationCommandType,
 	ButtonBuilder,
 	ButtonStyle,
-	ContainerBuilder,
-	ActionRowBuilder,
-	ComponentType,
-	TextInputStyle,
 	ChatInputCommandInteraction,
-	StringSelectMenuInteraction,
-	ModalSubmitInteraction,
-	ApplicationCommandType,
+	Client,
+	ContainerBuilder,
 	Message,
+	StringSelectMenuInteraction,
 	MessageFlags,
-	User
+	StringSelectMenuBuilder,
+	StringSelectMenuOptionBuilder,
+	TextInputStyle
 } from "discord.js";
 
 import {
@@ -44,8 +41,7 @@ import {
 	buildCard,
 	cardPayload,
 	notice,
-	pageLabel,
-	sendCard
+	pageLabel
 } from "../../../core/modules/uiCard.js";
 import {
 	fence,
@@ -55,21 +51,39 @@ import {
 } from "../../../core/modules/scheduleCards.js";
 
 import { Command } from "../../../../types/command.js";
-import { generatePassword } from "../../../core/functions/random.js";
 import { LanguageData } from "../../../../types/languageData.js";
+import { format } from "../../../core/functions/date_and_time.js";
+import { authorOf } from "../../../core/functions/method/source.js";
 import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
+import { generatePassword } from "../../../core/functions/random.js";
 import { scheduleTable } from "../../../Events/client/ready.js";
 
-// At most 25 reminders per member, and the delay is
-// bounded so entries cannot be parked in the shared table forever.
+// /schedule works in servers, in DMs and as a user-installed app: every step
+// goes through the panel's own interactions (menus, buttons, a modal), never
+// through messages typed in the channel, which the bot may not be able to read.
+// Reminders are stored per user and sent by DM (ready.ts).
+
+// At most 25 reminders per member (also the size of the delete menu), and the
+// delay is bounded so entries cannot be parked in the shared table forever.
 const MAX_SCHEDULES_PER_USER = 25;
 const MAX_SCHEDULE_DELAY_MS = 10 * 365 * 24 * 60 * 60 * 1000;
+const TIMEOUT_MS = 420_000;
 
 // A Components V2 message holds 4000 characters of text: the list is paged.
 const LIST_PER_PAGE = 5;
 const LIST_PAGE_CHARS = 2800;
-const LIST_PREVIOUS = "schedule-list-previous";
-const LIST_NEXT = "schedule-list-next";
+
+const ID = {
+	menu: "schedule-menu",
+	delete: "schedule-delete",
+	deleteAllYes: "schedule-delete-all-yes",
+	deleteAllNo: "schedule-delete-all-no",
+	previous: "schedule-list-previous",
+	next: "schedule-list-next",
+	modal: "schedule-create"
+} as const;
+
+type Reminders = Record<string, ScheduleEntry>;
 
 export const command: Command = {
 	name: "schedule",
@@ -86,6 +100,8 @@ export const command: Command = {
 		"pt-BR": "Gerenciador da categoria de agendamentos!",
 		pl: "Zarządzanie kategorią harmonogramów!"
 	},
+	integration_types: [0, 1],
+	contexts: [0, 1, 2],
 	category: "schedule",
 	thinking: false,
 	permission: null,
@@ -95,41 +111,15 @@ export const command: Command = {
 		interaction: ChatInputCommandInteraction<"cached"> | Message<true>,
 		lang: LanguageData
 	) => {
-		// Guard's Typing
-		if (
-			!client.user ||
-			!interaction.member ||
-			!interaction.guild ||
-			!interaction.channel
-		)
-			return;
+		if (!client.user) return;
 
 		const e = client.iHorizon_Emojis;
-		const user = interaction.member.user as User;
+		const user = authorOf(interaction);
 		const signature = await botSignature(client, interaction.guildId);
 		const avatar = user.displayAvatarURL({ extension: "png", size: 512 });
 
-		const select = new StringSelectMenuBuilder()
-			.setCustomId("starter")
-			.setPlaceholder(lang.schedule_menu_placeholder)
-			.addOptions(
-				new StringSelectMenuOptionBuilder()
-					.setLabel(lang.schedule_menu_choice_0)
-					.setEmoji("📝")
-					.setValue("0"),
-				new StringSelectMenuOptionBuilder()
-					.setLabel(lang.schedule_menu_choice_1)
-					.setEmoji("🗑️")
-					.setValue("1"),
-				new StringSelectMenuOptionBuilder()
-					.setLabel(lang.schedule_menu_choice_2)
-					.setEmoji("⚠️")
-					.setValue("2"),
-				new StringSelectMenuOptionBuilder()
-					.setLabel(lang.schedule_menu_choice_3)
-					.setEmoji("📜")
-					.setValue("3")
-			);
+		const reminders = async () =>
+			((await scheduleTable.get(user.id)) as Reminders | null) ?? {};
 
 		const home = () =>
 			buildCard({
@@ -141,9 +131,15 @@ export const command: Command = {
 				signature
 			});
 
-		// The list, cut in pages that fit in one message.
+		// What the panel shows under its card: the list's pages, the delete
+		// menu, or the delete-all confirmation.
+		let current: () => ContainerBuilder = home;
 		let listPages: string[][] = [];
 		let listPage = 0;
+		let deleteChoices: [string, ScheduleEntry][] = [];
+		let confirmingAll = false;
+		let ended = false;
+
 		const listCard = () =>
 			buildCard({
 				accent: ACCENT.info,
@@ -159,405 +155,363 @@ export const command: Command = {
 				signature
 			});
 
-		// The card above the menu: home first, then the last action's result.
-		// The panel is a Components V2 message: every edit sends it whole.
-		let current: () => ContainerBuilder = home;
-
 		function render(): ContainerBuilder {
-			const card = current().addActionRowComponents(
+			const card = current();
+			const menu = new StringSelectMenuBuilder()
+				.setCustomId(ID.menu)
+				.setPlaceholder(lang.schedule_menu_placeholder)
+				.setDisabled(ended)
+				.addOptions(
+					new StringSelectMenuOptionBuilder()
+						.setLabel(lang.schedule_menu_choice_0)
+						.setEmoji("📝")
+						.setValue("create"),
+					new StringSelectMenuOptionBuilder()
+						.setLabel(lang.schedule_menu_choice_1)
+						.setEmoji("🗑️")
+						.setValue("delete"),
+					new StringSelectMenuOptionBuilder()
+						.setLabel(lang.schedule_menu_choice_2)
+						.setEmoji("⚠️")
+						.setValue("delete-all"),
+					new StringSelectMenuOptionBuilder()
+						.setLabel(lang.schedule_menu_choice_3)
+						.setEmoji("📜")
+						.setValue("list")
+				);
+			card.addActionRowComponents(
 				new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
-					select
+					menu
 				)
 			);
+			if (deleteChoices.length > 0) {
+				card.addActionRowComponents(
+					new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
+						new StringSelectMenuBuilder()
+							.setCustomId(ID.delete)
+							.setPlaceholder(lang.schedule_delete_placeholder)
+							.setDisabled(ended)
+							.addOptions(
+								deleteChoices.map(([code, entry]) =>
+									new StringSelectMenuOptionBuilder()
+										.setLabel(
+											String(entry.title || code).slice(
+												0,
+												100
+											)
+										)
+										.setDescription(
+											`#${code} · ${format(new Date(entry.expired), "YYYY/MM/DD HH:mm")}`
+										)
+										.setValue(code)
+								)
+							)
+					)
+				);
+			}
+			if (confirmingAll) {
+				card.addActionRowComponents(
+					new ActionRowBuilder<ButtonBuilder>().addComponents(
+						new ButtonBuilder()
+							.setCustomId(ID.deleteAllYes)
+							.setLabel(lang.var_yes)
+							.setStyle(ButtonStyle.Danger)
+							.setDisabled(ended),
+						new ButtonBuilder()
+							.setCustomId(ID.deleteAllNo)
+							.setLabel(lang.var_no)
+							.setStyle(ButtonStyle.Secondary)
+							.setDisabled(ended)
+					)
+				);
+			}
 			if (current === listCard && listPages.length > 1) {
 				card.addActionRowComponents(
 					new ActionRowBuilder<ButtonBuilder>().addComponents(
 						new ButtonBuilder()
-							.setCustomId(LIST_PREVIOUS)
+							.setCustomId(ID.previous)
 							.setLabel(lang.var_previous)
 							.setStyle(ButtonStyle.Secondary)
-							.setDisabled(!!select.data.disabled),
+							.setDisabled(ended),
 						new ButtonBuilder()
-							.setCustomId(LIST_NEXT)
+							.setCustomId(ID.next)
 							.setLabel(lang.var_next)
 							.setStyle(ButtonStyle.Secondary)
-							.setDisabled(!!select.data.disabled)
+							.setDisabled(ended)
 					)
 				);
 			}
 			return card;
 		}
 
-		const show = (card: () => ContainerBuilder) => {
+		/** Shows a card, the menu and nothing else under it. */
+		const showOnly = (card: () => ContainerBuilder) => {
 			current = card;
-			return original_interaction
-				.edit(cardPayload(render()) as never)
-				.catch(() => undefined);
+			deleteChoices = [];
+			confirmingAll = false;
 		};
 
-		const original_interaction = await client.func.method.interactionSend(
+		const message = await client.func.method.interactionSend(
 			interaction,
 			cardPayload(render()) as never
 		);
+		// A slash reply is edited through its interaction: the bot may not
+		// see the channel (DMs, user-installed app).
+		const editPanel = () => {
+			const payload = cardPayload(render());
+			return interaction instanceof Message
+				? message.edit(payload as never)
+				: interaction.editReply(payload as never);
+		};
 
-		try {
-			const collector =
-				original_interaction.createMessageComponentCollector({
-					filter: (member) =>
-						member.user.id === interaction.member?.user.id,
-					componentType: ComponentType.StringSelect,
-					time: 420_000
-				});
-
-			const pageCollector =
-				original_interaction.createMessageComponentCollector({
-					filter: (member) =>
-						member.user.id === interaction.member?.user.id,
-					componentType: ComponentType.Button,
-					time: 420_000
-				});
-
-			collector.on("collect", async (i) => {
-				if (i.member?.user.id !== interaction.member?.user.id) {
-					await i.reply({
-						content: lang.embed_interaction_not_for_you,
-						flags: [1 << 6]
-					});
-					return;
-				}
-				await chooseAction(i);
-			});
-
-			pageCollector.on("collect", async (i) => {
-				if (current !== listCard || listPages.length < 2) {
-					await i.deferUpdate();
-					return;
-				}
-				const pages = listPages.length;
-				if (i.customId === LIST_PREVIOUS)
-					listPage = (listPage - 1 + pages) % pages;
-				else if (i.customId === LIST_NEXT)
-					listPage = (listPage + 1) % pages;
-				await i.update(cardPayload(render()) as never);
-			});
-
-			collector.on("end", () => {
-				pageCollector.stop();
-				select.setDisabled(true);
-				show(home);
-			});
-		} catch {
-			return await sendCard(
-				client,
-				interaction,
-				notice(
-					"danger",
-					lang.embed_timeout_getbtn.replace(
-						"${authorId}",
-						interaction.member!.user.id
-					)
-				)
-			);
-		}
-
-		/** A question asked under the panel; the answer is the next message. */
-		const ask = (
-			i: StringSelectMenuInteraction | ModalSubmitInteraction,
-			question: string
-		) =>
-			i.reply({
-				components: [notice("info", question)],
-				flags: MessageFlags.IsComponentsV2,
-				allowedMentions: { parse: [] }
-			});
-
-		async function chooseAction(i: StringSelectMenuInteraction) {
-			switch (i.values[0]) {
-				case "0": {
-					const modal = await iHorizonModalResolve(
+		async function create(i: StringSelectMenuInteraction) {
+			const modal = await iHorizonModalResolve(
+				{
+					customId: ID.modal,
+					title: lang.schedule_modal_title,
+					deferUpdate: true,
+					fields: [
 						{
-							customId: "modal",
-							title: lang.schedule_modal_title,
-							deferUpdate: false,
-							fields: [
-								{
-									customId: "name",
-									label: lang.schedule_modal_fields_1_label,
-									style: TextInputStyle.Short,
-									required: true,
-									maxLength: 30,
-									minLength: 1
-								},
-								{
-									customId: "desc",
-									label: lang.schedule_modal_fields_2_label,
-									style: TextInputStyle.Paragraph,
-									required: true,
-									maxLength: 400,
-									minLength: 1
-								}
-							]
+							customId: "name",
+							label: lang.schedule_modal_fields_1_label,
+							style: TextInputStyle.Short,
+							required: true,
+							maxLength: 30,
+							minLength: 1
 						},
-						i
-					);
-
-					if (!modal) return;
-					executeAfterModal(modal);
-					break;
-				}
-				case "1": {
-					const u = await ask(i, lang.schedule_delete_question);
-
-					const deleteCollector =
-						interaction.channel?.createMessageCollector({
-							filter: (m) =>
-								m.author.id === interaction.member?.user.id,
-							max: 1,
-							time: 120_000
-						});
-
-					deleteCollector?.on("collect", async (message) => {
-						if (await message.delete()) u.delete();
-						deleteCollector?.stop();
-						__1(message.content);
-					});
-					break;
-				}
-				case "2": {
-					const u2 = await ask(i, lang.schedule_deleteall_question);
-					const deleteAllCollector =
-						interaction.channel?.createMessageCollector({
-							filter: (m) =>
-								m.author.id === interaction.member?.user.id,
-							max: 1,
-							time: 120_000
-						});
-
-					deleteAllCollector?.on("collect", async (message) => {
-						if (await message.delete()) u2.delete();
-						deleteAllCollector?.stop();
-						if (
-							message.content.toLowerCase() === "y" ||
-							message.content.toLowerCase() === "yes"
-						) {
-							__2(true);
-						} else {
-							__2(false);
+						{
+							customId: "desc",
+							label: lang.schedule_modal_fields_2_label,
+							style: TextInputStyle.Paragraph,
+							required: true,
+							maxLength: 400,
+							minLength: 1
+						},
+						{
+							customId: "when",
+							label: lang.schedule_modal_fields_3_label,
+							placeHolder:
+								lang.schedule_modal_fields_3_placeholder,
+							style: TextInputStyle.Short,
+							required: true,
+							maxLength: 20,
+							minLength: 1
 						}
-					});
-					break;
-				}
-				case "3":
-					await i.deferUpdate();
-					__3();
-					break;
-				default:
-					break;
-			}
+					]
+				},
+				i
+			).catch(() => undefined);
+			if (!modal || ended) return;
 
-			async function __1(arg0: string) {
-				const fetched = await scheduleTable.get(
-					`${interaction.member?.user.id}`
-				);
+			const name = modal.fields.getTextInputValue("name");
+			const description = modal.fields.getTextInputValue("desc");
+			const delay = client.timeCalculator.to_ms(
+				modal.fields.getTextInputValue("when")
+			);
 
-				if (!fetched || !fetched[arg0]) {
-					await show(() =>
-						notice(
-							"danger",
-							`${e.No} ${lang.schedule_delete_not_found.replace(
-								"${arg0}",
-								arg0
-							)}`
-						)
-					);
-					return;
-				} else {
-					await scheduleTable.delete(
-						`${interaction.member?.user.id}.${arg0}`
-					);
-					await show(() =>
-						buildCard({
-							accent: ACCENT.danger,
-							emoji: e.Ticket_Trash,
-							title: lang.schedule_delete_title_embed.replace(
-								"${arg0}",
-								arg0
-							),
-							description: `${e.Yes} ${lang.schedule_delete_confirm}`,
-							thumbnail: avatar,
-							signature
-						})
-					);
-					return;
-				}
-			}
-
-			async function __2(arg0: boolean) {
-				if (arg0) {
-					await scheduleTable.delete(
-						`${interaction.member?.user.id}`
-					);
-
-					await show(() =>
-						buildCard({
-							accent: ACCENT.danger,
-							emoji: e.Ticket_Trash,
-							title: lang.schedule_deleteall_title_embed,
-							description: `${e.Yes} ${lang.schedule_deleteall_desc_embed}`,
-							thumbnail: avatar,
-							signature
-						})
-					);
-				} else {
-					await show(() =>
-						notice("info", lang.schedule_deleteall_cancel)
-					);
-					return;
-				}
-			}
-
-			async function __3() {
-				const fetched = (await scheduleTable.get(
-					`${interaction.member?.user.id}`
-				)) as Record<string, ScheduleEntry> | null;
-
-				if (!fetched || Object.keys(fetched).length === 0) {
-					await show(() =>
-						notice("info", lang.schedule_list_not_schedule)
-					);
-					return;
-				}
-
-				listPages = [];
-				let size = 0;
-				for (const code in fetched) {
-					const block = scheduleBlock(client, code, fetched[code]);
-					const last = listPages[listPages.length - 1];
-					if (
-						!last ||
-						last.length >= LIST_PER_PAGE ||
-						size + block.length > LIST_PAGE_CHARS
-					) {
-						listPages.push([block]);
-						size = block.length;
-					} else {
-						last.push(block);
-						size += block.length;
-					}
-				}
-				listPage = 0;
-				await show(listCard);
-			}
-
-			async function executeAfterModal(
-				i: ModalSubmitInteraction<"cached">
+			if (
+				!Number.isFinite(delay) ||
+				delay <= 0 ||
+				delay > MAX_SCHEDULE_DELAY_MS
 			) {
-				const nameValue = i.fields.getTextInputValue("name");
-				const descValue = i.fields.getTextInputValue("desc");
-				const preview = `${fence(nameValue)}\n${fence(descValue)}`;
-
-				await show(() =>
+				showOnly(() =>
+					notice(
+						"danger",
+						`${e.No} ${lang.schedule_create_not_number_time.replace(
+							"${author}",
+							user.toString()
+						)}`
+					)
+				);
+			} else if (
+				Object.keys(await reminders()).length >= MAX_SCHEDULES_PER_USER
+			) {
+				showOnly(() =>
+					notice(
+						"danger",
+						`${e.No} ${lang.schedule_create_limit_reached
+							.replace("${author}", user.toString())
+							.replace("${max}", String(MAX_SCHEDULES_PER_USER))}`
+					)
+				);
+			} else {
+				const code = generatePassword({ length: 16 });
+				const expired = Date.now() + delay;
+				await scheduleTable.set(`${user.id}.${code}`, {
+					title: name,
+					description,
+					expired
+				});
+				showOnly(() =>
 					buildCard({
-						accent: ACCENT.info,
+						accent: ACCENT.success,
 						emoji: e.Schedule,
-						title: lang.schedule_create_title_embed,
+						title: lang.schedule_create_embed_title_confirm.replace(
+							"${scheduleCode}",
+							code
+						),
+						description: lang.schedule_create_confirm_msg
+							.replace("${author}", user.toString())
+							.replace("${scheduleCode}", code),
 						thumbnail: avatar,
-						blocks: [preview],
+						fields: [
+							{
+								emoji: e.Timer,
+								label: lang.schedule_create_embed_fields_name_confirm,
+								value: scheduleDate(expired)
+							}
+						],
+						blocks: [`${fence(name)}\n${fence(description)}`],
 						signature
 					})
 				);
-				const u = await ask(i, lang.schedule_create_when_question);
+			}
+			await modal.editReply(cardPayload(render()) as never);
+		}
 
-				const dateCollector =
-					interaction.channel?.createMessageCollector({
-						filter: (m) => m.author.id === user.id,
-						max: 1,
-						time: 120_000
-					});
-
-				dateCollector?.on("collect", async (message) => {
-					if (await message.delete()) u.delete();
-					dateCollector?.stop();
-					__0(client.timeCalculator.to_ms(message.content)!, [
-						nameValue,
-						descValue
-					]);
-				});
-
-				async function __0(date0: number, collection: string[]) {
-					const scheduleCode = generatePassword({ length: 16 });
-
-					if (
-						!Number.isFinite(date0) ||
-						date0 <= 0 ||
-						date0 > MAX_SCHEDULE_DELAY_MS
-					) {
-						show(() =>
-							notice(
-								"danger",
-								`${e.No} ${lang.schedule_create_not_number_time.replace(
-									"${author}",
-									user.toString()
-								)}`
-							)
-						);
-						return;
-					}
-
-					const notifiedAt = Date.now() + date0;
-					show(() =>
-						buildCard({
-							accent: ACCENT.success,
-							emoji: e.Schedule,
-							title: lang.schedule_create_embed_title_confirm.replace(
-								"${scheduleCode}",
-								scheduleCode
-							),
-							description: lang.schedule_create_confirm_msg
-								.replace("${author}", user.toString())
-								.replace("${scheduleCode}", scheduleCode),
-							thumbnail: avatar,
-							fields: [
-								{
-									emoji: e.Timer,
-									label: lang.schedule_create_embed_fields_name_confirm,
-									value: scheduleDate(notifiedAt)
-								}
-							],
-							blocks: [preview],
-							signature
-						})
-					);
-
-					const existing =
-						((await scheduleTable.get(user.id)) as Record<
-							string,
-							unknown
-						> | null) || {};
-					if (
-						Object.keys(existing).length >= MAX_SCHEDULES_PER_USER
-					) {
-						show(() =>
-							notice(
-								"danger",
-								`${e.No} ${lang.schedule_create_limit_reached
-									.replace("${author}", user.toString())
-									.replace(
-										"${max}",
-										String(MAX_SCHEDULES_PER_USER)
-									)}`
-							)
-						);
-						return;
-					}
-
-					await scheduleTable.set(`${user.id}.${scheduleCode}`, {
-						title: collection[0],
-						description: collection[1],
-						expired: Date.now() + date0
-					});
+		async function list() {
+			const all = await reminders();
+			if (Object.keys(all).length === 0) {
+				showOnly(() => notice("info", lang.schedule_list_not_schedule));
+				return;
+			}
+			listPages = [];
+			let size = 0;
+			for (const code in all) {
+				const block = scheduleBlock(client, code, all[code]!);
+				const last = listPages[listPages.length - 1];
+				if (
+					!last ||
+					last.length >= LIST_PER_PAGE ||
+					size + block.length > LIST_PAGE_CHARS
+				) {
+					listPages.push([block]);
+					size = block.length;
+				} else {
+					last.push(block);
+					size += block.length;
 				}
 			}
+			listPage = 0;
+			showOnly(listCard);
 		}
+
+		async function pickToDelete() {
+			const all = Object.entries(await reminders())
+				.sort(([, a], [, b]) => a.expired - b.expired)
+				.slice(0, MAX_SCHEDULES_PER_USER);
+			if (all.length === 0) {
+				showOnly(() => notice("info", lang.schedule_list_not_schedule));
+				return;
+			}
+			showOnly(() =>
+				buildCard({
+					accent: ACCENT.warning,
+					emoji: e.Ticket_Trash,
+					title: lang.schedule_menu_choice_1,
+					description: lang.schedule_delete_pick,
+					thumbnail: avatar,
+					signature
+				})
+			);
+			deleteChoices = all;
+		}
+
+		async function remove(code: string) {
+			if (!(await reminders())[code]) {
+				showOnly(() =>
+					notice(
+						"danger",
+						`${e.No} ${lang.schedule_delete_not_found.replace("${arg0}", code)}`
+					)
+				);
+				return;
+			}
+			await scheduleTable.delete(`${user.id}.${code}`);
+			showOnly(() =>
+				buildCard({
+					accent: ACCENT.danger,
+					emoji: e.Ticket_Trash,
+					title: lang.schedule_delete_title_embed.replace(
+						"${arg0}",
+						code
+					),
+					description: `${e.Yes} ${lang.schedule_delete_confirm}`,
+					thumbnail: avatar,
+					signature
+				})
+			);
+		}
+
+		function askDeleteAll() {
+			showOnly(() =>
+				buildCard({
+					accent: ACCENT.danger,
+					emoji: e.Warning_Icon,
+					title: lang.schedule_deleteall_title_embed,
+					description: lang.schedule_deleteall_ask,
+					thumbnail: avatar,
+					signature
+				})
+			);
+			confirmingAll = true;
+		}
+
+		async function removeAll() {
+			await scheduleTable.delete(user.id);
+			showOnly(() =>
+				buildCard({
+					accent: ACCENT.danger,
+					emoji: e.Ticket_Trash,
+					title: lang.schedule_deleteall_title_embed,
+					description: `${e.Yes} ${lang.schedule_deleteall_desc_embed}`,
+					thumbnail: avatar,
+					signature
+				})
+			);
+		}
+
+		const collector = message.createMessageComponentCollector({
+			time: TIMEOUT_MS
+		});
+		collector.on("collect", async (i) => {
+			if (!i.customId.startsWith("schedule-")) return;
+			if (i.user.id !== user.id) {
+				await i.reply({
+					content: lang.embed_interaction_not_for_you,
+					flags: [MessageFlags.Ephemeral]
+				});
+				return;
+			}
+
+			if (i.isStringSelectMenu() && i.customId === ID.menu) {
+				const choice = i.values[0];
+				// The modal answers the menu; the panel is updated once it is sent.
+				if (choice === "create") return create(i);
+				if (choice === "delete") await pickToDelete();
+				else if (choice === "delete-all") askDeleteAll();
+				else if (choice === "list") await list();
+			} else if (i.isStringSelectMenu() && i.customId === ID.delete) {
+				await remove(i.values[0]!);
+			} else if (i.isButton() && i.customId === ID.deleteAllYes) {
+				await removeAll();
+			} else if (i.isButton() && i.customId === ID.deleteAllNo) {
+				showOnly(() => notice("info", lang.schedule_deleteall_cancel));
+			} else if (i.isButton() && current === listCard) {
+				const pages = listPages.length;
+				if (i.customId === ID.previous)
+					listPage = (listPage - 1 + pages) % pages;
+				else if (i.customId === ID.next)
+					listPage = (listPage + 1) % pages;
+			} else {
+				return i.deferUpdate();
+			}
+			await i.update(cardPayload(render()) as never);
+		});
+		collector.on("end", () => {
+			ended = true;
+			showOnly(home);
+			void editPanel().catch(() => undefined);
+		});
 	}
 };

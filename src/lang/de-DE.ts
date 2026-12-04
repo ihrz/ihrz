@@ -708,26 +708,55 @@ export default {
 		"${author} hat alle Daten des Invite Managers gelöscht!",
 
 	// Bot commands
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "Klicken Sie auf die unten stehenden Links über mich!",
 	links_website: "Meine Website",
 	links_gitlab: "Meine GitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "Mein Name:",
-	botinfo_embed_fields_mychannels: "Meine Kanäle:",
-	botinfo_embed_fields_myservers: "Meine Server:",
-	botinfo_embed_fields_members: "Mitglieder:",
-	botinfo_embed_fields_libraires: "Bibliotheken:",
-	botinfo_embed_fields_created_at: "Erstellt am:",
-	botinfo_embed_fields_created_by: "Erstellt von:",
-
-	// /invite
-	invite_embed_title: "Vielen Dank, dass du iHorizon hinzugefügt hast!",
-	invite_embed_description:
-		"Ich liebe dich, zeig mir deine Liebe zu mir zurück! Lade mich ein!",
+	// /about
+	about_tagline:
+		"Moderation, Schutz, Musik, Tickets und vieles mehr: ${botName} kümmert sich seit 2020 um Discord-Server.",
+	about_tab_overview: "Übersicht",
+	about_tab_system: "System",
+	about_tab_latency: "Latenz",
+	about_tab_updates: "Updates",
+	about_servers: "Server",
+	about_members: "Mitglieder",
+	about_channels: "Kanäle",
+	about_shards: "Shards",
+	about_shards_value: "${shardCount} (dieser Server ist auf Shard ${shardId})",
+	about_created: "Erstellt",
+	about_creator: "Erstellt von",
+	about_library: "Gebaut mit",
+	about_invite_text:
+		"Gefällt dir ${botName}? Füge ihn deinem Server hinzu, es ist kostenlos.",
+	about_btn_invite: "Zu einem Server hinzufügen",
+	about_hoster: "Gehostet von",
+	about_cpu: "CPU",
+	about_memory: "Arbeitsspeicher",
+	about_os: "Betriebssystem",
+	about_machine_started: "Maschine gestartet",
+	about_bot_started: "Bot gestartet",
+	about_version: "Bot-Version",
+	about_bun: "Bun-Version",
+	about_latency_text:
+		"Wie schnell ${botName} Discord und das Web erreicht, gerade eben gemessen.",
+	about_latency_measuring: "Wird gemessen…",
+	about_latency_gateway: "Discord-Gateway",
+	about_latency_website: "iHorizon-Website",
+	about_latency_average: "Durchschnitt",
+	about_latency_down: "nicht erreichbar",
+	about_latency_again: "Erneut messen",
+	about_updates_text: "Hier sind die neuesten Änderungen und Updates für iHorizon.",
+	about_release: "Version",
+	about_commit: "Letzter Commit",
+	about_branch: "Branch",
+	about_btn_releases: "Releases",
+	about_btn_commit: "Commit",
+	about_btn_changelog: "Changelog (PDF)",
+	about_changelog_missing: "Für diese Version gibt es noch keine Changelog-Datei.",
 
 	// /kisakay
 	kisakay_message:
@@ -744,13 +773,6 @@ export default {
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb ist meine zweite Entwicklerin/Zuträgerin , IrisWeb x Kisakay ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev:
-		":x: | **Du musst der Bot-Entwickler sein, um dies zu tun!**",
 
 	// /help
 	help_mod_fields: "Moderation",
@@ -881,11 +903,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\nGesendet von `/sagen` von ${author}",
-
-	// /ping
-	ping_down_msg: "**DOWN**",
-	ping_embed_desc:
-		"# Pong! Netzwerkstatistiken von ${botName}:\n\n**[Discord Website Ping]** >> `${_net03}` ms.\n**[Cloudflare Ping]** >> `${_net02}` ms.\n**[Google Ping]** >> `${_net01}` ms.\n\n${emoji_Crown} **[iHorizon Website Ping]** >> `${_net04}` ms.\n${emoji_Crown} **[Websocket Ping]** `${ping}` ms.\n\n## ${emoji_Pointer} **[Durchschnitt]** >> (Durchschn.)`${averagePing}` ms.",
 
 	// /custom
 	custom_avatar_reset:
@@ -3055,15 +3072,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "iHorizon Updates",
-	updates_embed_description:
-		"Hier sind die neuesten Änderungen und Updates für iHorizon.",
-	updates_field_version: "Version",
-	updates_field_commit: "Letzter Commit",
-	updates_field_branch: "Branch",
-	updates_field_links: "Links",
-	updates_changelog_attached:
-		"Das vollständige Changelog ist als PDF beigefügt.",
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
 		"Hallo {owner},\n\nEine neue Major-Version von iHorizon wurde bereitgestellt.\n\n**Version**: {version}\n**Release**: {releaseUrl}\n\nDas vollständige Changelog ist als PDF beigefügt.\n\nBrauchst du Hilfe? Tritt unserem Support-Server bei: https://discord.gg/ihorizon\n-# Nutze +updates oder den Button unten um dein Abo zu verwalten.",
@@ -3391,10 +3399,12 @@ export default {
 	schedule_modal_title: "Zeitplan-Manager",
 	schedule_modal_fields_1_label: "Der Name des Zeitplans?",
 	schedule_modal_fields_2_label: "Die Beschreibung des Zeitplans?",
-	schedule_delete_question:
-		"Was ist die ID des Zeitplans, den Sie löschen möchten?",
-	schedule_deleteall_question:
-		"Sind Sie sicher, dass Sie alle Ihre Zeitpläne löschen möchten? (J/n)",
+	schedule_modal_fields_3_label: "Wann? (in 6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Erinnerung zum Löschen wählen",
+	schedule_delete_pick: "Wähle unten im Menü die Erinnerung, die gelöscht werden soll.",
+	schedule_deleteall_ask:
+		"Alle deine Erinnerungen löschen? Das lässt sich nicht rückgängig machen.",
 	schedule_delete_not_found:
 		"Es gibt keinen ZEITPLAN (${arg0}) für dieses Mitglied!",
 	schedule_delete_title_embed: "Löschen eines Zeitplans (${arg0})",
@@ -3409,8 +3419,6 @@ export default {
 		"**Beendet am**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Hier ist Ihre Liste aller Zeitpläne!",
 	schedule_create_title_embed: "Erstellen eines Zeitplans",
-	schedule_create_when_question:
-		"Wann möchten Sie über diesen Zeitplan benachrichtigt werden? (Beispiel: 6t = 6 Tage, 2s = 2 Stunden, 10m = 10 Minuten, 10s = 10 Sekunden)",
 	schedule_create_not_number_time:
 		"${author}, Ihre Antwort (die Zeit, zu der Sie über diesen Zeitplan benachrichtigt werden möchten) ist keine Zahl!",
 	schedule_create_limit_reached:
@@ -5242,7 +5250,17 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} Nur ${user}, die Serverbesitzer oder die Bot-Besitzer können sie auftauen.",
 	music_apo_saved: "${emoji} **${name}** gespeichert (${stages} Stufen).",
-	// +shardinfo
+	// /shards
+	shards_title: "Shards",
+	shards_description:
+		"${botName} läuft auf ${shardCount} Shards: Jeder ist ein Prozess, der sich um einen Teil der Server kümmert.",
+	shards_state: "Zustand",
+	shards_here: "Dieser Server ist auf Shard **${shardId}**.",
+	shards_browse: "Blättere, um jeden Shard zu sehen.",
+	shards_this_server: "Shard dieses Servers",
+	shards_share: "${percent} % der Server",
+	shards_offline: "Dieser Shard antwortet nicht: Er startet neu oder hängt.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "Shard-Informationen",
 	shardinfo_location:
 		"Dieser Server liegt auf Shard **${shardId}**. Befehl verarbeitet von Shard **${handlerShardId}**, Prozess `${pid}`.",
@@ -5331,13 +5349,6 @@ export default {
 	command_error_report: "**Bitte melde dieses Problem mit `/report`.**",
 	guild_blacklisted_leave_desc:
 		"Hallo <@${ownerId}>, es tut mir leid, aber du stehst auf der Blacklist von iHorizon.\nDeshalb verlasse ich deinen Server. Bei Fragen wende dich bitte an meine Entwickler.\n\nDanke für dein Verständnis.",
-	status_field_cpu: "CPU",
-	status_field_memory: "Arbeitsspeicher",
-	status_field_machine_uptime: "Laufzeit der Maschine",
-	status_field_bot_uptime: "Laufzeit des Bots",
-	status_field_os: "Betriebssystem",
-	status_field_bot_version: "Bot-Version",
-	status_field_bun_version: "Bun-Version",
 	owner_guild_title: "Server-Besitzer",
 	var_discord_permission: "Discord-Berechtigung",
 	rate_nothing: "nichts",
@@ -5398,8 +5409,6 @@ export default {
 	guildconfig_list_react_title: "Automatische Reaktionen",
 
 	// hard-coded strings
-	updates_button_releases: "Releases",
-	updates_button_commit: "Commit",
 	warn_reason_piconly: "Automatische Sanktion: Nur-Bilder-Kanal",
 	warn_reason_antiexe: "Anti-Exe: ausführbare Datei gesendet",
 	warn_reason_punishpub: "Automatische Sanktion: Werbung",

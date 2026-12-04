@@ -41,7 +41,7 @@ import {
 	withReadablePermissions
 } from "../../core/commandsSync.js";
 import { recoverCustomVoiceChannels } from "../voicedashboard/voiceState.js";
-import { getShardStats } from "../../Interaction/HybridCommands/bot/botinfo.js";
+import { getShardStats } from "../../core/functions/shard_helper.js";
 import { AvailableLanguage } from "../../core/functions/getLanguageData.js";
 import { scheduleReminderPayload } from "../../core/modules/scheduleCards.js";
 import { recoverPendingGuildDataDeletions } from "./deleteDatabaseDataOnGuildLeave.js";

@@ -29,6 +29,7 @@ import { LavalinkManager } from "lavalink-client";
 import logger from "../logger.js";
 import { format } from "../functions/date_and_time.js";
 import { getTTSData } from "./ttsManager.js";
+import { musicChanged } from "./musicChanges.js";
 import {
 	nextTrackQueueWatcher,
 	resyncNextTrack,
@@ -83,6 +84,7 @@ export default async (client: Client) => {
 	client.player.on("trackStart", async (player, track) => {
 		// Before anything awaits: the dashboard and the card read it.
 		markTrackStart(player, track);
+		musicChanged(client, player.guildId);
 		await resyncNextTrack(player);
 		const ttsData = await getTTSData(client, player.guildId);
 		if (ttsData && ttsData.enabled) return;
@@ -150,6 +152,7 @@ export default async (client: Client) => {
 
 	// ts spam the chat lol
 	client.player.on("queueEnd", async (player) => {
+		musicChanged(client, player.guildId);
 		// const data = await client.func.getLanguageData(player.guildId);
 
 		// const channel = client.guilds.cache.get(player.guildId)?.channels.cache.get(player.textChannelId!);
@@ -175,13 +178,14 @@ export default async (client: Client) => {
 	});
 
 	client.player.on("playerDestroy", async (player) => {
+		musicChanged(client, player.guildId);
 		await handleH247PlayerDestroyed(client, player.guildId);
 	});
 
-	client.player.on(
-		"playerCreate",
-		async (player) => await handleH247PlayerCreated(client, player.guildId)
-	);
+	client.player.on("playerCreate", async (player) => {
+		musicChanged(client, player.guildId);
+		await handleH247PlayerCreated(client, player.guildId);
+	});
 
 	client.player.on("playerQueueEmptyEnd", (player) => {
 		handleH247PlayerIdleDestroy(player);

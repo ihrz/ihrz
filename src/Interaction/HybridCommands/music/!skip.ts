@@ -83,10 +83,11 @@ export const subCommand: SubCommand = {
 				return;
 			}
 
+			// The track that was skipped: `next` is the one playing now.
 			await client.func.method.interactionSend(interaction, {
 				content: lang.skip_command_work.replace(
 					"{queue}",
-					result.next as string
+					result.skipped
 				)
 			});
 		} catch (error) {

@@ -691,26 +691,54 @@ export default {
 		"${author} удалил все данные Invite Manager!",
 
 	// Команды бота
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "Нажмите на ссылки ниже обо мне!",
 	links_website: "Мой веб-сайт",
 	links_gitlab: "Мой GitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "Моё имя:",
-	botinfo_embed_fields_mychannels: "Мои каналы:",
-	botinfo_embed_fields_myservers: "Мои серверы:",
-	botinfo_embed_fields_members: "Участники:",
-	botinfo_embed_fields_libraires: "Библиотеки:",
-	botinfo_embed_fields_created_at: "Создан:",
-	botinfo_embed_fields_created_by: "Создан:",
-
-	// /invite
-	invite_embed_title: "Спасибо за добавление iHorizon!",
-	invite_embed_description:
-		"Я вас люблю, покажите мне свою любовь ко мне! Пригласите меня!",
+	// /about
+	about_tagline:
+		"Модерация, защита, музыка, тикеты и многое другое: ${botName} заботится о серверах Discord с 2020 года.",
+	about_tab_overview: "Обзор",
+	about_tab_system: "Система",
+	about_tab_latency: "Задержка",
+	about_tab_updates: "Обновления",
+	about_servers: "Серверы",
+	about_members: "Участники",
+	about_channels: "Каналы",
+	about_shards: "Шарды",
+	about_shards_value: "${shardCount} (этот сервер на шарде ${shardId})",
+	about_created: "Создан",
+	about_creator: "Создатель",
+	about_library: "Сделан на",
+	about_invite_text: "Нравится ${botName}? Добавьте его на свой сервер, это бесплатно.",
+	about_btn_invite: "Добавить на сервер",
+	about_hoster: "Хостинг",
+	about_cpu: "ЦП",
+	about_memory: "Память",
+	about_os: "ОС",
+	about_machine_started: "Машина запущена",
+	about_bot_started: "Бот запущен",
+	about_version: "Версия бота",
+	about_bun: "Версия Bun",
+	about_latency_text:
+		"Как быстро ${botName} достаёт до Discord и интернета, измерено только что.",
+	about_latency_measuring: "Измеряем…",
+	about_latency_gateway: "Шлюз Discord",
+	about_latency_website: "Сайт iHorizon",
+	about_latency_average: "Среднее",
+	about_latency_down: "недоступен",
+	about_latency_again: "Измерить снова",
+	about_updates_text: "Вот последние изменения и обновления iHorizon.",
+	about_release: "Версия",
+	about_commit: "Последний коммит",
+	about_branch: "Ветка",
+	about_btn_releases: "Релизы",
+	about_btn_commit: "Коммит",
+	about_btn_changelog: "Список изменений (PDF)",
+	about_changelog_missing: "Для этой версии пока нет файла со списком изменений.",
 
 	// /kisakay
 	kisakay_message:
@@ -727,13 +755,6 @@ export default {
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb - мой второй разработчик/соавтор , IrisWeb и Kisakay ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Понг**__ : ",
-
-	// /status
-	status_be_bot_dev:
-		":x: | **Вы должны быть разработчиком бота, чтобы выполнить это!**",
 
 	// /help
 	help_mod_fields: "Модерация",
@@ -860,11 +881,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\nОтправлено из `/говорить` от ${author}",
-
-	// /ping
-	ping_down_msg: "**НЕДОСТУПНО**",
-	ping_embed_desc:
-		"# Понг! Статистика сети ${botName}:\n\n**[Пинг веб-сайта Discord]** >> `${_net03}` мс.\n**[Пинг Cloudflare]** >> `${_net02}` мс.\n**[Пинг Google]** >> `${_net01}` мс.\n\n${emoji_Crown} **[Пинг веб-сайта iHorizon]** >> `${_net04}` мс.\n${emoji_Crown} **[Пинг веб-сокета]** `${ping}` мс.\n\n## ${emoji_Pointer} **[Среднее]** >> (ср)`${averagePing}` мс.",
 
 	// /custom
 	custom_avatar_reset:
@@ -2974,13 +2990,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "Обновления iHorizon",
-	updates_embed_description: "Вот последние изменения и обновления iHorizon.",
-	updates_field_version: "Версия",
-	updates_field_commit: "Последний коммит",
-	updates_field_branch: "Ветка",
-	updates_field_links: "Ссылки",
-	updates_changelog_attached: "Полный список изменений прилагается в PDF.",
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
 		"Привет {owner},\n\nНовая мажорная версия iHorizon была развернута.\n\n**Версия**: {version}\n**Релиз**: {releaseUrl}\n\nПолный список изменений прилагается в PDF.\n\nНужна помощь? Присоединяйтесь к нашему серверу поддержки: https://discord.gg/ihorizon\n-# Используйте +updates или кнопку ниже для управления подпиской.",
@@ -3286,10 +3295,11 @@ export default {
 	schedule_modal_title: "Менеджер расписаний",
 	schedule_modal_fields_1_label: "Название расписания?",
 	schedule_modal_fields_2_label: "Описание расписания?",
-	schedule_delete_question:
-		"Какой идентификатор расписания вы хотите удалить?",
-	schedule_deleteall_question:
-		"Вы уверены, что хотите удалить все ваши расписания? (Y/n)",
+	schedule_modal_fields_3_label: "Через сколько? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Выберите напоминание для удаления",
+	schedule_delete_pick: "Выберите в меню ниже напоминание, которое нужно удалить.",
+	schedule_deleteall_ask: "Удалить все ваши напоминания? Это нельзя отменить.",
 	schedule_delete_not_found:
 		"Не найдено РАСПИСАНИЕ (${arg0}) для этого участника!",
 	schedule_delete_title_embed: "Удаление расписания (${arg0})",
@@ -3304,8 +3314,6 @@ export default {
 		"**Заканчивается**: ${expiresAt}```${title}``````${description}```\n",
 	schedule_list_content_message: "Это список всех ваших расписаний!",
 	schedule_create_title_embed: "Создание расписания",
-	schedule_create_when_question:
-		"Когда вы хотите получать уведомление об этом расписании? (Пример: 6d = 6 дней, 2h = 2 часа, 10m = 10 минут, 10s = 10 секунд)",
 	schedule_create_not_number_time:
 		"${author}, ваш ответ (время, когда вы хотите получать уведомление об этом расписании) не является числом!",
 	schedule_create_limit_reached:
@@ -5092,7 +5100,17 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} Разморозить могут только ${user}, владельцы сервера или бота.",
 	music_apo_saved: "${emoji} **${name}** сохранена (этапов: ${stages}).",
-	// +shardinfo
+	// /shards
+	shards_title: "Шарды",
+	shards_description:
+		"${botName} работает на ${shardCount} шардах: каждый — это процесс, который обслуживает часть серверов.",
+	shards_state: "Состояние",
+	shards_here: "Этот сервер на шарде **${shardId}**.",
+	shards_browse: "Листайте страницы, чтобы увидеть каждый шард.",
+	shards_this_server: "Шард этого сервера",
+	shards_share: "${percent}% серверов",
+	shards_offline: "Этот шард не отвечает: он перезапускается или завис.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "Информация о шардах",
 	shardinfo_location:
 		"Этот сервер находится на шарде **${shardId}**. Команду обработал шард **${handlerShardId}**, процесс `${pid}`.",
@@ -5180,13 +5198,6 @@ export default {
 		"**Пожалуйста, сообщите об этой проблеме через `/report`.**",
 	guild_blacklisted_leave_desc:
 		"Здравствуйте, <@${ownerId}>. К сожалению, вы в чёрном списке iHorizon.\nПоэтому я покидаю ваш сервер. Если есть вопросы, свяжитесь с моими разработчиками.\n\nСпасибо за понимание.",
-	status_field_cpu: "ЦП",
-	status_field_memory: "Память",
-	status_field_machine_uptime: "Время работы машины",
-	status_field_bot_uptime: "Время работы бота",
-	status_field_os: "ОС",
-	status_field_bot_version: "Версия бота",
-	status_field_bun_version: "Версия Bun",
 	owner_guild_title: "Владельцы сервера",
 	var_discord_permission: "Право Discord",
 	rate_nothing: "ничего",
@@ -5246,8 +5257,6 @@ export default {
 	guildconfig_list_react_title: "Автоматические реакции",
 
 	// hard-coded strings
-	updates_button_releases: "Релизы",
-	updates_button_commit: "Коммит",
 	warn_reason_piconly:
 		"Автоматическое наказание: канал только для изображений",
 	warn_reason_antiexe: "Anti-Exe: отправлен исполняемый файл",

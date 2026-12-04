@@ -716,27 +716,54 @@ export default {
 		"${author} a supprimé toutes les données du Gestionnaire d'invs!",
 
 	// Bot commands
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "Clique sur ces putains de liens !",
 	links_website: "Mon Putain De Site Web",
 	links_gitlab: "Mon GitLab sale skidder",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "Mon nom ca la vie dma mere :",
-	botinfo_embed_fields_mychannels:
-		"Mes chaînes sont ici sur la kalash dmon pere et dma mere:",
-	botinfo_embed_fields_myservers: "Mes serveurs car on est populaire ici :",
-	botinfo_embed_fields_members: "Membres (bcp jespere sinon jme suicide):",
-	botinfo_embed_fields_libraires: "Librairies (les truc chiant de ts):",
-	botinfo_embed_fields_created_at: "Créé le :",
-	botinfo_embed_fields_created_by: "Créé par (les meilleurs dev):",
-
-	// /invite
-	invite_embed_title: "Merci d'avoir ajouté iHorizon !",
-	invite_embed_description:
-		"Je t'aime (no-homo), montre-moi ton amour en retour (et pas ta chatte) ! Invite-moi ! Si tu es un skidder, tu peux aussi me rejoindre sur mon serveur privé !",
+	// /about
+	about_tagline:
+		"Modération, protection, musique, tickets et tout le bordel : ${botName} gère les serveurs Discord depuis 2020, tranquille.",
+	about_tab_overview: "Aperçu",
+	about_tab_system: "Système",
+	about_tab_latency: "Latence",
+	about_tab_updates: "Mises à jour",
+	about_servers: "Serveurs",
+	about_members: "Membres",
+	about_channels: "Salons",
+	about_shards: "Shards",
+	about_shards_value: "${shardCount} (ton serveur est sur le shard ${shardId})",
+	about_created: "Créé",
+	about_creator: "Créé par",
+	about_library: "Codé avec",
+	about_invite_text: "${botName} te plaît ? Fous-le sur ton serveur, c'est gratos.",
+	about_btn_invite: "Ajouter à un serveur",
+	about_hoster: "Hébergé chez",
+	about_cpu: "Processeur",
+	about_memory: "Mémoire",
+	about_os: "Système",
+	about_machine_started: "Machine allumée",
+	about_bot_started: "Bot allumé",
+	about_version: "Version du bot",
+	about_bun: "Version de Bun",
+	about_latency_text:
+		"À quelle vitesse ${botName} se tape Discord et le web, mesuré là tout de suite.",
+	about_latency_measuring: "Ça mesure…",
+	about_latency_gateway: "Passerelle Discord",
+	about_latency_website: "Site d'iHorizon",
+	about_latency_average: "Moyenne",
+	about_latency_down: "injoignable",
+	about_latency_again: "Remesurer",
+	about_updates_text: "Voici les derniers changements et updates d'iHorizon.",
+	about_release: "Version",
+	about_commit: "Dernier commit",
+	about_branch: "Branche",
+	about_btn_releases: "Les versions",
+	about_btn_commit: "Le commit",
+	about_btn_changelog: "Changelog (PDF)",
+	about_changelog_missing: "Y'a pas encore de changelog pour cette version, patiente.",
 
 	// /kisakay
 	kisakay_message:
@@ -753,13 +780,6 @@ export default {
 	// /Irisweb
 	irisweb_message:
 		"😼Iris c ma seconde dev , jladore surtout sa chatte la miam , elle ma crée en version comme ca et pour ca je me soumet a elle❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev:
-		":x: | **Dégage de la sale ringuard , seuls les bg de dev du bot peuvent faire ça !**",
 
 	// /help
 	help_mod_fields: "Modération",
@@ -890,11 +910,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\nEnvoyé depuis `/say` par ${author}",
-
-	// /ping
-	ping_down_msg: "**INDISPONIBLE* miskina on sfé ddos jpp*",
-	ping_embed_desc:
-		"# Pong ! Statistiques du réseau de ${botName} :\n\n**[Ping du site web Discord]** >> `${_net03}` ms.\n**[Ping Cloudflare]** >> `${_net02}` ms.\n**[Ping Google]** >> `${_net01}` ms.\n\n${emoji_Crown} **[Ping du site web iHorizon]** >> `${_net04}` ms.\n${emoji_Crown} **[Ping du Websocket]** `${ping}` ms.\n\n## ${emoji_Pointer} **[Moyenne]** >> (moy)`${averagePing}` ms.",
 
 	// /custom
 	custom_avatar_reset:
@@ -3073,14 +3088,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "Mises à jour iHorizon",
-	updates_embed_description:
-		"Voici les derniers changements et updates d'iHorizon.",
-	updates_field_version: "Version",
-	updates_field_commit: "Dernier commit",
-	updates_field_branch: "Branche",
-	updates_field_links: "Liens",
-	updates_changelog_attached: "Le changelog complet est joint en PDF.",
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
 		"Wesh {owner},\n\nUne nouvelle version majeure d'iHorizon vient d'être déployée.\n\n**Version**: {version}\n**Release**: {releaseUrl}\n\nLe changelog complet est joint en PDF.\n\nBesoin d'aide ? Rejoins notre serveur support : https://discord.gg/ihorizon\n-# Utilise +updates pour gérer ton abonnement ou le bouton en bas pour te désabonner.",
@@ -3403,10 +3410,11 @@ export default {
 	schedule_modal_title: "Gestionnaire de Planification",
 	schedule_modal_fields_1_label: "Le nom de la planification ?",
 	schedule_modal_fields_2_label: "La description de la planification ?",
-	schedule_delete_question:
-		"Quel est l'identifiant de la planification que tu souhaitez supprimer ?",
-	schedule_deleteall_question:
-		"Est-tu sûr de vouloir supprimer toutes tes planifications ? (O/n)",
+	schedule_modal_fields_3_label: "Dans combien de temps ? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Choisis le rappel à dégager",
+	schedule_delete_pick: "Choisis le rappel à dégager dans le menu en dessous.",
+	schedule_deleteall_ask: "Tu dégages tous tes rappels ? Pas de retour en arrière.",
 	schedule_delete_not_found:
 		"Il n'y a pas de PLANIFICATION (${arg0}) pour ce membre !",
 	schedule_delete_title_embed: "Suppression d'une planification (${arg0})",
@@ -3425,8 +3433,6 @@ export default {
 	schedule_list_content_message:
 		"Voici la liste de toutes tes planifications !",
 	schedule_create_title_embed: "Création d'une planification",
-	schedule_create_when_question:
-		"Quand souhaite-tu être notifié de cette planification ? (Exemple : 6j = 6 jours, 2h = 2 heures, 10m = 10 minutes, 10s = 10 secondes)",
 	schedule_create_not_number_time:
 		"${author}, ton réponse (le temps pour lequel tu souhaitez être notifié de cette planification) n'est pas un nombre !",
 	schedule_create_limit_reached:
@@ -5262,7 +5268,17 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} Seuls ${user}, les propriétaires du serveur ou du bot peuvent la dégeler.",
 	music_apo_saved: "${emoji} **${name}** enregistrée (${stages} étapes).",
-	// +shardinfo
+	// /shards
+	shards_title: "Shards",
+	shards_description:
+		"${botName} tourne sur ${shardCount} shards : chacun se coltine une partie des serveurs.",
+	shards_state: "État",
+	shards_here: "Ton serveur est sur le shard **${shardId}**.",
+	shards_browse: "Tourne les pages pour voir chaque shard.",
+	shards_this_server: "Le shard de ton serveur",
+	shards_share: "${percent} % des serveurs",
+	shards_offline: "Ce shard répond plus : il redémarre ou il est planté.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "Informations sur les shards",
 	shardinfo_location:
 		"Ce serveur est sur le shard **${shardId}**. Commande traitée par le shard **${handlerShardId}**, processus `${pid}`.",
@@ -5351,13 +5367,6 @@ export default {
 	command_error_report: "**Balance le problème avec `/report` stp.**",
 	guild_blacklisted_leave_desc:
 		"Wesh <@${ownerId}>, désolé mais t'es blacklisté d'iHorizon.\nDu coup je me barre de ton serveur. Une question ? Va voir mes devs.\n\nMerci de ta compréhension.",
-	status_field_cpu: "Processeur",
-	status_field_memory: "Mémoire",
-	status_field_machine_uptime: "Uptime de la machine",
-	status_field_bot_uptime: "Uptime du bot",
-	status_field_os: "Système",
-	status_field_bot_version: "Version du bot",
-	status_field_bun_version: "Version de Bun",
 	owner_guild_title: "Proprios du serveur",
 	var_discord_permission: "Permission Discord",
 	rate_nothing: "que dalle",
@@ -5420,8 +5429,6 @@ export default {
 	guildconfig_list_react_title: "Réactions auto de ouf",
 
 	// hard-coded strings
-	updates_button_releases: "Les versions",
-	updates_button_commit: "Le commit",
 	warn_reason_piconly:
 		"Sanction auto : t'as pas capté que c'est que des images ici",
 	warn_reason_antiexe: "Anti-Exe : t'as balancé un exécutable, gros malin",

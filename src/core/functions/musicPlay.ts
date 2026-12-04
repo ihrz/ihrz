@@ -66,6 +66,7 @@ import * as spotify from "../extractors/spotify/index.js";
 import appleMusic from "../extractors/apple-music/index.js";
 import amazonMusic from "../extractors/amazon-music/index.js";
 import tidalMusic from "../extractors/tidal/index.js";
+import avaMusic, { isAvaURL } from "../extractors/ava/index.js";
 import { recordPlayedTrack } from "../modules/musicHistory.js";
 import { applyGuildApo } from "../modules/musicApo.js";
 import {
@@ -595,6 +596,99 @@ export async function handleTidalMusic(
 	}
 }
 
+/** A Deezer track page: played exactly as is, never searched by its title. */
+const DEEZER_TRACK = /^https:\/\/www\.deezer\.com\/track\/\d+$/;
+/** A Deezer album or artist page. */
+const DEEZER_PAGE = /^https:\/\/www\.deezer\.com\/(album|artist)\/\d+$/;
+
+/**
+ * An Ava Music link (src/core/extractors/ava): an album or an artist is its
+ * provider's own link, played like any other; a track, or each track of an
+ * Ava playlist, is found on Deezer (exactly when Ava took it from Deezer).
+ * Nothing is ever streamed from Ava.
+ */
+export async function handleAvaMusic(
+	client: Client,
+	requester: User,
+	node: LavalinkNode,
+	query: string,
+	lang?: LanguageData
+): Promise<SearchResult | undefined> {
+	const onDeezer = (track: {
+		title: string;
+		artist: { name: string };
+		url: string;
+	}) =>
+		node.search(
+			DEEZER_TRACK.test(track.url)
+				? { query: track.url, source: "deezer" }
+				: {
+						query: `${track.title} ${track.artist.name}`.trim(),
+						source: "deezer"
+					},
+			requester
+		);
+	try {
+		const res = await avaMusic(query);
+		if (!res) return undefined;
+
+		if (res.type === "link") {
+			// A Deezer album or artist goes to the node as is: the generic
+			// link search would weigh the URL against a SoundCloud search.
+			return DEEZER_PAGE.test(res.url)
+				? await node.search(
+						{ query: res.url, source: "deezer" },
+						requester
+					)
+				: await searchQueryOnNode(
+						client,
+						node,
+						res.url,
+						requester,
+						lang
+					);
+		}
+		if (res.type === "song") return await onDeezer(res);
+
+		const results = await mapLimit(
+			res.tracks.slice(0, LINK_PLAYLIST_MAX),
+			LINK_SEARCHES,
+			async (track) => {
+				try {
+					return (await onDeezer(track))?.tracks?.[0] ?? undefined;
+				} catch {
+					return undefined;
+				}
+			}
+		);
+		const foundTracks = results.filter(
+			(track): track is Track => track !== undefined
+		);
+		if (!foundTracks.length) return undefined;
+
+		const playlistTitle =
+			res.title || (await fallbackPlaylistName(lang, "Ava Music"));
+		return {
+			loadType: "playlist",
+			tracks: foundTracks,
+			playlistInfo: {
+				name: playlistTitle,
+				title: playlistTitle,
+				duration: foundTracks.reduce(
+					(total, track) => total + track.info.duration,
+					0
+				),
+				selectedTrack: null
+			},
+			exception: null,
+			pluginInfo: {}
+		} as unknown as SearchResult;
+	} catch (err) {
+		logger.warn(`Ava Music link not read: ${String(err)}`);
+		return undefined;
+	}
+}
+
 export async function handleAmazonMusic(
 	requester: User,
 	node: LavalinkNode,
@@ -708,6 +802,8 @@ export async function searchQueryOnNode(
 		return await handleAmazonMusic(requester, node, query, lang);
 	} else if (isTidalURL(query)) {
 		return await handleTidalMusic(requester, node, query, lang);
+	} else if (isAvaURL(query)) {
+		return await handleAvaMusic(client, requester, node, query, lang);
 	} else if (isUrlQuery(query)) {
 		let deezerRes: SearchResult | undefined;
 		try {

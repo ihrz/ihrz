@@ -89,6 +89,7 @@ bun run type:func
 
 - Location: `src/Interaction/HybridCommands/<category>/<command>.ts`.
 - Template: `src/Interaction/HybridCommands/!BlankHybridCommandTemplate.ts` (also `!BlankHybridSubCommandTemplate.ts`). Copy it. `Command` type: `types/command.d.ts`.
+- Usable in DMs and as a user-installed app (`integration_types: [0, 1]`, `contexts: [0, 1, 2]`, e.g. `/schedule`, `/profil`): no `guild` / `member` guard (the author is `authorOf(interaction)`), never read the channel (no message collector: menus, buttons and modals only) and edit a slash reply through its interaction (`editReply`, `i.update`), never `message.edit`: in a group DM or a server without the bot, the bot cannot see the channel.
 - New command: add its keys to every language file under a comment header:
 
 ```ts
@@ -128,6 +129,7 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 
 - Shards never scan the source tree: every handler in `src/core/handlers/` loads its generated `src/exports/<name>.ts` (static imports, keyed by path). Generator and rules (which files, `!name.ts` subcommands): `src/core/modules/exportsManifest.ts`.
 - Adding, renaming or deleting a command, subcommand, `init.json`, event, button, select menu, `src/core/functions` file or SVG template: run `bun run gen:exports` (or `bun run dev`, which rewrites the changed ones) and commit `src/exports` with the change. Never edit them by hand.
+- Only files git knows are exported (`git ls-files --cached`): a new, untracked file is skipped without a word, and `check:exports` still says up to date. Run `git add -N <file>` (or stage it) before `gen:exports`.
 - The ShardingManager (`src/index.ts`) only checks them (`checkExports`) and warns when stale, it never writes in prod.
 - It then builds the shard bundle once (`src/core/modules/shardBundle.ts`: `Bun.build` of `src/core/bot.ts`, packages external, linked sourcemap) into `dist/shard/bot.js`, which every shard runs. Inside the bundle `import.meta.dir` / `__dirname` point at `dist/shard`: resolve paths from `process.cwd()`, and never `import()` a computed path (add an export instead, like `src/exports/lang.ts`). `IHORIZON_NO_BUNDLE=1` runs `src` directly.
 
@@ -224,6 +226,7 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - Welcomer (join/leave) messages MUST be sent via `client.func.welcomerMessage` (see `src/core/functions/welcomerMessage.ts`). Never rebuild the Container + Thumbnail manually in events.
 - Thumbnails: NEVER use a raw `displayAvatarURL()` CDN URL. Always snapshot the avatar via `client.func.image64.image64` and send it as an `attachment://` file, otherwise the thumbnail shows "media lost" when the user changes their avatar.
 - Same rule for SVG images: embed avatars as buffers (`svgKit.image(await image64(url))`), never as a remote URL.
+- A plain message (content, embeds) can never be edited into a Components V2 card: Discord refuses it (`MESSAGE_CANNOT_USE_LEGACY_FIELDS_WITH_COMPONENTS_V2`). After a plain reply in slash (the `promptYesOrNo` prompt, a loading text), send the card with `interaction.followUp(cardPayload(card))`, not `sendCard` (which edits the reply); a prefix command's card is already a new reply. Examples: `economy/!add.ts`, `moderation/!clear-all-warns.ts`. Better still, make the prompt itself a card (`invitesmanager/!reset.ts`).
 
 ## Standalone binary and runtime files
 
@@ -249,9 +252,25 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - HorizonGateway reads `SHARE_`, `PL_`, `PT_` and the `PP_` pages of the page it shows (`wiring::playlist_public`): changing a key or a shape breaks the public playlist page, update both sides.
 - The heart of the track playing travels with every music state sent to the dashboard (`gatewayLinkActions/music.ts::heartOf`: `currentKey`, `liked`, `null` when the library can't be read), not only `music.state`: a control that changes the track answers with the new track's heart. `music.like` takes `current` (the key of the track the dashboard shows as playing): liking is refused with `the track has changed` when another track plays, unliking removes exactly that key.
 
+## Music changes (`musicChanges.ts`)
+
+- Every change of a guild's music calls `musicChanged(client, guildId)`: it tells HorizonGateway (`op: "music"`, one per 100 ms burst), which wakes the dashboard / Activity players open on that guild so they re-read `music.state` at once (several people on one player used to wait for their 10 s poll). Already wired: the queue watcher (`nextTrackSync.ts`: tracks added, removed, shuffled), the player events (`playerManager.ts`: trackStart, queueEnd, playerCreate, playerDestroy) and the controls that change no track (`musicControls.ts`: pause, resume, loop, volume). A new way of changing the music that goes through none of these calls it too.
+
 ## Now playing panel (`nowPlayingPanel.ts`)
 
 - One live panel per guild (`activePanels`); opening a new one closes the previous one. A play posted in a channel rather than in answer to someone (dashboard `music.play`, library plays, panel buttons) passes `reuse: { channelId }` to `announceMusicPlay` / `openNowPlayingPanel`: the guild's live panel in that channel shows the notes (`renew`) and no new message is posted. A command's reply (`/music play`, `/music nowplaying`) never reuses: it must answer its interaction.
+
+## `/about` and `/shards` (bot category)
+
+- `/about` (`HybridCommands/bot/about.ts`, cards in `src/core/modules/aboutCards.ts`) replaced `/botinfo`, `/status`, `/ping`, `/invite` and `+updates`: one card, four tabs (overview, system, latency, updates). Their prefix names are aliases of `/about` and each opens its tab (`ABOUT_ALIASES`: `+speed` the latency, `+changes` the updates...). `+updates` stays valid: the newsletter DM (`newsletter_dm_body`) names it. A new tab = a member of `AboutTab`, its card, its `about_tab_*` key.
+- Servers, channels and members across the shards: `client.func.shard_helper.getShardStats` (also used by `guildCreate`, `removeGuildLog`, `ready`), never a copy of it in a command.
+- `/shards` (`HybridCommands/bot/shards.ts`) replaced the owner-only `+shardinfo` and is public: never a server name or id in it, except in the bot owners' block (`isBotOwner`). First page = the shard card image (`shardInfoCard.ts`) and the totals, then one page per shard (`collectShardProbes`). Pages with an image go through `sendPaginatedCard`'s `pageFiles`: the files are sent again with every page and the previous ones dropped, so a page never points at an attachment another page left.
+
+## Music links (`src/core/extractors`)
+
+- An extractor turns a platform's link into metadata only (`common/types.ts`: a song, an album, a playlist); its handler in `musicPlay.ts` (`handle<Platform>`, called by `searchQueryOnNode`) finds each track on Deezer through the node. Nothing is ever streamed from the platform itself.
+- Ava Music (`ava/index.ts`): `heyava.fr/s/{code}` and `heyava.fr/lecteur/?s={code}` are read without an account (`GET /api/share/{code}`). A track is played exactly when Ava took it from Deezer (`deezer.com/track/{id}`), else searched by title and artist; an album or an artist becomes its provider's link (Deezer, Apple Music, YouTube Music). A public Ava playlist is read without an account (`GET /api/account/profile/{userId}/playlist/{playlistId}`, opened by Ava for us in 2026-12: cached 60 s, 120 requests a minute per IP); private, unknown playlist or unknown profile: the same 404. Never an Ava account in the bot (never a member's lent credentials). A player link `heyava.fr/lecteur/playlist?id=…` is a playlist of its owner's own library (no owner in it; a private one is a 404 even for its owner): nobody else can read it. Every heyava.fr link goes to `handleAvaMusic` (`isAvaURL` checks the host only), so an unreadable one ends in no result, never in the generic link search.
+- A Deezer album or artist page goes to the node as is (`node.search({query: url, source: "deezer"})`): the generic link branch of `searchQueryOnNode` weighs a URL against a SoundCloud search and could pick the wrong one.
 
 ## Database
 

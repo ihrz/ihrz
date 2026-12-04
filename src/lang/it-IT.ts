@@ -697,26 +697,54 @@ export default {
 		"${author} ha eliminato tutti i dati di Invite Manager!",
 
 	// Bot commands
-	// /botinfo, /invite, /kisakay, /ping, /status
+	// /about, /help, /kisakay, /links, /say, /shards
 
 	// /links
 	links_message: "Clicca sui link qui sotto su di me!",
 	links_website: "Il mio sito web",
 	links_gitlab: "Il mio GitLab",
 
-	// /botinfo
-	botinfo_embed_fields_myname: "Il mio nome:",
-	botinfo_embed_fields_mychannels: "I miei canali:",
-	botinfo_embed_fields_myservers: "I miei server:",
-	botinfo_embed_fields_members: "Membri:",
-	botinfo_embed_fields_libraires: "Librerie:",
-	botinfo_embed_fields_created_at: "Creato il:",
-	botinfo_embed_fields_created_by: "Creato da:",
-
-	// /invite
-	invite_embed_title: "Grazie per aver aggiunto iHorizon!",
-	invite_embed_description:
-		"Ti voglio bene, mostrami il tuo amore per me a tua volta! Invitami!",
+	// /about
+	about_tagline:
+		"Moderazione, protezione, musica, ticket e molto altro: ${botName} si prende cura dei server Discord dal 2020.",
+	about_tab_overview: "Panoramica",
+	about_tab_system: "Sistema",
+	about_tab_latency: "Latenza",
+	about_tab_updates: "Aggiornamenti",
+	about_servers: "Server",
+	about_members: "Membri",
+	about_channels: "Canali",
+	about_shards: "Shard",
+	about_shards_value: "${shardCount} (questo server è sullo shard ${shardId})",
+	about_created: "Creato",
+	about_creator: "Creato da",
+	about_library: "Realizzato con",
+	about_invite_text: "Ti piace ${botName}? Aggiungilo al tuo server, è gratis.",
+	about_btn_invite: "Aggiungi a un server",
+	about_hoster: "Ospitato da",
+	about_cpu: "CPU",
+	about_memory: "Memoria",
+	about_os: "Sistema operativo",
+	about_machine_started: "Macchina avviata",
+	about_bot_started: "Bot avviato",
+	about_version: "Versione del bot",
+	about_bun: "Versione di Bun",
+	about_latency_text:
+		"Quanto velocemente ${botName} raggiunge Discord e il web, misurato adesso.",
+	about_latency_measuring: "Misurazione…",
+	about_latency_gateway: "Gateway di Discord",
+	about_latency_website: "Sito di iHorizon",
+	about_latency_average: "Media",
+	about_latency_down: "irraggiungibile",
+	about_latency_again: "Misura di nuovo",
+	about_updates_text: "Ecco gli ultimi cambiamenti e aggiornamenti per iHorizon.",
+	about_release: "Versione",
+	about_commit: "Ultimo commit",
+	about_branch: "Branch",
+	about_btn_releases: "Versioni",
+	about_btn_commit: "Commit",
+	about_btn_changelog: "Changelog (PDF)",
+	about_changelog_missing: "Non c'è ancora un file di changelog per questa versione.",
 
 	// /kisakay
 	kisakay_message:
@@ -733,13 +761,6 @@ export default {
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb è il mio secondo sviluppatore/contribuente , IrisWeb x Kisakay ❤️",
-
-	// /ping
-	pong_message: "【:ballot_box_with_check:】__**Pong**__ : ",
-
-	// /status
-	status_be_bot_dev:
-		"**:x: | Devi essere lo sviluppatore del bot per farlo!**",
 
 	// /help
 	help_mod_fields: "Moderazione",
@@ -867,11 +888,6 @@ export default {
 
 	// /say
 	say_footer_msg: "\n\nInviato da `/say` da ${author}",
-
-	// /ping
-	ping_down_msg: "**DOWN**",
-	ping_embed_desc:
-		"# Pong! Statistiche di rete di ${botName}:\n\n**[Discord Website Ping]** >> `${_net03}` ms.\n**[Cloudflare Ping]** >> `${_net02}` ms.\n**[Google Ping]** >> `${_net01}` ms.\n\n${emoji_Crown} **[iHorizon Website Ping]** >> `${_net04}` ms.\n${emoji_Crown} **[Websocket Ping]** `${ping}` ms.\n\n## ${emoji_Pointer} **[Media]** >> (Media)`${averagePing}` ms.",
 
 	// /custom
 	custom_avatar_reset:
@@ -3017,14 +3033,6 @@ export default {
 
 	// /setserverlang
 
-	updates_embed_title: "Aggiornamenti iHorizon",
-	updates_embed_description:
-		"Ecco gli ultimi cambiamenti e aggiornamenti per iHorizon.",
-	updates_field_version: "Versione",
-	updates_field_commit: "Ultimo commit",
-	updates_field_branch: "Branch",
-	updates_field_links: "Link",
-	updates_changelog_attached: "Il changelog completo è allegato come PDF.",
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
 		"Ciao {owner},\n\nUna nuova versione maggiore di iHorizon è stata rilasciata.\n\n**Versione**: {version}\n**Release**: {releaseUrl}\n\nIl changelog completo è allegato come PDF.\n\nHai bisogno di aiuto? Unisciti al nostro server di supporto: https://discord.gg/ihorizon\n-# Usa +updates per gestire il tuo abbonamento o il pulsante qui sotto per disiscriverti.",
@@ -3346,10 +3354,11 @@ export default {
 	schedule_modal_title: "Gestore Pianificazioni",
 	schedule_modal_fields_1_label: "Nome della Pianificazione?",
 	schedule_modal_fields_2_label: "Descrizione della Pianificazione?",
-	schedule_delete_question:
-		"Qual è l'ID della Pianificazione che vuoi eliminare?",
-	schedule_deleteall_question:
-		"Sei sicuro di voler eliminare tutte le tue pianificazioni? (S/n)",
+	schedule_modal_fields_3_label: "Tra quanto? (6d, 2h, 10m, 10s)",
+	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
+	schedule_delete_placeholder: "Scegli il promemoria da eliminare",
+	schedule_delete_pick: "Scegli nel menu qui sotto il promemoria da eliminare.",
+	schedule_deleteall_ask: "Eliminare tutti i tuoi promemoria? Non si può annullare.",
 	schedule_delete_not_found:
 		"Non esiste una PIANIFICAZIONE (${arg0}) per questo membro!",
 	schedule_delete_title_embed: "Eliminazione di una Pianificazione (${arg0})",
@@ -3368,8 +3377,6 @@ export default {
 	schedule_list_content_message:
 		"Questa è la lista di tutte le tue pianificazioni!",
 	schedule_create_title_embed: "Creazione di una Pianificazione",
-	schedule_create_when_question:
-		"Quando desideri ricevere una notifica per questa pianificazione? (Esempio: 6g = 6 giorni, 2h = 2 ore, 10m = 10 minuti, 10s = 10 secondi)",
 	schedule_create_not_number_time:
 		"${author}, la tua risposta (il tempo in cui desideri ricevere la notifica per questa pianificazione) non è un numero!",
 	schedule_create_limit_reached:
@@ -5180,7 +5187,17 @@ export default {
 	music_apo_cannot_unfreeze:
 		"${emoji} Solo ${user}, i proprietari del server o del bot possono scongelarla.",
 	music_apo_saved: "${emoji} **${name}** salvata (${stages} fasi).",
-	// +shardinfo
+	// /shards
+	shards_title: "Shard",
+	shards_description:
+		"${botName} gira su ${shardCount} shard: ognuno è un processo che segue una parte dei server.",
+	shards_state: "Stato",
+	shards_here: "Questo server è sullo shard **${shardId}**.",
+	shards_browse: "Sfoglia le pagine per vedere ogni shard.",
+	shards_this_server: "Lo shard di questo server",
+	shards_share: "${percent}% dei server",
+	shards_offline: "Questo shard non risponde: si sta riavviando o è bloccato.",
+	// /shards (bot owners) and the shard card
 	shardinfo_title: "Informazioni sugli shard",
 	shardinfo_location:
 		"Questo server si trova sullo shard **${shardId}**. Comando gestito dallo shard **${handlerShardId}**, processo `${pid}`.",
@@ -5269,13 +5286,6 @@ export default {
 	command_error_report: "**Segnala questo problema con `/report`.**",
 	guild_blacklisted_leave_desc:
 		"Gentile <@${ownerId}>, mi dispiace, ma sei nella blacklist di iHorizon.\nPer questo lascio il tuo server. Per qualsiasi domanda, contatta i miei sviluppatori.\n\nGrazie per la comprensione.",
-	status_field_cpu: "CPU",
-	status_field_memory: "Memoria",
-	status_field_machine_uptime: "Uptime della macchina",
-	status_field_bot_uptime: "Uptime del bot",
-	status_field_os: "Sistema operativo",
-	status_field_bot_version: "Versione del bot",
-	status_field_bun_version: "Versione di Bun",
 	owner_guild_title: "Proprietari del server",
 	var_discord_permission: "Permesso Discord",
 	rate_nothing: "niente",
@@ -5336,8 +5346,6 @@ export default {
 	guildconfig_list_react_title: "Reazioni automatiche",
 
 	// hard-coded strings
-	updates_button_releases: "Versioni",
-	updates_button_commit: "Commit",
 	warn_reason_piconly: "Sanzione automatica: canale solo immagini",
 	warn_reason_antiexe: "Anti-Exe: inviato un file eseguibile",
 	warn_reason_punishpub: "Sanzione automatica: pubblicità",

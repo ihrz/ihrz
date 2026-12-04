@@ -49,6 +49,7 @@ import { LanguageData } from "../../../types/languageData.js";
 import { destroyPlayerSafely, playerNodeReady } from "./audioNode.js";
 import { crossfadeSkip } from "./musicCrossfadeSkip.js";
 import { markPaused } from "./trackClock.js";
+import { musicChanged } from "./musicChanges.js";
 import { cleanupTTS, getTTSData } from "./ttsManager.js";
 
 export type MusicPlayer = NonNullable<
@@ -170,6 +171,7 @@ export async function pauseMusic(
 	if (!player.paused) {
 		await player.pause();
 		markPaused(player, true);
+		musicChanged(client, player.guildId);
 	}
 	return { ok: true, paused: !!player.paused };
 }
@@ -188,6 +190,7 @@ export async function resumeMusic(
 	if (player.paused) {
 		await player.resume();
 		markPaused(player, false);
+		musicChanged(client, player.guildId);
 	}
 	return { ok: true };
 }
@@ -385,6 +388,7 @@ export async function setMusicLoop(
 	if (!inBotChannel(member)) return refuse("not_same_channel");
 	if (!(await needsManager(member, player))) return refuse("manager_only");
 	await player.setRepeatMode(mode);
+	musicChanged(client, player.guildId);
 	return { ok: true };
 }
 
@@ -402,5 +406,6 @@ export async function setMusicVolume(
 	if (!(await needsCurrent(member, player))) return refuse("requester_only");
 	await player.setVolume(volume);
 	player.customVolume = volume;
+	musicChanged(client, player.guildId);
 	return { ok: true };
 }
