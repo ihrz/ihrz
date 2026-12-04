@@ -266,6 +266,12 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - Servers, channels and members across the shards: `client.func.shard_helper.getShardStats` (also used by `guildCreate`, `removeGuildLog`, `ready`), never a copy of it in a command.
 - `/shards` (`HybridCommands/bot/shards.ts`) replaced the owner-only `+shardinfo` and is public: never a server name or id in it, except in the bot owners' block (`isBotOwner`). First page = the shard card image (`shardInfoCard.ts`) and the totals, then one page per shard (`collectShardProbes`). Pages with an image go through `sendPaginatedCard`'s `pageFiles`: the files are sent again with every page and the previous ones dropped, so a page never points at an attachment another page left.
 
+## Music links (`src/core/extractors`)
+
+- An extractor turns a platform's link into metadata only (`common/types.ts`: a song, an album, a playlist); its handler in `musicPlay.ts` (`handle<Platform>`, called by `searchQueryOnNode`) finds each track on Deezer through the node. Nothing is ever streamed from the platform itself.
+- Ava Music (`ava/index.ts`): `heyava.fr/s/{code}` and `heyava.fr/lecteur/?s={code}` are read without an account (`GET /api/share/{code}`). A track is played exactly when Ava took it from Deezer (`deezer.com/track/{id}`), else searched by title and artist; an album or an artist becomes its provider's link (Deezer, Apple Music, YouTube Music). A public Ava playlist is read without an account (`GET /api/account/profile/{userId}/playlist/{playlistId}`, opened by Ava for us in 2026-12: cached 60 s, 120 requests a minute per IP); private, unknown playlist or unknown profile: the same 404. Never an Ava account in the bot (never a member's lent credentials). A player link `heyava.fr/lecteur/playlist?id=…` is a playlist of its owner's own library (no owner in it; a private one is a 404 even for its owner): nobody else can read it. Every heyava.fr link goes to `handleAvaMusic` (`isAvaURL` checks the host only), so an unreadable one ends in no result, never in the generic link search.
+- A Deezer album or artist page goes to the node as is (`node.search({query: url, source: "deezer"})`): the generic link branch of `searchQueryOnNode` weighs a URL against a SoundCloud search and could pick the wrong one.
+
 ## Database
 
 - Access via `client.db.get()` / `client.db.set()`.

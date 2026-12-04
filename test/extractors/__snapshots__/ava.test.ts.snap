@@ -1,0 +1,43 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`live heyava.fr (no account) ava: resolve deezer track 1`] = `
+{
+  "artist": {
+    "name": "Daft Punk",
+    "url": "",
+  },
+  "duration": 224,
+  "title": "Harder, Better, Faster, Stronger",
+  "type": "song",
+  "url": "https://www.deezer.com/track/3135556",
+}
+`;
+
+exports[`live heyava.fr (no account) ava: resolve deezer album 1`] = `
+{
+  "title": "Discovery",
+  "type": "link",
+  "url": "https://www.deezer.com/album/302127",
+}
+`;
+
+exports[`live heyava.fr (no account) ava: resolve deezer artist 1`] = `
+{
+  "title": "Daft Punk",
+  "type": "link",
+  "url": "https://www.deezer.com/artist/27",
+}
+`;
+
+exports[`live heyava.fr (no account) ava: resolve youtube track 1`] = `
+{
+  "artist": {
+    "name": "Daft Punk",
+    "url": "",
+  },
+  "duration": 248,
+  "title": "Get Lucky",
+  "type": "song",
+  "url": "https://music.youtube.com/watch?v=5NV6Rdv1a3I",
+}
+`;

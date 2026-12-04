@@ -76,6 +76,10 @@ const allowedDomains: string[] = [
 	// iHorizon's shared playlists (read from the bot's own library)
 	"music.ihorizon.org",
 
+	// Ava Music (shares and playlists, src/core/extractors/ava)
+	"heyava.fr",
+	"www.heyava.fr",
+
 	// Tidal
 	"tidal.com",
 	"www.tidal.com",
