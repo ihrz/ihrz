@@ -384,6 +384,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Dashboard après une mise à jour** : une page ouverte pendant un déploiement ne reste plus blanche, et un onglet ouvert avant continue de marcher, puis passe à la nouvelle version au changement de page suivant ; un fichier qui ne charge pas recharge la page tout seul (3 fois au plus)
 - **`/mod clear-all-warns`** : confirmer avec **Oui** effaçait bien les avertissements mais répondait par une erreur au lieu de la carte du résultat
 - **`/schedule`** marche en MP, en groupes privés et en application installée sur votre compte. La création demande le délai dans le même formulaire que le nom et la description, la suppression choisit le rappel dans un menu (plus de code de 16 caractères à taper), tout supprimer demande **Oui** / **Non** : plus rien n'est tapé dans le salon. La limite de rappels est vérifiée avant la carte « créé », qui s'affichait même quand la limite était atteinte
 - **Latence** : un hôte qui ne répond pas ne transforme plus la moyenne en `NaN` ; il est affiché injoignable et la moyenne se fait sur les autres
