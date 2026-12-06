@@ -46,11 +46,11 @@ export const subCommand: SubCommand = {
 		// Nombre entre 0 et 100
 		const random = client.func.random.secureRandomInt(0, 99);
 
-		// Fetch user ou soit même
+		// The picked user, or who ran the command (no member outside a server)
 		const user =
 			(await client.func.method
 				.options(interaction, args)
-				.user("user", 0)) || interaction.member!;
+				.user("user", 0)) || client.func.method.authorOf(interaction);
 
 		await sendCard(
 			client,

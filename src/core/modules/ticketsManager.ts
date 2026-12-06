@@ -1527,7 +1527,13 @@ async function denyUnlessTicketStaff(
 	return false;
 }
 
-async function TicketTranscript(interaction: ButtonInteraction<"cached">) {
+/** The Transcript button, /ticket transcript and its prefix form: the transcript in the DMs of who asked. */
+async function TicketTranscript(
+	interaction:
+		| ButtonInteraction<"cached">
+		| ChatInputCommandInteraction<"cached">
+		| Message
+) {
 	const data = await interaction.client.func.getLanguageData(
 		interaction.guildId
 	);
@@ -1561,7 +1567,7 @@ async function TicketTranscript(interaction: ButtonInteraction<"cached">) {
 				const webUrl = await saveTicketTranscript(
 					interactionChannel,
 					fetch[user][channel]?.author ?? user,
-					interaction.user,
+					interactionUser(interaction),
 					"transcript"
 				);
 				const attachment = webUrl
@@ -1580,7 +1586,12 @@ async function TicketTranscript(interaction: ButtonInteraction<"cached">) {
 							}
 						);
 
-				if (interaction.deferred) {
+				if (isMessage(interaction)) {
+					await interaction.client.func.method.interactionSend(
+						interaction,
+						{ content: data.guildconfig_config_save_check_dm }
+					);
+				} else if (interaction.deferred) {
 					await interaction.editReply({
 						content: data.guildconfig_config_save_check_dm
 					});
@@ -1591,7 +1602,7 @@ async function TicketTranscript(interaction: ButtonInteraction<"cached">) {
 					});
 				}
 
-				await interaction.user
+				await interactionUser(interaction)
 					.send(
 						transcriptDmPayload({
 							channel: interactionChannel,
@@ -1603,10 +1614,19 @@ async function TicketTranscript(interaction: ButtonInteraction<"cached">) {
 						})
 					)
 					.catch(() =>
-						interaction.followUp({
-							content: data.ticket_transcript_failed_to_send,
-							flags: [1 << 6]
-						})
+						isMessage(interaction)
+							? interaction.client.func.method.interactionSend(
+									interaction,
+									{
+										content:
+											data.ticket_transcript_failed_to_send
+									}
+								)
+							: interaction.followUp({
+									content:
+										data.ticket_transcript_failed_to_send,
+									flags: [1 << 6]
+								})
 					);
 
 				return;
