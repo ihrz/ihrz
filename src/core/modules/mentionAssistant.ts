@@ -118,6 +118,38 @@ export function mentionedText(content: string, botId: string): string | null {
 	return content.slice(match[0].length).trim() || null;
 }
 
+/**
+ * The assistant's replies this process posted (message ids, oldest first): a
+ * reply to one of them asks another question without mentioning the bot
+ * again. Each question is still answered on its own (no history is sent: a
+ * 2B model gets lost in one). In memory only: after a restart, replying to an
+ * older answer needs the mention again.
+ */
+const ANSWERS_KEPT = 5_000;
+const answers = new Set<string>();
+
+export function rememberAnswer(id: string): void {
+	answers.delete(id);
+	answers.add(id);
+	if (answers.size > ANSWERS_KEPT) {
+		const oldest = answers.values().next().value;
+		if (oldest !== undefined) answers.delete(oldest);
+	}
+}
+
+export function isAnswer(id: string | null | undefined): boolean {
+	return !!id && answers.has(id);
+}
+
+/** The question of a reply to one of the assistant's answers: its text,
+ * without a mention of the bot it may still start with. */
+export function repliedText(content: string, botId: string): string | null {
+	const match = /^<@!?(\d+)>/.exec(content);
+	const text =
+		match && match[1] === botId ? content.slice(match[0].length) : content;
+	return text.trim() || null;
+}
+
 /** A server without a language set speaks English (`getLanguageData`). */
 export function assistantSpeaks(guildLang: string | null | undefined): boolean {
 	return ASSISTANT_LANGUAGES.has(guildLang || "en-US");
@@ -154,7 +186,12 @@ export async function mentionQuestion(
 	// Self-hosted bots have no gateway key: no assistant.
 	if (!botId || !client.config.api?.apiToken) return null;
 
-	const text = mentionedText(message.content, botId);
+	// "@iHorizon <question>", or a reply to one of the assistant's answers.
+	const text =
+		mentionedText(message.content, botId) ??
+		(isAnswer(message.reference?.messageId)
+			? repliedText(message.content, botId)
+			: null);
 	if (!text) return null;
 
 	const guildLang = await getCachedGuildValue<string>(
@@ -497,25 +534,28 @@ export async function answerMention(
 		if (!message.inGuild() || !botCanReply(message)) return;
 
 		if (questionLength(question) > MAX_QUESTION_CHARS) {
-			await reply(
+			const sent = await reply(
 				message,
 				lang.ai_mention_too_long.replace(
 					"${maxCount}",
 					String(MAX_QUESTION_CHARS)
 				)
 			);
+			rememberAnswer(sent.id);
 			return;
 		}
 
 		const answer = await whileTyping(message, () =>
 			askAssistant(client, question, message.author.id)
 		);
-		await reply(
+		const sent = await reply(
 			message,
 			answer.ok
 				? formatAnswer(lang, answer.answer, answer.sources)
 				: assistantErrorText(lang, answer)
 		);
+		// Replying to it asks another question (`mentionQuestion`).
+		rememberAnswer(sent.id);
 	} catch (error) {
 		logger.err(`[assistant] Could not answer a mention: ${String(error)}`);
 	}

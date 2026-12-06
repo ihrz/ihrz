@@ -100,7 +100,9 @@ function message(
 		inGuild: () => true,
 		channel: {
 			guild: { members: { cache: new Map() } },
-			client: { users: { cache: new Map() } }
+			client: { users: { cache: new Map() } },
+			// parseMessageCommand looks a replied-to message up for a command's target.
+			messages: { cache: new Map(), fetch: async () => undefined }
 		},
 		...extra
 	} as unknown as Message;
@@ -128,6 +130,50 @@ describe("mentionedText", () => {
 		expect(assistant.mentionedText(`<@&${BOT}> hi`, BOT)).toBeNull();
 		// A reply with the ping on: no mention in the content.
 		expect(assistant.mentionedText("how do I?", BOT)).toBeNull();
+	});
+});
+
+describe("replies to an answer", () => {
+	test("a reply to one of the assistant's answers is a question, no mention needed", async () => {
+		assistant.rememberAnswer("900000000000000001");
+		const reply = { reference: { messageId: "900000000000000001" } };
+		const id = guild({ lang: "fr-FR" });
+		expect((await route("et pour les fils ?", id, reply)).question).toBe(
+			"et pour les fils ?"
+		);
+		// A reply may still start with the mention: it is not part of the question.
+		expect(
+			(await route(`<@${BOT}>  and threads?`, id, reply)).question
+		).toBe("and threads?");
+	});
+
+	test("a reply to any other message asks nothing", async () => {
+		const reply = { reference: { messageId: "900000000000000099" } };
+		expect((await route("thanks!", guild(), reply)).question).toBeNull();
+	});
+
+	test("the command still wins, and the language gate still applies", async () => {
+		assistant.rememberAnswer("900000000000000002");
+		const reply = { reference: { messageId: "900000000000000002" } };
+		const routed = await route(`<@${BOT}> help`, guild(), reply);
+		expect(routed.command).toBeDefined();
+		expect(routed.question).toBeNull();
+		expect(
+			(await route("and threads?", guild({ lang: "de-DE" }), reply))
+				.question
+		).toBeNull();
+	});
+
+	test("repliedText and the kept answers", () => {
+		expect(assistant.repliedText(`<@!${BOT}> hi`, BOT)).toBe("hi");
+		expect(assistant.repliedText(`<@${AUTHOR}> hi`, BOT)).toBe(
+			`<@${AUTHOR}> hi`
+		);
+		expect(assistant.repliedText("   ", BOT)).toBeNull();
+		expect(assistant.isAnswer(undefined)).toBe(false);
+		expect(assistant.isAnswer("900000000000000077")).toBe(false);
+		assistant.rememberAnswer("900000000000000077");
+		expect(assistant.isAnswer("900000000000000077")).toBe(true);
 	});
 });
 
