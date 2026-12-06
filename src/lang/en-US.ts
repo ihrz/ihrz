@@ -4212,6 +4212,23 @@ const enUS = {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Don’t like my prefix? Use **`/guildconfig bot prefix`** to change it!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_disclaimer:
+		"Answer written by iHorizon's AI assistant: it can be wrong.",
+	ai_mention_sources: "Sources: ${sources}",
+	ai_mention_too_long:
+		"Your question is too long for the assistant: ${maxCount} characters at most.",
+	ai_mention_invalid:
+		"The assistant couldn't read this question. Rephrase it in a sentence or two.",
+	ai_mention_daily_limit:
+		"You've asked the assistant all your questions for today. You can ask again ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"I'm still working on your previous question: wait for my answer before asking another one.",
+	ai_mention_busy:
+		"The assistant has too many questions right now. Try again in a minute.",
+	ai_mention_unavailable:
+		"The assistant is unavailable right now. Try again later.",
+
 	// Notifier Module
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** has published a new video [Click Here]({mediaURL})",

@@ -3460,6 +3460,22 @@ export default {
 		"Привіт, ${messageAuthor}! Я на 100% працюю через `Slash Command` (${emoji_Slash_Bot_Badge}) і більш ніж на 85% — через префіксні команди. Мій префікс на **цьому сервері**: `${prefix}`!\n",
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Не подобається мій префікс? Змініть його командою **`/guildconfig bot prefix`**!",
+
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_disclaimer:
+		"Відповідь написав ШІ-асистент iHorizon: у ній можуть бути помилки.",
+	ai_mention_sources: "Джерела: ${sources}",
+	ai_mention_too_long:
+		"Ваше питання задовге для асистента: не більше ${maxCount} символів.",
+	ai_mention_invalid:
+		"Асистент не зміг прочитати це питання. Переформулюйте його в одному-двох реченнях.",
+	ai_mention_daily_limit:
+		"На сьогодні питання до асистента закінчилися. Знову запитати можна буде ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"Я ще відповідаю на ваше попереднє питання: дочекайтеся відповіді, перш ніж ставити нове.",
+	ai_mention_busy:
+		"Асистент зараз отримує забагато питань. Спробуйте ще раз за хвилину.",
+	ai_mention_unavailable: "Асистент зараз недоступний. Спробуйте пізніше.",
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** опублікував нове відео [Натисніть тут]({mediaURL})",
 	notifier_on_new_media_default_button_label: "Переглянути!",

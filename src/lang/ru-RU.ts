@@ -4245,6 +4245,22 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Не нравится мой префикс? Используй **`/guildconfig bot prefix`**, чтобы изменить его!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_disclaimer:
+		"Ответ написан ИИ-ассистентом iHorizon: в нём могут быть ошибки.",
+	ai_mention_sources: "Источники: ${sources}",
+	ai_mention_too_long:
+		"Твой вопрос слишком длинный для ассистента: не больше ${maxCount} символов.",
+	ai_mention_invalid:
+		"Ассистент не смог прочитать этот вопрос. Переформулируй его в одном-двух предложениях.",
+	ai_mention_daily_limit:
+		"На сегодня вопросы к ассистенту закончились. Снова спросить можно будет ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"Я ещё отвечаю на твой предыдущий вопрос: дождись ответа, прежде чем задавать новый.",
+	ai_mention_busy:
+		"У ассистента сейчас слишком много вопросов. Попробуй ещё раз через минуту.",
+	ai_mention_unavailable: "Ассистент сейчас недоступен. Попробуй позже.",
+
 	// Модуль уведомлений
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** опубликовал новое видео [Нажмите здесь]({mediaURL})",

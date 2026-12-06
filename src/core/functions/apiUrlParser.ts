@@ -34,7 +34,8 @@ export enum GatewayMethod {
 	CreateCustomVanity = 8,
 	ImageGeneration = 9,
 	BotLink = 10,
-	SvgRendering = 11
+	SvgRendering = 11,
+	AiAsk = 12
 }
 
 export function assetsFinder(body: Assets, type: string): string {
@@ -102,6 +103,9 @@ function buildGatewayUrl(
 			break;
 		case 11:
 			data += "/api/ihorizon/v1/svg";
+			break;
+		case 12:
+			data += "/api/ihorizon/v1/ai/ask";
 			break;
 	}
 

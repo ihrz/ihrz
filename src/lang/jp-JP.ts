@@ -4235,6 +4235,23 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} プレフィックスが気に入らない？ **`/guildconfig bot prefix`** を使って変更してね！",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_disclaimer:
+		"iHorizon の AI アシスタントによる回答です。間違っている可能性があります。",
+	ai_mention_sources: "出典: ${sources}",
+	ai_mention_too_long:
+		"質問が長すぎます。アシスタントへの質問は ${maxCount} 文字までです。",
+	ai_mention_invalid:
+		"アシスタントがこの質問を読み取れませんでした。1〜2文で言い換えてみてね。",
+	ai_mention_daily_limit:
+		"今日アシスタントに質問できる回数を使い切りました。${resetTime}にまた質問できます。",
+	ai_mention_one_at_a_time:
+		"まだ前の質問に回答中です。回答を待ってから次の質問をしてね。",
+	ai_mention_busy:
+		"アシスタントは今、質問が多すぎて対応できません。1分後にもう一度試してね。",
+	ai_mention_unavailable:
+		"アシスタントは現在利用できません。しばらくしてからもう一度試してね。",
+
 	// 通知モジュール
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** が新しい動画を公開しました [ここをクリック]({mediaURL})",

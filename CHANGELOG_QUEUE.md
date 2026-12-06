@@ -4,6 +4,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🤖 Ask iHorizon — mention the bot with your question
+
+Mention iHorizon at the start of a message followed by a question (`@iHorizon how do I set up the welcome message?`) and its AI assistant answers in reply, with up to 3 links to its sources and a note that the answer comes from an AI and can be wrong. It works on servers whose language is English or French, and answers in the language of the question. Each account can ask 100 questions a day (shared with the dashboard), one at a time; when the limit is reached, the bot says when it resets. The mention still works as the prefix: `@iHorizon help` runs `help` as before, and a mention alone still shows the bot's info. On a server with its own prefix, everything written after the mention is a question.
+
+The same assistant is in the **dashboard** (when it is in English or French): a bubble in the bottom corner on a computer, an **Ask AI** tab in the bottom bar on a phone, or `Ctrl+K` › *Ask the AI assistant*. The answer appears word by word, with its sources, and the bubble tells you how many questions you have left today. On **www.ihorizon.org** and in the **documentation**, an *Ask the assistant* button does the same without an account: 50 questions a day per visitor.
+
+---
+
 ## ℹ️ `/about` and `/shards` — the bot in one card, every shard on its own page
 
 `/botinfo`, `/status`, `/ping`, `/invite` and `+updates` are now one command, **`/about`**: a card with four tabs. **Overview**: the servers, members and channels of every shard, how many shards there are and which one your server is on, when and by whom the bot was made. **System**: who hosts the bot and where, as a Google Maps link (self-hosters set it with `HOSTER_NAME`, `HOSTER_LOCATION`, `HOSTER_URL` and `HOSTER_LOCATION_URL` in the `.env`), then processor, memory, operating system with its kernel, when the machine and the bot started, version. **Latency**: the Discord gateway, then Discord, Cloudflare, Google and the iHorizon website, all measured at once the first time you open the tab and kept while you browse the others, with the average of them all (the gateway included) and a **Measure again** button. **Updates**: version, commit and branch, the GitLab, releases and commit links, the newsletter button, and the changelog PDF, sent only to whoever asks for it. The invite, dashboard, documentation and support buttons stay on every tab. The old text names still work and open the matching tab: `+ping` or `+speed` the latency, `+status` the system, `+updates` or `+changes` the updates, `+botinfo` or `+invite` the overview.

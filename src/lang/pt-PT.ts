@@ -4287,6 +4287,23 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Não gostas do meu prefixo? Usa **`/guildconfig bot prefix`** para o alterar!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_disclaimer:
+		"Resposta escrita pelo assistente de IA do iHorizon: pode conter erros.",
+	ai_mention_sources: "Fontes: ${sources}",
+	ai_mention_too_long:
+		"A tua pergunta é demasiado longa para o assistente: no máximo ${maxCount} caracteres.",
+	ai_mention_invalid:
+		"O assistente não conseguiu ler esta pergunta. Reformula-a numa ou duas frases.",
+	ai_mention_daily_limit:
+		"Já fizeste todas as tuas perguntas ao assistente por hoje. Podes voltar a perguntar ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"Ainda estou a responder à tua pergunta anterior: espera pela minha resposta antes de fazeres outra.",
+	ai_mention_busy:
+		"O assistente tem demasiadas perguntas neste momento. Tenta novamente daqui a um minuto.",
+	ai_mention_unavailable:
+		"O assistente não está disponível neste momento. Tenta mais tarde.",
+
 	// Módulo de Notificação
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** publicou um novo vídeo [Clique aqui]({mediaURL})",

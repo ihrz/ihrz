@@ -4,6 +4,14 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 🤖 Demandez à iHorizon — mentionnez le bot avec votre question
+
+Mentionnez iHorizon au début d'un message suivi d'une question (`@iHorizon comment configurer le message de bienvenue ?`) et son assistant IA vous répond directement sous votre message, avec jusqu'à 3 liens vers ses sources et une note rappelant que la réponse vient d'une IA et peut contenir des erreurs. Ça marche sur les serveurs en anglais ou en français, et l'assistant répond dans la langue de la question. Chaque compte peut poser 100 questions par jour (partagées avec le dashboard), une à la fois ; quand la limite est atteinte, le bot dit quand elle se remet à zéro. La mention reste un préfixe : `@iHorizon help` lance `help` comme avant, et une mention seule affiche toujours les infos du bot. Sur un serveur qui a son propre préfixe, tout ce qui est écrit après la mention est une question.
+
+Le même assistant est dans le **dashboard** (quand il est en anglais ou en français) : une bulle dans le coin en bas sur ordinateur, un onglet **Assistant** dans la barre du bas sur téléphone, ou `Ctrl+K` › *Demander à l'assistant IA*. La réponse s'écrit mot à mot, avec ses sources, et la bulle indique combien de questions il vous reste aujourd'hui. Sur **www.ihorizon.org** et dans la **documentation**, un bouton *Demander à l'assistant* fait la même chose sans compte : 50 questions par jour et par visiteur.
+
+---
+
 ## ℹ️ `/about` et `/shards` — le bot en une carte, chaque shard sur sa page
 
 `/botinfo`, `/status`, `/ping`, `/invite` et `+updates` ne font plus qu'une commande, **`/about`** : une carte à quatre onglets. **Aperçu** : les serveurs, membres et salons de tous les shards, le nombre de shards et celui de votre serveur, quand et par qui le bot a été créé. **Système** : qui héberge le bot et où, en lien Google Maps (en auto-hébergement, avec `HOSTER_NAME`, `HOSTER_LOCATION`, `HOSTER_URL` et `HOSTER_LOCATION_URL` dans le `.env`), puis processeur, mémoire, système d'exploitation avec son noyau, démarrage de la machine et du bot, version. **Latence** : la passerelle Discord, puis Discord, Cloudflare, Google et le site d'iHorizon, tous mesurés en même temps à la première ouverture de l'onglet puis gardés pendant que vous parcourez les autres, avec la moyenne de tous (passerelle comprise) et un bouton **Mesurer à nouveau**. **Mises à jour** : version, commit et branche, les liens GitLab, releases et commit, le bouton de la newsletter, et le changelog en PDF, envoyé seulement à qui le demande. Les boutons d'invitation, du dashboard, de la documentation et du support restent sur chaque onglet. Les anciens noms en commande textuelle marchent toujours et ouvrent l'onglet correspondant : `+ping` ou `+speed` la latence, `+status` le système, `+updates` ou `+changes` les mises à jour, `+botinfo` ou `+invite` l'aperçu.

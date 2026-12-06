@@ -4026,6 +4026,20 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} مش عاجبك البريفكس؟ استخدم **`/guildconfig bot prefix`** لتغييره!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_disclaimer:
+		"الإجابة دي كتبها مساعد iHorizon بالذكاء الاصطناعي: ممكن يكون فيها غلط.",
+	ai_mention_sources: "المصادر: ${sources}",
+	ai_mention_too_long: "سؤالك طويل قوي على المساعد: ${maxCount} حرف بالكتير.",
+	ai_mention_invalid:
+		"المساعد مقدرش يقرا السؤال ده. اكتبه تاني في جملة أو اتنين.",
+	ai_mention_daily_limit:
+		"خلصت كل أسئلتك للمساعد النهارده. تقدر تسأل تاني ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"لسه بجاوب على سؤالك اللي فات: استنى ردي قبل ما تسأل سؤال تاني.",
+	ai_mention_busy: "المساعد عليه أسئلة كتير دلوقتي. جرب تاني بعد دقيقة.",
+	ai_mention_unavailable: "المساعد مش متاح دلوقتي. جرب تاني بعدين.",
+
 	// وحدة التنبيه
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** نشر فيديو جديد **[اضغط هنا]({mediaURL})",

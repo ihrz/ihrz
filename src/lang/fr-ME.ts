@@ -4389,6 +4389,23 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Mon prefix te dérange? Fait **`/guildconfig bot prefix`** pour changer de préfixe!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_disclaimer:
+		"Réponse pondue par l'IA d'iHorizon : elle peut raconter de la merde, vérifie quand même.",
+	ai_mention_sources: "Sources : ${sources}",
+	ai_mention_too_long:
+		"Wesh c'est un roman ta question, l'assistant prend ${maxCount} caractères max.",
+	ai_mention_invalid:
+		"L'assistant a rien capté à ta question. Reformule-moi ça en une ou deux phrases, frérot.",
+	ai_mention_daily_limit:
+		"T'as cramé toutes tes questions pour aujourd'hui, calme-toi. Tu pourras reposer ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"Oh doucement, je bosse encore sur ta question d'avant : attends ma réponse avant d'en balancer une autre.",
+	ai_mention_busy:
+		"L'assistant est sous l'eau là, y'a trop de monde. Réessaie dans une minute.",
+	ai_mention_unavailable:
+		"L'assistant est HS pour l'instant. Reviens plus tard.",
+
 	// Module de Notification
 	notifier_on_new_media_default_message:
 		"@everyone le mec en calecon dans sa chambre aka **[{artistAuthor}](<{artistLink}>)** a publié une nouvelle vidéo [Cliquez ici]({mediaURL})",
