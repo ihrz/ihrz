@@ -4236,6 +4236,8 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} プレフィックスが気に入らない？ **`/guildconfig bot prefix`** を使って変更してね！",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_intro:
+		"**iHorizon について質問してください**\nメッセージの最初で私をメンションしてください。例：\n> ${botMention} チケットパネルはどうやって作りますか？\nこのメッセージに返信するだけでも大丈夫です。\n-# 回答は iHorizon の AI アシスタントが作成しており、誤りを含む場合があります。",
 	ai_mention_disclaimer:
 		"iHorizon の AI アシスタントによる回答です。間違っている可能性があります。",
 	ai_mention_sources: "出典: ${sources}",

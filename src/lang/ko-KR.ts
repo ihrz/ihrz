@@ -4087,6 +4087,8 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} 접두사가 마음에 안 드시나요? **`/guildconfig bot prefix`**로 바꿀 수 있어요!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_intro:
+		"**iHorizon에 대해 물어보세요**\n메시지 맨 앞에서 저를 멘션해 주세요. 예:\n> ${botMention} 티켓 패널은 어떻게 만들어요?\n또는 이 메시지에 답장해도 돼요.\n-# 답변은 iHorizon의 AI 어시스턴트가 작성하며 틀릴 수 있어요.",
 	ai_mention_disclaimer:
 		"iHorizon AI 어시스턴트가 작성한 답변이에요. 틀린 내용이 있을 수 있어요.",
 	ai_mention_sources: "출처: ${sources}",

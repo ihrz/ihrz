@@ -25,7 +25,8 @@
 
 import { readyTables } from "../readyTables.ts";
 import { afterAll, beforeAll, describe, expect, mock, test } from "bun:test";
-import type { Client, Message } from "discord.js";
+import type { Client, Guild, Message, SendableChannels } from "discord.js";
+import type { LanguageData } from "../../types/languageData.js";
 
 mock.module("../../src/Events/client/ready.js", () => readyTables());
 
@@ -174,6 +175,84 @@ describe("replies to an answer", () => {
 		expect(assistant.isAnswer("900000000000000077")).toBe(false);
 		assistant.rememberAnswer("900000000000000077");
 		expect(assistant.isAnswer("900000000000000077")).toBe(true);
+	});
+});
+
+describe("sendAssistantIntro", () => {
+	const intro = (lang: string | null, apiToken = "secret") => {
+		const id = `intro-guild-${++guildCount}`;
+		if (lang) store.set(`${id}.GUILD.LANG.lang`, lang);
+		const sent: Record<string, unknown>[] = [];
+		const channel = {
+			send: async (options: Record<string, unknown>) => {
+				sent.push(options);
+				return {
+					id: `95000000000000${String(guildCount).padStart(4, "0")}`
+				};
+			}
+		};
+		const client = {
+			...fakeClient,
+			config: {
+				...fakeClient.config,
+				api: { ...fakeClient.config.api, apiToken }
+			}
+		};
+		const lang_ = {
+			ai_mention_intro: "Ask me: ${botMention} how?"
+		} as unknown as LanguageData;
+		return {
+			sent,
+			run: () =>
+				assistant.sendAssistantIntro(
+					client as unknown as Client,
+					{ id } as unknown as Guild,
+					channel as unknown as SendableChannels,
+					lang_
+				)
+		};
+	};
+
+	test("on an English or French server: how to ask, pinging no one, remembered as an answer", async () => {
+		for (const code of ["fr-FR", "en-US", "fr-ME", null]) {
+			const { sent, run } = intro(code);
+			await run();
+			expect(sent).toHaveLength(1);
+			expect(sent[0].content).toBe(`Ask me: <@${BOT}> how?`);
+			expect(sent[0].allowedMentions).toEqual({ parse: [] });
+		}
+		// A reply to it asks a question.
+		expect(
+			assistant.isAnswer(
+				`95000000000000${String(guildCount).padStart(4, "0")}`
+			)
+		).toBe(true);
+	});
+
+	test("nothing on another language, or without the gateway key", async () => {
+		const german = intro("de-DE");
+		await german.run();
+		expect(german.sent).toHaveLength(0);
+		const selfHosted = intro("fr-FR", "");
+		await selfHosted.run();
+		expect(selfHosted.sent).toHaveLength(0);
+	});
+
+	test("a channel that refuses the message does not throw", async () => {
+		store.set("intro-guild-x.GUILD.LANG.lang", "fr-FR");
+		const failing = {
+			send: async () => {
+				throw new Error("Missing Permissions");
+			}
+		};
+		await expect(
+			assistant.sendAssistantIntro(
+				fakeClient as unknown as Client,
+				{ id: "intro-guild-x" } as unknown as Guild,
+				failing as unknown as SendableChannels,
+				{ ai_mention_intro: "x" } as unknown as LanguageData
+			)
+		).resolves.toBeUndefined();
 	});
 });
 

@@ -38,9 +38,11 @@
 import {
 	Client,
 	cleanContent,
+	Guild,
 	Message,
 	MessageFlags,
-	PermissionFlagsBits
+	PermissionFlagsBits,
+	SendableChannels
 } from "discord.js";
 
 import { LanguageData } from "../../../types/languageData.js";
@@ -519,6 +521,40 @@ async function whileTyping<T>(
 		return await task();
 	} finally {
 		clearInterval(timer);
+	}
+}
+
+/**
+ * Right after the arrival card (guildCreate.ts), on a server where the
+ * assistant answers (English or French, gateway configured): how to ask it a
+ * question. A reply to this message is a question too (`rememberAnswer`).
+ * Reads the language just set by `setLangByRegion` from the database (not the
+ * 30 s cache). Never throws.
+ */
+export async function sendAssistantIntro(
+	client: Client,
+	guild: Guild,
+	channel: SendableChannels,
+	lang: LanguageData
+): Promise<void> {
+	try {
+		const botId = client.user?.id;
+		if (!botId || !client.config.api?.apiToken) return;
+		const guildLang = await client.db.get(`${guild.id}.GUILD.LANG.lang`);
+		if (!assistantSpeaks(typeof guildLang === "string" ? guildLang : null))
+			return;
+		const sent = await channel.send({
+			content: lang.ai_mention_intro.replace(
+				"${botMention}",
+				`<@${botId}>`
+			),
+			// The mention shows how to ask: it pings no one.
+			allowedMentions: { parse: [] },
+			flags: MessageFlags.SuppressEmbeds
+		});
+		rememberAnswer(sent.id);
+	} catch (error) {
+		logger.warn(`[assistant] Could not send the intro (${String(error)})`);
 	}
 }
 

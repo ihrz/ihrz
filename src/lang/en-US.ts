@@ -4213,6 +4213,8 @@ const enUS = {
 		"\n-# ${emoji_VC_OpenChat} Don’t like my prefix? Use **`/guildconfig bot prefix`** to change it!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_mention_intro:
+		"**Ask me about iHorizon**\nMention me at the start of a message, for example:\n> ${botMention} how do I create a ticket panel?\nOr simply reply to this message.\n-# Answers are written by iHorizon's AI assistant and can be wrong.",
 	ai_mention_disclaimer:
 		"Answer written by iHorizon's AI assistant: it can be wrong.",
 	ai_mention_sources: "Sources: ${sources}",
