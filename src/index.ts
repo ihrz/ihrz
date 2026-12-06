@@ -38,6 +38,7 @@ import {
 	readH247Hints
 } from "./core/modules/h247ShardHint.js";
 import { extractResources, IS_STANDALONE } from "./core/modules/resources.js";
+import { syncEmojisBeforeStart } from "./core/modules/emojisManager.js";
 import pkg from "../package.json";
 
 const token = process.env.BOT_TOKEN || config.discord.token;
@@ -144,6 +145,11 @@ if (IS_STANDALONE) {
 
 	shardEntry = await buildShardBundle();
 }
+
+// New application emojis are created before any shard starts: each shard
+// loads the saved mapping at boot (core.ts), so an emoji added with this
+// version is there from its first event.
+await syncEmojisBeforeStart(token);
 
 // Shards hosting a H24/7 server start first: the takeover of their voice
 // session only works within ~95 s of the shutdown (h247ShardHint).

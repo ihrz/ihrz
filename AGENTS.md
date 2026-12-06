@@ -218,6 +218,7 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 
 - Mandatory namespace: `client.iHorizon_Emojis.<Pascal_Snake_Case>`, e.g. `client.iHorizon_Emojis.Save_Clip`.
 - Files: `src/assets/emojis/`. Check creation tool: `bun run check:emoji` (`tools/Emoji_Creator.ts`).
+- Created before any shard connects: `syncEmojisBeforeStart` in `src/index.ts` (ShardingManager, 10 s at most, then the shards start anyway) or in `core.ts` for a bot started alone (`bun run dev`). Every shard loads the saved mapping `src/files/emojis.json` (`savedEmojis`) into `client.iHorizon_Emojis` before logging in; the ready handler's `startSync` only refreshes it (the main shard creates what is still missing). discord.js does not await the ready handler: an emoji created there was missing for the events arriving meanwhile (`emojis.Paper` in the edit log, 2026-12-04).
 
 ## SVG -> PNG
 

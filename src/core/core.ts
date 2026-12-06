@@ -50,7 +50,11 @@ import { GatewayLink } from "./modules/gatewayLink.js";
 import { AutoRenew } from "./modules/autorenewManager.js";
 import { Client_Functions } from "../../types/client_functions.js";
 import { AnotherCommand } from "../../types/anotherCommand.js";
-import { EmojisManager } from "./modules/emojisManager.js";
+import {
+	EmojisManager,
+	savedEmojis,
+	syncEmojisBeforeStart
+} from "./modules/emojisManager.js";
 import { NightModeManager } from "./modules/nightModeManager.js";
 import { GithubLinesManager } from "./modules/githubLinesManager.js";
 import { DiscordSlashLogParser } from "./converters/slashLog.js";
@@ -162,6 +166,17 @@ export async function main(client: Client) {
 			logger.log(`Rewrote exports: ${written.join(", ")}`);
 		}
 	}
+
+	// A bot started alone (bun run dev) creates its new application emojis
+	// before connecting, as the ShardingManager does for its shards.
+	if (!process.env.SHARDING_MANAGER) {
+		await syncEmojisBeforeStart(
+			process.env.BOT_TOKEN || client.config.discord.token
+		);
+	}
+	// Every emoji is known before the first event: the ready handler's sync
+	// ends after events have started to arrive.
+	client.iHorizon_Emojis = savedEmojis() as typeof client.iHorizon_Emojis;
 
 	// Fixed order: message commands register before the hybrid ones, which
 	// refuse a name or alias already taken.
