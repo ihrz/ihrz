@@ -230,3 +230,61 @@ export async function ownerWelcomePayload(
 		flags: MessageFlags.IsComponentsV2 as const
 	};
 }
+
+/**
+ * After the arrival card, on a server where the AI assistant answers
+ * (mentionAssistant.ts::sendAssistantIntro): how to ask it a question, with
+ * two examples starting with the bot's mention (it pings no one) and a link
+ * to the docs section about it, in French or English.
+ */
+export function assistantIntroPayload(
+	client: Client,
+	lang: LanguageData,
+	langCode: string | null
+) {
+	const e = client.iHorizon_Emojis;
+	const french = langCode === "fr-FR" || langCode === "fr-ME";
+	const docs = french
+		? `${DOCS_URL}/fr/getting-started/how-to-use-ihrz/#poser-une-question-a-ihorizon`
+		: `${DOCS_URL}/getting-started/how-to-use-ihrz/#ask-ihorizon-a-question`;
+	const container = new ContainerBuilder()
+		.setAccentColor(ACCENT)
+		.addSectionComponents(
+			new SectionBuilder()
+				.addTextDisplayComponents(
+					new TextDisplayBuilder().setContent(
+						`## ${e.Sparkles} ${lang.ai_intro_title}\n${lang.ai_intro_text}`
+					)
+				)
+				.setThumbnailAccessory(
+					new ThumbnailBuilder().setURL(
+						client.user!.displayAvatarURL({
+							size: 256,
+							extension: "png"
+						})
+					)
+				)
+		)
+		.addSeparatorComponents(new SeparatorBuilder())
+		.addTextDisplayComponents(
+			new TextDisplayBuilder().setContent(
+				`${e.Message_Commands} ${lang.ai_intro_examples.replaceAll("${botMention}", `<@${client.user!.id}>`)}`
+			)
+		)
+		.addActionRowComponents(
+			new ActionRowBuilder<ButtonBuilder>().addComponents(
+				link(lang.guild_create_btn_docs, docs, e.Documentation)
+			)
+		)
+		.addTextDisplayComponents(
+			new TextDisplayBuilder().setContent(
+				`-# ${e.Thinking} ${lang.ai_intro_footer}`
+			)
+		);
+	return {
+		components: [container],
+		flags: MessageFlags.IsComponentsV2 as const,
+		// The examples show the bot's mention: it pings no one.
+		allowedMentions: { parse: [] }
+	};
+}

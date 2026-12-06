@@ -26,6 +26,7 @@
 import { readyTables } from "../readyTables.ts";
 import { afterAll, beforeAll, describe, expect, mock, test } from "bun:test";
 import type { Client, Guild, Message, SendableChannels } from "discord.js";
+import { MessageFlags } from "discord.js";
 import type { LanguageData } from "../../types/languageData.js";
 
 mock.module("../../src/Events/client/ready.js", () => readyTables());
@@ -179,6 +180,28 @@ describe("replies to an answer", () => {
 });
 
 describe("sendAssistantIntro", () => {
+	const introLang = {
+		ai_intro_title: "Ask me",
+		ai_intro_text: "I answer from the docs.",
+		ai_intro_examples: "**For example:**\n> ${botMention} how?",
+		ai_intro_footer: "AI answers.",
+		guild_create_btn_docs: "Docs"
+	} as unknown as LanguageData;
+	const introClient = (apiToken: string) => ({
+		...fakeClient,
+		user: {
+			id: BOT,
+			displayAvatarURL: () => "https://cdn.example/avatar.png"
+		},
+		iHorizon_Emojis: new Proxy(
+			{},
+			{ get: (_t, name) => `<:${String(name)}:1>` }
+		),
+		config: {
+			...fakeClient.config,
+			api: { ...fakeClient.config.api, apiToken }
+		}
+	});
 	const intro = (lang: string | null, apiToken = "secret") => {
 		const id = `intro-guild-${++guildCount}`;
 		if (lang) store.set(`${id}.GUILD.LANG.lang`, lang);
@@ -186,47 +209,59 @@ describe("sendAssistantIntro", () => {
 		const channel = {
 			send: async (options: Record<string, unknown>) => {
 				sent.push(options);
-				return {
-					id: `95000000000000${String(guildCount).padStart(4, "0")}`
-				};
+				return { id: "950000000000000001" };
 			}
 		};
-		const client = {
-			...fakeClient,
-			config: {
-				...fakeClient.config,
-				api: { ...fakeClient.config.api, apiToken }
-			}
-		};
-		const lang_ = {
-			ai_mention_intro: "Ask me: ${botMention} how?"
-		} as unknown as LanguageData;
 		return {
 			sent,
 			run: () =>
 				assistant.sendAssistantIntro(
-					client as unknown as Client,
+					introClient(apiToken) as unknown as Client,
 					{ id } as unknown as Guild,
 					channel as unknown as SendableChannels,
-					lang_
+					introLang
 				)
 		};
 	};
+	const json = (options: Record<string, unknown>) =>
+		JSON.stringify(
+			(options.components as { toJSON: () => unknown }[]).map((c) =>
+				c.toJSON()
+			)
+		);
 
-	test("on an English or French server: how to ask, pinging no one, remembered as an answer", async () => {
-		for (const code of ["fr-FR", "en-US", "fr-ME", null]) {
+	test("a Components V2 card on an English or French server, pinging no one", async () => {
+		for (const [code, docs] of [
+			[
+				"fr-FR",
+				"/docs/fr/getting-started/how-to-use-ihrz/#poser-une-question-a-ihorizon"
+			],
+			[
+				"fr-ME",
+				"/docs/fr/getting-started/how-to-use-ihrz/#poser-une-question-a-ihorizon"
+			],
+			[
+				"en-US",
+				"/docs/getting-started/how-to-use-ihrz/#ask-ihorizon-a-question"
+			],
+			[
+				null,
+				"/docs/getting-started/how-to-use-ihrz/#ask-ihorizon-a-question"
+			]
+		] as const) {
 			const { sent, run } = intro(code);
 			await run();
 			expect(sent).toHaveLength(1);
-			expect(sent[0].content).toBe(`Ask me: <@${BOT}> how?`);
+			expect(sent[0].flags).toBe(MessageFlags.IsComponentsV2);
 			expect(sent[0].allowedMentions).toEqual({ parse: [] });
+			const card = json(sent[0]);
+			expect(card).toContain(`> <@${BOT}> how?`);
+			expect(card).toContain("<:Sparkles:1> Ask me");
+			expect(card).toContain(docs);
+			expect(card).toContain("<:Thinking:1> AI answers.");
 		}
-		// A reply to it asks a question.
-		expect(
-			assistant.isAnswer(
-				`95000000000000${String(guildCount).padStart(4, "0")}`
-			)
-		).toBe(true);
+		// Not remembered as an answer (answers live in memory, this card stays).
+		expect(assistant.isAnswer("950000000000000001")).toBe(false);
 	});
 
 	test("nothing on another language, or without the gateway key", async () => {
@@ -247,10 +282,10 @@ describe("sendAssistantIntro", () => {
 		};
 		await expect(
 			assistant.sendAssistantIntro(
-				fakeClient as unknown as Client,
+				introClient("secret") as unknown as Client,
 				{ id: "intro-guild-x" } as unknown as Guild,
 				failing as unknown as SendableChannels,
-				{ ai_mention_intro: "x" } as unknown as LanguageData
+				introLang
 			)
 		).resolves.toBeUndefined();
 	});

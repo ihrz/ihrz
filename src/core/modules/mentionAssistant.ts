@@ -51,6 +51,7 @@ import {
 	HorizonGatewayInternal
 } from "../functions/apiUrlParser.js";
 import { getCachedGuildValue } from "./guildConfigCache.js";
+import { assistantIntroPayload } from "./guildWelcome.js";
 import { mdLink } from "./lastfmCards.js";
 
 /** Server languages the assistant answers in (`fr-ME` is the vulgar French). */
@@ -527,8 +528,9 @@ async function whileTyping<T>(
 /**
  * Right after the arrival card (guildCreate.ts), on a server where the
  * assistant answers (English or French, gateway configured): how to ask it a
- * question. A reply to this message is a question too (`rememberAnswer`).
- * Reads the language just set by `setLangByRegion` from the database (not the
+ * question. Not remembered as an answer: the answers are kept in memory only,
+ * and this message stays in the channel for months (a reply to it would work
+ * until the next restart only). Reads the language just set by `setLangByRegion` from the database (not the
  * 30 s cache). Never throws.
  */
 export async function sendAssistantIntro(
@@ -543,16 +545,13 @@ export async function sendAssistantIntro(
 		const guildLang = await client.db.get(`${guild.id}.GUILD.LANG.lang`);
 		if (!assistantSpeaks(typeof guildLang === "string" ? guildLang : null))
 			return;
-		const sent = await channel.send({
-			content: lang.ai_mention_intro.replace(
-				"${botMention}",
-				`<@${botId}>`
-			),
-			// The mention shows how to ask: it pings no one.
-			allowedMentions: { parse: [] },
-			flags: MessageFlags.SuppressEmbeds
-		});
-		rememberAnswer(sent.id);
+		await channel.send(
+			assistantIntroPayload(
+				client,
+				lang,
+				typeof guildLang === "string" ? guildLang : null
+			)
+		);
 	} catch (error) {
 		logger.warn(`[assistant] Could not send the intro (${String(error)})`);
 	}

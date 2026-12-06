@@ -4027,8 +4027,14 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} مش عاجبك البريفكس؟ استخدم **`/guildconfig bot prefix`** لتغييره!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_mention_intro:
-		"**اسألوني عن iHorizon**\nاذكروني في بداية الرسالة، مثلًا:\n> ${botMention} كيف أنشئ لوحة تذاكر؟\nأو ردّوا ببساطة على هذه الرسالة.\n-# الإجابات يكتبها مساعد iHorizon بالذكاء الاصطناعي وقد تحتوي على أخطاء.",
+	ai_intro_title:
+		"اسألوني عن أي شيء في iHorizon",
+	ai_intro_text:
+		"أجيب استنادًا إلى توثيق iHorizon: أوامره ووحداته ولوحة التحكم. اذكروني في بداية الرسالة وسأجيبكم هنا مباشرةً، بالإنجليزية أو الفرنسية.",
+	ai_intro_examples:
+		"**مثلًا:**\n> ${botMention} كيف أنشئ لوحة تذاكر؟\n> ${botMention} كيف أحمي خادمي من الغارات؟",
+	ai_intro_footer:
+		"الإجابات يكتبها ذكاء اصطناعي وقد تحتوي على أخطاء: التوثيق هو المرجع.",
 	ai_mention_disclaimer:
 		"الإجابة دي كتبها مساعد iHorizon بالذكاء الاصطناعي: ممكن يكون فيها غلط.",
 	ai_mention_sources: "المصادر: ${sources}",
