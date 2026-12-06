@@ -80,6 +80,8 @@ export namespace DatabaseStructure {
 		/** CDN path without extension: `avatars/{id}/{hash}` or `guilds/{g}/users/{id}/avatars/{hash}`. */
 		avatar: string | null;
 		bot: boolean;
+		/** Bots only: verified by Discord (the check of its APP badge). Absent on older transcripts. */
+		verified?: boolean;
 		/** Highest coloured role, `#rrggbb`. */
 		color: string | null;
 	}

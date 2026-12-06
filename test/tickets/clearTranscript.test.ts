@@ -51,6 +51,31 @@ describe("/clear transcript", () => {
 	const mod = user("1300000000000000001", "mod");
 	const a = user("1300000000000000002", "alice");
 
+	test("a bot says whether Discord verified it (the check of its APP badge), a member doesn't", () => {
+		const bot = (id: string, flags: string[] | null) =>
+			({
+				...user(id, "bot"),
+				bot: true,
+				flags: flags && { has: (f: string) => flags.includes(f) }
+			}) as unknown as User;
+		const verified = bot("1300000000000000003", ["VerifiedBot"]);
+		const other = bot("1300000000000000004", []);
+		const unknown = bot("1300000000000000005", null);
+		const { users } = buildClearTranscript(
+			channel("production", "x"),
+			[verified, other, unknown, a].map((u, i) =>
+				msg(String(i), u, i, "hi")
+			),
+			mod,
+			"1600000000000000001",
+			5000
+		);
+		expect(users[verified.id].verified).toBe(true);
+		expect(users[other.id].verified).toBe(false);
+		expect(users[unknown.id].verified).toBe(false);
+		expect("verified" in users[a.id]).toBe(false);
+	});
+
 	test("the document is one the gateway reads (v 1, channelId = its key), oldest first", () => {
 		const id = "1600000000000000001";
 		const doc = buildClearTranscript(
