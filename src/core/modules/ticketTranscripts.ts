@@ -180,6 +180,7 @@ const userEntry = (
 			? `avatars/${u.id}/${u.avatar}`
 			: null,
 	bot: u.bot,
+	...(u.bot && { verified: u.flags?.has("VerifiedBot") ?? false }),
 	color: member && member.displayColor ? member.displayHexColor : null
 });
 
