@@ -4373,9 +4373,9 @@ export default {
 	ai_intro_examples:
 		"**Par exemple :**\n> ${botMention} comment créer un panel de tickets ?\n> ${botMention} comment protéger mon serveur des raids ?",
 	ai_intro_footer:
-		"Les réponses sont rédigées par une IA et peuvent contenir des erreurs : la documentation fait foi.",
+		"Les réponses sont rédigées par une IA et peuvent contenir des erreurs : la documentation fait foi. Les questions sont conservées 90 jours pour améliorer l'assistant ([confidentialité](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Réponse rédigée par l'assistant IA d'iHorizon : elle peut contenir des erreurs.",
+		"Réponse rédigée par l'assistant IA d'iHorizon : elle peut contenir des erreurs. Les questions sont conservées 90 jours pour l'améliorer ([confidentialité](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Sources : ${sources}",
 	ai_mention_too_long:
 		"Votre question est trop longue pour l'assistant : ${maxCount} caractères au maximum.",

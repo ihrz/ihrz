@@ -4322,9 +4322,9 @@ export default {
 	ai_intro_examples:
 		"**Per esempio:**\n> ${botMention} come creo un pannello dei ticket?\n> ${botMention} come proteggo il mio server dai raid?",
 	ai_intro_footer:
-		"Le risposte sono scritte da un'IA e possono contenere errori: fa fede la documentazione.",
+		"Le risposte sono scritte da un'IA e possono contenere errori: fa fede la documentazione. Le domande vengono conservate 90 giorni per migliorare l'assistente ([privacy](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Risposta scritta dall'assistente IA di iHorizon: potrebbe contenere errori.",
+		"Risposta scritta dall'assistente IA di iHorizon: potrebbe contenere errori. Le domande vengono conservate 90 giorni per migliorarlo ([privacy](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Fonti: ${sources}",
 	ai_mention_too_long:
 		"La tua domanda è troppo lunga per l'assistente: massimo ${maxCount} caratteri.",

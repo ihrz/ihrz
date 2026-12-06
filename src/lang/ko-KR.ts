@@ -4094,9 +4094,9 @@ export default {
 	ai_intro_examples:
 		"**예:**\n> ${botMention} 티켓 패널은 어떻게 만들어요?\n> ${botMention} 서버를 레이드로부터 어떻게 지켜요?",
 	ai_intro_footer:
-		"답변은 AI가 작성하며 틀릴 수 있어요. 최종 기준은 문서예요.",
+		"답변은 AI가 작성하며 틀릴 수 있어요. 최종 기준은 문서예요. 질문은 어시스턴트 개선을 위해 90일 동안 보관돼요 ([개인정보](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"iHorizon AI 어시스턴트가 작성한 답변이에요. 틀린 내용이 있을 수 있어요.",
+		"iHorizon AI 어시스턴트가 작성한 답변이에요. 틀린 내용이 있을 수 있어요. 질문은 개선을 위해 90일 동안 보관돼요 ([개인정보](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "출처: ${sources}",
 	ai_mention_too_long:
 		"질문이 너무 길어요. 어시스턴트에게는 최대 ${maxCount}자까지 질문할 수 있어요.",

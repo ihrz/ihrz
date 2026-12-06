@@ -3468,9 +3468,9 @@ export default {
 	ai_intro_examples:
 		"**Na przykład:**\n> ${botMention} jak utworzyć panel ticketów?\n> ${botMention} jak chronić serwer przed rajdami?",
 	ai_intro_footer:
-		"Odpowiedzi pisze AI i mogą zawierać błędy: rozstrzyga dokumentacja.",
+		"Odpowiedzi pisze AI i mogą zawierać błędy: rozstrzyga dokumentacja. Pytania są przechowywane przez 90 dni, aby ulepszać asystenta ([prywatność](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Odpowiedź napisana przez asystenta AI iHorizon: może zawierać błędy.",
+		"Odpowiedź napisana przez asystenta AI iHorizon: może zawierać błędy. Pytania są przechowywane przez 90 dni, aby go ulepszać ([prywatność](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Źródła: ${sources}",
 	ai_mention_too_long:
 		"Twoje pytanie jest za długie dla asystenta: maksymalnie ${maxCount} znaków.",

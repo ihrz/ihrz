@@ -4220,9 +4220,9 @@ const enUS = {
 	ai_intro_examples:
 		"**For example:**\n> ${botMention} how do I create a ticket panel?\n> ${botMention} how do I protect my server from raids?",
 	ai_intro_footer:
-		"Answers are written by an AI and can be wrong: the documentation has the final word.",
+		"Answers are written by an AI and can be wrong: the documentation has the final word. Questions are kept 90 days to improve the assistant ([privacy](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Answer written by iHorizon's AI assistant: it can be wrong.",
+		"Answer written by iHorizon's AI assistant: it can be wrong. Questions are kept 90 days to improve it ([privacy](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Sources: ${sources}",
 	ai_mention_too_long:
 		"Your question is too long for the assistant: ${maxCount} characters at most.",

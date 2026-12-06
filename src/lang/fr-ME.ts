@@ -4397,9 +4397,9 @@ export default {
 	ai_intro_examples:
 		"**Genre :**\n> ${botMention} comment je crée un panel de tickets ?\n> ${botMention} comment je protège mon serveur des raids ?",
 	ai_intro_footer:
-		"C'est une IA qui répond, elle peut raconter n'importe quoi : en cas de doute, la doc a raison.",
+		"C'est une IA qui répond, elle peut raconter n'importe quoi : en cas de doute, la doc a raison. On garde les questions 90 jours pour la rendre moins conne ([confidentialité](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Réponse pondue par l'IA d'iHorizon : elle peut raconter de la merde, vérifie quand même.",
+		"Réponse pondue par l'IA d'iHorizon : elle peut raconter de la merde, vérifie quand même. On garde tes questions 90 jours pour la rendre moins conne ([confidentialité](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Sources : ${sources}",
 	ai_mention_too_long:
 		"Wesh c'est un roman ta question, l'assistant prend ${maxCount} caractères max.",

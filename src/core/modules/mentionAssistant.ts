@@ -413,11 +413,15 @@ export function readAssistantResponse(
 }
 
 /** Asks HorizonGateway (local URL first, like the other bot-to-gateway
- * calls). Never throws: a network error is an unavailable assistant. */
+ * calls). The gateway keeps the question and its answer 90 days with the
+ * author and the server (the bot owners read them in the dashboard; the
+ * notes `ai_mention_disclaimer` and `ai_intro_footer` say so). Never throws:
+ * a network error is an unavailable assistant. */
 export async function askAssistant(
 	client: Client,
 	question: string,
-	userId: string
+	userId: string,
+	guildId: string
 ): Promise<AssistantReply> {
 	let response: Response;
 	try {
@@ -427,7 +431,7 @@ export async function askAssistant(
 				"content-type": "application/json",
 				"x-admin-key": client.config.api.apiToken
 			},
-			body: JSON.stringify({ question, userId }),
+			body: JSON.stringify({ question, userId, guildId }),
 			signal: AbortSignal.timeout(ASK_TIMEOUT_MS)
 		});
 	} catch (error) {
@@ -581,7 +585,7 @@ export async function answerMention(
 		}
 
 		const answer = await whileTyping(message, () =>
-			askAssistant(client, question, message.author.id)
+			askAssistant(client, question, message.author.id, message.guildId)
 		);
 		const sent = await reply(
 			message,

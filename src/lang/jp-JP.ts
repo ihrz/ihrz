@@ -4243,9 +4243,9 @@ export default {
 	ai_intro_examples:
 		"**例：**\n> ${botMention} チケットパネルはどうやって作りますか？\n> ${botMention} サーバーをレイドから守るには？",
 	ai_intro_footer:
-		"回答は AI が作成しており、誤りを含む場合があります。最終的にはドキュメントが正しい情報です。",
+		"回答は AI が作成しており、誤りを含む場合があります。最終的にはドキュメントが正しい情報です。質問はアシスタント改善のため 90 日間保存されます（[プライバシー](https://www.ihorizon.org/policy#assistant)）。",
 	ai_mention_disclaimer:
-		"iHorizon の AI アシスタントによる回答です。間違っている可能性があります。",
+		"iHorizon の AI アシスタントによる回答です。間違っている可能性があります。質問は改善のため 90 日間保存されます（[プライバシー](https://www.ihorizon.org/policy#assistant)）。",
 	ai_mention_sources: "出典: ${sources}",
 	ai_mention_too_long:
 		"質問が長すぎます。アシスタントへの質問は ${maxCount} 文字までです。",

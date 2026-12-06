@@ -4295,9 +4295,9 @@ export default {
 	ai_intro_examples:
 		"**Por exemplo:**\n> ${botMention} como crio um painel de tickets?\n> ${botMention} como protejo o meu servidor de raids?",
 	ai_intro_footer:
-		"As respostas são escritas por uma IA e podem conter erros: a documentação tem a última palavra.",
+		"As respostas são escritas por uma IA e podem conter erros: a documentação tem a última palavra. As perguntas são guardadas durante 90 dias para melhorar o assistente ([privacidade](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Resposta escrita pelo assistente de IA do iHorizon: pode conter erros.",
+		"Resposta escrita pelo assistente de IA do iHorizon: pode conter erros. As perguntas são guardadas durante 90 dias para o melhorar ([privacidade](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Fontes: ${sources}",
 	ai_mention_too_long:
 		"A tua pergunta é demasiado longa para o assistente: no máximo ${maxCount} caracteres.",

@@ -4034,9 +4034,9 @@ export default {
 	ai_intro_examples:
 		"**مثلًا:**\n> ${botMention} كيف أنشئ لوحة تذاكر؟\n> ${botMention} كيف أحمي خادمي من الغارات؟",
 	ai_intro_footer:
-		"الإجابات يكتبها ذكاء اصطناعي وقد تحتوي على أخطاء: التوثيق هو المرجع.",
+		"الإجابات يكتبها ذكاء اصطناعي وقد تحتوي على أخطاء: التوثيق هو المرجع. الأسئلة بتتحفظ 90 يوم عشان نحسّن المساعد ([الخصوصية](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"الإجابة دي كتبها مساعد iHorizon بالذكاء الاصطناعي: ممكن يكون فيها غلط.",
+		"الإجابة دي كتبها مساعد iHorizon بالذكاء الاصطناعي: ممكن يكون فيها غلط. الأسئلة بتتحفظ 90 يوم عشان نحسّنه ([الخصوصية](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "المصادر: ${sources}",
 	ai_mention_too_long: "سؤالك طويل قوي على المساعد: ${maxCount} حرف بالكتير.",
 	ai_mention_invalid:

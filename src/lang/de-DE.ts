@@ -4374,9 +4374,9 @@ export default {
 	ai_intro_examples:
 		"**Zum Beispiel:**\n> ${botMention} Wie erstelle ich ein Ticket-Panel?\n> ${botMention} Wie schütze ich meinen Server vor Raids?",
 	ai_intro_footer:
-		"Die Antworten schreibt eine KI, sie können Fehler enthalten: Im Zweifel hat die Dokumentation recht.",
+		"Die Antworten schreibt eine KI, sie können Fehler enthalten: Im Zweifel hat die Dokumentation recht. Fragen werden 90 Tage gespeichert, um den Assistenten zu verbessern ([Datenschutz](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Antwort von iHorizons KI-Assistent: Sie kann Fehler enthalten.",
+		"Antwort von iHorizons KI-Assistent: Sie kann Fehler enthalten. Fragen werden 90 Tage gespeichert, um ihn zu verbessern ([Datenschutz](https://www.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Quellen: ${sources}",
 	ai_mention_too_long:
 		"Deine Frage ist zu lang für den Assistenten: höchstens ${maxCount} Zeichen.",

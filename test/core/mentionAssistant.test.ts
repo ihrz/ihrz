@@ -39,6 +39,7 @@ const en = (await import("../../src/lang/en-US.ts")).default;
 
 const BOT = "100000000000000001";
 const AUTHOR = "200000000000000002";
+const GUILD = "300000000000000003";
 
 const store = new Map<string, unknown>();
 const help = { name: "help", commandFullName: "help" };
@@ -447,6 +448,25 @@ describe("formatAnswer", () => {
 		expect(text).toContain("iHorizon.…\n\n-# Sources: [Docs]");
 		expect(text.endsWith(en.ai_mention_disclaimer)).toBe(true);
 	});
+
+	test("the privacy note and 3 long sources still fit, in every language it answers in", async () => {
+		const answer = "Une phrase sur iHorizon. ".repeat(300);
+		const sources = [1, 2, 3].map((n) => ({
+			title: `${"Long title ".repeat(10)}${n}`,
+			url: `https://www.ihorizon.org/docs/${"section/".repeat(20)}${n}`
+		}));
+		for (const code of ["en-US", "fr-FR", "fr-ME"]) {
+			const lang = (await import(`../../src/lang/${code}.ts`)).default;
+			expect(lang.ai_mention_disclaimer).toContain(
+				"(https://www.ihorizon.org/policy#assistant)"
+			);
+			const text = assistant.formatAnswer(lang, answer, sources);
+			expect(text.length).toBeLessThanOrEqual(assistant.MESSAGE_LIMIT);
+			expect(text.endsWith(`-# ${lang.ai_mention_disclaimer}`)).toBe(
+				true
+			);
+		}
+	});
 });
 
 describe("readAssistantResponse", () => {
@@ -647,6 +667,7 @@ describe("answerMention", () => {
 		const replies: Record<string, unknown>[] = [];
 		const msg = {
 			author: { id: AUTHOR },
+			guildId: GUILD,
 			inGuild: () => true,
 			guild: { members: { me: { id: BOT } } },
 			channel: {
@@ -697,9 +718,11 @@ describe("answerMention", () => {
 			"content-type": "application/json",
 			"x-admin-key": "secret"
 		});
+		// The guild goes with the question: the gateway stores both.
 		expect(JSON.parse(String(calls[0].init.body))).toEqual({
 			question: "how do I set up?",
-			userId: AUTHOR
+			userId: AUTHOR,
+			guildId: GUILD
 		});
 		expect(replies).toHaveLength(1);
 		expect(replies[0].content).toBe(
