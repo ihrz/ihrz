@@ -38,9 +38,19 @@ type ApplicationEmojiData = {
 	FormatedName: string;
 };
 
+/** The emoji mapping kept between starts (git-ignored), read by every shard at boot. */
+export const EMOJIS_JSON = path.join(
+	process.cwd(),
+	"src",
+	"files",
+	"emojis.json"
+);
+
 type EmojisManagerOptions = {
 	rest?: REST;
 	applicationId?: string;
+	/** Where the mapping is written (EMOJIS_JSON by default). */
+	jsonPath?: string;
 };
 
 class EmojisManager {
@@ -48,10 +58,12 @@ class EmojisManager {
 	private final_appEmojis: Record<string, string> = {};
 	private rest?: REST;
 	private applicationId?: string;
+	private jsonPath: string;
 
 	public constructor(options: EmojisManagerOptions = {}) {
 		this.rest = options.rest;
 		this.applicationId = options.applicationId;
+		this.jsonPath = options.jsonPath ?? EMOJIS_JSON;
 	}
 
 	/**
@@ -270,7 +282,7 @@ class EmojisManager {
 
 	private writeFinalJSON() {
 		writeFileSync(
-			path.join(process.cwd(), "src", "files", "emojis.json"),
+			this.jsonPath,
 			JSON.stringify(this.final_appEmojis, null, 4)
 		);
 	}
@@ -282,6 +294,74 @@ class EmojisManager {
 		// Languages are cached with their emojis resolved: drop them so the
 		// next load uses the synced emoji ids.
 		for (const code of Object.keys(LangsData)) delete LangsData[code];
+	}
+}
+
+/**
+ * The mapping saved by the last sync, {} when there is none (first start)
+ * or it cannot be read. Loaded by every shard before it connects
+ * (core.ts): events arrive before the ready handler's sync ends.
+ */
+export function savedEmojis(file = EMOJIS_JSON): Record<string, string> {
+	try {
+		const data: unknown = JSON.parse(readFileSync(file, "utf8"));
+		return data && typeof data === "object" && !Array.isArray(data)
+			? (data as Record<string, string>)
+			: {};
+	} catch {
+		return {};
+	}
+}
+
+/**
+ * Creates the missing application emojis and writes the mapping, without a
+ * client (only the bot's REST).
+ */
+export async function syncApplicationEmojis(
+	rest: REST,
+	jsonPath = EMOJIS_JSON
+): Promise<void> {
+	const application = (await rest.get(Routes.oauth2CurrentApplication())) as {
+		id: string;
+	};
+	await new EmojisManager({
+		rest,
+		applicationId: application.id,
+		jsonPath
+	}).startSync();
+}
+
+/**
+ * Run before any shard connects (by the ShardingManager, or by a bot started
+ * alone): the shards then load every emoji at boot, those added with this
+ * version included. Before, the main shard created them in its ready
+ * handler, and events arriving meanwhile found the emojis missing
+ * (`emojis.Paper` in the edit log, 2026-12-04). Never throws and never
+ * waits more than `timeoutMs` (H24/7 sessions are taken over only if the
+ * shards start soon): the ready handler's sync is then the fallback.
+ */
+export async function syncEmojisBeforeStart(
+	token: string,
+	timeoutMs = 10_000
+): Promise<void> {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	try {
+		await Promise.race([
+			syncApplicationEmojis(new REST({ version: "10" }).setToken(token)),
+			new Promise((_, reject) => {
+				timer = setTimeout(
+					() =>
+						reject(new Error(`no answer in ${timeoutMs / 1000} s`)),
+					timeoutMs
+				);
+			})
+		]);
+	} catch (error) {
+		logger.warn(
+			`Application emojis not synced before the start (${String(error)}): the shards sync them once ready.`
+		);
+	} finally {
+		clearTimeout(timer);
 	}
 }
 

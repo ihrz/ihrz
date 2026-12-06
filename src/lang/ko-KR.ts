@@ -4086,6 +4086,33 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} 접두사가 마음에 안 드시나요? **`/guildconfig bot prefix`**로 바꿀 수 있어요!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_intro_title:
+		"iHorizon에 대해 무엇이든 물어보세요",
+	ai_intro_text:
+		"iHorizon 문서(명령어, 모듈, 대시보드)를 바탕으로 답해요. 메시지 맨 앞에서 저를 멘션하면 여기서 바로 영어나 프랑스어로 답할게요.",
+	ai_intro_examples:
+		"**예:**\n> ${botMention} 티켓 패널은 어떻게 만들어요?\n> ${botMention} 서버를 레이드로부터 어떻게 지켜요?",
+	ai_intro_footer:
+		"답변은 AI가 작성하며 틀릴 수 있어요. 최종 기준은 문서예요. 질문은 어시스턴트 개선을 위해 90일 동안 보관돼요 ([개인정보](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_disclaimer:
+		"iHorizon AI 어시스턴트가 작성한 답변이에요. 틀린 내용이 있을 수 있어요. 질문은 개선을 위해 90일 동안 보관돼요 ([개인정보](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_sources: "출처: ${sources}",
+	ai_mention_too_long:
+		"질문이 너무 길어요. 어시스턴트에게는 최대 ${maxCount}자까지 질문할 수 있어요.",
+	ai_mention_invalid:
+		"어시스턴트가 이 질문을 읽지 못했어요. 한두 문장으로 다시 써 주세요.",
+	ai_mention_daily_limit:
+		"오늘 어시스턴트에게 할 수 있는 질문을 모두 사용했어요. ${resetTime} 다시 질문할 수 있어요.",
+	ai_mention_slow_down:
+		"조금 천천히요! 어시스턴트에게는 ${minuteCount}분마다 최대 ${questionCount}개까지 질문할 수 있어요. ${resetTime} 다시 질문할 수 있어요.",
+	ai_mention_one_at_a_time:
+		"아직 이전 질문에 답하는 중이에요. 답변을 받은 뒤에 다음 질문을 해 주세요.",
+	ai_mention_busy:
+		"지금 어시스턴트에게 질문이 너무 많아요. 1분 뒤에 다시 시도해 주세요.",
+	ai_mention_unavailable:
+		"지금은 어시스턴트를 사용할 수 없어요. 나중에 다시 시도해 주세요.",
+
 	// Notifier Module
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)**님이 새 영상을 올렸어요 [여기를 클릭]({mediaURL})",

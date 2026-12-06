@@ -4235,6 +4235,33 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} プレフィックスが気に入らない？ **`/guildconfig bot prefix`** を使って変更してね！",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_intro_title:
+		"iHorizon について何でも聞いてください",
+	ai_intro_text:
+		"iHorizon のドキュメント（コマンド、モジュール、ダッシュボード）をもとに答えます。メッセージの最初で私をメンションすると、ここで英語かフランス語で返信します。",
+	ai_intro_examples:
+		"**例：**\n> ${botMention} チケットパネルはどうやって作りますか？\n> ${botMention} サーバーをレイドから守るには？",
+	ai_intro_footer:
+		"回答は AI が作成しており、誤りを含む場合があります。最終的にはドキュメントが正しい情報です。質問はアシスタント改善のため 90 日間保存されます（[プライバシー](https://www.ihorizon.org/policy#assistant)）。",
+	ai_mention_disclaimer:
+		"iHorizon の AI アシスタントによる回答です。間違っている可能性があります。質問は改善のため 90 日間保存されます（[プライバシー](https://www.ihorizon.org/policy#assistant)）。",
+	ai_mention_sources: "出典: ${sources}",
+	ai_mention_too_long:
+		"質問が長すぎます。アシスタントへの質問は ${maxCount} 文字までです。",
+	ai_mention_invalid:
+		"アシスタントがこの質問を読み取れませんでした。1〜2文で言い換えてみてね。",
+	ai_mention_daily_limit:
+		"今日アシスタントに質問できる回数を使い切りました。${resetTime}にまた質問できます。",
+	ai_mention_slow_down:
+		"ちょっと待ってね。アシスタントへの質問は ${minuteCount} 分ごとに ${questionCount} 件までです。${resetTime}にまた質問できます。",
+	ai_mention_one_at_a_time:
+		"まだ前の質問に回答中です。回答を待ってから次の質問をしてね。",
+	ai_mention_busy:
+		"アシスタントは今、質問が多すぎて対応できません。1分後にもう一度試してね。",
+	ai_mention_unavailable:
+		"アシスタントは現在利用できません。しばらくしてからもう一度試してね。",
+
 	// 通知モジュール
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** が新しい動画を公開しました [ここをクリック]({mediaURL})",

@@ -3459,6 +3459,32 @@ export default {
 		"Hej ${messageAuthor}, działam w 100% jako `Slash Command` (${emoji_Slash_Bot_Badge}) i w ponad 85% jako komendy z prefiksem. Mój prefiks na **tym serwerze** to `${prefix}`!\n",
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Nie podoba Ci się mój prefiks? Użyj **`/guildconfig bot prefix`**, aby go zmienić!",
+
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_intro_title:
+		"Zapytajcie mnie o iHorizon",
+	ai_intro_text:
+		"Odpowiadam na podstawie dokumentacji iHorizon: jego komend, modułów i panelu. Wspomnijcie mnie na początku wiadomości, a odpowiem od razu tutaj, po angielsku lub po francusku.",
+	ai_intro_examples:
+		"**Na przykład:**\n> ${botMention} jak utworzyć panel ticketów?\n> ${botMention} jak chronić serwer przed rajdami?",
+	ai_intro_footer:
+		"Odpowiedzi pisze AI i mogą zawierać błędy: rozstrzyga dokumentacja. Pytania są przechowywane przez 90 dni, aby ulepszać asystenta ([prywatność](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_disclaimer:
+		"Odpowiedź napisana przez asystenta AI iHorizon: może zawierać błędy. Pytania są przechowywane przez 90 dni, aby go ulepszać ([prywatność](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_sources: "Źródła: ${sources}",
+	ai_mention_too_long:
+		"Twoje pytanie jest za długie dla asystenta: maksymalnie ${maxCount} znaków.",
+	ai_mention_invalid:
+		"Asystent nie mógł odczytać tego pytania. Sformułuj je inaczej, w jednym lub dwóch zdaniach.",
+	ai_mention_daily_limit:
+		"Na dziś nie masz już pytań do asystenta. Możesz zapytać ponownie ${resetTime}.",
+	ai_mention_slow_down:
+		"Zwolnij: asystent przyjmuje najwyżej ${questionCount} pytań na ${minuteCount} min. Możesz zapytać ponownie ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"Wciąż odpowiadam na Twoje poprzednie pytanie: poczekaj na odpowiedź, zanim zadasz kolejne.",
+	ai_mention_busy:
+		"Asystent ma teraz zbyt wiele pytań. Spróbuj ponownie za minutę.",
+	ai_mention_unavailable: "Asystent jest teraz niedostępny. Spróbuj później.",
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** opublikował nowy film [Kliknij tutaj]({mediaURL})",
 	notifier_on_new_media_default_button_label: "Sprawdź!",

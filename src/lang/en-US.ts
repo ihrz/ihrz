@@ -4212,6 +4212,33 @@ const enUS = {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Don’t like my prefix? Use **`/guildconfig bot prefix`** to change it!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_intro_title:
+		"Ask me anything about iHorizon",
+	ai_intro_text:
+		"I answer from iHorizon's documentation: its commands, its modules and the dashboard. Mention me at the start of a message and I reply right here, in English or French.",
+	ai_intro_examples:
+		"**For example:**\n> ${botMention} how do I create a ticket panel?\n> ${botMention} how do I protect my server from raids?",
+	ai_intro_footer:
+		"Answers are written by an AI and can be wrong: the documentation has the final word. Questions are kept 90 days to improve the assistant ([privacy](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_disclaimer:
+		"Answer written by iHorizon's AI assistant: it can be wrong. Questions are kept 90 days to improve it ([privacy](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_sources: "Sources: ${sources}",
+	ai_mention_too_long:
+		"Your question is too long for the assistant: ${maxCount} characters at most.",
+	ai_mention_invalid:
+		"The assistant couldn't read this question. Rephrase it in a sentence or two.",
+	ai_mention_daily_limit:
+		"You've asked the assistant all your questions for today. You can ask again ${resetTime}.",
+	ai_mention_slow_down:
+		"Slow down: the assistant takes ${questionCount} questions every ${minuteCount} minutes at most. You can ask again ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"I'm still working on your previous question: wait for my answer before asking another one.",
+	ai_mention_busy:
+		"The assistant has too many questions right now. Try again in a minute.",
+	ai_mention_unavailable:
+		"The assistant is unavailable right now. Try again later.",
+
 	// Notifier Module
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** has published a new video [Click Here]({mediaURL})",

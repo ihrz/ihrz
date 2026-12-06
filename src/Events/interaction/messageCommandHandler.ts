@@ -34,6 +34,10 @@ import {
 	preExecutionCooldown,
 	runCommand
 } from "../../core/commandExecutor.js";
+import {
+	answerMention,
+	mentionQuestion
+} from "../../core/modules/mentionAssistant.js";
 
 type MessageCommandResponse = {
 	success: boolean;
@@ -162,14 +166,40 @@ export async function parseMessageCommand(
 	return { success: false };
 }
 
+/**
+ * What a message asks for: the text command the bot would run, else the
+ * question of an "@iHorizon <question>" message for the assistant (null
+ * when it asks nothing). The mention is also the default prefix
+ * (`guildPrefix`), so a command always wins and the two never both answer.
+ */
+export async function routeMessage(
+	client: Client,
+	message: Message
+): Promise<{
+	result: MessageCommandResponse;
+	command?: Command;
+	question: string | null;
+}> {
+	const result = await parseMessageCommand(client, message);
+	const command = result.success ? result.command : undefined;
+	return {
+		result,
+		command,
+		question: command ? null : await mentionQuestion(client, message)
+	};
+}
+
 export const event: BotEvent = {
 	name: "messageCreate",
 	run: async (client: Client, message: Message) => {
 		if (!message.guild || message.author.bot || !message.channel) return;
 		if (await preExecutionCooldown(client, message)) return;
 
-		const result = await parseMessageCommand(client, message);
-		if (!result.success || !result.command) return;
+		const { result, command, question } = await routeMessage(
+			client,
+			message
+		);
+		if (!command && !question) return;
 		if (await blacklistTable.get(`${message.author.id}.blacklisted`))
 			return;
 
@@ -188,6 +218,11 @@ export const event: BotEvent = {
 
 		const lang = await client.func.getLanguageData(message.guildId);
 
+		if (!command) {
+			if (question) await answerMention(client, message, question, lang);
+			return;
+		}
+
 		logPrefixCommand(client, {
 			guildId: message.guildId!,
 			guildName: message.guild.name,
@@ -195,7 +230,7 @@ export const event: BotEvent = {
 			channelName: (message.channel as { name?: string }).name ?? "",
 			userId: message.author.id,
 			username: message.author.username,
-			command: result.commandPath ?? result.command.name,
+			command: result.commandPath ?? command.name,
 			args: result.args ?? []
 		});
 
@@ -203,10 +238,10 @@ export const event: BotEvent = {
 			client,
 			source: message,
 			lang,
-			command: result.command,
-			target: result.subCommand ?? result.command,
+			command,
+			target: result.subCommand ?? command,
 			args: result.args ?? [],
-			commandPath: result.commandPath ?? result.command.name
+			commandPath: result.commandPath ?? command.name
 		});
 	}
 };

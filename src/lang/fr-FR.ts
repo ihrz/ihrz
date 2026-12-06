@@ -4365,6 +4365,33 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Mon préfixe vous dérange ? Utilisez **`/guildconfig bot prefix`** pour en changer !",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_intro_title:
+		"Posez-moi vos questions sur iHorizon",
+	ai_intro_text:
+		"Je réponds à partir de la documentation d'iHorizon : ses commandes, ses modules et le dashboard. Mentionnez-moi au début d'un message et je vous réponds ici même, en français ou en anglais.",
+	ai_intro_examples:
+		"**Par exemple :**\n> ${botMention} comment créer un panel de tickets ?\n> ${botMention} comment protéger mon serveur des raids ?",
+	ai_intro_footer:
+		"Les réponses sont rédigées par une IA et peuvent contenir des erreurs : la documentation fait foi. Les questions sont conservées 90 jours pour améliorer l'assistant ([confidentialité](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_disclaimer:
+		"Réponse rédigée par l'assistant IA d'iHorizon : elle peut contenir des erreurs. Les questions sont conservées 90 jours pour l'améliorer ([confidentialité](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_sources: "Sources : ${sources}",
+	ai_mention_too_long:
+		"Votre question est trop longue pour l'assistant : ${maxCount} caractères au maximum.",
+	ai_mention_invalid:
+		"L'assistant n'a pas pu lire cette question. Reformulez-la en une ou deux phrases.",
+	ai_mention_daily_limit:
+		"Vous avez posé toutes vos questions à l'assistant pour aujourd'hui. Vous pourrez en reposer ${resetTime}.",
+	ai_mention_slow_down:
+		"Doucement : l'assistant accepte ${questionCount} questions toutes les ${minuteCount} minutes au maximum. Vous pourrez en poser une autre ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"Je réponds encore à votre question précédente : attendez ma réponse avant d'en poser une autre.",
+	ai_mention_busy:
+		"L'assistant reçoit trop de questions en ce moment. Réessayez dans une minute.",
+	ai_mention_unavailable:
+		"L'assistant est indisponible pour le moment. Réessayez plus tard.",
+
 	// Module de Notification
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** a publié une nouvelle vidéo [Cliquez ici]({mediaURL})",

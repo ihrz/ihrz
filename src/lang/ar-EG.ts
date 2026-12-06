@@ -4026,6 +4026,30 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} مش عاجبك البريفكس؟ استخدم **`/guildconfig bot prefix`** لتغييره!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_intro_title:
+		"اسألوني عن أي شيء في iHorizon",
+	ai_intro_text:
+		"أجيب استنادًا إلى توثيق iHorizon: أوامره ووحداته ولوحة التحكم. اذكروني في بداية الرسالة وسأجيبكم هنا مباشرةً، بالإنجليزية أو الفرنسية.",
+	ai_intro_examples:
+		"**مثلًا:**\n> ${botMention} كيف أنشئ لوحة تذاكر؟\n> ${botMention} كيف أحمي خادمي من الغارات؟",
+	ai_intro_footer:
+		"الإجابات يكتبها ذكاء اصطناعي وقد تحتوي على أخطاء: التوثيق هو المرجع. الأسئلة بتتحفظ 90 يوم عشان نحسّن المساعد ([الخصوصية](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_disclaimer:
+		"الإجابة دي كتبها مساعد iHorizon بالذكاء الاصطناعي: ممكن يكون فيها غلط. الأسئلة بتتحفظ 90 يوم عشان نحسّنه ([الخصوصية](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_sources: "المصادر: ${sources}",
+	ai_mention_too_long: "سؤالك طويل قوي على المساعد: ${maxCount} حرف بالكتير.",
+	ai_mention_invalid:
+		"المساعد مقدرش يقرا السؤال ده. اكتبه تاني في جملة أو اتنين.",
+	ai_mention_daily_limit:
+		"خلصت كل أسئلتك للمساعد النهارده. تقدر تسأل تاني ${resetTime}.",
+	ai_mention_slow_down:
+		"براحة شوية: المساعد بياخد ${questionCount} سؤال بالكتير كل ${minuteCount} دقيقة. تقدر تسأل تاني ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"لسه بجاوب على سؤالك اللي فات: استنى ردي قبل ما تسأل سؤال تاني.",
+	ai_mention_busy: "المساعد عليه أسئلة كتير دلوقتي. جرب تاني بعد دقيقة.",
+	ai_mention_unavailable: "المساعد مش متاح دلوقتي. جرب تاني بعدين.",
+
 	// وحدة التنبيه
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** نشر فيديو جديد **[اضغط هنا]({mediaURL})",

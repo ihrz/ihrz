@@ -4314,6 +4314,33 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Il mio prefisso ti dà fastidio? Usa **`/guildconfig bot prefix`** per cambiarlo!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_intro_title:
+		"Chiedetemi tutto su iHorizon",
+	ai_intro_text:
+		"Rispondo in base alla documentazione di iHorizon: i suoi comandi, i suoi moduli e la dashboard. Menzionatemi all'inizio di un messaggio e vi rispondo qui, in inglese o in francese.",
+	ai_intro_examples:
+		"**Per esempio:**\n> ${botMention} come creo un pannello dei ticket?\n> ${botMention} come proteggo il mio server dai raid?",
+	ai_intro_footer:
+		"Le risposte sono scritte da un'IA e possono contenere errori: fa fede la documentazione. Le domande vengono conservate 90 giorni per migliorare l'assistente ([privacy](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_disclaimer:
+		"Risposta scritta dall'assistente IA di iHorizon: potrebbe contenere errori. Le domande vengono conservate 90 giorni per migliorarlo ([privacy](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_sources: "Fonti: ${sources}",
+	ai_mention_too_long:
+		"La tua domanda è troppo lunga per l'assistente: massimo ${maxCount} caratteri.",
+	ai_mention_invalid:
+		"L'assistente non è riuscito a leggere questa domanda. Riformulala in una o due frasi.",
+	ai_mention_daily_limit:
+		"Hai già fatto all'assistente tutte le domande di oggi. Potrai chiedere di nuovo ${resetTime}.",
+	ai_mention_slow_down:
+		"Piano: l'assistente accetta al massimo ${questionCount} domande ogni ${minuteCount} minuti. Potrai chiedere di nuovo ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"Sto ancora rispondendo alla tua domanda precedente: aspetta la mia risposta prima di farne un'altra.",
+	ai_mention_busy:
+		"L'assistente ha troppe domande in questo momento. Riprova tra un minuto.",
+	ai_mention_unavailable:
+		"L'assistente non è disponibile al momento. Riprova più tardi.",
+
 	// Modulo di Notifica
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** ha pubblicato un nuovo video [Clicca qui]({mediaURL})",

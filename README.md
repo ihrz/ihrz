@@ -29,7 +29,10 @@
 
 ## ✨ Key Features
 
-### 🛡️ **Moderation & Security**
+Click a category to see what it includes.
+
+<details>
+<summary><b>🛡️ Moderation & Security</b></summary>
 
 - **Complete Moderation Tools**: Ban, kick, warn, tempban, tempmute, temprole with detailed reason tracking, all answered with clean Components V2 cards
 - **Smart Warn System**: Private staff notes, automatic expiry, and automatic sanctions per threshold (timeout, kick or ban at N active warnings), configurable with `/mod warnconfig` or the dashboard
@@ -41,7 +44,10 @@
 - **Channel Control**: Lock/unlock channels, hide/unhide, and permission management
 - **User Protection**: Block too-new accounts, mass mention protection, and bot addition controls
 
-### 🎉 **Community Engagement & Events**
+</details>
+
+<details>
+<summary><b>🎉 Community Engagement & Events</b></summary>
 
 - **Giveaway System**: Create timed giveaways with custom requirements, winner selection, and reroll capabilities
 - **Advanced Ticket System**: Customizable support tickets with panels, member management, and category organization, plus web transcripts at `transcript.ihorizon.org` that look like Discord (sign-in required, readable only by the ticket's members and the server staff)
@@ -51,7 +57,10 @@
 - **Member Counter**: Dynamic channels showing member count, bot count, boost count, and more with custom formatting
 - **Voice Dashboard**: Join-to-create voice channels with customizable interface and permission management
 
-### 🎮 **Entertainment & Fun**
+</details>
+
+<details>
+<summary><b>🎮 Entertainment & Fun</b></summary>
 
 - **Interactive Commands**: Kiss, hug, slap, hack simulations, and love compatibility
 - **Image Manipulation**: Cat say, captions, bubbles, to-gif conversion, and custom memes
@@ -61,7 +70,10 @@
 - **Text Styling**: Morse code conversion and special character transformations
 - **Pride Support**: Transgender flag overlay and LGBTQ+ friendly features
 
-### 💰 **Economy System**
+</details>
+
+<details>
+<summary><b>💰 Economy System</b></summary>
 
 - **Full Economy**: Complete money system with bank accounts, deposits, and withdrawals
 - **Income Sources**: Daily, weekly, monthly rewards, work commands, and rob mechanics
@@ -71,7 +83,10 @@
 - **Boost System**: Role-based money multipliers and economic perks
 - **Custom Configuration**: Adjust reward amounts, cooldowns, and economic balance
 
-### 📊 **Leveling & Progression**
+</details>
+
+<details>
+<summary><b>📊 Leveling & Progression</b></summary>
 
 - **XP System**: Automatic experience gain from messages and activity
 - **Role Rewards**: Assign roles at specific level milestones
@@ -80,9 +95,12 @@
 - **User Stats**: Detailed profile displays with experience tracking
 - **Reset Options**: Individual or server-wide level resets for fresh starts
 
-### 🎵 **Music Player**
+</details>
 
-- **Full Music Bot**: Play music from YouTube, Spotify, Deezer, SoundCloud, Apple Music, TIDAL and more, with queue management
+<details>
+<summary><b>🎵 Music Player</b></summary>
+
+- **Full Music Bot**: Play music from YouTube, Spotify, Deezer, SoundCloud, Apple Music, TIDAL, Ava Music and more, with queue management
 - **Web & Discord Activity Player**: Control the music from the dashboard, or open the player right inside Discord from a voice channel
 - **Playlists & Likes**: Personal playlists and liked tracks, importable from music sites and shareable on `music.ihorizon.org`
 - **Synced Lyrics**: Karaoke-style lyrics that follow the track, Equalizer APO presets and 24/7 mode
@@ -93,7 +111,10 @@
 - **Lyrics Finder**: Search and display song lyrics instantly
 - **Last.fm & TTS**: Scrobbling stats and a text-to-speech voice in voice channels
 
-### 🔧 **Advanced Utilities**
+</details>
+
+<details>
+<summary><b>🔧 Advanced Utilities</b></summary>
 
 - **Channel Operations**: Mass channel creation, sync to category, hide/unhide all, and renewal
 - **Member Management**: Mass move between voice channels, bring all to category, wake up inactive users, and derank
@@ -104,7 +125,10 @@
 - **Webhook Management**: List and manage all server webhooks
 - **Custom Tools**: Invite info lookup, mention role setter, nick-based kicking, and vanity URL generator
 
-### 💾 **Backup & Configuration**
+</details>
+
+<details>
+<summary><b>💾 Backup & Configuration</b></summary>
 
 - **Complete Server Backup**: Save entire server structure including roles, channels, and permissions
 - **Member Backup**: OAuth2-based role restoration system with verification buttons
@@ -113,14 +137,20 @@
 - **Backup Management**: List, load, and delete multiple backup versions
 - **Guild-Specific Settings**: Owner-only backup restrictions and security controls
 
-### 📢 **Content Notifications**
+</details>
+
+<details>
+<summary><b>📢 Content Notifications</b></summary>
 
 - **Multi-Platform Support**: Track YouTube channels, Twitch streamers, and blogs (Blogger)
 - **Custom Notifications**: Set custom messages for new content alerts
 - **Channel Routing**: Designate specific channels for notification delivery
 - **Author Management**: Add, remove, and list followed content creators
 
-### 🔐 **Security & Verification**
+</details>
+
+<details>
+<summary><b>🔐 Security & Verification</b></summary>
 
 - **Captcha System**: Custom captcha verification for new members
 - **Role Management**: Automatic role assignment/removal upon verification
@@ -128,7 +158,10 @@
 - **AuthRestore**: Link-based verification system with role recovery
 - **Force Join**: Bulk member invite system for backup restoration
 
-### 🎨 **Customization & Profiling**
+</details>
+
+<details>
+<summary><b>🎨 Customization & Profiling</b></summary>
 
 - **Bot Appearance**: Custom name, avatar, banner, and bio per server
 - **User Profiles**: Set age, gender, pronouns, birthday, and personal description
@@ -137,7 +170,10 @@
 - **Support Badges**: Auto-role for members with server info in bio
 - **Auto-React**: Set automatic emoji reactions in specific channels
 
-### 📅 **Automation & Scheduling**
+</details>
+
+<details>
+<summary><b>📅 Automation & Scheduling</b></summary>
 
 - **Auto-Renew**: Automatically recreate channels at set intervals
 - **Scheduled Tasks**: Time-based command execution and automation
@@ -146,7 +182,10 @@
 - **PFPS Module**: Automatic random profile picture sharing
 - **Night Mode**: Advanced time-based feature toggles
 
-### 🎓 **Server Management**
+</details>
+
+<details>
+<summary><b>🎓 Server Management</b></summary>
 
 - **Permission System**: Granular command permissions, custom roles, and user-specific access
 - **Prefix Customization**: Change bot prefix per server
@@ -157,7 +196,10 @@
 - **Auto-Moderation**: Link blocking, invite filtering, and configurable punishments
 - **Confession System**: Anonymous confession channel with cooldowns and threading
 
-### 📈 **Statistics & Analytics**
+</details>
+
+<details>
+<summary><b>📈 Statistics & Analytics</b></summary>
 
 - **User Statistics**: Individual member activity tracking and leaderboards
 - **Guild Statistics**: Server-wide analytics and progression metrics
@@ -166,7 +208,10 @@
 - **Economy Rankings**: Wealth distribution and top earners
 - **XP Leaderboards**: Most active members and level progression
 
-### 🎫 **Tags & Quick Responses**
+</details>
+
+<details>
+<summary><b>🎫 Tags & Quick Responses</b></summary>
 
 - **Custom Tags**: Create reusable text snippets and commands
 - **Sticky Messages & Starboard**: Messages that stay at the bottom of a channel, starboard and skullboard
@@ -174,6 +219,8 @@
 - **Embed Support**: Rich embed tags with formatting
 - **Tag Management**: Edit, delete, list, and get info on all tags
 - **Quick Access**: Instant responses with mention and reply options
+
+</details>
 
 _**And dozens of other features**_
 
@@ -304,35 +351,28 @@ Past developers and contributors who have helped make iHorizon what it is today.
 
 <table>
 	<tr>
-        <td align="center" width="33%">
+        <td align="center" width="25%">
 			<img src="https://github.com/irisihrz.png" width="100px" style="border-radius:50%" /><br />
 			<b>IrisWeb</b><br />
 			<i>Old Core Developer</i><br />
 			<sub>She/Her</sub><br />
 			<a href="https://github.com/irisihrz">GitHub</a>
 		</td>
-		<td align="center" width="33%">
+		<td align="center" width="25%">
     		<img src="https://github.com/veryuhq.png" width="100px" style="border-radius:50%"/><br/>
     		<b>Ether</b><br/>
     		<i>Former contributor</i><br/>
     		<sub>He/Him</sub><br/>
     		<a href="https://gitlab.com/veryuhq">GitLab</a> / <a href="https://github.com/veryuhq">GitHub</a>
   		</td>
-    	<td align="center" width="33%">
-    		<img src="https://github.com/NymiiTechTips.png" width="100px" style="border-radius:50%"/><br/>
-      		<b>NymiiTechTips</b><br/>
-        	<i>Contributor</i><br/>
-         	<sub>She/Her</sub><br/>
-        	<a href="https://github.com/NymiiTechTips">GitHub</a>
-     	</td>	
-        <td align="center" width="33%">
+        <td align="center" width="25%">
     		<img src="https://github.com/Mxi1n.png" width="100px" style="border-radius:50%"/><br/>
     		<b>Maxine</b><br/>
     		<i>Former contributor</i><br/>
     		<sub>She/Her</sub><br/>
     		<a href="https://github.com/Mxi1n">GitHub</a>
 		</td>
-		<td align="center" width="33%">
+		<td align="center" width="25%">
     		<img src="https://github.com/Luxinenglish.png" width="100px" style="border-radius:50%"/><br/>
     		<b>Lux_</b><br/>
     		<i>Former contributor</i><br/>

@@ -120,7 +120,9 @@ export const event: BotEvent = {
 			"musicSearchTable"
 		]);
 
-		// Only the main shard creates application emojis; the others read them.
+		// The emojis were created before the start (ShardingManager, or core.ts
+		// for a bot started alone) and loaded at boot: this refreshes them, and
+		// the main shard creates any still missing (Discord unreachable then).
 		await client.emojisManager.startSync({ create: client.isMainShard() });
 
 		prefetchFloweryVoices();

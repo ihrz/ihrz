@@ -45,6 +45,7 @@ import {
 	ownerWelcomePayload,
 	serverWelcomePayload
 } from "../../core/modules/guildWelcome.js";
+import { sendAssistantIntro } from "../../core/modules/mentionAssistant.js";
 
 export const event: BotEvent = {
 	name: "guildCreate",
@@ -145,6 +146,8 @@ export const event: BotEvent = {
 			await channel
 				.send(await serverWelcomePayload(client, guild, lang))
 				.catch(() => {});
+			// How to ask the AI assistant a question (servers in English or French).
+			await sendAssistantIntro(client, guild, channel, lang);
 		}
 
 		async function getInvites() {

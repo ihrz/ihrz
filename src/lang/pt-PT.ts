@@ -4287,6 +4287,33 @@ export default {
 	ping_bot_show_info_msg_about_change_prefix:
 		"\n-# ${emoji_VC_OpenChat} Não gostas do meu prefixo? Usa **`/guildconfig bot prefix`** para o alterar!",
 
+	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
+	ai_intro_title:
+		"Perguntem-me tudo sobre o iHorizon",
+	ai_intro_text:
+		"Respondo com base na documentação do iHorizon: os seus comandos, os seus módulos e o dashboard. Mencionem-me no início de uma mensagem e respondo aqui mesmo, em inglês ou em francês.",
+	ai_intro_examples:
+		"**Por exemplo:**\n> ${botMention} como crio um painel de tickets?\n> ${botMention} como protejo o meu servidor de raids?",
+	ai_intro_footer:
+		"As respostas são escritas por uma IA e podem conter erros: a documentação tem a última palavra. As perguntas são guardadas durante 90 dias para melhorar o assistente ([privacidade](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_disclaimer:
+		"Resposta escrita pelo assistente de IA do iHorizon: pode conter erros. As perguntas são guardadas durante 90 dias para o melhorar ([privacidade](https://www.ihorizon.org/policy#assistant)).",
+	ai_mention_sources: "Fontes: ${sources}",
+	ai_mention_too_long:
+		"A tua pergunta é demasiado longa para o assistente: no máximo ${maxCount} caracteres.",
+	ai_mention_invalid:
+		"O assistente não conseguiu ler esta pergunta. Reformula-a numa ou duas frases.",
+	ai_mention_daily_limit:
+		"Já fizeste todas as tuas perguntas ao assistente por hoje. Podes voltar a perguntar ${resetTime}.",
+	ai_mention_slow_down:
+		"Mais devagar: o assistente aceita no máximo ${questionCount} perguntas a cada ${minuteCount} minutos. Podes voltar a perguntar ${resetTime}.",
+	ai_mention_one_at_a_time:
+		"Ainda estou a responder à tua pergunta anterior: espera pela minha resposta antes de fazeres outra.",
+	ai_mention_busy:
+		"O assistente tem demasiadas perguntas neste momento. Tenta novamente daqui a um minuto.",
+	ai_mention_unavailable:
+		"O assistente não está disponível neste momento. Tenta mais tarde.",
+
 	// Módulo de Notificação
 	notifier_on_new_media_default_message:
 		"@everyone **[{artistAuthor}](<{artistLink}>)** publicou um novo vídeo [Clique aqui]({mediaURL})",
