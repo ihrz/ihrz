@@ -4297,6 +4297,8 @@ export default {
 		"O assistente não conseguiu ler esta pergunta. Reformula-a numa ou duas frases.",
 	ai_mention_daily_limit:
 		"Já fizeste todas as tuas perguntas ao assistente por hoje. Podes voltar a perguntar ${resetTime}.",
+	ai_mention_slow_down:
+		"Mais devagar: o assistente aceita no máximo ${questionCount} perguntas a cada ${minuteCount} minutos. Podes voltar a perguntar ${resetTime}.",
 	ai_mention_one_at_a_time:
 		"Ainda estou a responder à tua pergunta anterior: espera pela minha resposta antes de fazeres outra.",
 	ai_mention_busy:

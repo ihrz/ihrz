@@ -4375,6 +4375,8 @@ export default {
 		"L'assistant n'a pas pu lire cette question. Reformulez-la en une ou deux phrases.",
 	ai_mention_daily_limit:
 		"Vous avez posé toutes vos questions à l'assistant pour aujourd'hui. Vous pourrez en reposer ${resetTime}.",
+	ai_mention_slow_down:
+		"Doucement : l'assistant accepte ${questionCount} questions toutes les ${minuteCount} minutes au maximum. Vous pourrez en poser une autre ${resetTime}.",
 	ai_mention_one_at_a_time:
 		"Je réponds encore à votre question précédente : attendez ma réponse avant d'en poser une autre.",
 	ai_mention_busy:

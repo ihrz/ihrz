@@ -30,9 +30,9 @@
  * The assistant (a model over the docs and the code) lives behind
  * HorizonGateway, `POST /api/ihorizon/v1/ai/ask` with the bot's
  * `x-admin-key`. The gateway enforces the quotas of each Discord account
- * (questions per UTC day, shared with the dashboard; one at a time) and
- * finds the question's language itself. Only servers in English or French:
- * the assistant knows no other language.
+ * (questions per UTC day, shared with the dashboard; questions per rolling
+ * 30 minutes; one at a time) and finds the question's language itself.
+ * Only servers in English or French: the assistant knows no other language.
  */
 
 import {
@@ -72,6 +72,10 @@ const MAX_SOURCE_TITLE = 80;
 const MAX_SOURCE_URL = 300;
 // The sources never take the room of the answer.
 const MAX_SOURCES_LINE = 600;
+// The gateway's short-term quota, used only when its refusal leaves out
+// `limit`, `window` or `reset`.
+const SLOW_DOWN_LIMIT = 10;
+const SLOW_DOWN_WINDOW_S = 1800;
 
 export interface AssistantSource {
 	title: string;
@@ -92,6 +96,15 @@ export type AssistantReply =
 	  }
 	/** `resetAt`: Unix seconds, when the daily counter starts again. */
 	| { ok: false; error: "daily_limit"; resetAt: number }
+	/** Too many questions in the rolling window: `limit` questions every
+	 * `windowSeconds`, one more allowed at `resetAt` (Unix seconds). */
+	| {
+			ok: false;
+			error: "slow_down";
+			limit: number;
+			windowSeconds: number;
+			resetAt: number;
+	  }
 	| { ok: false; error: AssistantError };
 
 /**
@@ -249,18 +262,27 @@ function nextUtcMidnight(now: number): number {
 	);
 }
 
-/** Unix seconds of the reset, from the seconds the gateway gives (body
- * `reset`, else header `x-ai-reset`), else the next 00:00 UTC. */
-function resetAt(reset: unknown, now: number): number {
-	const seconds =
-		typeof reset === "number"
-			? reset
-			: typeof reset === "string" && reset.trim()
-				? Number(reset)
+/** A count of seconds the gateway gives (JSON number or header text), or
+ * null when missing or unreadable. */
+function seconds(value: unknown): number | null {
+	const parsed =
+		typeof value === "number"
+			? value
+			: typeof value === "string" && value.trim()
+				? Number(value)
 				: NaN;
-	return Number.isFinite(seconds) && seconds >= 0
-		? Math.ceil(now / 1000 + seconds)
-		: nextUtcMidnight(now);
+	return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+}
+
+function positive(value: unknown): number | null {
+	return typeof value === "number" && Number.isFinite(value) && value > 0
+		? value
+		: null;
+}
+
+/** Unix seconds, `delay` seconds after `now` (ms). */
+function after(now: number, delay: number): number {
+	return Math.ceil(now / 1000 + delay);
 }
 
 function isSource(value: unknown): value is AssistantSource {
@@ -302,15 +324,37 @@ export function readAssistantResponse(
 		case 400:
 			return { ok: false, error: "invalid" };
 		case 429:
-			if (error === "daily limit reached")
+			if (error === "daily limit reached") {
+				// Body `reset`, else `x-ai-reset`, else the next 00:00 UTC.
+				const delay =
+					seconds(data.reset) ?? seconds(headers.get("x-ai-reset"));
 				return {
 					ok: false,
 					error: "daily_limit",
-					resetAt: resetAt(
-						data.reset ?? headers.get("x-ai-reset"),
-						now
+					resetAt:
+						delay === null
+							? nextUtcMidnight(now)
+							: after(now, delay)
+				};
+			}
+			if (error === "too many questions") {
+				// The x-ai-* headers describe the daily quota: body `reset`,
+				// else `retry-after`, else a whole window.
+				const windowSeconds =
+					positive(data.window) ?? SLOW_DOWN_WINDOW_S;
+				return {
+					ok: false,
+					error: "slow_down",
+					limit: positive(data.limit) ?? SLOW_DOWN_LIMIT,
+					windowSeconds,
+					resetAt: after(
+						now,
+						seconds(data.reset) ??
+							seconds(headers.get("retry-after")) ??
+							windowSeconds
 					)
 				};
+			}
 			return {
 				ok: false,
 				error:
@@ -378,6 +422,14 @@ export function assistantErrorText(
 				"${resetTime}",
 				`<t:${reply.resetAt}:R>`
 			);
+		case "slow_down":
+			return lang.ai_mention_slow_down
+				.replace("${questionCount}", String(reply.limit))
+				.replace(
+					"${minuteCount}",
+					String(Math.max(1, Math.round(reply.windowSeconds / 60)))
+				)
+				.replace("${resetTime}", `<t:${reply.resetAt}:R>`);
 		case "one_at_a_time":
 			return lang.ai_mention_one_at_a_time;
 		case "busy":

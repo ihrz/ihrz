@@ -4324,6 +4324,8 @@ export default {
 		"L'assistente non è riuscito a leggere questa domanda. Riformulala in una o due frasi.",
 	ai_mention_daily_limit:
 		"Hai già fatto all'assistente tutte le domande di oggi. Potrai chiedere di nuovo ${resetTime}.",
+	ai_mention_slow_down:
+		"Piano: l'assistente accetta al massimo ${questionCount} domande ogni ${minuteCount} minuti. Potrai chiedere di nuovo ${resetTime}.",
 	ai_mention_one_at_a_time:
 		"Sto ancora rispondendo alla tua domanda precedente: aspetta la mia risposta prima di farne un'altra.",
 	ai_mention_busy:

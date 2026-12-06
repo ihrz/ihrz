@@ -4245,6 +4245,8 @@ export default {
 		"アシスタントがこの質問を読み取れませんでした。1〜2文で言い換えてみてね。",
 	ai_mention_daily_limit:
 		"今日アシスタントに質問できる回数を使い切りました。${resetTime}にまた質問できます。",
+	ai_mention_slow_down:
+		"ちょっと待ってね。アシスタントへの質問は ${minuteCount} 分ごとに ${questionCount} 件までです。${resetTime}にまた質問できます。",
 	ai_mention_one_at_a_time:
 		"まだ前の質問に回答中です。回答を待ってから次の質問をしてね。",
 	ai_mention_busy:

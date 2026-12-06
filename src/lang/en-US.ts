@@ -4222,6 +4222,8 @@ const enUS = {
 		"The assistant couldn't read this question. Rephrase it in a sentence or two.",
 	ai_mention_daily_limit:
 		"You've asked the assistant all your questions for today. You can ask again ${resetTime}.",
+	ai_mention_slow_down:
+		"Slow down: the assistant takes ${questionCount} questions every ${minuteCount} minutes at most. You can ask again ${resetTime}.",
 	ai_mention_one_at_a_time:
 		"I'm still working on your previous question: wait for my answer before asking another one.",
 	ai_mention_busy:

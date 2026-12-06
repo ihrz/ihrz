@@ -4096,6 +4096,8 @@ export default {
 		"어시스턴트가 이 질문을 읽지 못했어요. 한두 문장으로 다시 써 주세요.",
 	ai_mention_daily_limit:
 		"오늘 어시스턴트에게 할 수 있는 질문을 모두 사용했어요. ${resetTime} 다시 질문할 수 있어요.",
+	ai_mention_slow_down:
+		"조금 천천히요! 어시스턴트에게는 ${minuteCount}분마다 최대 ${questionCount}개까지 질문할 수 있어요. ${resetTime} 다시 질문할 수 있어요.",
 	ai_mention_one_at_a_time:
 		"아직 이전 질문에 답하는 중이에요. 답변을 받은 뒤에 다음 질문을 해 주세요.",
 	ai_mention_busy:

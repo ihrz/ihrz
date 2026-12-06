@@ -3470,6 +3470,8 @@ export default {
 		"Asystent nie mógł odczytać tego pytania. Sformułuj je inaczej, w jednym lub dwóch zdaniach.",
 	ai_mention_daily_limit:
 		"Na dziś nie masz już pytań do asystenta. Możesz zapytać ponownie ${resetTime}.",
+	ai_mention_slow_down:
+		"Zwolnij: asystent przyjmuje najwyżej ${questionCount} pytań na ${minuteCount} min. Możesz zapytać ponownie ${resetTime}.",
 	ai_mention_one_at_a_time:
 		"Wciąż odpowiadam na Twoje poprzednie pytanie: poczekaj na odpowiedź, zanim zadasz kolejne.",
 	ai_mention_busy:

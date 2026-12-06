@@ -4399,6 +4399,8 @@ export default {
 		"L'assistant a rien capté à ta question. Reformule-moi ça en une ou deux phrases, frérot.",
 	ai_mention_daily_limit:
 		"T'as cramé toutes tes questions pour aujourd'hui, calme-toi. Tu pourras reposer ${resetTime}.",
+	ai_mention_slow_down:
+		"Wesh calme-toi, c'est ${questionCount} questions toutes les ${minuteCount} minutes max, pas plus. Tu pourras en balancer une autre ${resetTime}.",
 	ai_mention_one_at_a_time:
 		"Oh doucement, je bosse encore sur ta question d'avant : attends ma réponse avant d'en balancer une autre.",
 	ai_mention_busy:

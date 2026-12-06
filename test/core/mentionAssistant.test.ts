@@ -332,7 +332,7 @@ describe("readAssistantResponse", () => {
 	});
 
 	test("the daily limit gives when it resets", () => {
-		const body = { error: "daily limit reached", limit: 100, reset: 7200 };
+		const body = { error: "daily limit reached", limit: 200, reset: 7200 };
 		expect(
 			assistant.readAssistantResponse(429, headers(), body, NOW)
 		).toEqual({
@@ -367,6 +367,62 @@ describe("readAssistantResponse", () => {
 		});
 	});
 
+	test("too many questions: the body's reset, never the daily headers", () => {
+		// The x-ai-* headers describe the daily quota.
+		const daily = { "x-ai-reset": "7200", "retry-after": "90" };
+		expect(
+			assistant.readAssistantResponse(
+				429,
+				headers(daily),
+				{
+					error: "too many questions",
+					limit: 10,
+					window: 1800,
+					reset: 300
+				},
+				NOW
+			)
+		).toEqual({
+			ok: false,
+			error: "slow_down",
+			limit: 10,
+			windowSeconds: 1800,
+			resetAt: NOW / 1000 + 300
+		});
+	});
+
+	test("too many questions without a reset: retry-after, then a whole window", () => {
+		expect(
+			assistant.readAssistantResponse(
+				429,
+				headers({ "x-ai-reset": "7200", "retry-after": "90" }),
+				{ error: "too many questions", limit: 10, window: 1800 },
+				NOW
+			)
+		).toEqual({
+			ok: false,
+			error: "slow_down",
+			limit: 10,
+			windowSeconds: 1800,
+			resetAt: NOW / 1000 + 90
+		});
+		// Nothing but the error: the gateway's current quota, a whole window.
+		expect(
+			assistant.readAssistantResponse(
+				429,
+				headers({ "x-ai-reset": "7200" }),
+				{ error: "too many questions" },
+				NOW
+			)
+		).toEqual({
+			ok: false,
+			error: "slow_down",
+			limit: 10,
+			windowSeconds: 1800,
+			resetAt: NOW / 1000 + 1800
+		});
+	});
+
 	test("the other errors", () => {
 		const read = (status: number, error?: string) =>
 			assistant.readAssistantResponse(status, headers(), { error });
@@ -391,6 +447,23 @@ describe("readAssistantResponse", () => {
 			error: "unavailable"
 		});
 		expect(read(502)).toEqual({ ok: false, error: "unavailable" });
+	});
+
+	test("the slow-down message gives the quota and when to ask again", () => {
+		expect(
+			assistant.assistantErrorText(en, {
+				ok: false,
+				error: "slow_down",
+				limit: 10,
+				windowSeconds: 1800,
+				resetAt: 1_800_000_000
+			})
+		).toBe(
+			en.ai_mention_slow_down
+				.replace("${questionCount}", "10")
+				.replace("${minuteCount}", "30")
+				.replace("${resetTime}", "<t:1800000000:R>")
+		);
 	});
 
 	test("the daily limit message points at the reset", () => {
@@ -502,6 +575,44 @@ describe("answerMention", () => {
 				"${maxCount}",
 				String(assistant.MAX_QUESTION_CHARS)
 			)
+		);
+	});
+
+	test("too many questions in 30 minutes: told when to ask again", async () => {
+		const realFetch = globalThis.fetch;
+		globalThis.fetch = (async () =>
+			new Response(
+				JSON.stringify({
+					error: "too many questions",
+					limit: 10,
+					window: 1800,
+					reset: 300
+				}),
+				{
+					status: 429,
+					headers: { "retry-after": "300", "x-ai-reset": "40000" }
+				}
+			)) as unknown as typeof fetch;
+		const { msg, replies } = repliable();
+		const before = Math.ceil(Date.now() / 1000) + 300;
+		try {
+			await assistant.answerMention(
+				fakeClient as unknown as Client,
+				msg,
+				"hello?",
+				en
+			);
+		} finally {
+			globalThis.fetch = realFetch;
+		}
+		const at = Number(/<t:(\d+):R>/.exec(String(replies[0].content))?.[1]);
+		expect(at).toBeGreaterThanOrEqual(before);
+		expect(at).toBeLessThanOrEqual(before + 5);
+		expect(replies[0].content).toBe(
+			en.ai_mention_slow_down
+				.replace("${questionCount}", "10")
+				.replace("${minuteCount}", "30")
+				.replace("${resetTime}", `<t:${at}:R>`)
 		);
 	});
 

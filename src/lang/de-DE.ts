@@ -4376,6 +4376,8 @@ export default {
 		"Der Assistent konnte diese Frage nicht lesen. Formuliere sie in ein oder zwei Sätzen um.",
 	ai_mention_daily_limit:
 		"Du hast dem Assistenten heute schon alle deine Fragen gestellt. Du kannst ${resetTime} wieder fragen.",
+	ai_mention_slow_down:
+		"Langsam: Der Assistent nimmt höchstens ${questionCount} Fragen alle ${minuteCount} Minuten an. Du kannst ${resetTime} wieder fragen.",
 	ai_mention_one_at_a_time:
 		"Ich beantworte noch deine vorherige Frage: Warte auf meine Antwort, bevor du eine neue stellst.",
 	ai_mention_busy:
