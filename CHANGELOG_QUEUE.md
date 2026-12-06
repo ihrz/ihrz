@@ -392,6 +392,8 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **`+transcript`** (the prefix form of `/ticket transcript`) no longer ends in an error: the transcript arrives in your DMs, and the bot says so in the channel if they are closed
+- **`/fun random gay`, `stench` and `trans`** work in DMs, group DMs and as a user-installed app without picking anyone: the score is then yours
 - **`/music play`** takes **Ava Music** links (`heyava.fr/s/…`): a shared track plays (exactly when Ava took it from Deezer), an album or an artist plays from its own service, and a public Ava playlist plays whole (from its share or profile link); private playlists, and the link copied from your own playlist, can't be read. The same links work in the dashboard player's Add tab and in the Library's Import
 - **Dashboard after an update**: a page opened during a deployment no longer stays blank, and a tab left open before it keeps working, then moves to the new version at its next page change; a file that fails to load reloads the page by itself (up to 3 times)
 - **`/mod clear-all-warns`**: confirming with **Yes** cleared the warnings but answered with an error instead of the result card

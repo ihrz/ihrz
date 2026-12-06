@@ -392,6 +392,8 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **`+transcript`** (la forme à préfixe de `/ticket transcript`) ne finit plus en erreur : le transcript arrive dans vos MP, et le bot le dit dans le salon s'ils sont fermés
+- **`/fun random gay`, `stench` et `trans`** marchent en MP, en groupe et en application utilisateur sans choisir personne : le score est alors le vôtre
 - **`/music play`** accepte les liens **Ava Music** (`heyava.fr/s/…`) : un titre partagé est joué (à l'identique quand Ava l'a pris sur Deezer), un album ou un artiste depuis son propre service, et une playlist Ava publique entière (depuis son lien de partage ou de profil) ; les playlists privées, et le lien copié depuis sa propre playlist, ne se lisent pas. Les mêmes liens marchent dans l'onglet Ajouter du lecteur du dashboard et dans Importer de la Bibliothèque
 - **Dashboard après une mise à jour** : une page ouverte pendant un déploiement ne reste plus blanche, et un onglet ouvert avant continue de marcher, puis passe à la nouvelle version au changement de page suivant ; un fichier qui ne charge pas recharge la page tout seul (3 fois au plus)
 - **`/mod clear-all-warns`** : confirmer avec **Oui** effaçait bien les avertissements mais répondait par une erreur au lieu de la carte du résultat

@@ -21,7 +21,6 @@
 
 import {
 	BaseGuildTextChannel,
-	ButtonInteraction,
 	ChatInputCommandInteraction,
 	Client,
 	Message
@@ -57,8 +56,6 @@ export const subCommand: SubCommand = {
 			});
 			return;
 		}
-		await TicketTranscript(
-			interaction as unknown as ButtonInteraction<"cached">
-		);
+		await TicketTranscript(interaction);
 	}
 };
