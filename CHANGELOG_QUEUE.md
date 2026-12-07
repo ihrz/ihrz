@@ -12,6 +12,12 @@ The same assistant is in the **dashboard** (when it is in English or French): a 
 
 ---
 
+## 📚 Documentation — rebuilt, with a search made for commands
+
+The [documentation](https://www.ihorizon.org/docs/) now has the design of iHorizon's website, on a computer and on a phone, light or dark. Each command reads like in Discord: its name, then its options in the order you type them, filled when they are required, dashed when they are optional. The search (the `/` key or `Ctrl+K`) finds a command by its name, its prefix form or an alias (`/ban`, `+gstart`…), and the EN/FR button keeps you on the same page. A documentation link pasted in Discord shows an image with the page's title and commands. The addresses of the pages have not changed, and about twenty dead links were repaired.
+
+---
+
 ## ℹ️ `/about` and `/shards` — the bot in one card, every shard on its own page
 
 `/botinfo`, `/status`, `/ping`, `/invite` and `+updates` are now one command, **`/about`**: a card with four tabs. **Overview**: the servers, members and channels of every shard, how many shards there are and which one your server is on, when and by whom the bot was made. **System**: who hosts the bot and where, as a Google Maps link (self-hosters set it with `HOSTER_NAME`, `HOSTER_LOCATION`, `HOSTER_URL` and `HOSTER_LOCATION_URL` in the `.env`), then processor, memory, operating system with its kernel, when the machine and the bot started, version. **Latency**: the Discord gateway, then Discord, Cloudflare, Google and the iHorizon website, all measured at once the first time you open the tab and kept while you browse the others, with the average of them all (the gateway included) and a **Measure again** button. **Updates**: version, commit and branch, the GitLab, releases and commit links, the newsletter button, and the changelog PDF, sent only to whoever asks for it. The invite, dashboard, documentation and support buttons stay on every tab. The old text names still work and open the matching tab: `+ping` or `+speed` the latency, `+status` the system, `+updates` or `+changes` the updates, `+botinfo` or `+invite` the overview.
@@ -632,3 +638,4 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Self-hosting**: `.env.example` has `KICK_CLIENT_ID` and `KICK_CLIENT_SECRET` for the Kick notifier (an app from Kick's developer settings); Bluesky and Mastodon need no key
 - **Developers**: the whole codebase passes ESLint (real types instead of `any`, dead code removed, same behaviour), and a pre-commit hook regenerates `src/exports` on every commit (enabled by `bun test` or `bun run hooks`); a test fails if they are stale. `instanceof` is no longer used anywhere (an ESLint rule forbids it): hybrid commands read their arguments through the `options()` resolver and their author with `authorOf()`, and everything else uses shape checks (`core/functions/typeGuards.ts`), which also work with test doubles and a second copy of discord.js
 - **Prefix commands**: `/gay`, `/trans` and `/stench` also accept the ID of a user iHorizon hasn't seen yet, and `/util bringall` also finds its category from a mention or a name
+- **`/gw end`**: in French, the subcommand is now spelled `/gw finir` (it read “finnir”)
