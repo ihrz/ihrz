@@ -363,7 +363,7 @@ export const command: Command = {
 		{
 			name: "end",
 			name_localizations: {
-				fr: "finnir",
+				fr: "finir",
 				ja: "end",
 				ru: "end",
 				"es-ES": "end",

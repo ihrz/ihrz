@@ -300,9 +300,9 @@ Any change you make (on request or on your own initiative) that is visible to us
     - One bullet per change under the matching section (new section with an emoji `##` heading if needed, same style as `CHANGELOG.md`), small fixes under `🛠️ Fixes & improvements`. Update an existing bullet instead of duplicating it when you touch the same feature again.
     - Purely internal changes (refactor, tooling, tests, CI) are skipped unless they change behaviour.
     - At release (see below), the queue is the source for `CHANGELOG.md` / `CHANGELOG_FR.md`, then both queue files are reset to their empty template.
-2. Be documented on the website docs: `../ihorizon.org/docs/docs/en/` AND `../ihorizon.org/docs/docs/fr/` (MkDocs, nav in `../ihorizon.org/docs/mkdocs.yml`).
-    - Command pages (`commands/<category>.md`): the `## \`/cmd\`` headings and option tables are synced by CI (`docs/commands.py` from the commands API): never hand-edit those, edit the prose around them (description, usage, examples).
-    - New page: add it in both languages and to `mkdocs.yml` nav.
+2. Be documented on the website docs: `../ihorizon.org/docs/docs/en/` AND `../ihorizon.org/docs/docs/fr/` (Markdown read by the site's own engine, `scripts/docs/`; menu in `../ihorizon.org/docs/menu.mjs`; syntax in `docs/CONTRIBUTING.md`).
+    - Command pages (`commands/<category>.md`): the `## \`/cmd\`` headings and option tables are generated from `docs/commands.json` (a copy of `src/files/commands.json`) by `pnpm docs:commands`: never hand-edit those, update the catalog, run it, and edit the prose around them (description, usage, examples). `pnpm test` there fails while the pages are behind the catalog or a link is broken, and that blocks the deployment.
+    - New page: add it in both languages and to `docs/menu.mjs`. Never change a page's address or an existing anchor (the bot, Google and the AI assistant link to them).
     - Commit in the `ihorizon.org` repo separately, style `docs(<area>): ...` (e.g. `docs(music): /music play replies with the live player panel`).
 
 Report both updates (queue + docs) in your final summary.
