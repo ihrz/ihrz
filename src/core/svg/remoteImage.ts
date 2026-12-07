@@ -234,3 +234,34 @@ export async function isPublicImageUrl(url: string): Promise<boolean> {
 	const type = response.headers.get("content-type") ?? "";
 	return response.ok && type.startsWith("image/");
 }
+
+const IMAGE_SIGNATURES: { type: string; test: (b: Buffer) => boolean }[] = [
+	{
+		type: "image/png",
+		test: (b) =>
+			b.length > 8 &&
+			b[0] === 0x89 &&
+			b.toString("latin1", 1, 4) === "PNG"
+	},
+	{
+		type: "image/jpeg",
+		test: (b) =>
+			b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff
+	},
+	{
+		type: "image/gif",
+		test: (b) => b.length > 6 && b.toString("latin1", 0, 4) === "GIF8"
+	},
+	{
+		type: "image/webp",
+		test: (b) =>
+			b.length > 12 &&
+			b.toString("latin1", 0, 4) === "RIFF" &&
+			b.toString("latin1", 8, 12) === "WEBP"
+	}
+];
+
+/** The image type read from the bytes, never from what the client (or Discord) says. */
+export function sniffImageType(buf: Buffer): string | null {
+	return IMAGE_SIGNATURES.find((s) => s.test(buf))?.type ?? null;
+}

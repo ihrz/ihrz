@@ -78,4 +78,47 @@ describe("modal text inputs", () => {
 		expect(input.max_length).toBeUndefined();
 		expect(input.min_length).toBe(1);
 	});
+
+	test("file upload: optional unless asked, images only when told so", () => {
+		const modal = iHorizonModalBuilder({
+			customId: "m",
+			title: "t",
+			deferUpdate: false,
+			fields: [
+				{
+					type: "file_upload",
+					customId: "image_file",
+					label: "Or send an image",
+					description: "PNG",
+					fileTypes: ["image"]
+				},
+				{
+					type: "file_upload",
+					customId: "proof",
+					label: "Proof",
+					required: true,
+					maxFiles: 3
+				}
+			]
+		});
+		const uploads = (
+			modal.components as unknown as {
+				component: Record<string, unknown>;
+			}[]
+		).map((c) => c.component);
+		expect(uploads[0]).toMatchObject({
+			type: 19,
+			custom_id: "image_file",
+			required: false,
+			min_values: 0,
+			max_values: 1,
+			file_types: ["image"]
+		});
+		expect(uploads[1]).toMatchObject({
+			required: true,
+			min_values: 1,
+			max_values: 3
+		});
+		expect(uploads[1].file_types).toBeUndefined();
+	});
 });

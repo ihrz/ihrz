@@ -2049,6 +2049,54 @@ export default {
 	gw_go_modal_req_value_label: "Wartość wymogu (ID roli lub liczba)",
 	gw_go_modal_image: "Ustaw obraz podglądu",
 	gw_go_modal_image_label: "Adres URL obrazu",
+	gw_go_modal_image_help:
+		"Podaj link do obrazu albo wyślij plik. Gdy są oba, używany jest link.",
+	gw_go_modal_image_file_label: "Albo wyślij obraz",
+	gw_go_modal_image_file_desc: "PNG, JPEG, GIF lub WebP, najwyżej 8 MB",
+	gw_go_image_needed: "${emoji_No} | Podaj link do obrazu albo wyślij plik!",
+	gw_go_invalid_file:
+		"${emoji_No} | Tego pliku nie można użyć: wyślij obraz PNG, JPEG, GIF lub WebP o rozmiarze najwyżej 8 MB!",
+	gw_go_image_file: "Obraz wysłany",
+	gw_go_opt_remove_image: "Usuń obraz",
+	gw_go_back_button: "Wróć do edycji",
+	gw_go_back_expires: "Ten przycisk wygaśnie ${time}.",
+
+	gw_card_running: "Konkurs od ${host}",
+	gw_card_over: "Konkurs zakończony, od ${host}",
+	gw_card_ends: "Koniec",
+	gw_card_ended: "Zakończony",
+	gw_card_hint:
+		"Naciśnij przycisk, aby wziąć udział, a ponownie, aby zrezygnować",
+
+	// /gw config
+	gw_config_title: "Wygląd konkursów",
+	gw_config_desc:
+		"Wybierz wygląd konkursów na tym serwerze. Zmiana dotyczy konkursów rozpoczętych po niej.",
+	gw_config_style: "Wygląd",
+	gw_config_style_embed: "Embed iHorizon",
+	gw_config_style_embed_dsc: "Klasyczny wygląd",
+	gw_config_style_custom: "Twoje embedy",
+	gw_config_style_custom_dsc: "Embedy z /utils embed lub z panelu",
+	gw_config_style_card: "Karta iHorizon",
+	gw_config_style_card_dsc:
+		"Nowoczesna karta: duży obraz, jasne dane, przyciski w środku",
+	gw_config_running: "W trakcie konkursu",
+	gw_config_ended: "Po zakończeniu",
+	gw_config_no_embed_hint:
+		"Nie wybrano jeszcze embeda: używany jest embed iHorizon.",
+	gw_config_variables: "Zmienne",
+	gw_config_variables_help:
+		"Wzmianki i daty widać tylko w opisie i polach embeda.",
+	gw_config_button_embeds: "Wybierz embedy",
+	gw_config_button_preview_running: "Podgląd: w trakcie",
+	gw_config_button_preview_ended: "Podgląd: zakończony",
+	gw_config_modal_title: "Embedy konkursów",
+	gw_config_modal_running_label: "Kod embeda w trakcie konkursu",
+	gw_config_modal_ended_label: "Kod embeda po zakończeniu",
+	gw_config_modal_desc: "Puste: używany jest embed iHorizon",
+	gw_config_embed_not_found:
+		"${emoji_No} | Pod kodem `${embed_id}` nie zapisano żadnego embeda!",
+	gw_config_sample_prize: "Discord Nitro (1 miesiąc)",
 	ban_not_permission:
 		"${emoji_No} | Nie masz uprawnień do banowania członków.",
 	ban_dont_found_member: "🔍 | Nie znaleziono tego członka",

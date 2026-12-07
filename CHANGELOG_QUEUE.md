@@ -18,6 +18,14 @@ The [documentation](https://www.ihorizon.org/docs/) now has the design of iHoriz
 
 ---
 
+## 🎉 Giveaways — choose their look, send your image
+
+With **`/gw config`** (administrators) or the dashboard (**Community › Look of the giveaways**, with a live preview), choose how the giveaways of your server are shown: **iHorizon's embed** (as before, the default), **your own embeds**, one while the giveaway runs and one once it is over, with variables (`{prize}`, `{winners}`, `{entryCount}`, `{endsIn}`, `{hostMention}`…), or the new **iHorizon card**, with the image in large and the buttons inside. A change applies to the giveaways started after it.
+
+In the `/gw go` panel (also `+giveaway`), the giveaway's image is given by its link **or by sending a file** (PNG, JPEG, GIF or WebP, 8 MB at most), and removed from the menu. It stays visible until the end of the giveaway and after. And when a setting is missing or not valid at launch, a **Back to editing** button, which works for 10 minutes, reopens the panel with everything you had set.
+
+---
+
 ## ℹ️ `/about` and `/shards` — the bot in one card, every shard on its own page
 
 `/botinfo`, `/status`, `/ping`, `/invite` and `+updates` are now one command, **`/about`**: a card with four tabs. **Overview**: the servers, members and channels of every shard, how many shards there are and which one your server is on, when and by whom the bot was made. **System**: who hosts the bot and where, as a Google Maps link (self-hosters set it with `HOSTER_NAME`, `HOSTER_LOCATION`, `HOSTER_URL` and `HOSTER_LOCATION_URL` in the `.env`), then processor, memory, operating system with its kernel, when the machine and the bot started, version. **Latency**: the Discord gateway, then Discord, Cloudflare, Google and the iHorizon website, all measured at once the first time you open the tab and kept while you browse the others, with the average of them all (the gateway included) and a **Measure again** button. **Updates**: version, commit and branch, the GitLab, releases and commit links, the newsletter button, and the changelog PDF, sent only to whoever asks for it. The invite, dashboard, documentation and support buttons stay on every tab. The old text names still work and open the matching tab: `+ping` or `+speed` the latency, `+status` the system, `+updates` or `+changes` the updates, `+botinfo` or `+invite` the overview.
@@ -639,3 +647,6 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Developers**: the whole codebase passes ESLint (real types instead of `any`, dead code removed, same behaviour), and a pre-commit hook regenerates `src/exports` on every commit (enabled by `bun test` or `bun run hooks`); a test fails if they are stale. `instanceof` is no longer used anywhere (an ESLint rule forbids it): hybrid commands read their arguments through the `options()` resolver and their author with `authorOf()`, and everything else uses shape checks (`core/functions/typeGuards.ts`), which also work with test doubles and a second copy of discord.js
 - **Prefix commands**: `/gay`, `/trans` and `/stench` also accept the ID of a user iHorizon hasn't seen yet, and `/util bringall` also finds its category from a mention or a name
 - **`/gw end`**: in French, the subcommand is now spelled `/gw finir` (it read “finnir”)
+- **`/gw go`**: as a text command, the alias `+ggo` becomes `+giveaway`
+- **Dashboard › Warnings**: the Save button is back (the settings could not be saved)
+- **Dashboard › Embeds**: a **Variables** button (welcome, boosts, tickets, giveaways) that explains each one, and emojis and variables right inside the title, author, footer and fields

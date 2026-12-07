@@ -45,7 +45,8 @@ mock.module("../../src/core/backup/src/index.js", () => ({
 
 const server =
 	await import("../../src/core/modules/gatewayLinkActions/server.ts");
-const { serverActions, decodeImage, sniffImageType, EMOJI_NAME } = server;
+const { serverActions, decodeImage, EMOJI_NAME } = server;
+const { sniffImageType } = await import("../../src/core/svg/remoteImage.ts");
 const { Params, ActionError } =
 	await import("../../src/core/modules/gatewayLinkActions/types.ts");
 const { buildSchedule, computeNextRun } =

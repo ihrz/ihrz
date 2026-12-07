@@ -2541,6 +2541,56 @@ export default {
 	gw_go_modal_req_value_label: "Valore del requisito (ID del ruolo o numero)",
 	gw_go_modal_image: "Imposta l'immagine di anteprima",
 	gw_go_modal_image_label: "URL dell'immagine",
+	gw_go_modal_image_help:
+		"Dai il link di un'immagine o invia un file. Con entrambi, viene usato il link.",
+	gw_go_modal_image_file_label: "Oppure invia un'immagine",
+	gw_go_modal_image_file_desc: "PNG, JPEG, GIF o WebP, massimo 8 MB",
+	gw_go_image_needed:
+		"${emoji_No} | Dai il link di un'immagine o invia un file!",
+	gw_go_invalid_file:
+		"${emoji_No} | Questo file non può essere usato: invia un'immagine PNG, JPEG, GIF o WebP di massimo 8 MB!",
+	gw_go_image_file: "Immagine inviata",
+	gw_go_opt_remove_image: "Rimuovi l'immagine",
+	gw_go_back_button: "Torna alla modifica",
+	gw_go_back_expires: "Questo pulsante scade ${time}.",
+
+	gw_card_running: "Giveaway di ${host}",
+	gw_card_over: "Giveaway finito, di ${host}",
+	gw_card_ends: "Termina",
+	gw_card_ended: "Terminato",
+	gw_card_hint:
+		"Premi il pulsante per partecipare, premilo di nuovo per uscire",
+
+	// /gw config
+	gw_config_title: "Aspetto dei giveaway",
+	gw_config_desc:
+		"Scegli l'aspetto dei giveaway di questo server. Una modifica vale per i giveaway avviati dopo.",
+	gw_config_style: "Aspetto",
+	gw_config_style_embed: "Embed di iHorizon",
+	gw_config_style_embed_dsc: "L'aspetto classico",
+	gw_config_style_custom: "I tuoi embed",
+	gw_config_style_custom_dsc:
+		"Embed creati con /utils embed o nella dashboard",
+	gw_config_style_card: "Scheda di iHorizon",
+	gw_config_style_card_dsc:
+		"Scheda moderna: immagine grande, info chiare, pulsanti dentro",
+	gw_config_running: "Mentre è in corso",
+	gw_config_ended: "Una volta finito",
+	gw_config_no_embed_hint:
+		"Nessun embed scelto per ora: viene usato l'embed di iHorizon.",
+	gw_config_variables: "Variabili",
+	gw_config_variables_help:
+		"Le menzioni e le date si vedono solo nella descrizione e nei campi di un embed.",
+	gw_config_button_embeds: "Scegli gli embed",
+	gw_config_button_preview_running: "Anteprima: in corso",
+	gw_config_button_preview_ended: "Anteprima: finito",
+	gw_config_modal_title: "Embed dei giveaway",
+	gw_config_modal_running_label: "Codice dell'embed mentre è in corso",
+	gw_config_modal_ended_label: "Codice dell'embed una volta finito",
+	gw_config_modal_desc: "Vuoto: viene usato l'embed di iHorizon",
+	gw_config_embed_not_found:
+		"${emoji_No} | Nessun embed è salvato con il codice `${embed_id}`!",
+	gw_config_sample_prize: "Discord Nitro (1 mese)",
 
 	// Moderation commands
 	// /ban, /kick, /clear, /lock, /unlock, /avatar, /lockall,

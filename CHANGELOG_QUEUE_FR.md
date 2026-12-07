@@ -18,6 +18,14 @@ La [documentation](https://www.ihorizon.org/docs/fr/) a maintenant le design du 
 
 ---
 
+## 🎉 Giveaways — choisissez leur apparence, envoyez votre image
+
+Avec **`/gw config`** (administrateurs) ou le dashboard (**Communauté › Apparence des giveaways**, avec un aperçu en direct), choisissez comment s'affichent les giveaways de votre serveur : l'**embed d'iHorizon** (comme avant, par défaut), **vos propres embeds**, un pendant le giveaway et un une fois terminé, avec des variables (`{prize}`, `{winners}`, `{entryCount}`, `{endsIn}`, `{hostMention}`…), ou la nouvelle **carte d'iHorizon**, avec l'image en grand et les boutons à l'intérieur. Un changement s'applique aux giveaways lancés ensuite.
+
+Dans le panneau `/gw go` (aussi `+giveaway`), l'image du giveaway se donne par son lien **ou en envoyant un fichier** (PNG, JPEG, GIF ou WebP, 8 Mo maximum), et se retire depuis le menu. Elle reste affichée jusqu'à la fin du giveaway et après. Et si un réglage manque ou n'est pas valide au lancement, un bouton **Revenir à l'édition**, valable 10 minutes, rouvre le panneau avec tout ce que vous aviez réglé.
+
+---
+
 ## ℹ️ `/about` et `/shards` — le bot en une carte, chaque shard sur sa page
 
 `/botinfo`, `/status`, `/ping`, `/invite` et `+updates` ne font plus qu'une commande, **`/about`** : une carte à quatre onglets. **Aperçu** : les serveurs, membres et salons de tous les shards, le nombre de shards et celui de votre serveur, quand et par qui le bot a été créé. **Système** : qui héberge le bot et où, en lien Google Maps (en auto-hébergement, avec `HOSTER_NAME`, `HOSTER_LOCATION`, `HOSTER_URL` et `HOSTER_LOCATION_URL` dans le `.env`), puis processeur, mémoire, système d'exploitation avec son noyau, démarrage de la machine et du bot, version. **Latence** : la passerelle Discord, puis Discord, Cloudflare, Google et le site d'iHorizon, tous mesurés en même temps à la première ouverture de l'onglet puis gardés pendant que vous parcourez les autres, avec la moyenne de tous (passerelle comprise) et un bouton **Mesurer à nouveau**. **Mises à jour** : version, commit et branche, les liens GitLab, releases et commit, le bouton de la newsletter, et le changelog en PDF, envoyé seulement à qui le demande. Les boutons d'invitation, du dashboard, de la documentation et du support restent sur chaque onglet. Les anciens noms en commande textuelle marchent toujours et ouvrent l'onglet correspondant : `+ping` ou `+speed` la latence, `+status` le système, `+updates` ou `+changes` les mises à jour, `+botinfo` ou `+invite` l'aperçu.
@@ -639,3 +647,6 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **Développeurs** : tout le code passe ESLint (de vrais types au lieu de `any`, code mort retiré, même comportement), et un hook pre-commit régénère `src/exports` à chaque commit (activé par `bun test` ou `bun run hooks`) ; un test échoue s'ils ne sont pas à jour. `instanceof` n'est plus utilisé nulle part (une règle ESLint l'interdit) : les commandes hybrides lisent leurs arguments par le résolveur `options()` et leur auteur avec `authorOf()`, et tout le reste passe par des tests de forme (`core/functions/typeGuards.ts`), qui marchent aussi avec des doublures de test et une deuxième copie de discord.js
 - **Commandes en préfixe** : `/gay`, `/trans` et `/stench` acceptent aussi l'ID d'un utilisateur qu'iHorizon n'a pas encore vu, et `/util bringall` trouve aussi sa catégorie à partir d'une mention ou d'un nom
 - **`/gw end`** : en français, la sous-commande s'appelle `/gw finir` (il était écrit « finnir »)
+- **`/gw go`** : en commande textuelle, l'alias `+ggo` devient `+giveaway`
+- **Dashboard › Avertissements** : le bouton Enregistrer est de retour (les réglages ne pouvaient pas être enregistrés)
+- **Dashboard › Embeds** : un bouton **Variables** (bienvenue, boosts, tickets, giveaways) avec l'explication de chacune, et les emojis et variables directement dans le titre, l'auteur, le pied de page et les champs

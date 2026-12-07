@@ -2487,6 +2487,55 @@ export default {
 	gw_go_modal_req_value_label: "条件の値（ロールIDまたは数値）",
 	gw_go_modal_image: "プレビュー画像を設定",
 	gw_go_modal_image_label: "画像のURL",
+	gw_go_modal_image_help:
+		"画像のリンクを入力するか、ファイルを送信してください。両方ある場合はリンクが使われます。",
+	gw_go_modal_image_file_label: "または画像を送信",
+	gw_go_modal_image_file_desc: "PNG、JPEG、GIF、WebP（最大8 MB）",
+	gw_go_image_needed:
+		"${emoji_No} | 画像のリンクを入力するか、ファイルを送信してください！",
+	gw_go_invalid_file:
+		"${emoji_No} | このファイルは使えません。8 MB以下のPNG、JPEG、GIF、WebP画像を送信してください！",
+	gw_go_image_file: "画像を送信済み",
+	gw_go_opt_remove_image: "画像を削除",
+	gw_go_back_button: "編集に戻る",
+	gw_go_back_expires: "このボタンの有効期限：${time}",
+
+	gw_card_running: "${host} さんのギブアウェイ",
+	gw_card_over: "ギブアウェイ終了（主催：${host}）",
+	gw_card_ends: "終了予定",
+	gw_card_ended: "終了",
+	gw_card_hint: "ボタンを押すと参加、もう一度押すと退出します",
+
+	// /gw config
+	gw_config_title: "ギブアウェイの見た目",
+	gw_config_desc:
+		"このサーバーのギブアウェイの見た目を選びます。変更は、その後に開始したギブアウェイに適用されます。",
+	gw_config_style: "見た目",
+	gw_config_style_embed: "iHorizonの埋め込み",
+	gw_config_style_embed_dsc: "従来の見た目",
+	gw_config_style_custom: "あなたの埋め込み",
+	gw_config_style_custom_dsc:
+		"/utils embed またはダッシュボードで作成した埋め込み",
+	gw_config_style_card: "iHorizonのカード",
+	gw_config_style_card_dsc:
+		"大きな画像、見やすい情報、ボタン入りのモダンなカード",
+	gw_config_running: "開催中",
+	gw_config_ended: "終了後",
+	gw_config_no_embed_hint:
+		"埋め込みがまだ選ばれていないため、iHorizonの埋め込みが使われます。",
+	gw_config_variables: "変数",
+	gw_config_variables_help:
+		"メンションと日付は、埋め込みの説明とフィールドでのみ表示されます。",
+	gw_config_button_embeds: "埋め込みを選ぶ",
+	gw_config_button_preview_running: "プレビュー：開催中",
+	gw_config_button_preview_ended: "プレビュー：終了",
+	gw_config_modal_title: "ギブアウェイの埋め込み",
+	gw_config_modal_running_label: "開催中の埋め込みコード",
+	gw_config_modal_ended_label: "終了後の埋め込みコード",
+	gw_config_modal_desc: "空欄：iHorizonの埋め込みを使用",
+	gw_config_embed_not_found:
+		"${emoji_No} | コード `${embed_id}` で保存された埋め込みはありません！",
+	gw_config_sample_prize: "Discord Nitro（1か月）",
 
 	// Moderation commands
 	// /ban, /kick, /clear, /lock, /unlock, /avatar, /lockall,

@@ -20,6 +20,7 @@
 */
 
 import { GiveawayEndedStatus } from "../src/core/modules/giveawaysManager.ts";
+import { DatabaseStructure } from "./database_structure.js";
 
 export interface GiveawayRequirementBody {
 	type: "none" | "invites" | "messages" | "roles";
@@ -42,9 +43,19 @@ export interface Giveaway {
 	expireIn: Date;
 	duration?: number;
 
+	/** A link, or `attachment://giveaway.*` when the image is a file of the giveaway's message. */
 	embedImageURL: string | null;
 
 	requirement: GiveawayRequirementBody;
+
+	/** The server's settings when it started; absent (older giveaways) = iHorizon's embed. */
+	look?: DatabaseStructure.GiveawayConfigSchema;
+}
+
+/** An image sent as a file, posted with the giveaway's message. */
+export interface GiveawayImageFile {
+	attachment: Buffer;
+	name: string;
 }
 
 export interface GiveawayCreateOptions {
@@ -53,6 +64,8 @@ export interface GiveawayCreateOptions {
 	winnerCount: number;
 	hostedBy: string;
 	embedImageURL: string | null;
+	/** Wins over `embedImageURL`. */
+	imageFile?: GiveawayImageFile | null;
 	requirement: GiveawayRequirementBody;
 }
 

@@ -111,6 +111,49 @@ export function canReplaceEmbedOf(
 	return !!botId && message.author.id === botId;
 }
 
+/** Discord's limits: a longer text is refused with the whole message. */
+const EMBED_TEXT_LIMITS = {
+	title: 256,
+	description: 4096,
+	footer: 2048,
+	author: 256,
+	fieldName: 256,
+	fieldValue: 1024
+} as const;
+
+/**
+ * A copy of the embed with `apply` run on each of its texts (variables of the
+ * saved embeds), cut to Discord's limits: a value can be longer than its name.
+ */
+export function mapEmbedText(
+	embed: APIEmbed,
+	apply: (text: string) => string
+): APIEmbed {
+	const source = structuredClone(embed);
+	const fit = (text: string, max: number): string => {
+		const value = apply(text);
+		return value.length > max ? `${value.slice(0, max - 1)}…` : value;
+	};
+
+	if (source.title) source.title = fit(source.title, EMBED_TEXT_LIMITS.title);
+	if (source.description)
+		source.description = fit(
+			source.description,
+			EMBED_TEXT_LIMITS.description
+		);
+	if (source.footer?.text)
+		source.footer.text = fit(source.footer.text, EMBED_TEXT_LIMITS.footer);
+	if (source.author?.name)
+		source.author.name = fit(source.author.name, EMBED_TEXT_LIMITS.author);
+	if (Array.isArray(source.fields)) {
+		for (const field of source.fields) {
+			field.name = fit(field.name, EMBED_TEXT_LIMITS.fieldName);
+			field.value = fit(field.value, EMBED_TEXT_LIMITS.fieldValue);
+		}
+	}
+	return source;
+}
+
 /** An embed saved under a code (`metas` / `EMBED.{code}`, `DbEmbedObject`). */
 export interface SavedEmbed {
 	embedOwner?: string;

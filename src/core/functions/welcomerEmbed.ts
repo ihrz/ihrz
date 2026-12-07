@@ -22,6 +22,7 @@
 import { APIEmbed, Guild, User } from "discord.js";
 import { metasTable } from "../../Events/client/ready.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
+import { mapEmbedText } from "./embedHelper.js";
 
 export interface WelcomerEmbedVariables {
 	guild: Guild;
@@ -49,23 +50,10 @@ export default async function resolveWelcomerEmbed(
 
 	if (!record?.embedSource) return null;
 
-	const source = JSON.parse(JSON.stringify(record.embedSource)) as APIEmbed;
-	const apply = (value: string): string =>
+	return mapEmbedText(record.embedSource as APIEmbed, (value) =>
 		client.func.method.generateCustomMessagePreview(
 			prepare ? prepare(value) : value,
 			variables
-		);
-
-	if (source.title) source.title = apply(source.title);
-	if (source.description) source.description = apply(source.description);
-	if (source.footer?.text) source.footer.text = apply(source.footer.text);
-	if (source.author?.name) source.author.name = apply(source.author.name);
-	if (Array.isArray(source.fields)) {
-		for (const field of source.fields) {
-			field.name = apply(field.name);
-			field.value = apply(field.value);
-		}
-	}
-
-	return source;
+		)
+	);
 }

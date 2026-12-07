@@ -2566,6 +2566,55 @@ export default {
 	gw_go_modal_req_value_label: "Voraussetzungswert (Rollen-ID oder Zahl)",
 	gw_go_modal_image: "Vorschaubild festlegen",
 	gw_go_modal_image_label: "Bild-URL",
+	gw_go_modal_image_help:
+		"Gib den Link eines Bildes an oder sende eine Datei. Bei beidem wird der Link verwendet.",
+	gw_go_modal_image_file_label: "Oder sende ein Bild",
+	gw_go_modal_image_file_desc: "PNG, JPEG, GIF oder WebP, höchstens 8 MB",
+	gw_go_image_needed:
+		"${emoji_No} | Gib den Link eines Bildes an oder sende eine Datei!",
+	gw_go_invalid_file:
+		"${emoji_No} | Diese Datei kann nicht verwendet werden: Sende ein PNG-, JPEG-, GIF- oder WebP-Bild mit höchstens 8 MB!",
+	gw_go_image_file: "Bild gesendet",
+	gw_go_opt_remove_image: "Bild entfernen",
+	gw_go_back_button: "Zurück zur Bearbeitung",
+	gw_go_back_expires: "Dieser Button läuft ${time} ab.",
+
+	gw_card_running: "Gewinnspiel von ${host}",
+	gw_card_over: "Gewinnspiel beendet, von ${host}",
+	gw_card_ends: "Endet",
+	gw_card_ended: "Beendet",
+	gw_card_hint:
+		"Drücke den Button, um teilzunehmen, und noch einmal, um auszusteigen",
+
+	// /gw config
+	gw_config_title: "Aussehen der Gewinnspiele",
+	gw_config_desc:
+		"Wähle, wie die Gewinnspiele dieses Servers aussehen. Eine Änderung gilt für danach gestartete Gewinnspiele.",
+	gw_config_style: "Aussehen",
+	gw_config_style_embed: "iHorizons Embed",
+	gw_config_style_embed_dsc: "Das klassische Aussehen",
+	gw_config_style_custom: "Deine Embeds",
+	gw_config_style_custom_dsc: "Embeds aus /utils embed oder dem Dashboard",
+	gw_config_style_card: "iHorizons Karte",
+	gw_config_style_card_dsc:
+		"Moderne Karte: großes Bild, klare Infos, Buttons darin",
+	gw_config_running: "Während es läuft",
+	gw_config_ended: "Wenn es beendet ist",
+	gw_config_no_embed_hint:
+		"Noch kein Embed gewählt: iHorizons Embed wird verwendet.",
+	gw_config_variables: "Variablen",
+	gw_config_variables_help:
+		"Erwähnungen und Daten erscheinen nur in der Beschreibung und den Feldern eines Embeds.",
+	gw_config_button_embeds: "Embeds wählen",
+	gw_config_button_preview_running: "Vorschau: läuft",
+	gw_config_button_preview_ended: "Vorschau: beendet",
+	gw_config_modal_title: "Embeds der Gewinnspiele",
+	gw_config_modal_running_label: "Embed-Code, während es läuft",
+	gw_config_modal_ended_label: "Embed-Code, wenn es beendet ist",
+	gw_config_modal_desc: "Leer: iHorizons Embed wird verwendet",
+	gw_config_embed_not_found:
+		"${emoji_No} | Unter dem Code `${embed_id}` ist kein Embed gespeichert!",
+	gw_config_sample_prize: "Discord Nitro (1 Monat)",
 
 	// Moderation commands
 	// /ban, /kick, /clear, /lock, /unlock, /avatar, /lockall,

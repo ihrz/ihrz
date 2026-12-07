@@ -33,17 +33,25 @@ import {
 	CheckboxBuilder,
 	CheckboxGroupBuilder,
 	RadioGroupBuilder,
-	TextDisplayBuilder
+	TextDisplayBuilder,
+	FileUploadBuilder,
+	FileUploadType
 } from "discord.js";
 
 export type ModalFieldType =
-	"text" | "checkbox" | "checkbox_group" | "radio_group" | "text_display";
+	| "text"
+	| "checkbox"
+	| "checkbox_group"
+	| "radio_group"
+	| "text_display"
+	| "file_upload";
 
 export interface ModalFieldTextOptions {
 	type?: "text";
 	customId: string;
 	placeHolder?: string;
 	label: string;
+	description?: string;
 	style: TextInputStyle;
 	required: boolean;
 	maxLength?: number;
@@ -94,12 +102,25 @@ export interface ModalFieldTextDisplayOptions {
 	content: string;
 }
 
+/** Files sent with the modal: `fields.getUploadedFiles(customId)`. Their links expire. */
+export interface ModalFieldFileUploadOptions {
+	type: "file_upload";
+	customId: string;
+	label: string;
+	description?: string;
+	required?: boolean;
+	maxFiles?: number;
+	/** "image", "video", ".pdf"… (all files when absent). */
+	fileTypes?: FileUploadType[];
+}
+
 export type ModalFieldOptions =
 	| ModalFieldTextOptions
 	| ModalFieldCheckboxOptions
 	| ModalFieldCheckboxGroupOptions
 	| ModalFieldRadioGroupOptions
-	| ModalFieldTextDisplayOptions;
+	| ModalFieldTextDisplayOptions
+	| ModalFieldFileUploadOptions;
 
 export interface ModalOptionsBuilder {
 	title: string;
@@ -135,11 +156,12 @@ export function iHorizonModalBuilder(
 				if (o.placeHolder) input.setPlaceholder(o.placeHolder);
 				if (o.value) input.setValue(o.value);
 
-				modal.addLabelComponents(
-					new LabelBuilder()
-						.setLabel(o.label)
-						.setTextInputComponent(input)
-				);
+				const label = new LabelBuilder()
+					.setLabel(o.label)
+					.setTextInputComponent(input);
+				if (o.description) label.setDescription(o.description);
+
+				modal.addLabelComponents(label);
 				break;
 			}
 			case "checkbox": {
@@ -198,6 +220,23 @@ export function iHorizonModalBuilder(
 				const label = new LabelBuilder()
 					.setLabel(o.label)
 					.setRadioGroupComponent(rb);
+				if (o.description) label.setDescription(o.description);
+
+				modal.addLabelComponents(label);
+				break;
+			}
+			case "file_upload": {
+				const o = f as ModalFieldFileUploadOptions;
+				const upload = new FileUploadBuilder()
+					.setCustomId(o.customId)
+					.setRequired(o.required ?? false)
+					.setMinValues(o.required ? 1 : 0)
+					.setMaxValues(o.maxFiles ?? 1);
+				if (o.fileTypes?.length) upload.setFileTypes(o.fileTypes);
+
+				const label = new LabelBuilder()
+					.setLabel(o.label)
+					.setFileUploadComponent(upload);
 				if (o.description) label.setDescription(o.description);
 
 				modal.addLabelComponents(label);
