@@ -886,6 +886,24 @@ export namespace DatabaseStructure {
 		MUSIC_APO?: MusicApoSchema;
 		GOOGLE_FORMS?: GoogleFormsConfig;
 		BOOST_MESSAGE?: BoostMessageSchema;
+		GIVEAWAY_CONFIG?: GiveawayConfigSchema;
+	}
+
+	// ---- Look of the giveaways (`{guildId}.GUILD.GIVEAWAY_CONFIG`, table `json`) ----
+	// Written by `/gw config` (Administrator) and the dashboard, read when a
+	// giveaway starts (src/core/modules/giveawayLook.ts), which keeps a copy
+	// (`Giveaway.look`): a change applies to the giveaways started after it.
+	// No gateway-link handler.
+	export interface GiveawayConfigSchema {
+		/**
+		 * "embed" (default): iHorizon's embed. "custom": the server's saved
+		 * embeds below. "card": iHorizon's Components V2 card.
+		 */
+		style?: "embed" | "custom" | "card";
+		/** Style "custom", giveaway running: `EMBED.{code}`, with variables (`GIVEAWAY_VARS`). Null = iHorizon's embed. */
+		runningEmbedId?: string | null;
+		/** Style "custom", giveaway over: same format. Null = iHorizon's embed. */
+		endedEmbedId?: string | null;
 	}
 
 	// ---- Boost message (`{guildId}.GUILD.BOOST_MESSAGE`, table `json`) ----

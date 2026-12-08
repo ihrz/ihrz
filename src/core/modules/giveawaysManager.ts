@@ -21,7 +21,6 @@
 
 import {
 	EmbedBuilder,
-	time,
 	ButtonBuilder,
 	ButtonStyle,
 	ActionRowBuilder,
@@ -34,7 +33,9 @@ import {
 	ColorResolvable,
 	ComponentType,
 	Guild,
-	GuildMember
+	GuildMember,
+	MessageCreateOptions,
+	MessageEditOptions
 } from "discord.js";
 import { isInteraction, isSlash } from "../functions/method/source.js";
 import { isComponentBuilder } from "../functions/typeGuards.js";
@@ -43,6 +44,7 @@ import {
 	Giveaway,
 	GiveawayCreateOptions,
 	GiveawayFetch,
+	GiveawayImageFile,
 	GiveawayRequirementBody,
 	GiveawaysManagerOptions
 } from "../../../types/giveaways.js";
@@ -50,34 +52,16 @@ import getLanguageData from "../functions/getLanguageData.js";
 import { LanguageData } from "../../../types/languageData.js";
 import { secureRandomInt } from "../functions/random.js";
 import db, { dedupeEntries } from "./giveawaysDatabaseManager.js";
+import {
+	GIVEAWAY_BUTTON,
+	GiveawayPhase,
+	readGiveawayLook,
+	renderGiveaway
+} from "./giveawayLook.js";
 
 export enum GiveawayEndedStatus {
 	ENDED = 1,
 	NOT_ENDED = 2
-}
-
-/**
- * The description of a running giveaway, always built from its data (never
- * by editing the text already posted: that broke on French typography, and
- * on a server that had changed language). Used at creation and on each
- * entry or leave.
- */
-export function renderGiveawayDescription(
-	lang: LanguageData,
-	giveaway: {
-		expireIn: Date | string | number;
-		hostedBy: string;
-		winnerCount: number;
-	},
-	entries: number
-): string {
-	const end = new Date(giveaway.expireIn);
-	return lang.event_gw_embed_desc
-		.replace("${end_string}", time(end, "R"))
-		.replace("${end_string2}", time(end, "D"))
-		.replace("${winners_amount}", String(giveaway.winnerCount))
-		.replace("${hostedBy}", String(giveaway.hostedBy))
-		.replace("${entries}", String(entries));
 }
 
 class GiveawayManager {
@@ -92,11 +76,11 @@ class GiveawayManager {
 
 		client.on("interactionCreate", async (interaction) => {
 			if (interaction.isButton()) {
-				if (interaction.customId === "confirm-entry-giveaway") {
+				if (interaction.customId === GIVEAWAY_BUTTON.enter) {
 					await this.addEntries(
 						interaction as ButtonInteraction<"cached">
 					);
-				} else if (interaction.customId === "giveaway-list-entries") {
+				} else if (interaction.customId === GIVEAWAY_BUTTON.entries) {
 					await this.listEntries(
 						interaction as ButtonInteraction<"cached">,
 						interaction.message.id
@@ -121,72 +105,83 @@ class GiveawayManager {
 		data: GiveawayCreateOptions
 	): Promise<Message> {
 		const lang = await getLanguageData(channel.guildId);
-		const confirm = new ButtonBuilder()
-			.setCustomId("confirm-entry-giveaway")
-			.setEmoji(this.options.config.reaction)
-			.setStyle(ButtonStyle.Primary);
-		const entriesList = new ButtonBuilder()
-			.setCustomId("giveaway-list-entries")
-			.setLabel(lang.event_gw_entries_button_title)
-			.setStyle(ButtonStyle.Secondary);
+		const giveaway: Giveaway = {
+			channelId: channel.id,
+			guildId: channel.guildId,
 
-		const gw = new EmbedBuilder()
-			.setColor(this.options.config?.embedColor as ColorResolvable)
-			.setTitle(data.prize)
-			.setDescription(
-				renderGiveawayDescription(
-					lang,
-					{
-						expireIn: Date.now() + data.duration,
-						hostedBy: data.hostedBy,
-						winnerCount: data.winnerCount
-					},
-					0
-				)
-			)
-			.setTimestamp(new Date(Date.now() + data.duration))
-			.setFooter(
-				await client.func.displayBotName.footerBuilder(channel.guildId)
-			)
-			.setImage(data.embedImageURL);
+			winnerCount: data.winnerCount,
+			prize: data.prize,
+			hostedBy: data.hostedBy,
+			expireIn: new Date(Date.now() + data.duration),
+			ended: GiveawayEndedStatus.NOT_ENDED,
+			entries: [],
+			winners: [],
+			isValid: true,
+			embedImageURL: data.imageFile
+				? `attachment://${data.imageFile.name}`
+				: data.embedImageURL,
+			requirement: data.requirement,
+			look: await readGiveawayLook(client, channel.guildId)
+		};
 
+		const { payload, footerIcon } = await renderGiveaway(
+			client,
+			channel.guild,
+			lang,
+			{ giveaway, phase: "running", entryCount: 0, winners: [] },
+			this.options.config
+		);
 		const response = await channel.client.func.method.channelSend(channel, {
-			embeds: [gw],
-			components: [
-				new ActionRowBuilder<ButtonBuilder>().addComponents(
-					confirm,
-					entriesList
-				)
-			],
+			...payload,
 			files: [
-				await client.func.displayBotName.footerAttachmentBuilder(
-					channel.guild
-				)
+				...(footerIcon
+					? [
+							await client.func.displayBotName.footerAttachmentBuilder(
+								channel.guild
+							)
+						]
+					: []),
+				...(data.imageFile ? [data.imageFile] : [])
 			]
-		});
-
-		const requirement = data.requirement;
+		} as MessageCreateOptions);
 
 		await db.Create(
 			{
+				...giveaway,
 				channelId: response.channelId,
-				guildId: response.guildId!,
-
-				winnerCount: data.winnerCount,
-				prize: data.prize,
-				hostedBy: data.hostedBy,
-				expireIn: new Date(Date.now() + data.duration),
-				ended: GiveawayEndedStatus.NOT_ENDED,
-				entries: [],
-				winners: [],
-				isValid: true,
-				embedImageURL: data.embedImageURL,
-				requirement
+				guildId: response.guildId!
 			},
 			response.id
 		);
 
 		return response;
+	}
+
+	/**
+	 * Redraws the giveaway's message from its data, in the style it started
+	 * with (a plain message can't become a Components V2 card, nor back). No
+	 * file is sent: the edit keeps the picture and the image already there.
+	 */
+	private async redraw(
+		message: Message,
+		lang: LanguageData,
+		giveaway: Giveaway,
+		phase: GiveawayPhase,
+		winners: string[] = []
+	): Promise<void> {
+		const { payload } = await renderGiveaway(
+			client,
+			message.guild!,
+			lang,
+			{
+				giveaway,
+				phase,
+				entryCount: (giveaway.entries || []).length,
+				winners
+			},
+			this.options.config
+		);
+		await message.edit(payload as MessageEditOptions);
 	}
 
 	public async addEntries(interaction: ButtonInteraction<"cached">) {
@@ -258,21 +253,14 @@ class GiveawayManager {
 			);
 			if (entryCount === null) return;
 
-			const embedsToEdit = EmbedBuilder.from(
-				interaction.message.embeds[0]
-			)
-				.setDescription(
-					renderGiveawayDescription(lang, giveawayData, entryCount)
-				)
-				.setFooter(
-					await client.func.displayBotName.footerBuilder(
-						interaction.guild.id
-					)
-				);
-
-			await interaction.message
-				.edit({ embeds: [embedsToEdit] })
-				.catch(() => {});
+			const giveaway = await db.GetGiveawayData(interaction.message.id);
+			if (giveaway?.ended === GiveawayEndedStatus.NOT_ENDED)
+				await this.redraw(
+					interaction.message,
+					lang,
+					giveaway,
+					"running"
+				).catch(() => {});
 
 			return;
 		}
@@ -308,7 +296,7 @@ class GiveawayManager {
 		collector.on("collect", async (i: ButtonInteraction<"cached">) => {
 			if (i.customId === "giveaway-leave") {
 				collector.stop("left");
-				const now_members = await db.RemoveEntries(
+				await db.RemoveEntries(
 					interaction.message.id,
 					interaction.user.id
 				);
@@ -316,25 +304,14 @@ class GiveawayManager {
 					interaction.message.id
 				);
 				if (!giveaway) return;
-				const embedsToEdit = EmbedBuilder.from(
-					interaction.message.embeds[0]
-				)
-					.setDescription(
-						renderGiveawayDescription(
-							lang,
-							giveaway,
-							now_members.length
-						)
-					)
-					.setFooter(
-						await client.func.displayBotName.footerBuilder(
-							interaction.guild.id
-						)
-					);
-
-				await interaction.message
-					.edit({ embeds: [embedsToEdit] })
-					.catch(() => {});
+				// Over meanwhile: the message shows the result, leave it.
+				if (giveaway.ended === GiveawayEndedStatus.NOT_ENDED)
+					await this.redraw(
+						interaction.message,
+						lang,
+						giveaway,
+						"running"
+					).catch(() => {});
 				await i
 					.update({
 						components: [],
@@ -427,79 +404,30 @@ class GiveawayManager {
 			await db.SetEnded(giveawayId, GiveawayEndedStatus.ENDED);
 			await db.SetWinners(giveawayId, winner || "None");
 
-			const channel = await guild.channels.fetch(channelId).catch(() => {
-				this.delete(giveawayId);
-			});
-
-			const message = (await (channel as GuildTextBasedChannel).messages
+			// Channel or message gone: nowhere left to show the result.
+			const channel = (await guild.channels
+				.fetch(channelId)
+				.catch(() => null)) as GuildTextBasedChannel | null;
+			const message = await channel?.messages
 				.fetch(giveawayId)
-				.catch(async () => {
-					await this.delete(giveawayId);
-					return;
-				})) as Message;
-
-			const winners = winner
-				? winner.map((winner: string) => `<@${winner}>`).join(",")
-				: null;
-
-			const Finnish = new ButtonBuilder()
-				.setLabel(lang.event_gw_finnish_button_title)
-				.setURL(
-					"https://media.tenor.com/uO4u0ib3oK0AAAAC/done-and-done-spongebob.gif"
-				)
-				.setStyle(ButtonStyle.Link);
-
-			const embeds = new EmbedBuilder()
-				.setColor(this.options.config.embedColorEnd as ColorResolvable)
-				.setTitle(fetch.prize)
-				.setImage(fetch.embedImageURL)
-				.setDescription(
-					lang.event_gw_ended_embed_desc
-						.replace(
-							"${time1}",
-							time(new Date(fetch.expireIn), "R")
-						)
-						.replace(
-							"${time2}",
-							time(new Date(fetch.expireIn), "D")
-						)
-						.replace("${hostedBy}", fetch.hostedBy)
-						.replace(
-							"${entrieCount}",
-							fetch.entries.length.toString()
-						)
-						.replace(
-							"${winners}",
-							winners || lang.setjoinroles_var_none
-						)
-				)
-				.setTimestamp()
-				.setFooter(
-					await client.func.displayBotName.footerBuilder(
-						message.guildId!
-					)
-				);
-
-			await message?.edit({
-				embeds: [embeds],
-				components: [
-					new ActionRowBuilder<ButtonBuilder>().addComponents(Finnish)
-				]
-			});
-
-			if (winners) {
-				await message?.reply({
-					content: lang.event_gw_reroll_win_msg
-						.replace("${winners}", winners.toString())
-						.replace("${prize}", fetch.prize)
-				});
-				return;
-			} else {
-				await message?.reply({
-					content: lang.event_gw_finnish_cannot_msg
-				});
+				.catch(() => null);
+			if (!message) {
+				await this.delete(giveawayId);
 				return;
 			}
+
+			await this.redraw(message, lang, fetch, "ended", winner);
+
+			await message.reply({
+				content: winner.length
+					? lang.event_gw_reroll_win_msg
+							.replace(
+								"${winners}",
+								winner.map((id) => `<@${id}>`).join(",")
+							)
+							.replace("${prize}", fetch.prize)
+					: lang.event_gw_finnish_cannot_msg
+			});
 		} catch (e) {
 			logger.err(e);
 		}
@@ -546,41 +474,9 @@ class GiveawayManager {
 			fetch.winnerCount
 		);
 
-		const winners = winner
-			? winner.map((winner: string) => `<@${winner}>`)
-			: [];
-		const ended = time(new Date(fetch.expireIn), "R");
-		const time2 = time(new Date(fetch.expireIn), "D");
-		const hostedBy = fetch.hostedBy;
-		const entries = fetch.entries.length.toString();
+		const winners = winner.map((id) => `<@${id}>`);
 
-		const embeds = new EmbedBuilder()
-			.setColor(this.options.config.embedColorEnd as ColorResolvable)
-			.setTitle(fetch.prize)
-			.setImage(fetch.embedImageURL)
-			.setDescription(
-				lang.event_gw_ended_word
-					.replace("${winners}", winners.toString())
-					.replace("${ended}", ended)
-					.replace("${time2}", time2)
-					.replace("${hostedBy}", hostedBy)
-					.replace("${entries}", entries)
-			)
-			.setTimestamp()
-			.setFooter(
-				await client.func.displayBotName.footerBuilder(
-					message.guild?.id
-				)
-			);
-
-		await message?.edit({
-			embeds: [embeds],
-			files: [
-				await client.func.displayBotName.footerAttachmentBuilder(
-					message.guild!
-				)
-			]
-		});
+		await this.redraw(message, lang, fetch, "rerolled", winner);
 
 		if (winner.length > 0 && winner[0] !== "None") {
 			await client.func.method.reply(message, {
@@ -605,7 +501,18 @@ class GiveawayManager {
 			| Message,
 		giveawayId: string
 	) {
-		const fetch = (await db.GetGiveawayData(giveawayId))!;
+		const fetch = await db.GetGiveawayData(giveawayId);
+		if (!fetch) {
+			// An ended giveaway is forgotten after a few days; its button stays.
+			if (isInteraction(interaction) && !isSlash(interaction))
+				await interaction.reply({
+					content: (
+						await getLanguageData(interaction.guildId)
+					).end_not_find_giveaway.replace("${gw}", giveawayId),
+					flags: [1 << 6]
+				});
+			return;
+		}
 		const lang = await getLanguageData(fetch.guildId);
 
 		if (interaction.guildId === fetch.guildId) {
@@ -861,6 +768,7 @@ export async function startGiveaway(
 		prize: string | null | undefined;
 		hostedBy: string;
 		imageUrl: string | null | undefined;
+		imageFile?: GiveawayImageFile | null;
 		requirement: GiveawayRequirementBody;
 	}
 ): Promise<Message> {
@@ -875,6 +783,7 @@ export async function startGiveaway(
 		))
 			? imageUrl
 			: null,
+		imageFile: options.imageFile,
 		requirement: options.requirement
 	});
 }

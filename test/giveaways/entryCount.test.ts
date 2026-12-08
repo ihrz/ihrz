@@ -22,7 +22,7 @@
 import { describe, expect, test } from "bun:test";
 
 const { renderGiveawayDescription } =
-	await import("../../src/core/modules/giveawaysManager.ts");
+	await import("../../src/core/modules/giveawayLook.ts");
 const fr = (await import("../../src/lang/fr-FR.ts")).default;
 const en = (await import("../../src/lang/en-US.ts")).default;
 

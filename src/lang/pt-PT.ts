@@ -2534,6 +2534,56 @@ export default {
 	gw_go_modal_req_value_label: "Valor do requisito (ID do cargo ou número)",
 	gw_go_modal_image: "Definir a imagem de pré-visualização",
 	gw_go_modal_image_label: "URL da imagem",
+	gw_go_modal_image_help:
+		"Indica o link de uma imagem ou envia um ficheiro. Com os dois, é usado o link.",
+	gw_go_modal_image_file_label: "Ou envia uma imagem",
+	gw_go_modal_image_file_desc: "PNG, JPEG, GIF ou WebP, 8 MB no máximo",
+	gw_go_image_needed:
+		"${emoji_No} | Indica o link de uma imagem ou envia um ficheiro!",
+	gw_go_invalid_file:
+		"${emoji_No} | Este ficheiro não pode ser usado: envia uma imagem PNG, JPEG, GIF ou WebP de 8 MB no máximo!",
+	gw_go_image_file: "Imagem enviada",
+	gw_go_opt_remove_image: "Remover a imagem",
+	gw_go_back_button: "Voltar à edição",
+	gw_go_back_expires: "Este botão expira ${time}.",
+
+	gw_card_running: "Sorteio de ${host}",
+	gw_card_over: "Sorteio terminado, de ${host}",
+	gw_card_ends: "Termina",
+	gw_card_ended: "Terminou",
+	gw_card_hint:
+		"Carrega no botão para participar, carrega outra vez para sair",
+
+	// /gw config
+	gw_config_title: "Aspeto dos sorteios",
+	gw_config_desc:
+		"Escolhe o aspeto dos sorteios deste servidor. Uma alteração aplica-se aos sorteios iniciados depois.",
+	gw_config_style: "Aspeto",
+	gw_config_style_embed: "Embed do iHorizon",
+	gw_config_style_embed_dsc: "O aspeto clássico",
+	gw_config_style_custom: "Os teus embeds",
+	gw_config_style_custom_dsc:
+		"Embeds criados com /utils embed ou no dashboard",
+	gw_config_style_card: "Cartão do iHorizon",
+	gw_config_style_card_dsc:
+		"Cartão moderno: imagem grande, dados claros, botões dentro",
+	gw_config_running: "Enquanto decorre",
+	gw_config_ended: "Depois de terminar",
+	gw_config_no_embed_hint:
+		"Ainda não há nenhum embed escolhido: é usado o embed do iHorizon.",
+	gw_config_variables: "Variáveis",
+	gw_config_variables_help:
+		"As menções e as datas só aparecem na descrição e nos campos de um embed.",
+	gw_config_button_embeds: "Escolher os embeds",
+	gw_config_button_preview_running: "Pré-visualizar: a decorrer",
+	gw_config_button_preview_ended: "Pré-visualizar: terminado",
+	gw_config_modal_title: "Embeds dos sorteios",
+	gw_config_modal_running_label: "Código do embed enquanto decorre",
+	gw_config_modal_ended_label: "Código do embed depois de terminar",
+	gw_config_modal_desc: "Vazio: é usado o embed do iHorizon",
+	gw_config_embed_not_found:
+		"${emoji_No} | Nenhum embed está guardado com o código `${embed_id}`!",
+	gw_config_sample_prize: "Discord Nitro (1 mês)",
 
 	// Comandos de moderação
 	// /ban, /kick, /clear, /lock, /unlock, /avatar, /lockall,

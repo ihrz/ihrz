@@ -2408,6 +2408,53 @@ export default {
 	gw_go_modal_req_value_label: "조건 값 (역할 ID 또는 숫자)",
 	gw_go_modal_image: "미리보기 이미지 설정",
 	gw_go_modal_image_label: "이미지 URL",
+	gw_go_modal_image_help:
+		"이미지 링크를 입력하거나 파일을 보내 주세요. 둘 다 있으면 링크가 사용돼요.",
+	gw_go_modal_image_file_label: "또는 이미지 보내기",
+	gw_go_modal_image_file_desc: "PNG, JPEG, GIF 또는 WebP, 최대 8MB",
+	gw_go_image_needed:
+		"${emoji_No} | 이미지 링크를 입력하거나 파일을 보내 주세요!",
+	gw_go_invalid_file:
+		"${emoji_No} | 이 파일은 사용할 수 없어요. 8MB 이하의 PNG, JPEG, GIF 또는 WebP 이미지를 보내 주세요!",
+	gw_go_image_file: "이미지 전송됨",
+	gw_go_opt_remove_image: "이미지 제거",
+	gw_go_back_button: "편집으로 돌아가기",
+	gw_go_back_expires: "이 버튼 만료: ${time}",
+
+	gw_card_running: "${host} 님의 경품 추첨",
+	gw_card_over: "경품 추첨 종료, 주최: ${host}",
+	gw_card_ends: "종료 예정",
+	gw_card_ended: "종료됨",
+	gw_card_hint: "버튼을 누르면 참여하고, 다시 누르면 나가요",
+
+	// /gw config
+	gw_config_title: "경품 추첨 모양",
+	gw_config_desc:
+		"이 서버의 경품 추첨이 어떻게 보일지 선택하세요. 변경 사항은 이후에 시작한 경품 추첨에 적용돼요.",
+	gw_config_style: "모양",
+	gw_config_style_embed: "iHorizon 임베드",
+	gw_config_style_embed_dsc: "기본 모양",
+	gw_config_style_custom: "내 임베드",
+	gw_config_style_custom_dsc: "/utils embed 또는 대시보드에서 만든 임베드",
+	gw_config_style_card: "iHorizon 카드",
+	gw_config_style_card_dsc: "큰 이미지, 깔끔한 정보, 버튼이 담긴 최신 카드",
+	gw_config_running: "진행 중",
+	gw_config_ended: "종료 후",
+	gw_config_no_embed_hint:
+		"아직 선택한 임베드가 없어 iHorizon 임베드를 사용해요.",
+	gw_config_variables: "변수",
+	gw_config_variables_help:
+		"멘션과 날짜는 임베드의 설명과 필드에서만 표시돼요.",
+	gw_config_button_embeds: "임베드 선택",
+	gw_config_button_preview_running: "미리보기: 진행 중",
+	gw_config_button_preview_ended: "미리보기: 종료",
+	gw_config_modal_title: "경품 추첨 임베드",
+	gw_config_modal_running_label: "진행 중 임베드 코드",
+	gw_config_modal_ended_label: "종료 후 임베드 코드",
+	gw_config_modal_desc: "비워 두면 iHorizon 임베드를 사용해요",
+	gw_config_embed_not_found:
+		"${emoji_No} | `${embed_id}` 코드로 저장된 임베드가 없어요!",
+	gw_config_sample_prize: "Discord Nitro (1개월)",
 
 	// Moderation commands
 	// /ban, /kick, /clear, /lock, /unlock, /avatar, /lockall,

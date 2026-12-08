@@ -2049,6 +2049,54 @@ export default {
 	gw_go_modal_req_value_label: "Значення умови (ID ролі або число)",
 	gw_go_modal_image: "Вказати зображення попереднього перегляду",
 	gw_go_modal_image_label: "URL зображення",
+	gw_go_modal_image_help:
+		"Вкажіть посилання на зображення або надішліть файл. Якщо є і те, і те, використовується посилання.",
+	gw_go_modal_image_file_label: "Або надішліть зображення",
+	gw_go_modal_image_file_desc: "PNG, JPEG, GIF або WebP, не більше 8 МБ",
+	gw_go_image_needed:
+		"${emoji_No} | Вкажіть посилання на зображення або надішліть файл!",
+	gw_go_invalid_file:
+		"${emoji_No} | Цей файл не підходить: надішліть зображення PNG, JPEG, GIF або WebP не більше 8 МБ!",
+	gw_go_image_file: "Зображення надіслано",
+	gw_go_opt_remove_image: "Прибрати зображення",
+	gw_go_back_button: "Повернутися до редагування",
+	gw_go_back_expires: "Кнопка перестане працювати ${time}.",
+
+	gw_card_running: "Розіграш від ${host}",
+	gw_card_over: "Розіграш завершено, від ${host}",
+	gw_card_ends: "Завершиться",
+	gw_card_ended: "Завершено",
+	gw_card_hint: "Натисніть кнопку, щоб взяти участь, і ще раз, щоб вийти",
+
+	// /gw config
+	gw_config_title: "Вигляд розіграшів",
+	gw_config_desc:
+		"Виберіть, який вигляд мають розіграші цього сервера. Зміна діє для розіграшів, початих після неї.",
+	gw_config_style: "Вигляд",
+	gw_config_style_embed: "Ембед iHorizon",
+	gw_config_style_embed_dsc: "Класичний вигляд",
+	gw_config_style_custom: "Ваші ембеди",
+	gw_config_style_custom_dsc: "Ембеди з /utils embed або з панелі керування",
+	gw_config_style_card: "Картка iHorizon",
+	gw_config_style_card_dsc:
+		"Сучасна картка: велике зображення й кнопки всередині",
+	gw_config_running: "Поки він триває",
+	gw_config_ended: "Після завершення",
+	gw_config_no_embed_hint:
+		"Ембед ще не вибрано: використовується ембед iHorizon.",
+	gw_config_variables: "Змінні",
+	gw_config_variables_help:
+		"Згадки й дати видно лише в описі та полях ембеда.",
+	gw_config_button_embeds: "Вибрати ембеди",
+	gw_config_button_preview_running: "Перегляд: триває",
+	gw_config_button_preview_ended: "Перегляд: завершено",
+	gw_config_modal_title: "Ембеди розіграшів",
+	gw_config_modal_running_label: "Код ембеда, поки розіграш триває",
+	gw_config_modal_ended_label: "Код ембеда після завершення",
+	gw_config_modal_desc: "Порожньо: використовується ембед iHorizon",
+	gw_config_embed_not_found:
+		"${emoji_No} | Під кодом `${embed_id}` не збережено жодного ембеда!",
+	gw_config_sample_prize: "Discord Nitro (1 місяць)",
 	ban_not_permission:
 		"${emoji_No} | У вас немає дозволу на блокування учасників.",
 	ban_dont_found_member: "🔍 | Не вдалося знайти цього учасника",

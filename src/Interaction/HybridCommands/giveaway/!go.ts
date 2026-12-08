@@ -41,12 +41,19 @@ import {
 	StringSelectMenuInteraction,
 	StringSelectMenuOptionBuilder,
 	TextDisplayBuilder,
-	TextInputStyle
+	TextInputStyle,
+	time
 } from "discord.js";
 
 import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
+import {
+	readGiveawayLook,
+	readUploadedImage
+} from "../../../core/modules/giveawayLook.js";
+import { GiveawayImageFile } from "../../../../types/giveaways.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
+import { styleLabel } from "./!config.js";
 
 interface GiveawayPanelState {
 	prize: string | null;
@@ -57,11 +64,15 @@ interface GiveawayPanelState {
 		value: string | null;
 	};
 	channelId: string;
+	/** One or the other: the link of an image, or an image sent in the modal. */
 	imageUrl: string | null;
+	imageFile: GiveawayImageFile | null;
 }
 
 const PANEL_ACCENT = 0x9a5af2;
 const COLLECTOR_TIME = 1_250_000 * 2;
+/** After a refused launch: how long the button back to the panel works. */
+const BACK_TIME = 10 * 60_000;
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -85,8 +96,12 @@ export const subCommand: SubCommand = {
 			winners: null,
 			requirement: { type: "none", value: null },
 			channelId: interaction.channel.id,
-			imageUrl: null
+			imageUrl: null,
+			imageFile: null
 		};
+		const look = await readGiveawayLook(client, interaction.guild.id);
+		// The file the panel's message holds now: sent again only when it changes.
+		let shownFile: GiveawayImageFile | null = null;
 
 		if (client.func.method.isMessage(interaction)) {
 			const winnersArg = client.func.method.number(args!, 0);
@@ -147,15 +162,19 @@ export const subCommand: SubCommand = {
 						`**${client.iHorizon_Emojis.Sunglass} ${lang.gw_go_opt_winners} :** ${state.winners || lang.var_no_set}`,
 						`**${client.iHorizon_Emojis.Security} ${lang.gw_go_opt_requirement} :** ${requirementToString()}`,
 						`**${client.iHorizon_Emojis.Pointer} ${lang.gw_go_channel_placeholder} :** <#${state.channelId}>`,
-						`**${client.iHorizon_Emojis.Camera} ${lang.gw_go_opt_image} :** ${state.imageUrl || lang.var_no_set}`
+						`**${client.iHorizon_Emojis.Camera} ${lang.gw_go_opt_image} :** ${state.imageFile ? lang.gw_go_image_file : state.imageUrl || lang.var_no_set}`,
+						`**${client.iHorizon_Emojis.Ticket_Paint} ${lang.gw_config_style} :** ${styleLabel(lang, look.style)} (\`/gw config\`)`
 					].join("\n")
 				)
 			);
 
-			if (state.imageUrl) {
+			const image = state.imageFile
+				? `attachment://${state.imageFile.name}`
+				: state.imageUrl;
+			if (image) {
 				container.addMediaGalleryComponents(
 					new MediaGalleryBuilder().addItems(
-						new MediaGalleryItemBuilder().setURL(state.imageUrl)
+						new MediaGalleryItemBuilder().setURL(image)
 					)
 				);
 			}
@@ -205,7 +224,17 @@ export const subCommand: SubCommand = {
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.gw_go_opt_image)
 						.setValue("image")
-						.setEmoji(client.iHorizon_Emojis.Camera)
+						.setEmoji(client.iHorizon_Emojis.Camera),
+					...(state.imageUrl || state.imageFile
+						? [
+								new StringSelectMenuOptionBuilder()
+									.setLabel(lang.gw_go_opt_remove_image)
+									.setValue("remove_image")
+									.setEmoji(
+										client.iHorizon_Emojis.Ticket_Trash
+									)
+							]
+						: [])
 				]);
 		}
 
@@ -241,16 +270,51 @@ export const subCommand: SubCommand = {
 		}
 
 		async function refreshPanelMessage(panelMessage: Message) {
+			const files =
+				state.imageFile === shownFile
+					? {}
+					: {
+							files: state.imageFile ? [state.imageFile] : [],
+							attachments: []
+						};
+			shownFile = state.imageFile;
 			await panelMessage.edit({
 				components: [buildContainer()],
-				files: [],
+				...files,
 				flags: [MessageFlags.IsComponentsV2]
 			});
 		}
 
-		async function prompt(panelMessage: Message, text: string) {
+		async function prompt(
+			panelMessage: Message,
+			text: string,
+			back = false
+		) {
+			const container = buildPromptContainer(text);
+			if (back) {
+				const expiresAt = new Date(Date.now() + BACK_TIME);
+				container
+					.addTextDisplayComponents(
+						new TextDisplayBuilder().setContent(
+							`-# ${lang.gw_go_back_expires.replace("${time}", time(expiresAt, "R"))}`
+						)
+					)
+					.addActionRowComponents(
+						new ActionRowBuilder<ButtonBuilder>().addComponents(
+							new ButtonBuilder()
+								.setCustomId("gw_go_back")
+								.setLabel(lang.gw_go_back_button)
+								.setStyle(ButtonStyle.Primary)
+								.setEmoji(
+									client.iHorizon_Emojis.Ticket_Settings
+								)
+						)
+					);
+			}
+			// The sent image leaves the message: the panel posts it again if it comes back.
+			shownFile = null;
 			await panelMessage.edit({
-				components: [buildPromptContainer(text)],
+				components: [container],
 				files: [],
 				flags: [MessageFlags.IsComponentsV2]
 			});
@@ -466,12 +530,23 @@ export const subCommand: SubCommand = {
 					deferUpdate: false,
 					fields: [
 						{
+							type: "text_display",
+							content: lang.gw_go_modal_image_help
+						},
+						{
 							customId: "image",
 							label: lang.gw_go_modal_image_label,
+							placeHolder: "https://",
 							style: TextInputStyle.Short,
 							required: false,
-							minLength: 1,
-							maxLength: 300
+							maxLength: 1000
+						},
+						{
+							type: "file_upload",
+							customId: "image_file",
+							label: lang.gw_go_modal_image_file_label,
+							description: lang.gw_go_modal_image_file_desc,
+							fileTypes: ["image"]
 						}
 					]
 				},
@@ -481,25 +556,42 @@ export const subCommand: SubCommand = {
 			if (!modal) return;
 
 			const imageUrl = modal.fields.getTextInputValue("image").trim();
+			const upload = modal.fields.getUploadedFiles("image_file")?.first();
 
 			await modal.deferUpdate();
 
-			if (!imageUrl) {
-				state.imageUrl = null;
-				return await refreshPanelMessage(panelMessage);
+			let refusal: string | null = null;
+			if (
+				imageUrl &&
+				(await client.func.mediaManipulation.isImageUrl(imageUrl))
+			) {
+				state.imageUrl = imageUrl;
+				state.imageFile = null;
+			} else if (upload) {
+				const imageFile = await readUploadedImage(upload);
+				if (imageFile) {
+					state.imageUrl = null;
+					state.imageFile = imageFile;
+				} else refusal = lang.gw_go_invalid_file;
+			} else {
+				refusal = imageUrl
+					? lang.gw_go_invalid_image
+					: lang.gw_go_image_needed;
 			}
 
-			if (!(await client.func.mediaManipulation.isImageUrl(imageUrl))) {
-				return await modal.followUp({
-					content: lang.gw_go_invalid_image.replace(
-						"${emoji_No}",
-						client.iHorizon_Emojis.No
-					),
-					flags: [1 << 6]
-				});
-			}
+			// Refused too: the menu is redrawn, so the same setting can be picked again.
+			await refreshPanelMessage(panelMessage);
+			if (refusal)
+				await modal.followUp({ content: refusal, flags: [1 << 6] });
+		}
 
-			state.imageUrl = imageUrl;
+		async function removeImage(
+			panelMessage: Message,
+			selectInteraction: StringSelectMenuInteraction<CacheType>
+		) {
+			await selectInteraction.deferUpdate();
+			state.imageUrl = null;
+			state.imageFile = null;
 			await refreshPanelMessage(panelMessage);
 		}
 
@@ -564,12 +656,10 @@ export const subCommand: SubCommand = {
 			return null;
 		}
 
-		async function launch(panelMessage: Message) {
+		/** Posts the giveaway; the reason when it can't, the panel can then be corrected. */
+		async function launch(panelMessage: Message): Promise<string | null> {
 			const error = validateState();
-
-			if (error) {
-				return await prompt(panelMessage, error);
-			}
+			if (error) return error;
 
 			const targetChannel = interaction.guild!.channels.cache.get(
 				state.channelId
@@ -580,9 +670,7 @@ export const subCommand: SubCommand = {
 				client.iHorizon_Emojis.No
 			);
 
-			if (!targetChannel?.isSendable()) {
-				return await prompt(panelMessage, channelError);
-			}
+			if (!targetChannel?.isSendable()) return channelError;
 
 			try {
 				await client.giveawaysManager.create(targetChannel, {
@@ -591,13 +679,14 @@ export const subCommand: SubCommand = {
 					winnerCount: state.winners!,
 					hostedBy: interaction.member!.user.id,
 					embedImageURL: state.imageUrl,
+					imageFile: state.imageFile,
 					requirement: {
 						type: state.requirement.type,
 						value: state.requirement.value
 					}
 				});
 			} catch {
-				return await prompt(panelMessage, channelError);
+				return channelError;
 			}
 
 			await client.func.ihorizon_logs(interaction, {
@@ -614,6 +703,7 @@ export const subCommand: SubCommand = {
 					targetChannel.toString()!
 				)}`
 			);
+			return null;
 		}
 
 		const panelMessage = await client.func.method.interactionSend(
@@ -665,6 +755,9 @@ export const subCommand: SubCommand = {
 					case "image":
 						await askImage(panelMessage, i);
 						break;
+					case "remove_image":
+						await removeImage(panelMessage, i);
+						break;
 				}
 			}
 		);
@@ -684,6 +777,10 @@ export const subCommand: SubCommand = {
 			await refreshPanelMessage(panelMessage);
 		});
 
+		const collectors = [selectCollector, channelCollector, buttonCollector];
+		// One launch at a time: a double click would start two giveaways.
+		let launching = false;
+
 		buttonCollector.on("collect", async (i: ButtonInteraction) => {
 			if (i.user.id !== interaction.member!.user.id) {
 				return i.reply({
@@ -693,9 +790,26 @@ export const subCommand: SubCommand = {
 			}
 
 			await i.deferUpdate();
+			if (launching) return;
+
+			if (i.customId === "gw_go_back") {
+				for (const collector of collectors) collector.resetTimer();
+				await refreshPanelMessage(panelMessage);
+				return;
+			}
 
 			if (i.customId === "gw_go_launch") {
-				await launch(panelMessage);
+				launching = true;
+				const refusal = await launch(panelMessage).finally(() => {
+					launching = false;
+				});
+				if (refusal) {
+					// Everything set is kept: the button brings the panel back.
+					for (const collector of collectors)
+						collector.resetTimer({ time: BACK_TIME });
+					await prompt(panelMessage, refusal, true);
+					return;
+				}
 			} else {
 				await prompt(
 					panelMessage,
@@ -703,9 +817,7 @@ export const subCommand: SubCommand = {
 				);
 			}
 
-			selectCollector.stop("legitEnd");
-			channelCollector.stop("legitEnd");
-			buttonCollector.stop("legitEnd");
+			for (const collector of collectors) collector.stop("legitEnd");
 		});
 
 		selectCollector.on("end", async (_, reason) => {

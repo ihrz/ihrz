@@ -49,6 +49,7 @@ import {
 	GiveawayOptionError,
 	startGiveaway
 } from "../giveawaysManager.js";
+import { isUploadedImage } from "../giveawayLook.js";
 import {
 	canManageSuggestions,
 	deleteSuggestion,
@@ -162,9 +163,42 @@ export function summarizeGiveaway(id: string, g: Giveaway): GiveawaySummary {
 			type: g.requirement?.type ?? "none",
 			value: g.requirement?.value ?? null
 		},
-		imageUrl: g.embedImageURL ?? null,
+		// An image sent as a file only exists on the message (`uploadedImageUrl`).
+		imageUrl: isUploadedImage(g.embedImageURL)
+			? null
+			: (g.embedImageURL ?? null),
 		url: messageUrl(g.guildId, g.channelId, id)
 	};
+}
+
+// The link Discord gave the file `giveaway.*` of a message, wherever it is: an
+// attachment shown by an embed or a card leaves the message's attachments.
+export function postedImageUrl(
+	message: Pick<Message, "attachments" | "embeds" | "components">
+): string | null {
+	return (
+		/https:\/\/[^"\s]+\/giveaway\.(?:png|jpg|gif|webp)[^"\s]*/.exec(
+			JSON.stringify([
+				[...message.attachments.values()].map((a) => a.url),
+				message.embeds,
+				message.components
+			])
+		)?.[0] ?? null
+	);
+}
+
+// Discord's links expire: read from the message each time.
+async function uploadedImageUrl(
+	guild: Guild,
+	giveaway: Pick<GiveawaySummary, "id" | "channelId">
+): Promise<string | null> {
+	const channel = guild.channels.cache.get(giveaway.channelId);
+	if (!channel?.isTextBased()) return null;
+	const message = await withTimeout(
+		channel.messages.fetch({ message: giveaway.id, force: true }),
+		BOARD_FETCH_TIMEOUT_MS
+	);
+	return message ? postedImageUrl(message) : null;
 }
 
 // Active giveaways first (ending soonest first), then the ended ones (most
@@ -472,10 +506,25 @@ export const communityActions: ActionGroup = {
 				.map(({ giveawayId, giveawayData }) =>
 					summarizeGiveaway(giveawayId, giveawayData)
 				);
-			return {
-				total: mine.length,
-				giveaways: sortGiveaways(mine).slice(0, MAX_GIVEAWAYS_LISTED)
-			};
+			const giveaways = sortGiveaways(mine).slice(
+				0,
+				MAX_GIVEAWAYS_LISTED
+			);
+			const uploaded = new Set(
+				all
+					.filter(({ giveawayData }) =>
+						isUploadedImage(giveawayData?.embedImageURL)
+					)
+					.map(({ giveawayId }) => giveawayId)
+			);
+			await mapLimit(
+				giveaways.filter((g) => uploaded.has(g.id)),
+				BOARD_FETCH_CONCURRENCY,
+				async (g) => {
+					g.imageUrl = await uploadedImageUrl(guild, g);
+				}
+			);
+			return { total: mine.length, giveaways };
 		}
 	},
 

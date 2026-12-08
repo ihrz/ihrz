@@ -222,6 +222,53 @@ describe("community actions: shared giveaway checks", () => {
 			community.sortGiveaways([old, later, ended, soon]).map((g) => g.id)
 		).toEqual(["2", "3", "1", "4"]);
 	});
+
+	test("an image sent as a file: its link is read from the message, embed or card", () => {
+		const url =
+			"https://cdn.discordapp.com/attachments/1/2/giveaway.png?ex=a&is=b";
+		const summary = community.summarizeGiveaway("1", {
+			isValid: true,
+			guildId: GUILD,
+			channelId: CHANNEL,
+			winnerCount: 1,
+			prize: "p",
+			hostedBy: ACTOR,
+			entries: [],
+			winners: [],
+			ended: GiveawayEndedStatus.NOT_ENDED,
+			expireIn: new Date(1000),
+			embedImageURL: "attachment://giveaway.png",
+			requirement: { type: "none", value: null }
+		});
+		expect(summary.imageUrl).toBeNull();
+		const read = (message: object) =>
+			community.postedImageUrl({
+				attachments: new Map(),
+				embeds: [],
+				components: [],
+				...message
+			} as never);
+		expect(read({ embeds: [{ image: { url } }] })).toBe(url);
+		expect(
+			read({
+				components: [
+					{ type: 17, components: [{ items: [{ media: { url } }] }] }
+				]
+			})
+		).toBe(url);
+		expect(
+			read({
+				embeds: [
+					{
+						footer: {
+							icon_url:
+								"https://cdn.discordapp.com/attachments/1/2/footer_icon.png"
+						}
+					}
+				]
+			})
+		).toBeNull();
+	});
 });
 
 describe("community actions: parsing", () => {

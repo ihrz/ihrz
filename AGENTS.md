@@ -177,6 +177,13 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - A threads' channel other than the panel's gets a hub (`ensureThreadHub`: one message per channel, id in `GUILD.TICKET_THREAD_HUB.<channelId>`, posted again when deleted, posted when a ticket opens there and when `/ticket panel` sends the panel). Its button `ticket-thread-summary` answers ephemerally with `threadTicketSummary`: the thread tickets of that channel the clicker can see (`canSeeThread`, shared with the dashboard), open first, 15 at most. Never a public list: the channel may be seen by everyone.
 - The gateway mirrors these fields (`HorizonGateway/src/dash_tickets.rs`, `normalize_panel`) and checks the threads' channels (text channel of the guild): a new panel field must be added there too, or a dashboard save drops it.
 
+## Giveaways (`giveawayLook.ts`)
+
+- A giveaway's message is ALWAYS drawn by `renderGiveaway` from its data (start, each entry or leave, end, reroll), never by editing the embed already posted. Three looks (`GUILD.GIVEAWAY_CONFIG.style`, `GiveawayConfigSchema`): `embed` (iHorizon's, default), `custom` (the server's saved embeds, `runningEmbedId` / `endedEmbedId`, variables `GIVEAWAY_VARS` filled in one pass; none chosen or deleted = iHorizon's) and `card` (Components V2).
+- The settings are read once, when the giveaway starts, and copied into it (`Giveaway.look`): Discord can't turn a plain message into a Components V2 one, nor back. Never read the server's settings to redraw a giveaway.
+- An image sent in the modal (`file_upload` field of `modalHelper`, `readUploadedImage`) is checked (8 MB, PNG / JPEG / GIF / WebP read from its bytes with `sniffImageType`, never from its name or Discord's type) and downloaded at once (Discord's links expire), posted as `giveaway.<ext>` with the message and stored as `embedImageURL: "attachment://giveaway.<ext>"`. An edit of the message never passes `files` or `attachments`: they would drop that image. Its current link is read from the message (`community.ts::postedImageUrl`).
+- The dashboard writes the same section (HorizonGateway `guild_rules.rs::check_giveaway_config`): a new field must be added there too, or the save is refused.
+
 ## Last.fm (`/lastfm`)
 
 - Cards in `src/core/modules/lastfmCards.ts`, built with `uiCard.buildCard` (accent `LASTFM_ACCENT`): `lastfmStatusCard` (status, config, login all answer with it) and `lastfmOverviewCard`. No embed left in the category.

@@ -2373,6 +2373,53 @@ export default {
 	gw_go_modal_req_value_label: "قيمة الشرط (معرف الرتبة أو رقم)",
 	gw_go_modal_image: "تحديد صورة المعاينة",
 	gw_go_modal_image_label: "رابط الصورة",
+	gw_go_modal_image_help:
+		"أدخل رابط صورة أو أرسل ملفًا. إذا وُجد الاثنان، يُستخدم الرابط.",
+	gw_go_modal_image_file_label: "أو أرسل صورة",
+	gw_go_modal_image_file_desc:
+		"PNG أو JPEG أو GIF أو WebP، بحد أقصى 8 ميغابايت",
+	gw_go_image_needed: "${emoji_No} | أدخل رابط صورة أو أرسل ملفًا!",
+	gw_go_invalid_file:
+		"${emoji_No} | لا يمكن استخدام هذا الملف: أرسل صورة PNG أو JPEG أو GIF أو WebP بحد أقصى 8 ميغابايت!",
+	gw_go_image_file: "تم إرسال الصورة",
+	gw_go_opt_remove_image: "إزالة الصورة",
+	gw_go_back_button: "العودة إلى التعديل",
+	gw_go_back_expires: "تنتهي صلاحية هذا الزر ${time}.",
+
+	gw_card_running: "سحب من ${host}",
+	gw_card_over: "انتهى السحب، من ${host}",
+	gw_card_ends: "ينتهي",
+	gw_card_ended: "انتهى",
+	gw_card_hint: "اضغط الزر للمشاركة، واضغطه مرة أخرى للمغادرة",
+
+	// /gw config
+	gw_config_title: "مظهر السحوبات",
+	gw_config_desc:
+		"اختر مظهر السحوبات في هذا الخادم. يُطبَّق التغيير على السحوبات التي تبدأ بعده.",
+	gw_config_style: "المظهر",
+	gw_config_style_embed: "إيمبد iHorizon",
+	gw_config_style_embed_dsc: "المظهر الكلاسيكي",
+	gw_config_style_custom: "الإيمبدات الخاصة بك",
+	gw_config_style_custom_dsc: "إيمبدات من /utils embed أو من لوحة التحكم",
+	gw_config_style_card: "بطاقة iHorizon",
+	gw_config_style_card_dsc:
+		"بطاقة حديثة: صورة كبيرة ومعلومات واضحة وأزرار بداخلها",
+	gw_config_running: "أثناء السحب",
+	gw_config_ended: "بعد انتهائه",
+	gw_config_no_embed_hint: "لم يُختر أي إيمبد بعد: يُستخدم إيمبد iHorizon.",
+	gw_config_variables: "المتغيرات",
+	gw_config_variables_help:
+		"تظهر الإشارات والتواريخ في وصف الإيمبد وحقوله فقط.",
+	gw_config_button_embeds: "اختيار الإيمبدات",
+	gw_config_button_preview_running: "معاينة: جارٍ",
+	gw_config_button_preview_ended: "معاينة: منتهٍ",
+	gw_config_modal_title: "إيمبدات السحوبات",
+	gw_config_modal_running_label: "رمز الإيمبد أثناء السحب",
+	gw_config_modal_ended_label: "رمز الإيمبد بعد انتهائه",
+	gw_config_modal_desc: "فارغ: يُستخدم إيمبد iHorizon",
+	gw_config_embed_not_found:
+		"${emoji_No} | لا يوجد إيمبد محفوظ بالرمز `${embed_id}`!",
+	gw_config_sample_prize: "Discord Nitro (شهر واحد)",
 
 	// Moderation commands
 	// /ban, /kick, /clear, /lock, /unlock, /avatar, /lockall,

@@ -6186,6 +6186,43 @@
         "category": "giveaway",
         "options": [
             {
+                "name": "config",
+                "name_localizations": {
+                    "fr": "config",
+                    "ja": "config",
+                    "ru": "config",
+                    "es-ES": "config",
+                    "ko": "config",
+                    "uk": "config",
+                    "de": "config",
+                    "it": "config",
+                    "pt-BR": "config",
+                    "pl": "config"
+                },
+                "prefixName": "gw-config",
+                "aliases": [
+                    "gconfig"
+                ],
+                "description": "Choose how the giveaways look: iHorizon's embed, your own embeds or a card!",
+                "description_localizations": {
+                    "fr": "Choisir l'apparence des giveaways : embed d'iHorizon, vos embeds ou une carte !",
+                    "ja": "ギブアウェイの見た目を選択：iHorizonの埋め込み、自分の埋め込み、カード！",
+                    "ru": "Выбрать вид розыгрышей: эмбед iHorizon, ваши эмбеды или карточка!",
+                    "es-ES": "Elegir el aspecto de los sorteos: embed de iHorizon, tus embeds o una tarjeta!",
+                    "ko": "경품 추첨의 모양을 선택해요: iHorizon 임베드, 내 임베드 또는 카드!",
+                    "uk": "Вибрати вигляд розіграшів: ембед iHorizon, ваші ембеди або картка!",
+                    "de": "Wähle das Aussehen der Gewinnspiele: iHorizons Embed, deine Embeds oder eine Karte!",
+                    "it": "Scegli l'aspetto dei giveaway: embed di iHorizon, i tuoi embed o una scheda!",
+                    "pt-BR": "Escolha a aparência dos sorteios: embed do iHorizon, seus embeds ou um cartão!",
+                    "pl": "Wybierz wygląd konkursów: embed iHorizon, twoje embedy lub karta!"
+                },
+                "type": 1,
+                "permissions": [
+                    "Administrator"
+                ],
+                "commandFullName": "gw config"
+            },
+            {
                 "name": "create",
                 "name_localizations": {
                     "fr": "créer",
@@ -6609,7 +6646,7 @@
                 },
                 "prefixName": "gw-go",
                 "aliases": [
-                    "ggo"
+                    "giveaway"
                 ],
                 "description": "Open an interactive giveaway panel to configure and launch a giveaway!",
                 "description_localizations": {
