@@ -650,3 +650,5 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **`/gw go`**: as a text command, the alias `+ggo` becomes `+giveaway`
 - **Dashboard › Warnings**: the Save button is back (the settings could not be saved)
 - **Dashboard › Embeds**: a **Variables** button (welcome, boosts, tickets, giveaways) that explains each one, and emojis and variables right inside the title, author, footer and fields
+- **Dashboard › Permissions**: the page is rebuilt. A rule covers several commands at once, chosen in a window with a search (by name or by what they do) and whole groups; levels show their role, their members and how many commands they open; limits can be set on several commands too. A rule iHorizon ignores (a command that is gone, or a subgroup such as `/guildconfig set`) is pointed out, with a button to fix it
+- **Dashboard**: the language has its own menu, with the flags, and lists can be used with the keyboard

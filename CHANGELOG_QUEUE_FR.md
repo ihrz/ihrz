@@ -650,3 +650,5 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **`/gw go`** : en commande textuelle, l'alias `+ggo` devient `+giveaway`
 - **Dashboard › Avertissements** : le bouton Enregistrer est de retour (les réglages ne pouvaient pas être enregistrés)
 - **Dashboard › Embeds** : un bouton **Variables** (bienvenue, boosts, tickets, giveaways) avec l'explication de chacune, et les emojis et variables directement dans le titre, l'auteur, le pied de page et les champs
+- **Dashboard › Permissions** : page refaite. Une règle couvre plusieurs commandes d'un coup, choisies dans une fenêtre avec recherche (par nom ou par ce qu'elles font) et groupes entiers ; les niveaux montrent leur rôle, leurs membres et le nombre de commandes qu'ils ouvrent ; les limites se règlent aussi sur plusieurs commandes. Une règle ignorée par iHorizon (commande disparue, ou sous-groupe comme `/guildconfig set`) est signalée, avec un bouton pour la corriger
+- **Dashboard** : le choix de la langue a son propre menu, avec les drapeaux, et les listes s'utilisent au clavier
