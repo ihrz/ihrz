@@ -3690,8 +3690,6 @@ export default {
 	// /confession channel
 	confession_channel_command_work:
 		"Das Bekenntnispanel wurde an ${channel} gesendet",
-	confession_channel_panel_embed_desc:
-		"# **Anonyme Geständnisse**\n\nKlicken Sie auf die Schaltfläche unten, um das Bekenntnisformular zu öffnen. Sie können schreiben, was Sie gestehen müssen. Wenn Sie möchten, können Sie wählen, Ihr Geständnis privat zu machen.\nBeachten Sie, dass Geständnisse möglicherweise nicht anonym bleiben — Serverbesitzer oder jeder mit Zugriff auf Geständnisprotokolle kann Benutzer identifizieren, wenn das Logging aktiviert ist.\n\n## **Ein Geständnis machen**\n\n*Hinweis: Um Ihr Geständnis privat zu machen, schreiben Sie die entsprechende Option in das Formular.*",
 	confession_channel_log_embed_title: "SetChannel Bekenntnismodul",
 	confession_channel_log_embed_desc:
 		"${author} hat den Kanal auf ${channel} gesetzt",
@@ -3716,7 +3714,7 @@ export default {
 
 	// /confession delete
 	confession_sent_confirmation:
-		"Dein Geständnis **#${code}** wurde veröffentlicht.",
+		"${emoji_Confession_Sent} Dein Geständnis **#${code}** wurde veröffentlicht.",
 	confession_not_found: "Kein Geständnis mit dem Code **#${code}** gefunden.",
 	confession_delete_command_work:
 		"Das Geständnis **#${code}** wurde gelöscht.",
@@ -5578,6 +5576,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Gestehen",
+	confession_card_title: "Anonyme Geständnisse",
+	confession_card_text:
+		"Liegt dir etwas auf dem Herzen? Schreib es hier, niemand muss wissen, dass du es warst.",
+	confession_card_anonymous:
+		"**Standardmäßig anonym**: Dein Name erscheint nur, wenn du ihn im Formular zeigen willst.",
+	confession_card_logs:
+		"**Moderiert**: Wenn die Geständnis-Logs aktiv sind, kann das Serverteam sehen, wer ein Geständnis geschrieben hat.",
+	confession_card_thread:
+		"**Antworten**: Jedes Geständnis öffnet einen Thread, und sein Button lässt alle anonym antworten.",
+	confession_card_cooldown: "**Zeit zwischen zwei Geständnissen**: ${time}",
+	confession_card_paused: "Geständnisse sind gerade ausgeschaltet.",
+	confession_card_signed: "Unterschrieben von ${author}",
+	confession_card_unsigned: "Anonym",
+	confession_reply_card: "Anonyme Antwort",
 	confession_panel_title: "Geständnis-Panel",
 	confession_panel_state_on: "Geständnisse sind aktiviert",
 	confession_panel_state_off: "Geständnisse sind deaktiviert",
@@ -5588,7 +5600,7 @@ export default {
 	confession_panel_value_off: "aus",
 	confession_panel_field_cooldown: "Wartezeit",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "Standard",
+	confession_panel_embed_default: "die Karte von iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` nicht gefunden, das Standard-Embed wird angezeigt",
 	confession_panel_field_button: "Button",

@@ -588,9 +588,12 @@ const handlers: Record<string, ChangeHandler> = {
 
 		const same = (a: unknown, b: unknown) =>
 			JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+		// What the panel shows: its look, and on the card the cooldown, the
+		// threads line and the "turned off" state.
 		if (
-			!same(prevConfig?.button, nextConfig?.button) ||
-			!same(prevConfig?.embedId, nextConfig?.embedId)
+			(
+				["button", "embedId", "cooldown", "thread", "disable"] as const
+			).some((key) => !same(prevConfig?.[key], nextConfig?.[key]))
 		) {
 			await refreshConfessionPanel(client, guild);
 		}

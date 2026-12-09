@@ -2954,8 +2954,6 @@ export default {
 		"## Роль стаффу TempVoice\nРолі зі списку тепер можуть заходити в канал і модерувати його!\n",
 	confession_channel_command_work:
 		"Панель исповедей була надіслана у ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Анонімні Сповіді**\n\nНатисніть кнопку нижче, щоб відкрити форму сповіді. Ви можете написати те, що хочете сповідати. Якщо хочете, можете зробити вашу сповідь приватною.\n\n## **Зробити Сповідь**\n\n*Примітка: Щоб зробити вашу сповідь приватною, вкажіть відповідний варіант у формі.*",
 	confession_channel_log_embed_title: "Модуль Установки Каналу Сповідей",
 	confession_channel_log_embed_desc:
 		"${author} встановив канал на ${channel}",
@@ -2970,7 +2968,8 @@ export default {
 	confession_log_embed_title_on_enable: "Увімкнення/Вимкнення Сповідей",
 	confession_log_embed_desc_on_enable: "${author} увімкнув модуль сповідей!",
 	confession_log_embed_desc_on_disabled: "${author} вимкнув модуль сповідей!",
-	confession_sent_confirmation: "Ваше зізнання **#${code}** опубліковано.",
+	confession_sent_confirmation:
+		"${emoji_Confession_Sent} Ваше зізнання **#${code}** опубліковано.",
 	confession_not_found: "Зізнання з кодом **#${code}** не знайдено.",
 	confession_delete_command_work: "Зізнання **#${code}** видалено.",
 	confession_delete_log_embed_title: "Видалення зізнання",
@@ -4559,6 +4558,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Зізнатися",
+	confession_card_title: "Анонімні зізнання",
+	confession_card_text:
+		"Є що сказати? Напишіть тут — ніхто не дізнається, що це були ви.",
+	confession_card_anonymous:
+		"**Анонімно за замовчуванням**: ваше ім'я з'явиться, лише якщо ви вирішите показати його у формі.",
+	confession_card_logs:
+		"**Під модерацією**: якщо журнал зізнань увімкнено, команда сервера може побачити, хто написав зізнання.",
+	confession_card_thread:
+		"**Відповіді**: кожне зізнання відкриває гілку, а його кнопка дозволяє всім відповідати анонімно.",
+	confession_card_cooldown: "**Час між двома зізнаннями**: ${time}",
+	confession_card_paused: "Зізнання зараз вимкнено.",
+	confession_card_signed: "Підписано: ${author}",
+	confession_card_unsigned: "Анонімно",
+	confession_reply_card: "Анонімна відповідь",
 	confession_panel_title: "Панель зізнань",
 	confession_panel_state_on: "Зізнання увімкнено",
 	confession_panel_state_off: "Зізнання вимкнено",
@@ -4569,7 +4582,7 @@ export default {
 	confession_panel_value_off: "вимкнено",
 	confession_panel_field_cooldown: "Затримка",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "за замовчуванням",
+	confession_panel_embed_default: "картка iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` не знайдено, показано embed за замовчуванням",
 	confession_panel_field_button: "Кнопка",

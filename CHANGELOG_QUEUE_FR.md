@@ -109,7 +109,11 @@ Le panneau du titre en cours a un cœur **Love** : un clic ajoute le titre à vo
 
 ## 🤫 Confessions — un seul panneau pour tout
 
-`/confession channel`, `/confession config`, `/confession thread` et `/confession cooldown` sont remplacées par **`/confession panel`** (administrateurs) : une seule carte pour publier le panneau dans un salon, activer ou couper les confessions et les fils, régler le délai, et **personnaliser le panneau** : texte, emoji (unicode ou du serveur) et couleur du bouton (bleu, gris, vert, rouge), et un **embed enregistré avec `/embed`** affiché à la place de celui par défaut, grâce à son code. Chaque changement met à jour le panneau publié tout de suite, et la carte montre un aperçu du bouton. `/confession delete`, `ban` et `unban` ne changent pas.
+`/confession channel`, `/confession config`, `/confession thread` et `/confession cooldown` sont remplacées par **`/confession panel`** (administrateurs) : une seule carte pour publier le panneau dans un salon, activer ou couper les confessions et les fils, régler le délai, et **personnaliser le panneau** : texte, emoji (unicode ou du serveur) et couleur du bouton (bleu, gris, vert, rouge), et un **embed enregistré avec `/embed`** affiché à la place de la carte d'iHorizon, grâce à son code. Chaque changement (bouton, embed, délai, fils, activation) met à jour le panneau publié tout de suite, et la carte montre un aperçu du bouton. `/confession delete`, `ban` et `unban` ne changent pas.
+
+- **Un nouveau look** : le panneau, chaque confession et chaque réponse anonyme sont maintenant des cartes Components V2, avec leurs propres emojis. Le panneau explique à quel point les confessions sont anonymes (et que l'équipe voit l'auteur si les logs de confessions sont activés), affiche le délai et les fils, et grise son bouton quand les confessions sont coupées. Le bouton prend une enveloppe si aucun emoji n'est choisi
+- **Les confessions telles qu'écrites** : le texte s'affiche dans une citation, sans mise en forme, et une mention reste écrite telle quelle au lieu de devenir un nom. Une confession signée montre la mention et l'avatar de son auteur
+- **Corrigé** : sur un serveur dont la liste des confessions était enregistrée sous une ancienne forme, une nouvelle confession était publiée mais jamais enregistrée : le panneau ne revenait plus en dessous, et **Répondre anonymement**, `/confession delete` et `/confession ban` ne marchaient pas. La liste est réparée à la confession suivante, et répondre à une confession inconnue le dit au lieu de ne rien faire
 
 ---
 

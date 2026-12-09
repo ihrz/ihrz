@@ -2959,8 +2959,6 @@ export default {
 		"## Rola staffu TempVoice\nWymienione tu role mogą teraz dołączać do kanału i go moderować!\n",
 	confession_channel_command_work:
 		"Panel wyznań został wysłany na ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Anonimowe wyznania**\n\nKliknij przycisk poniżej, aby otworzyć formularz wyznania. Możesz napisać to, co chcesz wyznać. Jeśli chcesz, możesz zrobić swoje wyznanie prywatnym.\nPamiętaj, że wyznania mogą nie pozostać anonimowe — właściciele serwera lub osoby mające dostęp do logów wyznań mogą zidentyfikować użytkowników, jeśli logowanie jest włączone.\n\n## **Złóż wyznanie**\n\n*Uwaga: aby Twoje wyznanie było prywatne, wpisz odpowiednią opcję w formularzu.*",
 	confession_channel_log_embed_title: "SetChannel - moduł wyznań",
 	confession_channel_log_embed_desc: "${author} ustawił kanał ${channel}",
 	confession_coolodwn_command_work:
@@ -2974,7 +2972,7 @@ export default {
 	confession_log_embed_desc_on_enable: "${author} włączył moduł wyznań!",
 	confession_log_embed_desc_on_disabled: "${author} wyłączył moduł wyznań!",
 	confession_sent_confirmation:
-		"Twoje wyznanie **#${code}** zostało opublikowane.",
+		"${emoji_Confession_Sent} Twoje wyznanie **#${code}** zostało opublikowane.",
 	confession_not_found: "Nie znaleziono wyznania o kodzie **#${code}**.",
 	confession_delete_command_work: "Wyznanie **#${code}** zostało usunięte.",
 	confession_delete_log_embed_title: "Usunięcie wyznania",
@@ -4551,6 +4549,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Wyznaj",
+	confession_card_title: "Anonimowe wyznania",
+	confession_card_text:
+		"Masz coś na sercu? Napisz to tutaj, nikt nie musi wiedzieć, że to ty.",
+	confession_card_anonymous:
+		"**Domyślnie anonimowe**: twoje imię pojawi się tylko wtedy, gdy zdecydujesz się je pokazać w formularzu.",
+	confession_card_logs:
+		"**Moderowane**: jeśli logi wyznań są włączone, ekipa serwera może zobaczyć, kto napisał wyznanie.",
+	confession_card_thread:
+		"**Odpowiedzi**: każde wyznanie otwiera wątek, a jego przycisk pozwala wszystkim odpowiadać anonimowo.",
+	confession_card_cooldown: "**Czas między dwoma wyznaniami**: ${time}",
+	confession_card_paused: "Wyznania są na razie wyłączone.",
+	confession_card_signed: "Podpisane przez ${author}",
+	confession_card_unsigned: "Anonimowe",
+	confession_reply_card: "Anonimowa odpowiedź",
 	confession_panel_title: "Panel wyznań",
 	confession_panel_state_on: "Wyznania są włączone",
 	confession_panel_state_off: "Wyznania są wyłączone",
@@ -4561,7 +4573,7 @@ export default {
 	confession_panel_value_off: "wyłączone",
 	confession_panel_field_cooldown: "Czas oczekiwania",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "domyślny",
+	confession_panel_embed_default: "karta iHorizon",
 	confession_panel_embed_missing:
 		"Nie znaleziono `${code}`, wyświetlany jest domyślny embed",
 	confession_panel_field_button: "Przycisk",

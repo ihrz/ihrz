@@ -305,7 +305,7 @@ export namespace DatabaseStructure {
 		cooldown?: number;
 		thread?: "yes" | "no";
 		banned?: ConfessionBan[];
-		/** The panel's "new confession" button. Absent fields = defaults (the translated default label, no emoji, secondary). */
+		/** The panel's "new confession" button. Absent fields = defaults (the translated default label, the bot's `Confession_Letter` emoji, secondary). */
 		button?: {
 			/** 1..80 characters. */
 			label?: string | null;
@@ -313,7 +313,7 @@ export namespace DatabaseStructure {
 			emoji?: string | null;
 			style?: "primary" | "secondary" | "success" | "danger";
 		};
-		/** `EMBED.{code}` (metas) shown above the button instead of the default embed; missing/invalid code = default embed. */
+		/** `EMBED.{code}` (metas) shown above the button instead of iHorizon's Components V2 card; missing/invalid code = the card. */
 		embedId?: string | null;
 	}
 

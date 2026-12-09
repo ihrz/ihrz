@@ -3578,8 +3578,6 @@ export default {
 
 	// /confession channel
 	confession_channel_command_work: "告白パネルが${channel}に送信されました",
-	confession_channel_panel_embed_desc:
-		"# **匿名の告白**\n\n下のボタンをクリックして告白フォームを開いてください。告白したい内容を書くことができます。希望する場合は、告白を非公開にすることも選択できます。\n告白は匿名のままでない場合があることに注意してください — ログへのアクセス権を持つサーバーオーナーやその他のユーザーが、ログが有効になっている場合にユーザーを特定できる可能性があります。\n\n## **告白をする**\n\n*注: 告白を非公開にするには、フォームに対応するオプションを記入してください。*",
 	confession_channel_log_embed_title: "SetChannel 告白モジュール",
 	confession_channel_log_embed_desc:
 		"${author}がチャンネルを${channel}に設定しました",
@@ -3601,7 +3599,8 @@ export default {
 		"${author}が告白モジュールを無効にしました！",
 
 	// /confession delete
-	confession_sent_confirmation: "告白 **#${code}** を投稿しました。",
+	confession_sent_confirmation:
+		"${emoji_Confession_Sent} 告白 **#${code}** を投稿しました。",
 	confession_not_found: "コード **#${code}** の告白は見つかりません。",
 	confession_delete_command_work: "告白 **#${code}** を削除しました。",
 	confession_delete_log_embed_title: "告白の削除",
@@ -5423,6 +5422,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "告白する",
+	confession_card_title: "匿名の告白",
+	confession_card_text:
+		"胸の内にあることはありますか？ここに書いてください。誰が書いたかは誰にも分かりません。",
+	confession_card_anonymous:
+		"**デフォルトで匿名**：フォームで表示を選んだ場合のみ、あなたの名前が表示されます。",
+	confession_card_logs:
+		"**モデレーションあり**：告白のログが有効な場合、サーバーのスタッフは誰が書いたかを確認できます。",
+	confession_card_thread:
+		"**返信**：告白ごとにスレッドが作られ、そのボタンから誰でも匿名で返信できます。",
+	confession_card_cooldown: "**告白の間隔**：${time}",
+	confession_card_paused: "現在、告白はオフになっています。",
+	confession_card_signed: "${author} の署名",
+	confession_card_unsigned: "匿名",
+	confession_reply_card: "匿名の返信",
 	confession_panel_title: "告白パネル",
 	confession_panel_state_on: "告白は有効です",
 	confession_panel_state_off: "告白は無効です",
@@ -5433,7 +5446,7 @@ export default {
 	confession_panel_value_off: "オフ",
 	confession_panel_field_cooldown: "クールダウン",
 	confession_panel_field_embed: "埋め込み",
-	confession_panel_embed_default: "デフォルト",
+	confession_panel_embed_default: "iHorizon のカード",
 	confession_panel_embed_missing:
 		"`${code}` が見つかりません。デフォルトの埋め込みを表示しています",
 	confession_panel_field_button: "ボタン",

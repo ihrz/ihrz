@@ -3669,8 +3669,6 @@ export default {
 	// /confession channel
 	confession_channel_command_work:
 		"El panel de confesiones ha sido enviado a ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Confesiones Anónimas**\n\nHaga clic en el botón de abajo para abrir el formulario de confesión. Puede escribir lo que necesita confesar. Si lo desea, puede optar por hacer su confesión privada.\nTenga en cuenta que las confesiones pueden no seguir siendo anónimas: los propietarios del servidor o cualquier persona con acceso a los registros de confesiones pueden identificar a los usuarios si el registro está habilitado.\n\n## **Hacer una Confesión**\n\n*Nota: Para hacer su confesión privada, escriba la opción correspondiente en el formulario.*",
 	confession_channel_log_embed_title: "Módulo SetChannel de Confesión",
 	confession_channel_log_embed_desc:
 		"${author} ha configurado el canal en ${channel}",
@@ -3695,7 +3693,7 @@ export default {
 
 	// /confession delete
 	confession_sent_confirmation:
-		"Tu confesión **#${code}** ha sido publicada.",
+		"${emoji_Confession_Sent} Tu confesión **#${code}** ha sido publicada.",
 	confession_not_found:
 		"No se ha encontrado ninguna confesión con el código **#${code}**.",
 	confession_delete_command_work:
@@ -5541,6 +5539,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Confesar",
+	confession_card_title: "Confesiones anónimas",
+	confession_card_text:
+		"¿Tienes algo en mente? Escríbelo aquí, nadie tiene por qué saber que fuiste tú.",
+	confession_card_anonymous:
+		"**Anónimo por defecto**: tu nombre solo aparece si eliges mostrarlo en el formulario.",
+	confession_card_logs:
+		"**Moderado**: si los registros de confesiones están activados, el equipo del servidor puede ver quién escribió una confesión.",
+	confession_card_thread:
+		"**Respuestas**: cada confesión abre un hilo, y su botón permite a todos responder de forma anónima.",
+	confession_card_cooldown: "**Tiempo entre dos confesiones**: ${time}",
+	confession_card_paused: "Las confesiones están desactivadas por ahora.",
+	confession_card_signed: "Firmada por ${author}",
+	confession_card_unsigned: "Anónima",
+	confession_reply_card: "Respuesta anónima",
 	confession_panel_title: "Panel de confesiones",
 	confession_panel_state_on: "Las confesiones están activadas",
 	confession_panel_state_off: "Las confesiones están desactivadas",
@@ -5551,7 +5563,7 @@ export default {
 	confession_panel_value_off: "desactivados",
 	confession_panel_field_cooldown: "Tiempo de espera",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "predeterminado",
+	confession_panel_embed_default: "la tarjeta de iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` no encontrado, se muestra el embed predeterminado",
 	confession_panel_field_button: "Botón",

@@ -3709,8 +3709,6 @@ export default {
 	// /confession channel
 	confession_channel_command_work:
 		"Le panneau de confession a été envoyé à ${channel} tu vas pouvoir dire que ta bz ta soeur en secret",
-	confession_channel_panel_embed_desc:
-		"# **Confessions Anonymes**\n\nCliquez sur le bouton ci-dessous pour ouvrir le formulaire de confession. Vous pouvez écrire ce que vous avez besoin de confesser. Si vous le souhaitez, vous pouvez choisir de rendre votre confession privée.\nGardez à l’esprit que les confessions peuvent ne pas rester anonymes : les propriétaires du serveur ou toute personne ayant accès aux journaux de confessions peuvent identifier les utilisateurs si ces journaux sont activés.\n\n## **Faire une Confession**\n\n*Remarque : Pour rendre votre confession privée, écrivez l'option correspondante dans le formulaire.*",
 	confession_channel_log_embed_title: "Module SetChannel Confession",
 	confession_channel_log_embed_desc:
 		"${author} a défini le salon sur ${channel}",
@@ -3734,7 +3732,8 @@ export default {
 		"${author} a désactivé le module de confession!",
 
 	// /confession delete
-	confession_sent_confirmation: "Ta confession **#${code}** est publiée.",
+	confession_sent_confirmation:
+		"${emoji_Confession_Sent} Ta confession **#${code}** est publiée.",
 	confession_not_found: "Y'a aucune confession avec le code **#${code}**.",
 	confession_delete_command_work: "La confession **#${code}** est supprimée.",
 	confession_delete_log_embed_title: "Suppression de confession",
@@ -5604,6 +5603,21 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Balance ton truc",
+	confession_card_title: "Confessions anonymes",
+	confession_card_text:
+		"T'as un truc sur le cœur ? Balance-le ici, personne saura que c'est toi.",
+	confession_card_anonymous:
+		"**Anonyme de base** : ton blaze apparaît que si tu choisis de le montrer dans le formulaire.",
+	confession_card_logs:
+		"**Surveillé** : si les logs des confessions sont activés, le staff du serveur peut voir qui a écrit quoi, alors fais pas le con.",
+	confession_card_thread:
+		"**Réponses** : chaque confession ouvre un fil, et son bouton permet à tout le monde de répondre en anonyme.",
+	confession_card_cooldown: "**Délai entre deux confessions** : ${time}",
+	confession_card_paused:
+		"Les confessions sont coupées pour l'instant, reviens plus tard.",
+	confession_card_signed: "Signée par ${author}",
+	confession_card_unsigned: "Anonyme",
+	confession_reply_card: "Réponse anonyme",
 	confession_panel_title: "Panneau des confessions de merde",
 	confession_panel_state_on: "Les confessions sont activées, lâchez-vous",
 	confession_panel_state_off: "Les confessions sont coupées, fermez-la",
@@ -5614,7 +5628,7 @@ export default {
 	confession_panel_value_off: "désactivés",
 	confession_panel_field_cooldown: "Délai",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "celui de base",
+	confession_panel_embed_default: "la carte d'iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` introuvable, putain, l'embed de base est affiché",
 	confession_panel_field_button: "Bouton",

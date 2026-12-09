@@ -3400,8 +3400,6 @@ export default {
 
 	// /confession channel
 	confession_channel_command_work: "تم إرسال لوحة الاعتراف إلى ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **الاعترافات المجهولة**\n\nاضغط على الزر أدناه لفتح نموذج الاعتراف. يمكنك كتابة ما تريد الاعتراف به. إذا أردت، يمكنك اختيار جعل اعترافك خاصًا.\nضع في اعتبارك أن الاعترافات قد لا تظل مجهولة — قد يتمكن مالكو الخوادم أو أي شخص لديه حق الوصول إلى سجلات الاعترافات من التعرف على المستخدمين إذا تم تمكين التسجيل.\n\n## **قم بالاعتراف**\n\n*ملاحظة: لجعل اعترافك خاصًا، اكتب الخيار المناسب في النموذج.*",
 	confession_channel_log_embed_title: "إعداد قناة اعترافات",
 	confession_channel_log_embed_desc:
 		"${author} قام بتعيين القناة إلى ${channel}",
@@ -3423,7 +3421,8 @@ export default {
 		"${author} قام بتعطيل وحدة الاعترافات!",
 
 	// /confession delete
-	confession_sent_confirmation: "تم نشر اعترافك **#${code}**.",
+	confession_sent_confirmation:
+		"${emoji_Confession_Sent} تم نشر اعترافك **#${code}**.",
 	confession_not_found: "لم يتم العثور على اعتراف بالرمز **#${code}**.",
 	confession_delete_command_work: "تم حذف الاعتراف **#${code}**.",
 	confession_delete_log_embed_title: "حذف اعتراف",
@@ -5173,6 +5172,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "اعترف",
+	confession_card_title: "اعترافات مجهولة",
+	confession_card_text:
+		"هل في قلبك شيء؟ اكتبه هنا، لا أحد يحتاج أن يعرف أنك صاحبه.",
+	confession_card_anonymous:
+		"**مجهول افتراضيًا**: لا يظهر اسمك إلا إذا اخترت إظهاره في النموذج.",
+	confession_card_logs:
+		"**خاضع للإشراف**: إذا كانت سجلات الاعترافات مفعّلة، يمكن لفريق الخادم معرفة من كتب الاعتراف.",
+	confession_card_thread:
+		"**الردود**: كل اعتراف يفتح موضوعًا، وزره يتيح للجميع الرد بشكل مجهول.",
+	confession_card_cooldown: "**المدة بين اعترافين**: ${time}",
+	confession_card_paused: "الاعترافات متوقفة حاليًا.",
+	confession_card_signed: "بتوقيع ${author}",
+	confession_card_unsigned: "مجهول",
+	confession_reply_card: "رد مجهول",
 	confession_panel_title: "لوحة الاعترافات",
 	confession_panel_state_on: "الاعترافات مفعّلة",
 	confession_panel_state_off: "الاعترافات معطّلة",
@@ -5183,7 +5196,7 @@ export default {
 	confession_panel_value_off: "معطّلة",
 	confession_panel_field_cooldown: "مدة الانتظار",
 	confession_panel_field_embed: "التضمين",
-	confession_panel_embed_default: "الافتراضي",
+	confession_panel_embed_default: "بطاقة iHorizon",
 	confession_panel_embed_missing:
 		"لم يُعثر على `${code}`، يُعرض التضمين الافتراضي",
 	confession_panel_field_button: "الزر",

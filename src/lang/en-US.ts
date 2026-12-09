@@ -3549,8 +3549,6 @@ const enUS = {
 	// /confession channel
 	confession_channel_command_work:
 		"The confession panel has been sent to ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Anonymous Confessions**\n\nClick the button below to open the confession form. You can write what you need to confess. If you wish, you can choose to make your confession private.\nKeep in mind that confessions may not remain anonymous—server owners or anyone with access to confession logs can identify users if logging is enabled.\n\n## **Make a Confession**\n\n*Note: To make your confession private, write the corresponding option in the form.*",
 	confession_channel_log_embed_title: "SetChannel Confession Module",
 	confession_channel_log_embed_desc:
 		"${author} has set the channel to ${channel}",
@@ -3574,7 +3572,7 @@ const enUS = {
 
 	// /confession delete
 	confession_sent_confirmation:
-		"Your confession **#${code}** has been posted.",
+		"${emoji_Confession_Sent} Your confession **#${code}** has been posted.",
 	confession_not_found: "No confession found with the code **#${code}**.",
 	confession_delete_command_work: "Confession **#${code}** has been deleted.",
 	confession_delete_log_embed_title: "Delete Confession",
@@ -5393,6 +5391,20 @@ const enUS = {
 
 	// /confession panel
 	confession_panel_button_default_label: "Confess",
+	confession_card_title: "Anonymous confessions",
+	confession_card_text:
+		"Something on your mind? Write it here, nobody has to know it was you.",
+	confession_card_anonymous:
+		"**Anonymous by default**: your name only appears if you choose to show it in the form.",
+	confession_card_logs:
+		"**Moderated**: if confession logs are on, the server's staff can see who wrote a confession.",
+	confession_card_thread:
+		"**Replies**: each confession opens a thread, and its button lets everyone answer anonymously.",
+	confession_card_cooldown: "**Time between two confessions**: ${time}",
+	confession_card_paused: "Confessions are turned off for now.",
+	confession_card_signed: "Signed by ${author}",
+	confession_card_unsigned: "Anonymous",
+	confession_reply_card: "Anonymous reply",
 	confession_panel_title: "Confession panel",
 	confession_panel_state_on: "Confessions are on",
 	confession_panel_state_off: "Confessions are off",
@@ -5403,7 +5415,7 @@ const enUS = {
 	confession_panel_value_off: "off",
 	confession_panel_field_cooldown: "Cooldown",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "default",
+	confession_panel_embed_default: "iHorizon's card",
 	confession_panel_embed_missing:
 		"`${code}` not found, the default embed is shown",
 	confession_panel_field_button: "Button",

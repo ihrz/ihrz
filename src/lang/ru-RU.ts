@@ -3584,8 +3584,6 @@ export default {
 	// /confession channel
 	confession_channel_command_work:
 		"Панель исповедей была отправлена в ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Анонимные Исповеди**\n\nНажмите кнопку ниже, чтобы открыть форму исповеди. Вы можете написать то, что хотите исповедовать. Если хотите, вы можете сделать вашу исповедь приватной.\nУчтите, что исповеди могут не оставаться анонимными — владельцы сервера или любой, у кого есть доступ к журналам исповедей, может идентифицировать пользователей, если ведение журналов включено.\n\n## **Сделать Исповедь**\n\n*Примечание: Чтобы сделать вашу исповедь приватной, укажите соответствующий вариант в форме.*",
 	confession_channel_log_embed_title: "Модуль SetChannel Исповедей",
 	confession_channel_log_embed_desc:
 		"${author} установил канал на ${channel}",
@@ -3606,7 +3604,8 @@ export default {
 		"${author} отключил модуль исповедей!",
 
 	// /confession delete
-	confession_sent_confirmation: "Ваше признание **#${code}** опубликовано.",
+	confession_sent_confirmation:
+		"${emoji_Confession_Sent} Ваше признание **#${code}** опубликовано.",
 	confession_not_found: "Признание с кодом **#${code}** не найдено.",
 	confession_delete_command_work: "Признание **#${code}** удалено.",
 	confession_delete_log_embed_title: "Удаление признания",
@@ -5426,6 +5425,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Признаться",
+	confession_card_title: "Анонимные признания",
+	confession_card_text:
+		"Есть что сказать? Напишите здесь — никто не узнает, что это были вы.",
+	confession_card_anonymous:
+		"**Анонимно по умолчанию**: ваше имя появится, только если вы решите показать его в форме.",
+	confession_card_logs:
+		"**Под модерацией**: если журнал признаний включён, команда сервера может увидеть, кто написал признание.",
+	confession_card_thread:
+		"**Ответы**: каждое признание открывает ветку, а его кнопка позволяет всем отвечать анонимно.",
+	confession_card_cooldown: "**Время между двумя признаниями**: ${time}",
+	confession_card_paused: "Признания сейчас выключены.",
+	confession_card_signed: "Подписано: ${author}",
+	confession_card_unsigned: "Анонимно",
+	confession_reply_card: "Анонимный ответ",
 	confession_panel_title: "Панель признаний",
 	confession_panel_state_on: "Признания включены",
 	confession_panel_state_off: "Признания выключены",
@@ -5436,7 +5449,7 @@ export default {
 	confession_panel_value_off: "выключены",
 	confession_panel_field_cooldown: "Задержка",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "по умолчанию",
+	confession_panel_embed_default: "карточка iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` не найден, показан embed по умолчанию",
 	confession_panel_field_button: "Кнопка",

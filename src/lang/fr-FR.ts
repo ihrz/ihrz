@@ -3685,8 +3685,6 @@ export default {
 	// /confession channel
 	confession_channel_command_work:
 		"Le panneau de confession a été envoyé à ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Confessions Anonymes**\n\nCliquez sur le bouton ci-dessous pour ouvrir le formulaire de confession. Vous pouvez écrire ce que vous avez besoin de confesser. Si vous le souhaitez, vous pouvez choisir de rendre votre confession privée.\nGardez à l’esprit que les confessions peuvent ne pas rester anonymes : les propriétaires du serveur ou toute personne ayant accès aux journaux de confessions peuvent identifier les utilisateurs si ces journaux sont activés.\n\n## **Faire une Confession**\n\n*Remarque : Pour rendre votre confession privée, écrivez l'option correspondante dans le formulaire.*",
 	confession_channel_log_embed_title: "Module SetChannel Confession",
 	confession_channel_log_embed_desc:
 		"${author} a défini le canal sur ${channel}",
@@ -3711,7 +3709,7 @@ export default {
 
 	// /confession delete
 	confession_sent_confirmation:
-		"Votre confession **#${code}** a été publiée.",
+		"${emoji_Confession_Sent} Votre confession **#${code}** a été publiée.",
 	confession_not_found:
 		"Aucune confession trouvée avec le code **#${code}**.",
 	confession_delete_command_work:
@@ -5571,6 +5569,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Se confesser",
+	confession_card_title: "Confessions anonymes",
+	confession_card_text:
+		"Quelque chose sur le cœur ? Écrivez-le ici, personne n'a besoin de savoir que c'est vous.",
+	confession_card_anonymous:
+		"**Anonyme par défaut** : votre nom n'apparaît que si vous choisissez de le montrer dans le formulaire.",
+	confession_card_logs:
+		"**Modéré** : si les logs des confessions sont activés, l'équipe du serveur peut voir qui a écrit une confession.",
+	confession_card_thread:
+		"**Réponses** : chaque confession ouvre un fil, et son bouton permet à tout le monde de répondre anonymement.",
+	confession_card_cooldown: "**Délai entre deux confessions** : ${time}",
+	confession_card_paused: "Les confessions sont désactivées pour le moment.",
+	confession_card_signed: "Signée par ${author}",
+	confession_card_unsigned: "Anonyme",
+	confession_reply_card: "Réponse anonyme",
 	confession_panel_title: "Panneau des confessions",
 	confession_panel_state_on: "Les confessions sont activées",
 	confession_panel_state_off: "Les confessions sont désactivées",
@@ -5581,7 +5593,7 @@ export default {
 	confession_panel_value_off: "désactivés",
 	confession_panel_field_cooldown: "Délai",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "par défaut",
+	confession_panel_embed_default: "la carte d'iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` introuvable, l'embed par défaut est affiché",
 	confession_panel_field_button: "Bouton",

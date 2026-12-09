@@ -22,6 +22,7 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
+import { confessionList } from "../../../core/modules/confessionManager.js";
 
 import { SubCommand } from "../../../../types/command.js";
 
@@ -47,7 +48,7 @@ export const subCommand: SubCommand = {
 			`${interaction.guildId}.GUILD.CONFESSION`
 		)) as DatabaseStructure.ConfessionSchema | null;
 
-		const confession = config?.ALL_CONFESSIONS?.find(
+		const confession = confessionList(config?.ALL_CONFESSIONS).find(
 			(entry) => entry.code === code
 		);
 

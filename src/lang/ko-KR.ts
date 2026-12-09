@@ -3444,8 +3444,6 @@ export default {
 
 	// /confession channel
 	confession_channel_command_work: "고백 패널을 ${channel}에 보냈어요",
-	confession_channel_panel_embed_desc:
-		"# **익명 고백**\n\n아래 버튼을 클릭하면 고백 양식이 열려요. 고백하고 싶은 내용을 적어 주세요. 원한다면 고백을 비공개로 할 수도 있어요.\n고백이 항상 익명으로 유지되는 것은 아니라는 점을 기억해 주세요. 로그가 켜져 있으면 서버 소유자나 고백 로그에 접근할 수 있는 사람은 사용자를 확인할 수 있어요.\n\n## **고백하기**\n\n*참고: 고백을 비공개로 하려면 양식에 해당 옵션을 적어 주세요.*",
 	confession_channel_log_embed_title: "고백 모듈 채널 설정",
 	confession_channel_log_embed_desc:
 		"${author}님이 채널을 ${channel}(으)로 설정했어요",
@@ -3468,7 +3466,8 @@ export default {
 		"${author}님이 고백 모듈을 사용 안 함으로 설정했어요!",
 
 	// /confession delete
-	confession_sent_confirmation: "고백 **#${code}**을(를) 게시했어요.",
+	confession_sent_confirmation:
+		"${emoji_Confession_Sent} 고백 **#${code}**을(를) 게시했어요.",
 	confession_not_found: "코드 **#${code}**에 해당하는 고백이 없어요.",
 	confession_delete_command_work: "고백 **#${code}**을(를) 삭제했어요.",
 	confession_delete_log_embed_title: "고백 삭제",
@@ -5248,6 +5247,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "고백하기",
+	confession_card_title: "익명 고백",
+	confession_card_text:
+		"마음속에 담아 둔 말이 있나요? 여기에 적어 보세요. 누가 썼는지 아무도 몰라요.",
+	confession_card_anonymous:
+		"**기본은 익명**: 양식에서 직접 공개를 선택할 때만 이름이 보여요.",
+	confession_card_logs:
+		"**관리됨**: 고백 로그가 켜져 있으면 서버 운영진이 누가 고백을 썼는지 볼 수 있어요.",
+	confession_card_thread:
+		"**답장**: 고백마다 스레드가 열리고, 그 버튼으로 누구나 익명으로 답장할 수 있어요.",
+	confession_card_cooldown: "**고백 사이 대기 시간**: ${time}",
+	confession_card_paused: "지금은 고백이 꺼져 있어요.",
+	confession_card_signed: "${author} 님이 서명함",
+	confession_card_unsigned: "익명",
+	confession_reply_card: "익명 답장",
 	confession_panel_title: "고백 패널",
 	confession_panel_state_on: "고백이 켜져 있어요",
 	confession_panel_state_off: "고백이 꺼져 있어요",
@@ -5258,7 +5271,7 @@ export default {
 	confession_panel_value_off: "꺼짐",
 	confession_panel_field_cooldown: "쿨다운",
 	confession_panel_field_embed: "임베드",
-	confession_panel_embed_default: "기본",
+	confession_panel_embed_default: "iHorizon 카드",
 	confession_panel_embed_missing:
 		"`${code}`을(를) 찾을 수 없어 기본 임베드를 보여줘요",
 	confession_panel_field_button: "버튼",

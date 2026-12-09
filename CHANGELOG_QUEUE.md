@@ -109,7 +109,11 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 
 ## 🤫 Confessions — one panel for everything
 
-`/confession channel`, `/confession config`, `/confession thread` and `/confession cooldown` are replaced by **`/confession panel`** (administrators): one card to post the panel in a channel, turn confessions and threads on or off, set the cooldown, and **customise the panel**: the button's text, emoji (a unicode one or one of the server's) and colour (blue, grey, green, red), and an **embed saved with `/embed`** shown instead of the default one, by its code. Every change updates the posted panel at once, and the card shows a preview of the button. `/confession delete`, `ban` and `unban` do not change.
+`/confession channel`, `/confession config`, `/confession thread` and `/confession cooldown` are replaced by **`/confession panel`** (administrators): one card to post the panel in a channel, turn confessions and threads on or off, set the cooldown, and **customise the panel**: the button's text, emoji (a unicode one or one of the server's) and colour (blue, grey, green, red), and an **embed saved with `/embed`** shown instead of iHorizon's card, by its code. Every change (button, embed, cooldown, threads, on or off) updates the posted panel at once, and the card shows a preview of the button. `/confession delete`, `ban` and `unban` do not change.
+
+- **A new look**: the panel, each confession and each anonymous reply are now Components V2 cards, with their own emojis. The panel explains how anonymous confessions are (and that staff can see the author when confession logs are on), shows the cooldown and the threads, and greys its button out while confessions are off. The button gets an envelope when no emoji is chosen
+- **Confessions as typed**: the text is shown in a quote, without formatting, and a mention stays written out instead of becoming a name. A signed confession shows its author's mention and avatar
+- **Fixed**: on a server whose list of confessions was stored in an older shape, a new confession was posted but never recorded, so the panel stopped coming back under it and **Respond Anonymously**, `/confession delete` and `/confession ban` did not work. The list is now repaired on the next confession, and replying to an unknown confession says so instead of doing nothing
 
 ---
 
