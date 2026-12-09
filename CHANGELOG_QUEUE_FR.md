@@ -107,6 +107,14 @@ Le panneau du titre en cours a un cœur **Love** : un clic ajoute le titre à vo
 
 ---
 
+## 🛡️ AuthRestore — des cartes à la place des embeds
+
+- **`/authrestore get`** tient en une carte à trois onglets : **Aperçu** (rôle, membres vérifiés et combien sont sur le serveur, utilisations de la clé, création, dernière vérification), **Membres** (8 par page, avec leur langue et la date de leur vérification) et **Statistiques**, une image désormais bleu ciel, datée dans la langue du serveur, avec les vérifications des 30 derniers jours comptées par jour (un chiffre apparaissait deux fois)
+- **`/authrestore force-join`**, **`/authrestore roles`** et la confirmation de **`/authrestore set`** deviennent aussi des cartes, avec leurs propres emojis ; la clé s'affiche en spoiler
+- **Corrigé** : le bouton **Vérifier** n'efface plus le message sur lequel il est posé : une carte Components V2 ne gardait que le bouton, et les autres boutons étaient retirés. `/authrestore delete` et le dashboard ne retirent ou ne remettent que ce bouton
+
+---
+
 ## 🤫 Confessions — un seul panneau pour tout
 
 `/confession channel`, `/confession config`, `/confession thread` et `/confession cooldown` sont remplacées par **`/confession panel`** (administrateurs) : une seule carte pour publier le panneau dans un salon, activer ou couper les confessions et les fils, régler le délai, et **personnaliser le panneau** : texte, emoji (unicode ou du serveur) et couleur du bouton (bleu, gris, vert, rouge), et un **embed enregistré avec `/embed`** affiché à la place de la carte d'iHorizon, grâce à son code. Chaque changement (bouton, embed, délai, fils, activation) met à jour le panneau publié tout de suite, et la carte montre un aperçu du bouton. `/confession delete`, `ban` et `unban` ne changent pas.

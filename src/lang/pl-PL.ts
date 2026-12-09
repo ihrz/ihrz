@@ -3168,10 +3168,38 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} Moduł AuthRestore z kluczem **${secretCode}** nie istnieje!",
 	rc_verify: "Zweryfikuj",
-	rc_role_embed_title: "Nowa modyfikacja AuthRestore",
-	rc_role_embed_field1_name: "Nowa rola nadawana po weryfikacji",
-	rc_command_ok:
-		"${author}, właśnie skonfigurowałeś moduł „AuthRestore”. Od teraz, gdy członek serwera Discord kliknie przycisk i zaloguje się przez OAuth2, zostanie dodany do bazy danych. Będzie mógł potem automatycznie dołączyć do serwera przez OAuth2.\n# PRZECZYTAJ UWAŻNIE\nWiadomość ${msgLink} ma teraz przycisk, który posłuży do weryfikacji.\nOTO PRYWATNY KOD, KTÓREGO NIE WOLNO NIKOMU UJAWNIAĆ. OSOBA Z TYM KODEM MOGŁABY GO USUNĄĆ, DODAWAĆ CZŁONKÓW DO SWOJEGO SERWERA... PRZECHOWUJ GO W BEZPIECZNYM MIEJSCU. iHorizon NIGDY WIĘCEJ GO CI NIE PODA:\n```${secretCode}```",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Przegląd",
+	rc_card_tab_members: "Członkowie",
+	rc_card_tab_stats: "Statystyki",
+	rc_card_role: "**Rola po weryfikacji**: ${role}",
+	rc_card_members:
+		"**Zweryfikowani członkowie**: ${memberCount} (${hereCount} na serwerze)",
+	rc_card_key_uses: "**Użycia klucza**: ${useCount}",
+	rc_card_created: "**Utworzono** ${date}, autor: ${author}",
+	rc_card_last: "**Ostatnia weryfikacja**: ${date}",
+	rc_card_key_note:
+		"Zachowaj klucz dla siebie: kto go ma, może zobaczyć twoich zweryfikowanych członków i przenieść ich na własny serwer.",
+	rc_card_members_empty: "Nikt jeszcze się nie zweryfikował.",
+	rc_card_member_verified: "zweryfikowano ${date}",
+	rc_card_stats_failed:
+		"Nie udało się narysować statystyk. Spróbuj ponownie za chwilę.",
+	rc_stats_last_30_days: "Ostatnie 30 dni",
+	rc_stats_here: "Na serwerze",
+	rc_card_role_title: "Rola zmieniona",
+	rc_card_role_changed:
+		"Członkowie, którzy zweryfikują się od teraz, dostaną ${role}. Już zweryfikowani zachowują swoją rolę.",
+	rc_card_forcejoin_text:
+		"Dodaje wszystkich zweryfikowanych członków, których jeszcze nie ma na tym serwerze. Potem twój obecny klucz zostaje zastąpiony nowym, wysłanym prywatnie.",
+	rc_card_forcejoin_todo: "**Do dodania**: ${addCount}",
+	rc_card_forcejoin_added: "**Dodano**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "Dodawanie członków…",
+	rc_card_forcejoin_done:
+		"Gotowe: członkowie policzeni poniżej zostali dodani.",
+	rc_card_ready_title: "AuthRestore jest gotowy",
+	rc_card_ready_text:
+		"Członkowie, którzy klikną **${verify}** w ${msgLink} i zalogują się przez Discorda, zostają zapisani i dostają ${role}. Z twoim kluczem `/authrestore force-join` sprowadzi ich na serwer.",
+	rc_card_key: "**Twój klucz**: ||${secretCode}||",
 	rc_command_ok_dm: "# Kod AuthRestore dla ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
 		"Próbowałem wysłać Ci kod w wiadomości prywatnej, ale masz zablokowane DM-y :/",
@@ -3182,30 +3210,7 @@ export default {
 		"Nie znaleziono konfiguracji modułu na tym serwerze!",
 	rc_delete_command_ok:
 		'${author}, właśnie usunąłeś przycisk "AuthRestore": członkowie nie mogą się już przez niego weryfikować. Twój klucz i już zweryfikowani członkowie zostają, więc nadal możesz ich przywrócić przez `/authrestore force-join`.',
-	rc_get_mainEmbed_title: "Informacje ogólne AuthRestore",
-	rc_get_mainEmbed_field1_name: "ID serwera",
-	rc_get_mainEmbed_field2_name: "Rola nadawana po weryfikacji",
-	rc_get_mainEmbed_field3_name: "Utworzono",
-	rc_get_mainEmbed_field3_value: "*data jest w formacie MM/DD/YYYY HH:mm*",
-	rc_get_mainEmbed_field4_name: "Liczba użyć klucza",
-	rc_get_mainEmbed_field5_name: "Autor konfiguracji",
-	rc_get_secondEmbed_title: "Zapisani użytkownicy",
-	rc_get_secondEmbed_footer: "Strona ${from} / ${to}",
-	rc_get_locale: "Język",
-	rc_get_username: "Nazwa użytkownika",
-	rc_get_unkwnon_user: "Nieznany użytkownik (${authorId})",
 	rc_forceJoin_embed_title: "AuthRestore - Wymuszone dołączenie",
-	rc_forceJoin_embed_desc:
-		"## Czy na pewno chcesz wymusić dołączenie członków do tego serwera?\n### PRZECZYTAJ UWAŻNIE:\nJEŚLI POTWIERDZISZ TĘ AKCJĘ, OBECNY KLUCZ PRYWATNY ZOSTANIE ZNISZCZONY. OTRZYMASZ NOWY KLUCZ.\n\n\n",
-	rc_forceJoin_embed_field1: "Znalezieni członkowie",
-	rc_forceJoin_embed_field2: "Członkowie już obecni",
-	rc_forceJoin_embed_field3: "Możliwe dołączenia",
-	rc_forceJoin_embed_2_field1: "Możliwe dołączenia",
-	rc_forceJoin_embed_2_field2: "Dołączyli",
-	rc_forceJoin_ws_size:
-		"# Przygotowuję dodanie **${value2}** członków do serwera.",
-	rc_forceJoin_ws_start: "# Wymuszone dołączanie w toku...",
-	rc_forceJoin_ws_end: "# Proces wymuszonego dołączania zakończony.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# PRZECZYTAJ UWAŻNIE\nOTO PRYWATNY KOD, KTÓREGO NIE WOLNO NIKOMU UJAWNIAĆ. OSOBA Z TYM KODEM MOGŁABY GO USUNĄĆ, DODAWAĆ CZŁONKÓW DO SWOJEGO SERWERA... PRZECHOWUJ GO W BEZPIECZNYM MIEJSCU. iHorizon NIGDY WIĘCEJ GO CI NIE PODA:\n```${value2}```",
 	media_gen_cooldown:

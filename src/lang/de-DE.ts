@@ -3973,14 +3973,42 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} Das AuthRestore-Modul mit dem Schlüssel: **${secretCode}** existiert nicht!",
 	rc_verify: "Verifizieren",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Übersicht",
+	rc_card_tab_members: "Mitglieder",
+	rc_card_tab_stats: "Statistiken",
+	rc_card_role: "**Rolle nach der Verifizierung**: ${role}",
+	rc_card_members:
+		"**Verifizierte Mitglieder**: ${memberCount} (${hereCount} auf dem Server)",
+	rc_card_key_uses: "**Schlüsselnutzungen**: ${useCount}",
+	rc_card_created: "**Erstellt** ${date} von ${author}",
+	rc_card_last: "**Letzte Verifizierung**: ${date}",
+	rc_card_key_note:
+		"Halte deinen Schlüssel geheim: Wer ihn hat, kann deine verifizierten Mitglieder sehen und sie auf seinen eigenen Server holen.",
+	rc_card_members_empty: "Noch hat sich niemand verifiziert.",
+	rc_card_member_verified: "verifiziert ${date}",
+	rc_card_stats_failed:
+		"Die Statistiken konnten nicht gezeichnet werden. Versuche es gleich noch einmal.",
+	rc_stats_last_30_days: "Letzte 30 Tage",
+	rc_stats_here: "Auf dem Server",
+	rc_card_role_title: "Rolle geändert",
+	rc_card_role_changed:
+		"Mitglieder, die sich ab jetzt verifizieren, erhalten ${role}. Bereits verifizierte behalten ihre Rolle.",
+	rc_card_forcejoin_text:
+		"Fügt alle verifizierten Mitglieder hinzu, die noch nicht auf diesem Server sind. Dein aktueller Schlüssel wird danach durch einen neuen ersetzt, den du privat erhältst.",
+	rc_card_forcejoin_todo: "**Hinzuzufügen**: ${addCount}",
+	rc_card_forcejoin_added: "**Hinzugefügt**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "Mitglieder werden hinzugefügt…",
+	rc_card_forcejoin_done:
+		"Fertig: Die unten gezählten Mitglieder wurden hinzugefügt.",
+	rc_card_ready_title: "AuthRestore ist bereit",
+	rc_card_ready_text:
+		"Mitglieder, die unter ${msgLink} auf **${verify}** klicken und sich mit Discord anmelden, werden gespeichert und erhalten ${role}. Mit deinem Schlüssel holt `/authrestore force-join` sie zurück auf einen Server.",
+	rc_card_key: "**Dein Schlüssel**: ||${secretCode}||",
 
 	// /authrestore role
-	rc_role_embed_title: "AuthRestore Neue Änderung",
-	rc_role_embed_field1_name: "Neue Rolle nach der Verifizierung",
 
 	// /authrestore set
-	rc_command_ok:
-		'${author}, Sie haben gerade das "AuthRestore"-Modul eingerichtet. Wenn ein Discord-Server-Mitglied auf die Schaltfläche klickt und sich über OAuth2 anmeldet, wird es zur Datenbank hinzugefügt. Sie können dem Server schließlich automatisch über OAuth2 beitreten.\n# SORGFÄLTIG LESEN\nDie Nachricht ${msgLink} hat jetzt eine Schaltfläche zur Verifizierung.\nHIER IST DER PRIVATE CODE, DER AN NIEMANDEN WEITERGEGEBEN WERDEN DARF. EINE PERSON MIT DIESEM CODE KÖNNTE IHN LÖSCHEN, MITGLIEDER ZU IHREM SERVER HINZUFÜGEN... BEWAHREN SIE IHN SICHER AUF. iHorizon WIRD IHN IHNEN NIE WIEDER GEBEN:\n```${secretCode}```',
 	rc_command_ok_dm:
 		"# Der AuthRestore-Code für ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
@@ -3997,32 +4025,9 @@ export default {
 		'${author}, du hast gerade den "AuthRestore"-Button entfernt: Mitglieder können sich darüber nicht mehr verifizieren. Dein Schlüssel und die bereits verifizierten Mitglieder bleiben erhalten, du kannst sie also weiterhin mit `/authrestore force-join` zurückholen.',
 
 	// /authrestore get
-	rc_get_mainEmbed_title: "AuthRestore Allgemeine Informationen",
-	rc_get_mainEmbed_field1_name: "Server-ID",
-	rc_get_mainEmbed_field2_name: "Zugewiesene Rolle nach Verifizierung",
-	rc_get_mainEmbed_field3_name: "Erstellt am",
-	rc_get_mainEmbed_field3_value: "*das Datum ist im Format MM/TT/JJJJ HH:mm*",
-	rc_get_mainEmbed_field4_name: "Schlüssel-Nutzungszähler",
-	rc_get_mainEmbed_field5_name: "Konfigurationsautor",
-	rc_get_secondEmbed_title: "Gespeicherte Benutzer",
-	rc_get_secondEmbed_footer: "Seite ${from} / ${to}",
-	rc_get_locale: "Sprache",
-	rc_get_username: "Benutzername",
-	rc_get_unkwnon_user: "Unbekannter Benutzer (${authorId})",
 
 	// /authrestore force-join
 	rc_forceJoin_embed_title: "AuthRestore - Erzwungener Beitritt",
-	rc_forceJoin_embed_desc:
-		"## Sind Sie sicher, dass Sie den Beitritt von Mitgliedern in dieser Gilde erzwingen möchten?\n### SORGFÄLTIG LESEN:\nWENN SIE DIESE AKTION BESTÄTIGEN, WIRD DER AKTUELLE PRIVATE SCHLÜSSEL ZERSTÖRT. EIN NEUER SCHLÜSSEL WIRD IHNEN ZUR VERFÜGUNG GESTELLT.\n\n\n",
-	rc_forceJoin_embed_field1: "Gefundene Mitglieder",
-	rc_forceJoin_embed_field2: "Bereits vorhandene Mitglieder",
-	rc_forceJoin_embed_field3: "Mögliche Beitritte",
-	rc_forceJoin_embed_2_field1: "Mögliche Beitritte",
-	rc_forceJoin_embed_2_field2: "Beigetreten",
-	rc_forceJoin_ws_size:
-		"# Vorbereitung zum Hinzufügen von **${value2}** Mitgliedern zur Gilde.",
-	rc_forceJoin_ws_start: "# Erzwungener Beitritt läuft...",
-	rc_forceJoin_ws_end: "# Erzwungener Beitrittsprozess abgeschlossen.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# SORGFÄLTIG LESEN\nHIER IST DER PRIVATE CODE, DER AN NIEMANDEN WEITERGEGEBEN WERDEN DARF. EINE PERSON MIT DIESEM CODE KÖNNTE IHN LÖSCHEN, MITGLIEDER ZU IHREM SERVER HINZUFÜGEN... BEWAHREN SIE IHN SICHER AUF. iHorizon WIRD IHN IHNEN NIE WIEDER GEBEN:\n```${value2}```",
 

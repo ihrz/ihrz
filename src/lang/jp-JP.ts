@@ -3853,14 +3853,41 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} キー：**${secretCode}** による AuthRestore モジュールは存在しません！",
 	rc_verify: "確認する",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "概要",
+	rc_card_tab_members: "メンバー",
+	rc_card_tab_stats: "統計",
+	rc_card_role: "**認証後のロール**：${role}",
+	rc_card_members:
+		"**認証済みメンバー**：${memberCount}（サーバー内 ${hereCount}）",
+	rc_card_key_uses: "**キーの使用回数**：${useCount}",
+	rc_card_created: "**作成** ${date}（${author}）",
+	rc_card_last: "**最後の認証**：${date}",
+	rc_card_key_note:
+		"キーは秘密にしてください。キーを持つ人は認証済みメンバーを見て、自分のサーバーに連れて行けます。",
+	rc_card_members_empty: "まだ誰も認証していません。",
+	rc_card_member_verified: "${date} に認証",
+	rc_card_stats_failed:
+		"統計を描画できませんでした。少し待ってからもう一度お試しください。",
+	rc_stats_last_30_days: "過去30日",
+	rc_stats_here: "サーバー内",
+	rc_card_role_title: "ロールを変更しました",
+	rc_card_role_changed:
+		"これから認証するメンバーには ${role} が付与されます。認証済みのメンバーは今のロールのままです。",
+	rc_card_forcejoin_text:
+		"このサーバーにまだいない認証済みメンバー全員を追加します。その後、現在のキーは新しいキーに置き換えられ、DM で届きます。",
+	rc_card_forcejoin_todo: "**追加予定**：${addCount}",
+	rc_card_forcejoin_added: "**追加済み**：${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "メンバーを追加しています…",
+	rc_card_forcejoin_done: "完了：下に数えたメンバーを追加しました。",
+	rc_card_ready_title: "AuthRestore の準備ができました",
+	rc_card_ready_text:
+		"${msgLink} の **${verify}** を押して Discord でログインしたメンバーは保存され、${role} が付与されます。キーがあれば、`/authrestore force-join` でサーバーに呼び戻せます。",
+	rc_card_key: "**あなたのキー**：||${secretCode}||",
 
 	// /authrestore ロール
-	rc_role_embed_title: "AuthRestore 新しい変更",
-	rc_role_embed_field1_name: "確認後に付与される新しいロール",
 
 	// /authrestore 設定
-	rc_command_ok:
-		'${author}、"AuthRestore" モジュールを設定しました。サーバーメンバーがボタンをクリックし、OAuth2でログインすると、データベースに追加されます。OAuth2を通じてサーバーに自動的に参加できるようになります。\n# よく読んでください\nメッセージ ${msgLink} には確認用のボタンがあります。\nこのコードは非常に重要です。他の誰にも公開しないでください。このコードを持っている人は、削除やメンバー追加ができてしまいます。安全な場所に保管してください。iHorizonは再発行しません:\n```${secretCode}```',
 	rc_command_ok_dm:
 		"# ${guildName} 用の AuthRestore コード\n```${secretCode}```",
 	rc_command_dm_failed: "DMを送信しようとしましたが、ブロックされています :/",
@@ -3875,32 +3902,9 @@ export default {
 		'${author}、"AuthRestore" ボタンを削除しました。メンバーはこのボタンから認証できなくなります。キーと認証済みのメンバーは残るので、`/authrestore force-join` で呼び戻すことはできます。',
 
 	// /authrestore 取得
-	rc_get_mainEmbed_title: "AuthRestore 一般情報",
-	rc_get_mainEmbed_field1_name: "サーバーID",
-	rc_get_mainEmbed_field2_name: "確認後に付与されるロール",
-	rc_get_mainEmbed_field3_name: "作成日時",
-	rc_get_mainEmbed_field3_value: "*日付は MM/DD/YYYY HH:mm 形式*",
-	rc_get_mainEmbed_field4_name: "キー使用回数",
-	rc_get_mainEmbed_field5_name: "設定作成者",
-	rc_get_secondEmbed_title: "保存されたユーザー",
-	rc_get_secondEmbed_footer: "ページ ${from} / ${to}",
-	rc_get_locale: "ロケール",
-	rc_get_username: "ユーザー名",
-	rc_get_unkwnon_user: "不明なユーザー (${authorId})",
 
 	// /authrestore 強制参加
 	rc_forceJoin_embed_title: "AuthRestore - 強制参加",
-	rc_forceJoin_embed_desc:
-		"## このサーバーにメンバーを強制参加させますか？\n### 注意:\nこの操作を実行すると、現在のプライベートキーは破棄され、新しいキーが提供されます。\n\n\n",
-	rc_forceJoin_embed_field1: "見つかったメンバー",
-	rc_forceJoin_embed_field2: "既存のメンバー",
-	rc_forceJoin_embed_field3: "参加可能",
-	rc_forceJoin_embed_2_field1: "参加可能",
-	rc_forceJoin_embed_2_field2: "参加済み",
-	rc_forceJoin_ws_size:
-		"# **${value2}** 人のメンバーをサーバーに追加準備中です。",
-	rc_forceJoin_ws_start: "# 強制参加プロセスを開始しています...",
-	rc_forceJoin_ws_end: "# 強制参加プロセスが完了しました。",
 	rc_forceJoin_ws_end_renew_msg:
 		"# 注意\nこのコードは非常に重要です。他の誰にも公開しないでください。このコードを持っている人は、削除やメンバー追加ができてしまいます。安全な場所に保管してください。iHorizonは再発行しません:\n```${value2}```",
 

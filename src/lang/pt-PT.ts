@@ -3903,14 +3903,42 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} O módulo AuthRestore com a chave: **${secretCode}** não existe!",
 	rc_verify: "Verificar",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Resumo",
+	rc_card_tab_members: "Membros",
+	rc_card_tab_stats: "Estatísticas",
+	rc_card_role: "**Cargo após a verificação**: ${role}",
+	rc_card_members:
+		"**Membros verificados**: ${memberCount} (${hereCount} no servidor)",
+	rc_card_key_uses: "**Utilizações da chave**: ${useCount}",
+	rc_card_created: "**Criado** ${date} por ${author}",
+	rc_card_last: "**Última verificação**: ${date}",
+	rc_card_key_note:
+		"Guarda a tua chave em privado: quem a tiver pode ver os teus membros verificados e levá-los para o seu próprio servidor.",
+	rc_card_members_empty: "Ainda ninguém se verificou.",
+	rc_card_member_verified: "verificado ${date}",
+	rc_card_stats_failed:
+		"Não foi possível desenhar as estatísticas. Tenta novamente daqui a pouco.",
+	rc_stats_last_30_days: "Últimos 30 dias",
+	rc_stats_here: "No servidor",
+	rc_card_role_title: "Cargo atualizado",
+	rc_card_role_changed:
+		"Os membros que se verificarem a partir de agora recebem ${role}. Os já verificados mantêm o seu cargo.",
+	rc_card_forcejoin_text:
+		"Adiciona todos os membros verificados que ainda não estão neste servidor. Depois, a tua chave atual é substituída por uma nova, enviada em privado.",
+	rc_card_forcejoin_todo: "**Por adicionar**: ${addCount}",
+	rc_card_forcejoin_added: "**Adicionados**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "A adicionar os membros…",
+	rc_card_forcejoin_done:
+		"Concluído: os membros contados abaixo foram adicionados.",
+	rc_card_ready_title: "O AuthRestore está pronto",
+	rc_card_ready_text:
+		"Os membros que clicarem em **${verify}** em ${msgLink} e iniciarem sessão com o Discord ficam guardados e recebem ${role}. Com a tua chave, `/authrestore force-join` trá-los de volta a um servidor.",
+	rc_card_key: "**A tua chave**: ||${secretCode}||",
 
 	// /authrestore função
-	rc_role_embed_title: "Nova Modificação no AuthRestore",
-	rc_role_embed_field1_name: "Nova função atribuída após verificação",
 
 	// /authrestore configurar
-	rc_command_ok:
-		'${author}, você configurou o módulo "AuthRestore". Agora, quando um membro clicar no botão e fizer login via OAuth2, será adicionado ao banco de dados. Eventualmente, ele poderá se juntar ao servidor automaticamente via OAuth2.\n# LEIA ATENTAMENTE\nA mensagem ${msgLink} agora tem um botão para verificação.\nAQUI ESTÁ O CÓDIGO PRIVADO QUE NÃO DEVE SER DIVULGADO A NINGUÉM. UMA PESSOA COM ESTE CÓDIGO PODE EXCLUIR OU ADICIONAR MEMBROS AO SERVIDOR... GUARDE-O EM SEGURANÇA. O iHorizon NÃO FORNECERÁ ESTE CÓDIGO NOVAMENTE:\n```${secretCode}```',
 	rc_command_ok_dm:
 		"# Código AuthRestore para ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
@@ -3926,32 +3954,9 @@ export default {
 		'${author}, acabaste de remover o botão "AuthRestore": os membros já não se podem verificar a partir dele. A tua chave e os membros já verificados mantêm-se, por isso ainda os podes trazer de volta com `/authrestore force-join`.',
 
 	// /authrestore obter
-	rc_get_mainEmbed_title: "Informações Gerais do AuthRestore",
-	rc_get_mainEmbed_field1_name: "ID do Servidor",
-	rc_get_mainEmbed_field2_name: "Função atribuída após verificação",
-	rc_get_mainEmbed_field3_name: "Data de Criação",
-	rc_get_mainEmbed_field3_value: "*data no formato MM/DD/YYYY HH:mm*",
-	rc_get_mainEmbed_field4_name: "Contagem de Uso da Chave",
-	rc_get_mainEmbed_field5_name: "Autor da Configuração",
-	rc_get_secondEmbed_title: "Usuário(s) Armazenado(s)",
-	rc_get_secondEmbed_footer: "Página ${from} / ${to}",
-	rc_get_locale: "Localidade",
-	rc_get_username: "Nome de Usuário",
-	rc_get_unkwnon_user: "Usuário desconhecido (${authorId})",
 
 	// /authrestore adesão forçada
 	rc_forceJoin_embed_title: "AuthRestore - Adesão Forçada",
-	rc_forceJoin_embed_desc:
-		"## Tem certeza de que deseja forçar a adesão de membros a este servidor?\n### LEIA ATENTAMENTE:\nAO CONFIRMAR ESTA AÇÃO, A CHAVE PRIVADA ATUAL SERÁ DESTRUÍDA. VOCÊ RECEBERÁ UMA NOVA CHAVE.\n\n\n",
-	rc_forceJoin_embed_field1: "Membros encontrados",
-	rc_forceJoin_embed_field2: "Membros já presentes",
-	rc_forceJoin_embed_field3: "Possível adesão",
-	rc_forceJoin_embed_2_field1: "Possível adesão",
-	rc_forceJoin_embed_2_field2: "Aderidos",
-	rc_forceJoin_ws_size:
-		"# Preparando para adicionar **${value2}** membros ao servidor.",
-	rc_forceJoin_ws_start: "# Processo de adesão forçada em andamento...",
-	rc_forceJoin_ws_end: "# Processo de adesão forçada concluído.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# LEIA ATENTAMENTE\nESTE É O CÓDIGO PRIVADO QUE NÃO DEVE SER DIVULGADO. ALGUÉM COM ESTE CÓDIGO PODE EXCLUIR OU ADICIONAR MEMBROS AO SERVIDOR... GUARDE-O EM SEGURANÇA. iHorizon NÃO FORNECERÁ ESTE CÓDIGO NOVAMENTE:\n```${value2}```",
 

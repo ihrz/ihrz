@@ -3860,14 +3860,41 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} Модуль AuthRestore с ключом: **${secretCode}** не существует!",
 	rc_verify: "Проверить",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Обзор",
+	rc_card_tab_members: "Участники",
+	rc_card_tab_stats: "Статистика",
+	rc_card_role: "**Роль после верификации**: ${role}",
+	rc_card_members:
+		"**Верифицированные участники**: ${memberCount} (${hereCount} на сервере)",
+	rc_card_key_uses: "**Использований ключа**: ${useCount}",
+	rc_card_created: "**Создано** ${date}, автор: ${author}",
+	rc_card_last: "**Последняя верификация**: ${date}",
+	rc_card_key_note:
+		"Храните ключ в секрете: тот, у кого он есть, может увидеть ваших верифицированных участников и перенести их на свой сервер.",
+	rc_card_members_empty: "Пока никто не прошёл верификацию.",
+	rc_card_member_verified: "верифицирован ${date}",
+	rc_card_stats_failed:
+		"Не удалось построить статистику. Попробуйте ещё раз через минуту.",
+	rc_stats_last_30_days: "Последние 30 дней",
+	rc_stats_here: "На сервере",
+	rc_card_role_title: "Роль изменена",
+	rc_card_role_changed:
+		"Участники, которые пройдут верификацию с этого момента, получат ${role}. Уже верифицированные сохранят свою роль.",
+	rc_card_forcejoin_text:
+		"Добавляет всех верифицированных участников, которых ещё нет на этом сервере. Затем ваш текущий ключ заменяется новым, который придёт вам в личные сообщения.",
+	rc_card_forcejoin_todo: "**Добавить**: ${addCount}",
+	rc_card_forcejoin_added: "**Добавлено**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "Добавляем участников…",
+	rc_card_forcejoin_done: "Готово: участники, указанные ниже, добавлены.",
+	rc_card_ready_title: "AuthRestore готов",
+	rc_card_ready_text:
+		"Участники, которые нажмут **${verify}** в ${msgLink} и войдут через Discord, сохраняются и получают ${role}. С вашим ключом `/authrestore force-join` вернёт их на сервер.",
+	rc_card_key: "**Ваш ключ**: ||${secretCode}||",
 
 	// /authrestore роль
-	rc_role_embed_title: "Новое изменение в AuthRestore",
-	rc_role_embed_field1_name: "Новая роль после проверки",
 
 	// /authrestore установить
-	rc_command_ok:
-		'${author}, вы только что настроили модуль "AuthRestore". Теперь, когда участник сервера нажимает на кнопку и входит через OAuth2, он добавляется в базу данных. Впоследствии он сможет автоматически присоединиться к серверу через OAuth2.\n# ВНИМАНИЕ\nСообщение ${msgLink} теперь имеет кнопку, служащую для проверки.\nЭТО ПРИВАТНЫЙ КОД, КОТОРЫЙ НЕ СЛЕДУЕТ ПЕРЕДАВАТЬ НИКОМУ. ЧЕЛОВЕК С ЭТИМ КОДОМ СМОЖЕТ УДАЛЯТЬ И ДОБАВЛЯТЬ УЧАСТНИКОВ НА СВОЙ СЕРВЕР... ХРАНИТЕ ЕГО В БЕЗОПАСНОСТИ. iHorizon НЕ ПРЕДОСТАВИТ ЕГО СНОВА:\n```${secretCode}```',
 	rc_command_ok_dm: "# Код AuthRestore для ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
 		"Я попытался отправить вам код в личное сообщение, но вы заблокировали ЛС :/",
@@ -3881,32 +3908,9 @@ export default {
 		'${author}, вы удалили кнопку "AuthRestore": участники больше не могут пройти проверку через неё. Ваш ключ и уже проверенные участники сохранены, поэтому вы всё ещё можете вернуть их через `/authrestore force-join`.',
 
 	// /authrestore получить
-	rc_get_mainEmbed_title: "Общая информация о AuthRestore",
-	rc_get_mainEmbed_field1_name: "ID сервера",
-	rc_get_mainEmbed_field2_name: "Роль после проверки",
-	rc_get_mainEmbed_field3_name: "Дата создания",
-	rc_get_mainEmbed_field3_value: "*дата в формате MM/DD/YYYY HH:mm*",
-	rc_get_mainEmbed_field4_name: "Количество использований ключа",
-	rc_get_mainEmbed_field5_name: "Автор настройки",
-	rc_get_secondEmbed_title: "Сохраненные пользователи",
-	rc_get_secondEmbed_footer: "Страница ${from} / ${to}",
-	rc_get_locale: "Локализация",
-	rc_get_username: "Имя пользователя",
-	rc_get_unkwnon_user: "Неизвестный пользователь (${authorId})",
 
 	// /authrestore принудительное присоединение
 	rc_forceJoin_embed_title: "AuthRestore - Принудительное присоединение",
-	rc_forceJoin_embed_desc:
-		"## Вы уверены, что хотите принудительно присоединить участников к этому серверу?\n### ВНИМАНИЕ:\nПОДТВЕРЖДЕНИЕ УНИЧТОЖИТ ТЕКУЩИЙ ПРИВАТНЫЙ КЛЮЧ, И ВАМ БУДЕТ ПРЕДОСТАВЛЕН НОВЫЙ.\n\n\n",
-	rc_forceJoin_embed_field1: "Найденные участники",
-	rc_forceJoin_embed_field2: "Текущие участники",
-	rc_forceJoin_embed_field3: "Возможные присоединения",
-	rc_forceJoin_embed_2_field1: "Возможные присоединения",
-	rc_forceJoin_embed_2_field2: "Присоединившиеся",
-	rc_forceJoin_ws_size:
-		"# Подготовка к добавлению **${value2}** участников на сервер.",
-	rc_forceJoin_ws_start: "# Процесс принудительного присоединения начался...",
-	rc_forceJoin_ws_end: "# Процесс принудительного присоединения завершен.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# ВНИМАНИЕ\nЭТО ПРИВАТНЫЙ КОД, КОТОРЫЙ НЕ СЛЕДУЕТ ПЕРЕДАВАТЬ НИКОМУ. ЧЕЛОВЕК С ЭТИМ КОДОМ СМОЖЕТ УДАЛЯТЬ И ДОБАВЛЯТЬ УЧАСТНИКОВ НА СВОЙ СЕРВЕР... ХРАНИТЕ ЕГО В БЕЗОПАСНОСТИ. iHorizon НЕ ПРЕДОСТАВИТ ЕГО СНОВА:\n```${value2}```",
 

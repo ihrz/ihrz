@@ -20,9 +20,6 @@
 */
 
 import {
-	ActionRowBuilder,
-	ButtonBuilder,
-	ButtonStyle,
 	Channel,
 	ChatInputCommandInteraction,
 	Client,
@@ -31,11 +28,18 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import {
+	AUTHRESTORE_ACCENT,
 	authRestoreKeyInForce,
 	createAuthRestore,
 	createOauth2LinkWithGuild,
-	sendKeyByDm
+	sendKeyByDm,
+	setVerifyButton
 } from "../../../core/functions/authRestoreHelper.js";
+import {
+	botSignature,
+	buildCard,
+	cardPayload
+} from "../../../core/modules/uiCard.js";
 import { authRestoreTable } from "../../../Events/client/ready.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 
@@ -121,29 +125,38 @@ export const subCommand: SubCommand = {
 							return;
 						}
 						const secretCode = res.secretCode;
-						msg.edit({
-							components: [
-								new ActionRowBuilder<ButtonBuilder>().addComponents(
-									new ButtonBuilder()
-										.setStyle(ButtonStyle.Link)
-										.setLabel(lang.rc_verify)
-										.setURL(buttonLink)
-								)
-							]
-						});
+						const emojis = client.iHorizon_Emojis;
+						await setVerifyButton(msg, {
+							clientId: client.user!.id,
+							link: buttonLink,
+							label: lang.rc_verify,
+							emoji: emojis.AuthRestore_Verified
+						}).catch((err) => logger.err(err as Error));
 
 						const msgLink = `https://discord.com/channels/${interaction.guildId}/${channel?.id}/${messagei}`;
 
-						await client.func.method.interactionSend(interaction, {
-							content: lang.rc_command_ok
-								.replace(
-									"${author}",
-									interaction.user.toString()
-								)
-								.replace("${secretCode}", secretCode)
-								.replace("${msgLink}", msgLink),
-							flags: [1 << 6]
-						});
+						// Deferred privately (`ephemeral` in the command): the key never shows in public.
+						await client.func.method.interactionSend(
+							interaction,
+							cardPayload(
+								buildCard({
+									accent: AUTHRESTORE_ACCENT,
+									emoji: emojis.AuthRestore_Shield,
+									title: lang.rc_card_ready_title,
+									description: lang.rc_card_ready_text
+										.replace("${verify}", lang.rc_verify)
+										.replace("${msgLink}", msgLink)
+										.replace("${role}", role.toString()),
+									blocks: [
+										`${emojis.AuthRestore_Key} ${lang.rc_card_key.replace("${secretCode}", secretCode)}\n-# ${emojis.AuthRestore_Lock} ${lang.rc_card_key_note}`
+									],
+									signature: await botSignature(
+										client,
+										interaction.guildId
+									)
+								})
+							) as never
+						);
 
 						await sendKeyByDm(
 							() =>

@@ -3712,14 +3712,40 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} 키 **${secretCode}**에 해당하는 AuthRestore 모듈이 존재하지 않아요!",
 	rc_verify: "인증",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "개요",
+	rc_card_tab_members: "멤버",
+	rc_card_tab_stats: "통계",
+	rc_card_role: "**인증 후 역할**: ${role}",
+	rc_card_members:
+		"**인증된 멤버**: ${memberCount}명 (서버에 ${hereCount}명)",
+	rc_card_key_uses: "**키 사용 횟수**: ${useCount}",
+	rc_card_created: "**생성** ${date}, 만든 사람 ${author}",
+	rc_card_last: "**마지막 인증**: ${date}",
+	rc_card_key_note:
+		"키는 비밀로 지켜 주세요. 키를 가진 사람은 인증된 멤버를 보고 자기 서버로 데려갈 수 있어요.",
+	rc_card_members_empty: "아직 아무도 인증하지 않았어요.",
+	rc_card_member_verified: "${date} 인증",
+	rc_card_stats_failed: "통계를 그리지 못했어요. 잠시 후 다시 시도해 주세요.",
+	rc_stats_last_30_days: "최근 30일",
+	rc_stats_here: "서버에 있음",
+	rc_card_role_title: "역할이 바뀌었어요",
+	rc_card_role_changed:
+		"지금부터 인증하는 멤버는 ${role} 역할을 받아요. 이미 인증한 멤버는 지금 역할을 그대로 가져요.",
+	rc_card_forcejoin_text:
+		"아직 이 서버에 없는 인증된 멤버를 모두 추가해요. 그다음 지금 키는 새 키로 바뀌고, DM으로 보내 드려요.",
+	rc_card_forcejoin_todo: "**추가할 멤버**: ${addCount}",
+	rc_card_forcejoin_added: "**추가됨**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "멤버를 추가하는 중…",
+	rc_card_forcejoin_done: "완료: 아래에 센 멤버들을 추가했어요.",
+	rc_card_ready_title: "AuthRestore 준비 완료",
+	rc_card_ready_text:
+		"${msgLink}에서 **${verify}**를 누르고 Discord로 로그인한 멤버는 저장되고 ${role} 역할을 받아요. 키가 있으면 `/authrestore force-join`으로 서버에 다시 데려올 수 있어요.",
+	rc_card_key: "**내 키**: ||${secretCode}||",
 
 	// /authrestore role
-	rc_role_embed_title: "AuthRestore 새 변경 사항",
-	rc_role_embed_field1_name: "인증 후 새로 부여할 역할",
 
 	// /authrestore set
-	rc_command_ok:
-		'${author}님, "AuthRestore" 모듈을 설정했어요. 이제 Discord 서버의 멤버가 버튼을 클릭하고 OAuth2로 로그인하면 데이터베이스에 추가돼요. 나중에 OAuth2를 통해 서버에 자동으로 참여시킬 수 있어요.\n# 꼭 읽어 주세요\n이제 메시지 ${msgLink}에 인증용 버튼이 있어요.\n아래는 누구에게도 공개하면 안 되는 비공개 코드예요. 이 코드를 가진 사람은 설정을 삭제하거나 멤버를 자기 서버에 추가할 수 있어요... 안전한 곳에 보관하세요. iHorizon은 이 코드를 다시는 알려 주지 않아요:\n```${secretCode}```',
 	rc_command_ok_dm: "# ${guildName}의 AuthRestore 코드\n```${secretCode}```",
 	rc_command_dm_failed:
 		"개인 메시지로 코드를 보내려고 했지만, DM이 막혀 있어요 :/",
@@ -3732,32 +3758,9 @@ export default {
 		'${author}, "AuthRestore" 버튼을 제거했어요. 이제 멤버가 이 버튼으로 인증할 수 없어요. 키와 이미 인증한 멤버는 그대로 남으니 `/authrestore force-join`으로 다시 데려올 수 있어요.',
 
 	// /authrestore get
-	rc_get_mainEmbed_title: "AuthRestore 일반 정보",
-	rc_get_mainEmbed_field1_name: "서버 ID",
-	rc_get_mainEmbed_field2_name: "인증 후 부여할 역할",
-	rc_get_mainEmbed_field3_name: "생성일",
-	rc_get_mainEmbed_field3_value: "*날짜는 MM/DD/YYYY HH:mm 형식이에요*",
-	rc_get_mainEmbed_field4_name: "키 사용 횟수",
-	rc_get_mainEmbed_field5_name: "설정한 사람",
-	rc_get_secondEmbed_title: "저장된 사용자",
-	rc_get_secondEmbed_footer: "페이지 ${from} / ${to}",
-	rc_get_locale: "언어",
-	rc_get_username: "사용자명",
-	rc_get_unkwnon_user: "알 수 없는 사용자 (${authorId})",
 
 	// /authrestore force-join
 	rc_forceJoin_embed_title: "AuthRestore - 강제 참여",
-	rc_forceJoin_embed_desc:
-		"## 정말 이 서버에 멤버를 강제로 참여시킬까요?\n### 꼭 읽어 주세요:\n이 작업을 확인하면 현재 비공개 키가 폐기돼요. 새 키가 발급될 거예요.\n\n\n",
-	rc_forceJoin_embed_field1: "찾은 멤버",
-	rc_forceJoin_embed_field2: "이미 있는 멤버",
-	rc_forceJoin_embed_field3: "참여 가능",
-	rc_forceJoin_embed_2_field1: "참여 가능",
-	rc_forceJoin_embed_2_field2: "참여 완료",
-	rc_forceJoin_ws_size:
-		"# 멤버 **${value2}**명을 서버에 추가할 준비 중이에요.",
-	rc_forceJoin_ws_start: "# 강제 참여 진행 중...",
-	rc_forceJoin_ws_end: "# 강제 참여가 완료되었어요.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# 꼭 읽어 주세요\n아래는 누구에게도 공개하면 안 되는 비공개 코드예요. 이 코드를 가진 사람은 설정을 삭제하거나 멤버를 자기 서버에 추가할 수 있어요... 안전한 곳에 보관하세요. iHorizon은 이 코드를 다시는 알려 주지 않아요:\n```${value2}```",
 

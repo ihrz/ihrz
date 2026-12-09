@@ -107,6 +107,14 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 
 ---
 
+## 🛡️ AuthRestore — cards instead of embeds
+
+- **`/authrestore get`** is one card with three tabs: **Overview** (role, verified members and how many are on the server, key uses, creation, last verification), **Members** (8 per page, with their language and when they verified) and **Statistics**, an image now in sky blue, dated in the server's language, with the verifications of the last 30 days counted by day (one figure was shown twice)
+- **`/authrestore force-join`**, **`/authrestore roles`** and the confirmation of **`/authrestore set`** are cards too, with their own emojis; the key shows as a spoiler
+- **Fixed**: the **Verify** button no longer wipes the message it is put on: a Components V2 card kept only the button, and other buttons were removed. `/authrestore delete` and the dashboard take off or put back the button only
+
+---
+
 ## 🤫 Confessions — one panel for everything
 
 `/confession channel`, `/confession config`, `/confession thread` and `/confession cooldown` are replaced by **`/confession panel`** (administrators): one card to post the panel in a channel, turn confessions and threads on or off, set the cooldown, and **customise the panel**: the button's text, emoji (a unicode one or one of the server's) and colour (blue, grey, green, red), and an **embed saved with `/embed`** shown instead of iHorizon's card, by its code. Every change (button, embed, cooldown, threads, on or off) updates the posted panel at once, and the card shows a preview of the button. `/confession delete`, `ban` and `unban` do not change.

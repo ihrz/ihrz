@@ -184,6 +184,12 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - An image sent in the modal (`file_upload` field of `modalHelper`, `readUploadedImage`) is checked (8 MB, PNG / JPEG / GIF / WebP read from its bytes with `sniffImageType`, never from its name or Discord's type) and downloaded at once (Discord's links expire), posted as `giveaway.<ext>` with the message and stored as `embedImageURL: "attachment://giveaway.<ext>"`. An edit of the message never passes `files` or `attachments`: they would drop that image. Its current link is read from the message (`community.ts::postedImageUrl`).
 - The dashboard writes the same section (HorizonGateway `guild_rules.rs::check_giveaway_config`): a new field must be added there too, or the save is refused.
 
+## AuthRestore (`/authrestore`, `authRestoreHelper.ts`)
+
+- Replies are Components V2 cards in the sky blue of its emojis (`AUTHRESTORE_ACCENT`, `AuthRestore_*` emojis from emoji.gg). `get` is one card with tabs (overview, members 8 per page, statistics): the statistics image (`statsPage`, dates in `lang.stats_locale`) is drawn the first time its tab opens and attached only while it is shown. `get` and `set` are deferred privately (`ephemeral` in the command): the key is shown there only, as a spoiler.
+- The **Verify** button is put on and taken off with `setVerifyButton` / `removeVerifyButton` only (`/authrestore set`, `/authrestore delete`, the `GUILD.RESTORECORD` handler): they change the button's row (a link to the bot's OAuth2 page) and keep everything else. `message.edit({ components: [row] })` wiped a Components V2 card.
+- A card's buttons go away by drawing the card again without them, never with `components: []` (that empties a Components V2 message).
+
 ## Confessions (`confessionManager.ts`)
 
 - The panel is iHorizon's Components V2 card by default (`confessionPanelPayload` returns `{ v2, message }`), or the server's saved embed (`GUILD.CONFESSION.embedId`) with the button. `/confession panel` and the dashboard (`GUILD.CONFESSION` handler) post it with `sendConfessionPanel`; the panel posted again at the bottom after each confession is rebuilt from the database, never copied from the old message.

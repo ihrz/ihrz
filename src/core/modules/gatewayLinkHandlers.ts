@@ -63,7 +63,10 @@ import {
 	sendConfessionPanel
 } from "./confessionManager.js";
 import { generateSelectMenu } from "../functions/roleSelectMenu.js";
-import { createOauth2LinkWithGuild } from "../functions/authRestoreHelper.js";
+import {
+	createOauth2LinkWithGuild,
+	setVerifyButton
+} from "../functions/authRestoreHelper.js";
 import { authRestoreTable } from "../../Events/client/ready.js";
 import { applyApoFilter, checkApo } from "./musicApo.js";
 import { activeConfig, migrate } from "./musicApoState.js";
@@ -802,15 +805,11 @@ const handlers: Record<string, ChangeHandler> = {
 			clientId: client.user!.id,
 			scope: "identify+guilds+guilds.join"
 		});
-		await message.edit({
-			components: [
-				new ActionRowBuilder<ButtonBuilder>().addComponents(
-					new ButtonBuilder()
-						.setStyle(ButtonStyle.Link)
-						.setLabel(lang.rc_verify)
-						.setURL(link)
-				)
-			]
+		await setVerifyButton(message, {
+			clientId: client.user!.id,
+			link,
+			label: lang.rc_verify,
+			emoji: client.iHorizon_Emojis.AuthRestore_Verified
 		});
 	},
 
