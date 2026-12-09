@@ -184,6 +184,20 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - An image sent in the modal (`file_upload` field of `modalHelper`, `readUploadedImage`) is checked (8 MB, PNG / JPEG / GIF / WebP read from its bytes with `sniffImageType`, never from its name or Discord's type) and downloaded at once (Discord's links expire), posted as `giveaway.<ext>` with the message and stored as `embedImageURL: "attachment://giveaway.<ext>"`. An edit of the message never passes `files` or `attachments`: they would drop that image. Its current link is read from the message (`community.ts::postedImageUrl`).
 - The dashboard writes the same section (HorizonGateway `guild_rules.rs::check_giveaway_config`): a new field must be added there too, or the save is refused.
 
+## AuthRestore (`/authrestore`, `authRestoreHelper.ts`)
+
+- Replies are Components V2 cards in the sky blue of its emojis (`AUTHRESTORE_ACCENT`, `AuthRestore_*` emojis from emoji.gg). `get` is one card with tabs (overview, members 8 per page, statistics): the statistics image (`statsPage`, dates in `lang.stats_locale`) is drawn the first time its tab opens and attached only while it is shown. `get` and `set` are deferred privately (`ephemeral` in the command): the key is shown there only, as a spoiler.
+- The **Verify** button is put on and taken off with `setVerifyButton` / `removeVerifyButton` only (`/authrestore set`, `/authrestore delete`, the `GUILD.RESTORECORD` handler): they change the button's row (a link to the bot's OAuth2 page) and keep everything else. `message.edit({ components: [row] })` wiped a Components V2 card.
+- A card's buttons go away by drawing the card again without them, never with `components: []` (that empties a Components V2 message).
+
+## Confessions (`confessionManager.ts`)
+
+- The panel is iHorizon's Components V2 card by default (`confessionPanelPayload` returns `{ v2, message }`), or the server's saved embed (`GUILD.CONFESSION.embedId`) with the button. `/confession panel` and the dashboard (`GUILD.CONFESSION` handler) post it with `sendConfessionPanel`; the panel posted again at the bottom after each confession is rebuilt from the database, never copied from the old message.
+- The card shows the cooldown, the threads line and the "turned off" state (button greyed out), so `refreshConfessionPanel` runs after any of `button`, `embedId`, `cooldown`, `thread`, `disable` changes. It edits the panel in place, or posts it again in its channel (new id stored, old message deleted) when it goes from card to embed or back: Discord turns neither into the other.
+- A confession (`confessionCard`) and an anonymous reply (`confessionReplyCard`) are Components V2 cards. The member's text always goes through `confessionQuote`: markdown escaped, `<@…>` / `<#…>` / `</…>` written out (never a mention), clipped to fit the card. A signed confession's avatar is an `image64` snapshot sent as `attachment://confession_author.png`.
+- `GUILD.CONFESSION.ALL_CONFESSIONS` is always read through `confessionList` (an object of entries, left by an older version, is read as its entries, without the confession's text it held), and `repairConfessionList` rewrites it as an array before each `push` (which refuses anything else: the confession was posted but never recorded).
+- Emojis `Confession_*` (`src/assets/emojis`, from emoji.gg): `Letter` (title, the button's default emoji), `Anonymous`, `Signed`, `Lock`, `Thread`, `Reply`, `Sent`, `Timer`.
+
 ## Last.fm (`/lastfm`)
 
 - Cards in `src/core/modules/lastfmCards.ts`, built with `uiCard.buildCard` (accent `LASTFM_ACCENT`): `lastfmStatusCard` (status, config, login all answer with it) and `lastfmOverviewCard`. No embed left in the category.

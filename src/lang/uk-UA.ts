@@ -2954,8 +2954,6 @@ export default {
 		"## Роль стаффу TempVoice\nРолі зі списку тепер можуть заходити в канал і модерувати його!\n",
 	confession_channel_command_work:
 		"Панель исповедей була надіслана у ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Анонімні Сповіді**\n\nНатисніть кнопку нижче, щоб відкрити форму сповіді. Ви можете написати те, що хочете сповідати. Якщо хочете, можете зробити вашу сповідь приватною.\n\n## **Зробити Сповідь**\n\n*Примітка: Щоб зробити вашу сповідь приватною, вкажіть відповідний варіант у формі.*",
 	confession_channel_log_embed_title: "Модуль Установки Каналу Сповідей",
 	confession_channel_log_embed_desc:
 		"${author} встановив канал на ${channel}",
@@ -2970,7 +2968,8 @@ export default {
 	confession_log_embed_title_on_enable: "Увімкнення/Вимкнення Сповідей",
 	confession_log_embed_desc_on_enable: "${author} увімкнув модуль сповідей!",
 	confession_log_embed_desc_on_disabled: "${author} вимкнув модуль сповідей!",
-	confession_sent_confirmation: "Ваше зізнання **#${code}** опубліковано.",
+	confession_sent_confirmation:
+		"${emoji_Confession_Sent} Ваше зізнання **#${code}** опубліковано.",
 	confession_not_found: "Зізнання з кодом **#${code}** не знайдено.",
 	confession_delete_command_work: "Зізнання **#${code}** видалено.",
 	confession_delete_log_embed_title: "Видалення зізнання",
@@ -3174,10 +3173,37 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} Модуля AuthRestore з ключем **${secretCode}** не існує!",
 	rc_verify: "Підтвердити",
-	rc_role_embed_title: "AuthRestore: нова зміна",
-	rc_role_embed_field1_name: "Нова роль після підтвердження",
-	rc_command_ok:
-		'${author}, ви щойно налаштували модуль "AuthRestore". Тепер, коли учасник Discord-сервера натисне кнопку й увійде через OAuth2, його буде додано до бази даних. Згодом він зможе автоматично приєднатися до сервера через OAuth2.\n# ПРОЧИТАЙТЕ УВАЖНО\nПовідомлення ${msgLink} тепер має кнопку, що слугуватиме для підтвердження.\nОСЬ ПРИВАТНИЙ КОД, ЯКИЙ НЕ МОЖНА НІКОМУ ПОВІДОМЛЯТИ. ЛЮДИНА З ЦИМ КОДОМ МОЖЕ ЙОГО ВИДАЛИТИ, ДОДАТИ УЧАСНИКІВ НА СВІЙ СЕРВЕР... ЗБЕРІГАЙТЕ ЙОГО В НАДІЙНОМУ МІСЦІ. iHorizon БІЛЬШЕ НІКОЛИ ЙОГО ВАМ НЕ ДАСТЬ:\n```${secretCode}```',
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Огляд",
+	rc_card_tab_members: "Учасники",
+	rc_card_tab_stats: "Статистика",
+	rc_card_role: "**Роль після верифікації**: ${role}",
+	rc_card_members:
+		"**Верифіковані учасники**: ${memberCount} (${hereCount} на сервері)",
+	rc_card_key_uses: "**Використань ключа**: ${useCount}",
+	rc_card_created: "**Створено** ${date}, автор: ${author}",
+	rc_card_last: "**Остання верифікація**: ${date}",
+	rc_card_key_note:
+		"Тримайте ключ у секреті: той, у кого він є, може побачити ваших верифікованих учасників і перенести їх на свій сервер.",
+	rc_card_members_empty: "Поки що ніхто не пройшов верифікацію.",
+	rc_card_member_verified: "верифіковано ${date}",
+	rc_card_stats_failed:
+		"Не вдалося побудувати статистику. Спробуйте ще раз за хвилину.",
+	rc_stats_last_30_days: "Останні 30 днів",
+	rc_stats_here: "На сервері",
+	rc_card_role_title: "Роль змінено",
+	rc_card_role_changed:
+		"Учасники, які пройдуть верифікацію відтепер, отримають ${role}. Уже верифіковані зберігають свою роль.",
+	rc_card_forcejoin_text:
+		"Додає всіх верифікованих учасників, яких ще немає на цьому сервері. Потім ваш поточний ключ замінюється новим, який надійде вам в особисті повідомлення.",
+	rc_card_forcejoin_todo: "**Додати**: ${addCount}",
+	rc_card_forcejoin_added: "**Додано**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "Додаємо учасників…",
+	rc_card_forcejoin_done: "Готово: учасників, зазначених нижче, додано.",
+	rc_card_ready_title: "AuthRestore готовий",
+	rc_card_ready_text:
+		"Учасники, які натиснуть **${verify}** у ${msgLink} і ввійдуть через Discord, зберігаються й отримують ${role}. З вашим ключем `/authrestore force-join` поверне їх на сервер.",
+	rc_card_key: "**Ваш ключ**: ||${secretCode}||",
 	rc_command_ok_dm: "# Код AuthRestore для ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
 		"Я спробував надіслати вам код в особисті повідомлення, але ви їх заблокували :/",
@@ -3188,30 +3214,7 @@ export default {
 		"Не вдалося знайти налаштування модуля на цьому сервері!",
 	rc_delete_command_ok:
 		'${author}, ви прибрали кнопку "AuthRestore": учасники більше не можуть пройти перевірку через неї. Ваш ключ і вже перевірені учасники зберігаються, тож ви все ще можете повернути їх через `/authrestore force-join`.',
-	rc_get_mainEmbed_title: "AuthRestore: загальна інформація",
-	rc_get_mainEmbed_field1_name: "ID сервера",
-	rc_get_mainEmbed_field2_name: "Роль після підтвердження",
-	rc_get_mainEmbed_field3_name: "Створено",
-	rc_get_mainEmbed_field3_value: "*дата у форматі MM/DD/YYYY HH:mm*",
-	rc_get_mainEmbed_field4_name: "Кількість використань ключа",
-	rc_get_mainEmbed_field5_name: "Автор налаштування",
-	rc_get_secondEmbed_title: "Збережені користувачі",
-	rc_get_secondEmbed_footer: "Сторінка ${from} / ${to}",
-	rc_get_locale: "Мова",
-	rc_get_username: "Ім'я користувача",
-	rc_get_unkwnon_user: "Невідомий користувач (${authorId})",
 	rc_forceJoin_embed_title: "AuthRestore: примусове приєднання",
-	rc_forceJoin_embed_desc:
-		"## Ви впевнені, що хочете примусово приєднати учасників до цього сервера?\n### ПРОЧИТАЙТЕ УВАЖНО:\nЯКЩО ВИ ПІДТВЕРДИТЕ ЦЮ ДІЮ, ПОТОЧНИЙ ПРИВАТНИЙ КЛЮЧ БУДЕ ЗНИЩЕНО. ВИ ОТРИМАЄТЕ НОВИЙ КЛЮЧ.\n\n\n",
-	rc_forceJoin_embed_field1: "Знайдено учасників",
-	rc_forceJoin_embed_field2: "Учасників уже тут",
-	rc_forceJoin_embed_field3: "Можуть приєднатися",
-	rc_forceJoin_embed_2_field1: "Можуть приєднатися",
-	rc_forceJoin_embed_2_field2: "Приєдналися",
-	rc_forceJoin_ws_size:
-		"# Підготовка до додавання **${value2}** учасників на сервер.",
-	rc_forceJoin_ws_start: "# Триває примусове приєднання...",
-	rc_forceJoin_ws_end: "# Примусове приєднання завершено.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# ПРОЧИТАЙТЕ УВАЖНО\nОСЬ ПРИВАТНИЙ КОД, ЯКИЙ НЕ МОЖНА НІКОМУ ПОВІДОМЛЯТИ. ЛЮДИНА З ЦИМ КОДОМ МОЖЕ ЙОГО ВИДАЛИТИ, ДОДАТИ УЧАСНИКІВ НА СВІЙ СЕРВЕР... ЗБЕРІГАЙТЕ ЙОГО В НАДІЙНОМУ МІСЦІ. iHorizon БІЛЬШЕ НІКОЛИ ЙОГО ВАМ НЕ ДАСТЬ:\n```${value2}```",
 	media_gen_cooldown:
@@ -4559,6 +4562,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Зізнатися",
+	confession_card_title: "Анонімні зізнання",
+	confession_card_text:
+		"Є що сказати? Напишіть тут — ніхто не дізнається, що це були ви.",
+	confession_card_anonymous:
+		"**Анонімно за замовчуванням**: ваше ім'я з'явиться, лише якщо ви вирішите показати його у формі.",
+	confession_card_logs:
+		"**Під модерацією**: якщо журнал зізнань увімкнено, команда сервера може побачити, хто написав зізнання.",
+	confession_card_thread:
+		"**Відповіді**: кожне зізнання відкриває гілку, а його кнопка дозволяє всім відповідати анонімно.",
+	confession_card_cooldown: "**Час між двома зізнаннями**: ${time}",
+	confession_card_paused: "Зізнання зараз вимкнено.",
+	confession_card_signed: "Підписано: ${author}",
+	confession_card_unsigned: "Анонімно",
+	confession_reply_card: "Анонімна відповідь",
 	confession_panel_title: "Панель зізнань",
 	confession_panel_state_on: "Зізнання увімкнено",
 	confession_panel_state_off: "Зізнання вимкнено",
@@ -4569,7 +4586,7 @@ export default {
 	confession_panel_value_off: "вимкнено",
 	confession_panel_field_cooldown: "Затримка",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "за замовчуванням",
+	confession_panel_embed_default: "картка iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` не знайдено, показано embed за замовчуванням",
 	confession_panel_field_button: "Кнопка",

@@ -19,9 +19,21 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
+import {
+	ActionRowBuilder,
+	ButtonBuilder,
+	ButtonStyle,
+	ComponentType,
+	Message,
+	TopLevelComponent
+} from "discord.js";
+
 import { authRestoreTable } from "../../Events/client/ready.js";
 import * as apiUrlParser from "./apiUrlParser.js";
 import { axios } from "./axios.js";
+
+/** The accent of the AuthRestore cards, the sky blue of its emojis. */
+export const AUTHRESTORE_ACCENT = 0x7cb7ff;
 
 export const Oauth2_Link =
 	"https://discord.com/oauth2/authorize?client_id={client_id}&redirect_uri={redirect_uri}&response_type=code&scope={scope}&state={guild_id}";
@@ -367,4 +379,61 @@ export function authRestoreKeyInForce(
 	if (!record || typeof record !== "object") return false;
 	const code = entry?.config?.securityCode;
 	return typeof code === "string" && code.length > 0;
+}
+
+/** The verify button's row: a link to the bot's OAuth2 page. */
+function isVerifyRow(component: TopLevelComponent, clientId: string): boolean {
+	return (
+		component.type === ComponentType.ActionRow &&
+		component.components.some(
+			(c) =>
+				c.type === ComponentType.Button &&
+				c.style === ButtonStyle.Link &&
+				typeof c.url === "string" &&
+				c.url.startsWith("https://discord.com/oauth2/authorize") &&
+				c.url.includes(`client_id=${clientId}`)
+		)
+	);
+}
+
+export interface VerifyButton {
+	clientId: string;
+	link: string;
+	label: string;
+	/** A pack emoji (client.iHorizon_Emojis.X); left out when missing. */
+	emoji?: string;
+}
+
+/**
+ * Puts the verify button on a message of the bot, in place of a previous
+ * one. Everything else stays: a Components V2 card keeps its content (a
+ * card edited with only the button row lost it), other buttons are kept.
+ */
+export async function setVerifyButton(
+	message: Message,
+	button: VerifyButton
+): Promise<Message> {
+	const link = new ButtonBuilder()
+		.setStyle(ButtonStyle.Link)
+		.setLabel(button.label)
+		.setURL(button.link);
+	if (button.emoji) link.setEmoji(button.emoji);
+	return message.edit({
+		components: [
+			...message.components.filter(
+				(c) => !isVerifyRow(c, button.clientId)
+			),
+			new ActionRowBuilder<ButtonBuilder>().addComponents(link)
+		]
+	});
+}
+
+/** Takes the verify button off a message of the bot, and nothing else. */
+export async function removeVerifyButton(
+	message: Message,
+	clientId: string
+): Promise<Message> {
+	return message.edit({
+		components: message.components.filter((c) => !isVerifyRow(c, clientId))
+	});
 }

@@ -22,18 +22,11 @@
 import {
 	BaseGuildTextChannel,
 	ButtonInteraction,
-	EmbedBuilder,
 	TextInputStyle,
 	SnowflakeUtil,
 	MessageReplyOptions,
 	ButtonBuilder,
 	ButtonStyle,
-	APIMessageTopLevelComponent,
-	ActionRowData,
-	JSONEncodable,
-	MessageActionRowComponentBuilder,
-	MessageActionRowComponentData,
-	TopLevelComponentData,
 	ActionRowBuilder
 } from "discord.js";
 import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
@@ -43,9 +36,11 @@ import { generatePassword } from "../../../core/functions/random.js";
 import maskLink from "../../../core/functions/maskLink.js";
 import { tempTable } from "../../../Events/client/ready.js";
 import {
+	confessionCard,
 	confessionPanelPayload,
 	isConfessionBanned,
-	pruneConfessions
+	pruneConfessions,
+	repairConfessionList
 } from "../../../core/modules/confessionManager.js";
 
 export default async function (interaction: ButtonInteraction<"cached">) {
@@ -144,78 +139,37 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 	const name = maskLink(
 		submitInteraction.fields.getTextInputValue("case_name")
 	);
-	let view: boolean = submitInteraction.fields.getCheckbox("case_private");
+	// Ticked (the default): anonymous.
+	const view = submitInteraction.fields.getCheckbox("case_private");
 	const code = generatePassword({
 		length: 6,
 		numbers: true,
 		lowercase: true
 	});
 
-	const body: {
-		embeds: EmbedBuilder[];
-		files: { attachment: Buffer | string; name: string }[];
-		enforceNonce: boolean;
-		nonce: string;
-		components: (
-			| APIMessageTopLevelComponent
-			| JSONEncodable<APIMessageTopLevelComponent>
-			| TopLevelComponentData
-			| ActionRowData<
-					| MessageActionRowComponentData
-					| MessageActionRowComponentBuilder
-			  >
-		)[];
-	} = {
-		embeds: [],
-		files: [],
-		enforceNonce: true,
-		components: [],
-		nonce: nonce
-	};
-
-	const embed = new EmbedBuilder()
-		.setColor(2829617)
-		.setDescription(
-			`### ${lang.help_confession_fields} #${code}\n\n` + "`" + name + "`"
-		)
-		.setTimestamp();
-	if (!view) {
-		view = false;
-
-		body.files.push({
-			attachment: interaction.user.displayAvatarURL({
-				size: 512,
-				extension: "png"
-			}),
-			name: "user_icon.png"
-		});
-
-		embed.setFooter({
-			text: interaction.user.globalName || interaction.user.username,
-			iconURL: "attachment://user_icon.png"
-		});
-	} else if (view) {
-		view = true;
-	} else {
-		view = false;
-	}
-
-	if (allDataConfession.thread === "yes")
-		void (async () => {
-			const respondButton = new ButtonBuilder()
-				.setStyle(ButtonStyle.Secondary)
-				.setLabel(lang.confession_channel_button_name)
-				.setCustomId(`confessionres%${code}`);
-
-			body.components.push(
-				new ActionRowBuilder<ButtonBuilder>().addComponents(
-					respondButton
+	// A signed confession keeps the avatar it was written with.
+	const avatar = view
+		? null
+		: await interaction.client.func.image64
+				.image64(
+					interaction.user.displayAvatarURL({
+						size: 256,
+						extension: "png"
+					})
 				)
-			);
-		})();
-
-	body.embeds.push(embed);
-	const msg = await (channel as BaseGuildTextChannel).send(body);
+				.catch(() => undefined);
+	const card = confessionCard(interaction.client, lang, {
+		code,
+		text: name,
+		author: view ? null : { id: interaction.user.id, avatar },
+		thread: allDataConfession.thread === "yes",
+		at: Date.now()
+	});
+	const msg = await (channel as BaseGuildTextChannel).send({
+		...card,
+		enforceNonce: true,
+		nonce
+	});
 	let threadChannel: string | null = null;
 
 	if (allDataConfession.thread === "yes") {
@@ -234,6 +188,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		}
 	}
 
+	await repairConfessionList(interaction.client, interaction.guildId);
 	await interaction.client.db.push(
 		`${interaction.guildId}.GUILD.CONFESSION.ALL_CONFESSIONS`,
 		{
@@ -276,39 +231,19 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		.catch(() => false);
 
 	if (panelMessage && panelDeleted) {
-		// A customised panel (button / embed code) is rebuilt from the
-		// database; an older one is copied as it was (its button label was
-		// never stored).
-		const customised =
-			!!allDataConfession.button || !!allDataConfession.embedId;
-		const newPanelFromOldData: MessageReplyOptions = customised
-			? {
-					...(await confessionPanelPayload(
-						interaction.client,
-						interaction.guild,
-						allDataConfession,
-						lang
-					)),
-					allowedMentions: { parse: [] }
-				}
-			: {
-					embeds: [
-						EmbedBuilder.from(panelMessage.embeds[0]).setFooter(
-							await interaction.client.func.displayBotName.footerBuilder(
-								interaction.guildId!
-							)
-						)
-					],
-					components: [panelMessage.components[0]],
-					files: [
-						await interaction.client.func.displayBotName.footerAttachmentBuilder(
-							interaction
-						)
-					]
-				};
+		// Rebuilt from the database (a card cannot be copied as an embed).
+		const panelPayload = await confessionPanelPayload(
+			interaction.client,
+			interaction.guild,
+			allDataConfession,
+			lang
+		);
 
 		interaction.client.func.method
-			.channelSend(interaction.message, newPanelFromOldData)
+			.channelSend(interaction.message, {
+				...panelPayload.message,
+				allowedMentions: { parse: [] }
+			} as MessageReplyOptions)
 			.then(async (msg) => {
 				const messageId = msg.id;
 				const channelId = msg.channelId;

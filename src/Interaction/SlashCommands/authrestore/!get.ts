@@ -26,17 +26,24 @@ import {
 	ButtonStyle,
 	ChatInputCommandInteraction,
 	Client,
-	EmbedBuilder
+	ContainerBuilder,
+	MediaGalleryBuilder,
+	MediaGalleryItemBuilder,
+	MessageFlags,
+	SeparatorBuilder,
+	SeparatorSpacingSize,
+	TextDisplayBuilder,
+	escapeMarkdown
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import {
+	AUTHRESTORE_ACCENT,
 	getGuildDataPerSecretCode,
 	SavedMembersAuthRestore,
 	securityCodeUpdate
 } from "../../../core/functions/authRestoreHelper.js";
 import { discordLocales } from "../../../core/locales.js";
-import { format } from "../../../core/functions/date_and_time.js";
 
 import { SubCommand } from "../../../../types/command.js";
 import { authRestoreTable } from "../../../Events/client/ready.js";
@@ -44,6 +51,18 @@ import {
 	fetchAvatar,
 	renderStatsPage
 } from "../../../core/modules/statsPage.js";
+import { botSignature, pageLabel } from "../../../core/modules/uiCard.js";
+
+const DAY = 24 * 60 * 60 * 1000;
+const PER_PAGE = 8;
+const CHART_DAYS = 30;
+const IMAGE = "authrestore.png";
+
+type Tab = "overview" | "members" | "stats";
+
+const text = (content: string) => new TextDisplayBuilder().setContent(content);
+const stamp = (ms: number, style: "D" | "R") =>
+	`<t:${Math.floor(ms / 1000)}:${style}>`;
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -80,324 +99,312 @@ export const subCommand: SubCommand = {
 			secretCode
 		});
 
-		const members =
-			AllUsersData.filter((x) => Data.data.members.includes(x.id)) || [];
-		const itemsPerPage = 5;
-		let currentCategory = 0;
-		let currentPage = 0;
+		const emojis = client.iHorizon_Emojis;
+		const config = Data.data.config;
+		// The key may be the one of another server: its own roles and members.
+		const restoreGuild = client.guilds.cache.get(Data.id) ?? null;
+		const guildName = restoreGuild?.name ?? Data.id;
+		const members = (AllUsersData || [])
+			.filter((x) => Data.data.members.includes(x.id))
+			.sort(
+				(a, b) =>
+					(b.registerTimestamp || 0) - (a.registerTimestamp || 0)
+			);
+		const hereCount = members.filter((m) =>
+			(restoreGuild ?? interaction.guild).members.cache.has(m.id)
+		).length;
+		const role = restoreGuild?.roles.cache.get(config.roleId);
+		const roleText =
+			Data.id === interaction.guildId && role
+				? role.toString()
+				: role
+					? `**@${escapeMarkdown(role.name)}**`
+					: `\`${config.roleId}\``;
+		const last = members[0]?.registerTimestamp;
+		const pages = Math.max(1, Math.ceil(members.length / PER_PAGE));
+		const signature = await botSignature(client, interaction.guildId);
 
-		const footer = await client.func.displayBotName.footerBuilder(
-			interaction.guildId!
-		);
+		let tab: Tab = "overview";
+		let page = 0;
+		// Drawn the first time the statistics are opened; null: it failed.
+		let image: Buffer | null | undefined;
 
-		const mainEmbed = new EmbedBuilder()
-			.setColor(2829617)
-			.setTitle(lang.rc_get_mainEmbed_title)
-			.setFields(
-				{
-					name: lang.rc_get_mainEmbed_field1_name,
-					value: Data.id || "",
-					inline: true
-				},
-				{
-					name: lang.rc_get_mainEmbed_field2_name,
-					value:
-						interaction.guild.roles.cache
-							.get(Data.data.config.roleId)
-							?.toString() || Data.data.config.roleId,
-					inline: true
-				},
-				{
-					name: lang.rc_get_mainEmbed_field3_name,
-					value: `${lang.rc_get_mainEmbed_field3_value}\n\n${format(new Date(Data.data.config.createDate || 0), "MM/DD/YYYY HH:mm")}`,
-					inline: false
-				},
-				{
-					name: lang.rc_get_mainEmbed_field4_name,
-					value: String(Data.data.config.securityCodeUsed || 0),
-					inline: true
-				},
-				{
-					name: lang.rc_get_mainEmbed_field5_name,
-					value:
-						(
-							await client.users.fetch(Data.data.config.author.id)
-						).toString() ||
-						lang.rc_get_unkwnon_user.replace(
-							"${authorId}",
-							Data.data.config.author.id
-						),
-					inline: true
-				}
-			)
-			.setFooter(footer);
-
-		const now = Date.now();
-
-		const timeLabels = Array.from({ length: 30 }, (_, i) => {
-			const date = new Date(now - (29 - i) * 24 * 60 * 60 * 1000);
-			return date.toLocaleDateString("en-US", {
+		const drawImage = async (): Promise<Buffer | null> => {
+			const locale = lang.stats_locale;
+			const day = new Intl.DateTimeFormat(locale, {
 				month: "short",
 				day: "numeric"
 			});
-		});
-
-		const registrationData = timeLabels.map((dateLabel) => {
-			return members.filter((member) => {
-				if (!member.registerTimestamp) return false;
-
-				const memberDate = new Date(member.registerTimestamp);
-				const memberDateString = memberDate.toLocaleDateString(
-					"en-US",
-					{
-						month: "short",
-						day: "numeric"
-					}
+			const today = new Date();
+			today.setHours(0, 0, 0, 0);
+			const start = today.getTime() - (CHART_DAYS - 1) * DAY;
+			const perDay = new Array<number>(CHART_DAYS).fill(0);
+			for (const member of members) {
+				if (!member.registerTimestamp) continue;
+				const index = Math.floor(
+					(member.registerTimestamp - start) / DAY
 				);
-
-				return memberDateString === dateLabel;
-			}).length;
-		});
-
-		const localeData = Object.entries(
-			members.reduce((acc: Record<string, number>, member) => {
-				acc[member.locale] = (acc[member.locale] || 0) + 1;
-				return acc;
-			}, {})
-		)
-			.sort(([, a], [, b]) => b - a)
-			.reduce(
-				(acc, [key, value]) => {
-					acc[key] = value;
-					return acc;
-				},
-				{} as Record<string, number>
-			);
-
-		const recentVerifications = members
-			.sort((a, b) => b.registerTimestamp - a.registerTimestamp)
-			.slice(0, 10)
-			.map((member) => ({
-				username: member.username,
-				date: new Date(member.registerTimestamp).toLocaleDateString(
-					"en-US",
-					{
-						month: "short",
-						day: "numeric",
-						hour: "2-digit",
-						minute: "2-digit"
-					}
-				)
-			}));
-
-		const given_role = interaction.guild.roles.cache.get(
-			Data.data.config.roleId
-		)?.name;
-
-		const roleLabel =
-			given_role !== undefined
-				? "@" + given_role
-				: Data.data.config.roleId;
-
-		const image = await renderStatsPage({
-			title: "AuthRestore",
-			meta: [
-				interaction.guild.name,
-				`${lang.rc_created_by} ${Data.data.config.author.username}`,
-				`${lang.rc_created_on} ${new Date(
-					Data.data.config.createDate
-				).toLocaleDateString("en-US", {
-					year: "numeric",
-					month: "long",
-					day: "numeric"
-				})}`,
-				`${lang.var_roles}: ${roleLabel}`
-			],
-			avatar: await fetchAvatar(
-				interaction.member.user.displayAvatarURL({
-					size: 256,
-					extension: "png"
-				})
-			),
-			footer: interaction.guild.name,
-			blocks: [
-				{
-					type: "metrics",
-					title: "AuthRestore",
-					icon: "🔐",
-					items: [
-						{
-							value: String(members.length),
-							label: lang.rc_total_membres
-						},
-						{
-							value: String(members.length),
-							label: lang.rc_total_verification
-						},
-						{
-							value: String(Data.data.config.securityCodeUsed),
-							label: lang.rc_total_key_used_count
-						}
-					]
-				},
-				{
-					type: "chart",
-					title: lang.rc_registration_over_time,
-					icon: "📈",
-					labels: timeLabels,
-					series: [
-						{
-							name: lang.rc_total_verification,
-							color: "#5865F2",
-							values: registrationData
-						}
-					]
-				},
-				{
-					type: "columns",
-					blocks: [
-						{
-							type: "list",
-							title: lang.rc_recent_locales_distribution,
-							icon: "🌐",
-							empty: lang.var_none,
-							rows: Object.entries(localeData)
-								.slice(0, 10)
-								.map(([locale, count]) => ({
-									icon: discordLocales[locale] || "🌐",
-									name: locale,
-									value: String(count)
-								}))
-						},
-						{
-							type: "list",
-							title: lang.rc_recent_verifications,
-							icon: "✅",
-							empty: lang.var_none,
-							rows: recentVerifications.map((entry) => ({
-								icon: "👤",
-								name: entry.username,
-								detail: entry.date,
-								value: ""
-							}))
-						}
-					]
-				}
-			]
-		});
-
-		const attachment = new AttachmentBuilder(image, { name: "image.png" });
-
-		const generateImageEmbed = (): EmbedBuilder => {
-			const thirdCategoryEmbed = new EmbedBuilder()
-				.setImage("attachment://image.png")
-				.setColor(2829617)
-				.setTimestamp()
-				.setFooter(footer);
-
-			return thirdCategoryEmbed;
-		};
-
-		const generateEmbed = (page: number): EmbedBuilder => {
-			const embed = new EmbedBuilder()
-				.setTitle(lang.rc_get_secondEmbed_title)
-				.setDescription(
-					lang.rc_get_secondEmbed_footer
-						.replace("${from}", String(page + 1))
-						.replace(
-							"${to}",
-							String(Math.ceil(members.length / itemsPerPage))
-						)
-				)
-				.setFooter(footer)
-				.setTimestamp();
-
-			const startIndex = page * itemsPerPage;
-			const endIndex = Math.min(
-				startIndex + itemsPerPage,
-				members.length
-			);
-			embed.setDescription(
-				members
-					.slice(startIndex, endIndex)
-					.map((member, i) => {
-						const localeEmoji =
-							discordLocales[member.locale] || "🌐";
-						const globalIndex = startIndex + i + 1;
-						return `${globalIndex}) <@${member.id}>\n\`${lang.rc_get_locale}\`: ${localeEmoji} (**${member.locale}**)\n\`${lang.rc_get_username}\`: **${member.username}**`;
-					})
-					.join("\n")
-			);
-
-			return embed;
-		};
-
-		const getEmbedForCategory = () => {
-			switch (currentCategory) {
-				case 0:
-					return mainEmbed;
-				case 1:
-					return generateEmbed(currentPage);
-				case 2:
-					return generateImageEmbed();
-				default:
-					return mainEmbed;
+				if (index >= 0 && index < CHART_DAYS) perDay[index]++;
 			}
+			const locales = Object.entries(
+				members.reduce((acc: Record<string, number>, member) => {
+					acc[member.locale] = (acc[member.locale] || 0) + 1;
+					return acc;
+				}, {})
+			).sort(([, a], [, b]) => b - a);
+			const when = new Intl.DateTimeFormat(locale, {
+				month: "short",
+				day: "numeric",
+				hour: "2-digit",
+				minute: "2-digit"
+			});
+			const created = new Intl.DateTimeFormat(locale, {
+				year: "numeric",
+				month: "long",
+				day: "numeric"
+			}).format(new Date(config.createDate || 0));
+
+			return renderStatsPage({
+				title: lang.rc_card_title,
+				accent: "#7CB7FF",
+				meta: [
+					guildName,
+					`${lang.rc_created_by} ${config.author.username}`,
+					`${lang.rc_created_on} ${created}`,
+					`${lang.var_roles}: ${role ? `@${role.name}` : config.roleId}`
+				],
+				avatar: await fetchAvatar(
+					restoreGuild?.iconURL({ size: 256, extension: "png" }) ??
+						interaction.user.displayAvatarURL({
+							size: 256,
+							extension: "png"
+						})
+				),
+				footer: guildName,
+				blocks: [
+					{
+						type: "metrics",
+						title: lang.rc_card_title,
+						icon: "🔐",
+						columns: 4,
+						items: [
+							{
+								value: String(members.length),
+								label: lang.rc_total_membres
+							},
+							{
+								value: String(
+									perDay.reduce((a, b) => a + b, 0)
+								),
+								label: lang.rc_stats_last_30_days
+							},
+							{
+								value: String(hereCount),
+								label: lang.rc_stats_here
+							},
+							{
+								value: String(config.securityCodeUsed || 0),
+								label: lang.rc_total_key_used_count
+							}
+						]
+					},
+					{
+						type: "chart",
+						title: lang.rc_registration_over_time,
+						icon: "📈",
+						labels: perDay.map((_, i) =>
+							day.format(new Date(start + i * DAY))
+						),
+						series: [
+							{
+								name: lang.rc_total_verification,
+								color: "#7CB7FF",
+								values: perDay
+							}
+						]
+					},
+					{
+						type: "columns",
+						blocks: [
+							{
+								type: "list",
+								title: lang.rc_recent_locales_distribution,
+								icon: "🌐",
+								empty: lang.var_none,
+								rows: locales
+									.slice(0, 10)
+									.map(([name, count]) => ({
+										icon: discordLocales[name] || "🌐",
+										name,
+										value: String(count)
+									}))
+							},
+							{
+								type: "list",
+								title: lang.rc_recent_verifications,
+								icon: "✅",
+								empty: lang.var_none,
+								rows: members.slice(0, 10).map((member) => ({
+									icon: "👤",
+									name: member.username,
+									detail: member.registerTimestamp
+										? when.format(
+												new Date(
+													member.registerTimestamp
+												)
+											)
+										: "",
+									value: ""
+								}))
+							}
+						]
+					}
+				]
+			}).catch((err) => {
+				logger.err(err as Error);
+				return null;
+			});
 		};
 
-		const updateComponents = () => [
+		const tabRow = () =>
 			new ActionRowBuilder<ButtonBuilder>().addComponents(
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Secondary)
-					.setLabel("<<<")
-					.setCustomId("pprevious")
-					.setDisabled(currentCategory !== 1 || currentPage === 0),
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Secondary)
-					.setEmoji(client.iHorizon_Emojis.Pages)
-					.setCustomId("pdeco")
-					.setDisabled(true),
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Secondary)
-					.setLabel(">>>")
-					.setCustomId("pnext")
-					.setDisabled(
-						currentCategory !== 1 ||
-							currentPage >=
-								Math.ceil(members.length / itemsPerPage) - 1
+				(
+					[
+						[
+							"overview",
+							lang.rc_card_tab_overview,
+							emojis.AuthRestore_Shield
+						],
+						[
+							"members",
+							`${lang.rc_card_tab_members} (${members.length})`,
+							emojis.AuthRestore_Members
+						],
+						[
+							"stats",
+							lang.rc_card_tab_stats,
+							emojis.AuthRestore_Stats
+						]
+					] as const
+				).map(([id, label, emoji]) => {
+					const button = new ButtonBuilder()
+						.setCustomId(`ar_tab_${id}`)
+						.setLabel(label)
+						.setStyle(
+							tab === id
+								? ButtonStyle.Primary
+								: ButtonStyle.Secondary
+						);
+					if (emoji) button.setEmoji(emoji);
+					return button;
+				})
+			);
+
+		const overview = () =>
+			[
+				`${emojis.AuthRestore_Verified} ${lang.rc_card_role.replace("${role}", roleText)}`,
+				`${emojis.AuthRestore_Members} ${lang.rc_card_members.replace("${memberCount}", String(members.length)).replace("${hereCount}", String(hereCount))}`,
+				`${emojis.AuthRestore_Key} ${lang.rc_card_key_uses.replace("${useCount}", String(config.securityCodeUsed || 0))}`,
+				`${emojis.Timer} ${lang.rc_card_created.replace("${date}", stamp(config.createDate || 0, "D")).replace("${author}", `<@${config.author.id}>`)}`,
+				`${emojis.AuthRestore_Sparkles} ${lang.rc_card_last.replace("${date}", last ? stamp(last, "R") : lang.var_none)}`,
+				"",
+				`-# ${emojis.AuthRestore_Lock} ${lang.rc_card_key_note}`
+			].join("\n");
+
+		const memberPage = () => {
+			if (!members.length) return lang.rc_card_members_empty;
+			return members
+				.slice(page * PER_PAGE, (page + 1) * PER_PAGE)
+				.map((member, i) => {
+					const flag =
+						discordLocales[member.locale] ||
+						emojis.AuthRestore_Globe;
+					const verified = member.registerTimestamp
+						? ` · ${lang.rc_card_member_verified.replace("${date}", stamp(member.registerTimestamp, "R"))}`
+						: "";
+					return `**${page * PER_PAGE + i + 1}.** <@${member.id}> · ${flag} \`${member.locale}\`\n-# ${escapeMarkdown(member.username)}${verified}`;
+				})
+				.join("\n");
+		};
+
+		const card = (interactive: boolean): ContainerBuilder => {
+			const container = new ContainerBuilder()
+				.setAccentColor(AUTHRESTORE_ACCENT)
+				.addTextDisplayComponents(
+					text(
+						`## ${emojis.AuthRestore_Shield} ${lang.rc_card_title}\n-# ${escapeMarkdown(guildName)}`
 					)
-			),
-			new ActionRowBuilder<ButtonBuilder>().addComponents(
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Secondary)
-					.setEmoji(client.iHorizon_Emojis.Minus)
-					.setCustomId("previous")
-					.setDisabled(currentCategory === 0),
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Secondary)
-					.setEmoji(client.iHorizon_Emojis.Folder)
-					.setCustomId("deco")
-					.setDisabled(true),
-				new ButtonBuilder()
-					.setStyle(ButtonStyle.Secondary)
-					.setEmoji(client.iHorizon_Emojis.Plus)
-					.setCustomId("next")
-					.setDisabled(currentCategory >= 2)
-			)
-		];
+				);
+			if (interactive) container.addActionRowComponents(tabRow());
+			container.addSeparatorComponents(
+				new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Large)
+			);
+
+			if (tab === "overview")
+				container.addTextDisplayComponents(text(overview()));
+			if (tab === "members") {
+				container.addTextDisplayComponents(text(memberPage()));
+				if (interactive && pages > 1) {
+					container.addActionRowComponents(
+						new ActionRowBuilder<ButtonBuilder>().addComponents(
+							new ButtonBuilder()
+								.setCustomId("ar_prev")
+								.setLabel(lang.var_previous)
+								.setStyle(ButtonStyle.Secondary)
+								.setDisabled(page === 0),
+							new ButtonBuilder()
+								.setCustomId("ar_page")
+								.setLabel(pageLabel(lang, page, pages))
+								.setStyle(ButtonStyle.Secondary)
+								.setDisabled(true),
+							new ButtonBuilder()
+								.setCustomId("ar_next")
+								.setLabel(lang.var_next)
+								.setStyle(ButtonStyle.Secondary)
+								.setDisabled(page >= pages - 1)
+						)
+					);
+				}
+			}
+			if (tab === "stats") {
+				if (image) {
+					container.addMediaGalleryComponents(
+						new MediaGalleryBuilder().addItems(
+							new MediaGalleryItemBuilder().setURL(
+								`attachment://${IMAGE}`
+							)
+						)
+					);
+				} else {
+					container.addTextDisplayComponents(
+						text(
+							`${emojis.AuthRestore_Cross} ${lang.rc_card_stats_failed}`
+						)
+					);
+				}
+			}
+
+			return container
+				.addSeparatorComponents(new SeparatorBuilder())
+				.addTextDisplayComponents(text(`-# ${signature}`));
+		};
+
+		// The image goes with the statistics tab only: leaving it removes it.
+		const render = (interactive: boolean) => ({
+			components: [card(interactive)],
+			flags: [MessageFlags.IsComponentsV2] as const,
+			allowedMentions: { parse: [] },
+			files:
+				tab === "stats" && image
+					? [new AttachmentBuilder(image, { name: IMAGE })]
+					: [],
+			attachments: []
+		});
 
 		const message = await client.func.method.interactionSend(interaction, {
-			embeds: [
-				currentCategory === 0 ? mainEmbed : generateEmbed(currentPage)
-			],
-			components: updateComponents(),
-			files: [
-				await client.func.displayBotName.footerAttachmentBuilder(
-					interaction
-				)
-			],
+			...render(true),
 			withResponse: true
-		});
+		} as never);
 
 		const collector = message.createMessageComponentCollector({
 			time: 60_000 * 15
@@ -405,35 +412,30 @@ export const subCommand: SubCommand = {
 
 		collector.on("collect", async (i) => {
 			if (i.user.id !== interaction.user.id) return;
+			await i.deferUpdate();
 
-			if (i.customId === "next") {
-				currentCategory = Math.min(currentCategory + 1, 2);
-				currentPage = 0;
-			} else if (i.customId === "previous") {
-				currentCategory = Math.max(currentCategory - 1, 0);
-				currentPage = 0;
-			} else if (i.customId === "pnext" && currentCategory === 1) {
-				currentPage++;
-			} else if (i.customId === "pprevious" && currentCategory === 1) {
-				currentPage--;
+			if (i.customId.startsWith("ar_tab_")) {
+				tab = i.customId.slice("ar_tab_".length) as Tab;
+				page = 0;
+			} else if (i.customId === "ar_next") {
+				page = Math.min(page + 1, pages - 1);
+			} else if (i.customId === "ar_prev") {
+				page = Math.max(page - 1, 0);
 			}
+			if (tab === "stats" && image === undefined)
+				image = await drawImage();
 
-			const files = [];
-
-			if (currentCategory === 2) files.push(attachment);
-
-			await i.update({
-				embeds: [getEmbedForCategory()],
-				components: updateComponents(),
-				files
-			});
+			// An ephemeral reply is only editable through the interaction.
+			await interaction
+				.editReply(render(true) as never)
+				.catch(() => undefined);
 		});
 
 		collector.on("end", async () => {
-			// An ephemeral reply is only editable through the interaction.
-			await interaction
-				.editReply({ components: [] })
-				.catch(() => undefined);
+			const { files, attachments, ...still } = render(false);
+			void files;
+			void attachments;
+			await interaction.editReply(still as never).catch(() => undefined);
 		});
 	}
 };

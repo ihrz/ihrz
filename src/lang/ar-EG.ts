@@ -3400,8 +3400,6 @@ export default {
 
 	// /confession channel
 	confession_channel_command_work: "تم إرسال لوحة الاعتراف إلى ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **الاعترافات المجهولة**\n\nاضغط على الزر أدناه لفتح نموذج الاعتراف. يمكنك كتابة ما تريد الاعتراف به. إذا أردت، يمكنك اختيار جعل اعترافك خاصًا.\nضع في اعتبارك أن الاعترافات قد لا تظل مجهولة — قد يتمكن مالكو الخوادم أو أي شخص لديه حق الوصول إلى سجلات الاعترافات من التعرف على المستخدمين إذا تم تمكين التسجيل.\n\n## **قم بالاعتراف**\n\n*ملاحظة: لجعل اعترافك خاصًا، اكتب الخيار المناسب في النموذج.*",
 	confession_channel_log_embed_title: "إعداد قناة اعترافات",
 	confession_channel_log_embed_desc:
 		"${author} قام بتعيين القناة إلى ${channel}",
@@ -3423,7 +3421,8 @@ export default {
 		"${author} قام بتعطيل وحدة الاعترافات!",
 
 	// /confession delete
-	confession_sent_confirmation: "تم نشر اعترافك **#${code}**.",
+	confession_sent_confirmation:
+		"${emoji_Confession_Sent} تم نشر اعترافك **#${code}**.",
 	confession_not_found: "لم يتم العثور على اعتراف بالرمز **#${code}**.",
 	confession_delete_command_work: "تم حذف الاعتراف **#${code}**.",
 	confession_delete_log_embed_title: "حذف اعتراف",
@@ -3665,14 +3664,40 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} وحدة AuthRestore بمفتاح: **${secretCode}** مش موجودة!",
 	rc_verify: "تحقق",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "نظرة عامة",
+	rc_card_tab_members: "الأعضاء",
+	rc_card_tab_stats: "الإحصائيات",
+	rc_card_role: "**الدور بعد التحقق**: ${role}",
+	rc_card_members:
+		"**الأعضاء الموثقون**: ${memberCount} (${hereCount} في الخادم)",
+	rc_card_key_uses: "**مرات استخدام المفتاح**: ${useCount}",
+	rc_card_created: "**أُنشئ** ${date} بواسطة ${author}",
+	rc_card_last: "**آخر تحقق**: ${date}",
+	rc_card_key_note:
+		"احتفظ بمفتاحك سرًا: من يملكه يمكنه رؤية أعضائك الموثقين ونقلهم إلى خادمه.",
+	rc_card_members_empty: "لم يتحقق أحد بعد.",
+	rc_card_member_verified: "تحقق ${date}",
+	rc_card_stats_failed: "تعذّر رسم الإحصائيات. أعد المحاولة بعد لحظات.",
+	rc_stats_last_30_days: "آخر 30 يومًا",
+	rc_stats_here: "في الخادم",
+	rc_card_role_title: "تم تحديث الدور",
+	rc_card_role_changed:
+		"الأعضاء الذين يتحققون من الآن يحصلون على ${role}. ويحتفظ من تحققوا سابقًا بدورهم.",
+	rc_card_forcejoin_text:
+		"يضيف كل الأعضاء الموثقين الذين ليسوا في هذا الخادم بعد. ثم يُستبدل مفتاحك الحالي بمفتاح جديد يُرسل إليك في الخاص.",
+	rc_card_forcejoin_todo: "**للإضافة**: ${addCount}",
+	rc_card_forcejoin_added: "**تمت إضافتهم**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "جارٍ إضافة الأعضاء…",
+	rc_card_forcejoin_done: "تم: أُضيف الأعضاء المعدودون أدناه.",
+	rc_card_ready_title: "AuthRestore جاهز",
+	rc_card_ready_text:
+		"الأعضاء الذين يضغطون على **${verify}** في ${msgLink} ويسجلون الدخول عبر Discord يُحفظون ويحصلون على ${role}. بمفتاحك، يعيدهم `/authrestore force-join` إلى خادم.",
+	rc_card_key: "**مفتاحك**: ||${secretCode}||",
 
 	// /authrestore دور
-	rc_role_embed_title: "تعديل جديد في AuthRestore",
-	rc_role_embed_field1_name: "الدور الجديد المعطى بعد التحقق",
 
 	// /authrestore إعداد
-	rc_command_ok:
-		'${author}، تم إعداد وحدة "AuthRestore". دلوقتي، لما عضو في السيرفر يضغط على الزر ويسجل الدخول عن طريق OAuth2، هيضاف لقاعدة البيانات. بعدين هيقدر يدخل السيرفر أوتوماتيكياً باستخدام OAuth2.\n# اقرأ بعناية\nالرسالة ${msgLink} دلوقتي فيها زر بيستخدم كتحقق.\nده الكود الخاص اللي لازم تحتفظ بيه. أي شخص معاه الكود ده ممكن يحذف الوحدة أو يضيف أعضاء لسيرفره... احتفظ بيه في مكان آمن. iHorizon مش هيقدمه ليك تاني:\n```${secretCode}```',
 	rc_command_ok_dm:
 		"# كود AuthRestore للسيرفر ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
@@ -3686,31 +3711,9 @@ export default {
 		'${author}، إنت شيلت زرار "AuthRestore": الأعضاء مش هيقدروا يتحققوا منه تاني. المفتاح بتاعك والأعضاء اللي اتحققوا قبل كده محفوظين، فتقدر ترجّعهم بـ `/authrestore force-join`.',
 
 	// /authrestore الحصول على
-	rc_get_mainEmbed_title: "معلومات عامة عن AuthRestore",
-	rc_get_mainEmbed_field1_name: "رقم السيرفر",
-	rc_get_mainEmbed_field2_name: "الدور المعطى بعد التحقق",
-	rc_get_mainEmbed_field3_name: "تاريخ الإنشاء",
-	rc_get_mainEmbed_field3_value: "*التاريخ بصيغة MM/DD/YYYY HH:mm*",
-	rc_get_mainEmbed_field4_name: "عدد استخدامات المفتاح",
-	rc_get_mainEmbed_field5_name: "مؤلف التهيئة",
-	rc_get_secondEmbed_title: "المستخدمين المخزنين",
-	rc_get_secondEmbed_footer: "صفحة ${from} / ${to}",
-	rc_get_locale: "الإعدادات المحلية",
-	rc_get_username: "اسم المستخدم",
-	rc_get_unkwnon_user: "مستخدم غير معروف (${authorId})",
 
 	// /authrestore انضمام قسري
 	rc_forceJoin_embed_title: "AuthRestore - انضمام قسري",
-	rc_forceJoin_embed_desc:
-		"## هل أنت متأكد من ضم الأعضاء إلى السيرفر؟\n### اقرأ بعناية:\nإذا أكدت هذا، الكود الحالي سيتم تدميره، وهيتم تزويدك بكود جديد.\n\n\n",
-	rc_forceJoin_embed_field1: "الأعضاء الموجودين",
-	rc_forceJoin_embed_field2: "الأعضاء الحاليين",
-	rc_forceJoin_embed_field3: "الانضمام الممكن",
-	rc_forceJoin_embed_2_field1: "الانضمام الممكن",
-	rc_forceJoin_embed_2_field2: "المنضمين",
-	rc_forceJoin_ws_size: "# جاهزين لإضافة **${value2}** عضو للسيرفر.",
-	rc_forceJoin_ws_start: "# عملية الانضمام القسري بدأت...",
-	rc_forceJoin_ws_end: "# عملية الانضمام القسري انتهت.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# اقرأ بعناية\nده الكود الخاص اللي لازم تحتفظ بيه. أي شخص معاه الكود ده ممكن يحذف الوحدة أو يضيف أعضاء لسيرفره... احتفظ بيه في مكان آمن. iHorizon مش هيقدمه ليك تاني:\n```${value2}```",
 
@@ -5173,6 +5176,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "اعترف",
+	confession_card_title: "اعترافات مجهولة",
+	confession_card_text:
+		"هل في قلبك شيء؟ اكتبه هنا، لا أحد يحتاج أن يعرف أنك صاحبه.",
+	confession_card_anonymous:
+		"**مجهول افتراضيًا**: لا يظهر اسمك إلا إذا اخترت إظهاره في النموذج.",
+	confession_card_logs:
+		"**خاضع للإشراف**: إذا كانت سجلات الاعترافات مفعّلة، يمكن لفريق الخادم معرفة من كتب الاعتراف.",
+	confession_card_thread:
+		"**الردود**: كل اعتراف يفتح موضوعًا، وزره يتيح للجميع الرد بشكل مجهول.",
+	confession_card_cooldown: "**المدة بين اعترافين**: ${time}",
+	confession_card_paused: "الاعترافات متوقفة حاليًا.",
+	confession_card_signed: "بتوقيع ${author}",
+	confession_card_unsigned: "مجهول",
+	confession_reply_card: "رد مجهول",
 	confession_panel_title: "لوحة الاعترافات",
 	confession_panel_state_on: "الاعترافات مفعّلة",
 	confession_panel_state_off: "الاعترافات معطّلة",
@@ -5183,7 +5200,7 @@ export default {
 	confession_panel_value_off: "معطّلة",
 	confession_panel_field_cooldown: "مدة الانتظار",
 	confession_panel_field_embed: "التضمين",
-	confession_panel_embed_default: "الافتراضي",
+	confession_panel_embed_default: "بطاقة iHorizon",
 	confession_panel_embed_missing:
 		"لم يُعثر على `${code}`، يُعرض التضمين الافتراضي",
 	confession_panel_field_button: "الزر",

@@ -3669,8 +3669,6 @@ export default {
 	// /confession channel
 	confession_channel_command_work:
 		"El panel de confesiones ha sido enviado a ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Confesiones Anónimas**\n\nHaga clic en el botón de abajo para abrir el formulario de confesión. Puede escribir lo que necesita confesar. Si lo desea, puede optar por hacer su confesión privada.\nTenga en cuenta que las confesiones pueden no seguir siendo anónimas: los propietarios del servidor o cualquier persona con acceso a los registros de confesiones pueden identificar a los usuarios si el registro está habilitado.\n\n## **Hacer una Confesión**\n\n*Nota: Para hacer su confesión privada, escriba la opción correspondiente en el formulario.*",
 	confession_channel_log_embed_title: "Módulo SetChannel de Confesión",
 	confession_channel_log_embed_desc:
 		"${author} ha configurado el canal en ${channel}",
@@ -3695,7 +3693,7 @@ export default {
 
 	// /confession delete
 	confession_sent_confirmation:
-		"Tu confesión **#${code}** ha sido publicada.",
+		"${emoji_Confession_Sent} Tu confesión **#${code}** ha sido publicada.",
 	confession_not_found:
 		"No se ha encontrado ninguna confesión con el código **#${code}**.",
 	confession_delete_command_work:
@@ -3955,14 +3953,41 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} ¡El módulo AuthRestore con la clave: **${secretCode}** no existe!",
 	rc_verify: "Verificar",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Resumen",
+	rc_card_tab_members: "Miembros",
+	rc_card_tab_stats: "Estadísticas",
+	rc_card_role: "**Rol tras la verificación**: ${role}",
+	rc_card_members:
+		"**Miembros verificados**: ${memberCount} (${hereCount} en el servidor)",
+	rc_card_key_uses: "**Usos de la clave**: ${useCount}",
+	rc_card_created: "**Creado** ${date} por ${author}",
+	rc_card_last: "**Última verificación**: ${date}",
+	rc_card_key_note:
+		"Mantén tu clave en privado: quien la tenga puede ver a tus miembros verificados y llevarlos a su propio servidor.",
+	rc_card_members_empty: "Nadie se ha verificado todavía.",
+	rc_card_member_verified: "verificado ${date}",
+	rc_card_stats_failed:
+		"No se pudieron dibujar las estadísticas. Vuelve a intentarlo en un momento.",
+	rc_stats_last_30_days: "Últimos 30 días",
+	rc_stats_here: "En el servidor",
+	rc_card_role_title: "Rol actualizado",
+	rc_card_role_changed:
+		"Los miembros que se verifiquen a partir de ahora reciben ${role}. Los ya verificados conservan su rol.",
+	rc_card_forcejoin_text:
+		"Añade a todos los miembros verificados que aún no están en este servidor. Después, tu clave actual se sustituye por una nueva, que recibirás en privado.",
+	rc_card_forcejoin_todo: "**Por añadir**: ${addCount}",
+	rc_card_forcejoin_added: "**Añadidos**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "Añadiendo a los miembros…",
+	rc_card_forcejoin_done: "Listo: se añadieron los miembros contados abajo.",
+	rc_card_ready_title: "AuthRestore está listo",
+	rc_card_ready_text:
+		"Los miembros que pulsen **${verify}** en ${msgLink} e inicien sesión con Discord quedan guardados y reciben ${role}. Con tu clave, `/authrestore force-join` los devuelve a un servidor.",
+	rc_card_key: "**Tu clave**: ||${secretCode}||",
 
 	// /authrestore role
-	rc_role_embed_title: "Nueva Modificación de AuthRestore",
-	rc_role_embed_field1_name: "Nuevo rol otorgado después de verificar",
 
 	// /authrestore set
-	rc_command_ok:
-		'${author}, acabas de configurar el módulo "AuthRestore". Ahora, cuando un miembro del servidor de Discord haga clic en el botón y se conecte a través de OAuth2, será agregado a la base de datos. Eventualmente podrá unirse automáticamente al servidor con OAuth2.\n# LEER CUIDADOSAMENTE\nEl mensaje ${msgLink} ahora tiene un botón que servirá como verificación.\nAQUÍ ESTÁ EL CÓDIGO PRIVADO QUE NO DEBE SER REVELADO A NADIE. UNA PERSONA CON ESTE CÓDIGO PODRÍA ELIMINARLO, AGREGAR MIEMBROS A SU SERVIDOR... GUÁRDELO EN UN LUGAR SEGURO. iHorizon NUNCA SE LO DARÁ DE NUEVO:\n```${secretCode}```',
 	rc_command_ok_dm:
 		"# El código AuthRestore para ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
@@ -3978,33 +4003,9 @@ export default {
 		'${author}, acabas de quitar el botón "AuthRestore": los miembros ya no pueden verificarse desde él. Tu clave y los miembros ya verificados se conservan, así que aún puedes traerlos de vuelta con `/authrestore force-join`.',
 
 	// /authrestore get
-	rc_get_mainEmbed_title: "Información General de AuthRestore",
-	rc_get_mainEmbed_field1_name: "ID del Servidor",
-	rc_get_mainEmbed_field2_name: "Rol otorgado después de verificar",
-	rc_get_mainEmbed_field3_name: "Creado el",
-	rc_get_mainEmbed_field3_value:
-		"*la fecha está en formato MM/DD/AAAA HH:mm*",
-	rc_get_mainEmbed_field4_name: "Contador de uso de clave",
-	rc_get_mainEmbed_field5_name: "Autor de la configuración",
-	rc_get_secondEmbed_title: "Usuario(s) almacenado(s)",
-	rc_get_secondEmbed_footer: "Página ${from} / ${to}",
-	rc_get_locale: "Idioma",
-	rc_get_username: "Nombre de usuario",
-	rc_get_unkwnon_user: "Usuario desconocido (${authorId})",
 
 	// /authrestore force-join
 	rc_forceJoin_embed_title: "AuthRestore - Unión Forzada",
-	rc_forceJoin_embed_desc:
-		"## ¿Estás seguro de forzar la unión de miembros en este servidor?\n### LEER CUIDADOSAMENTE:\nSI CONFIRMAS ESTA ACCIÓN, LA CLAVE PRIVADA ACTUAL SERÁ DESTRUIDA. SE TE PROPORCIONARÁ UNA NUEVA CLAVE.\n\n\n",
-	rc_forceJoin_embed_field1: "Miembros encontrados",
-	rc_forceJoin_embed_field2: "Miembros ya presentes",
-	rc_forceJoin_embed_field3: "Posibles uniones",
-	rc_forceJoin_embed_2_field1: "Posibles uniones",
-	rc_forceJoin_embed_2_field2: "Unidos",
-	rc_forceJoin_ws_size:
-		"# Preparando para agregar **${value2}** miembros al servidor.",
-	rc_forceJoin_ws_start: "# Proceso de unión forzada en curso...",
-	rc_forceJoin_ws_end: "# Proceso de unión forzada completado.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# LEER CUIDADOSAMENTE\nAQUÍ ESTÁ EL CÓDIGO PRIVADO QUE NO DEBE SER REVELADO A NADIE. UNA PERSONA CON ESTE CÓDIGO PODRÍA ELIMINARLO, AGREGAR MIEMBROS A SU SERVIDOR... GUÁRDELO EN UN LUGAR SEGURO. iHorizon NUNCA SE LO DARÁ DE NUEVO:\n```${value2}```",
 
@@ -5541,6 +5542,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Confesar",
+	confession_card_title: "Confesiones anónimas",
+	confession_card_text:
+		"¿Tienes algo en mente? Escríbelo aquí, nadie tiene por qué saber que fuiste tú.",
+	confession_card_anonymous:
+		"**Anónimo por defecto**: tu nombre solo aparece si eliges mostrarlo en el formulario.",
+	confession_card_logs:
+		"**Moderado**: si los registros de confesiones están activados, el equipo del servidor puede ver quién escribió una confesión.",
+	confession_card_thread:
+		"**Respuestas**: cada confesión abre un hilo, y su botón permite a todos responder de forma anónima.",
+	confession_card_cooldown: "**Tiempo entre dos confesiones**: ${time}",
+	confession_card_paused: "Las confesiones están desactivadas por ahora.",
+	confession_card_signed: "Firmada por ${author}",
+	confession_card_unsigned: "Anónima",
+	confession_reply_card: "Respuesta anónima",
 	confession_panel_title: "Panel de confesiones",
 	confession_panel_state_on: "Las confesiones están activadas",
 	confession_panel_state_off: "Las confesiones están desactivadas",
@@ -5551,7 +5566,7 @@ export default {
 	confession_panel_value_off: "desactivados",
 	confession_panel_field_cooldown: "Tiempo de espera",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "predeterminado",
+	confession_panel_embed_default: "la tarjeta de iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` no encontrado, se muestra el embed predeterminado",
 	confession_panel_field_button: "Botón",

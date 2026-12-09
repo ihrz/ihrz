@@ -2959,8 +2959,6 @@ export default {
 		"## Rola staffu TempVoice\nWymienione tu role mogą teraz dołączać do kanału i go moderować!\n",
 	confession_channel_command_work:
 		"Panel wyznań został wysłany na ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Anonimowe wyznania**\n\nKliknij przycisk poniżej, aby otworzyć formularz wyznania. Możesz napisać to, co chcesz wyznać. Jeśli chcesz, możesz zrobić swoje wyznanie prywatnym.\nPamiętaj, że wyznania mogą nie pozostać anonimowe — właściciele serwera lub osoby mające dostęp do logów wyznań mogą zidentyfikować użytkowników, jeśli logowanie jest włączone.\n\n## **Złóż wyznanie**\n\n*Uwaga: aby Twoje wyznanie było prywatne, wpisz odpowiednią opcję w formularzu.*",
 	confession_channel_log_embed_title: "SetChannel - moduł wyznań",
 	confession_channel_log_embed_desc: "${author} ustawił kanał ${channel}",
 	confession_coolodwn_command_work:
@@ -2974,7 +2972,7 @@ export default {
 	confession_log_embed_desc_on_enable: "${author} włączył moduł wyznań!",
 	confession_log_embed_desc_on_disabled: "${author} wyłączył moduł wyznań!",
 	confession_sent_confirmation:
-		"Twoje wyznanie **#${code}** zostało opublikowane.",
+		"${emoji_Confession_Sent} Twoje wyznanie **#${code}** zostało opublikowane.",
 	confession_not_found: "Nie znaleziono wyznania o kodzie **#${code}**.",
 	confession_delete_command_work: "Wyznanie **#${code}** zostało usunięte.",
 	confession_delete_log_embed_title: "Usunięcie wyznania",
@@ -3170,10 +3168,38 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} Moduł AuthRestore z kluczem **${secretCode}** nie istnieje!",
 	rc_verify: "Zweryfikuj",
-	rc_role_embed_title: "Nowa modyfikacja AuthRestore",
-	rc_role_embed_field1_name: "Nowa rola nadawana po weryfikacji",
-	rc_command_ok:
-		"${author}, właśnie skonfigurowałeś moduł „AuthRestore”. Od teraz, gdy członek serwera Discord kliknie przycisk i zaloguje się przez OAuth2, zostanie dodany do bazy danych. Będzie mógł potem automatycznie dołączyć do serwera przez OAuth2.\n# PRZECZYTAJ UWAŻNIE\nWiadomość ${msgLink} ma teraz przycisk, który posłuży do weryfikacji.\nOTO PRYWATNY KOD, KTÓREGO NIE WOLNO NIKOMU UJAWNIAĆ. OSOBA Z TYM KODEM MOGŁABY GO USUNĄĆ, DODAWAĆ CZŁONKÓW DO SWOJEGO SERWERA... PRZECHOWUJ GO W BEZPIECZNYM MIEJSCU. iHorizon NIGDY WIĘCEJ GO CI NIE PODA:\n```${secretCode}```",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Przegląd",
+	rc_card_tab_members: "Członkowie",
+	rc_card_tab_stats: "Statystyki",
+	rc_card_role: "**Rola po weryfikacji**: ${role}",
+	rc_card_members:
+		"**Zweryfikowani członkowie**: ${memberCount} (${hereCount} na serwerze)",
+	rc_card_key_uses: "**Użycia klucza**: ${useCount}",
+	rc_card_created: "**Utworzono** ${date}, autor: ${author}",
+	rc_card_last: "**Ostatnia weryfikacja**: ${date}",
+	rc_card_key_note:
+		"Zachowaj klucz dla siebie: kto go ma, może zobaczyć twoich zweryfikowanych członków i przenieść ich na własny serwer.",
+	rc_card_members_empty: "Nikt jeszcze się nie zweryfikował.",
+	rc_card_member_verified: "zweryfikowano ${date}",
+	rc_card_stats_failed:
+		"Nie udało się narysować statystyk. Spróbuj ponownie za chwilę.",
+	rc_stats_last_30_days: "Ostatnie 30 dni",
+	rc_stats_here: "Na serwerze",
+	rc_card_role_title: "Rola zmieniona",
+	rc_card_role_changed:
+		"Członkowie, którzy zweryfikują się od teraz, dostaną ${role}. Już zweryfikowani zachowują swoją rolę.",
+	rc_card_forcejoin_text:
+		"Dodaje wszystkich zweryfikowanych członków, których jeszcze nie ma na tym serwerze. Potem twój obecny klucz zostaje zastąpiony nowym, wysłanym prywatnie.",
+	rc_card_forcejoin_todo: "**Do dodania**: ${addCount}",
+	rc_card_forcejoin_added: "**Dodano**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "Dodawanie członków…",
+	rc_card_forcejoin_done:
+		"Gotowe: członkowie policzeni poniżej zostali dodani.",
+	rc_card_ready_title: "AuthRestore jest gotowy",
+	rc_card_ready_text:
+		"Członkowie, którzy klikną **${verify}** w ${msgLink} i zalogują się przez Discorda, zostają zapisani i dostają ${role}. Z twoim kluczem `/authrestore force-join` sprowadzi ich na serwer.",
+	rc_card_key: "**Twój klucz**: ||${secretCode}||",
 	rc_command_ok_dm: "# Kod AuthRestore dla ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
 		"Próbowałem wysłać Ci kod w wiadomości prywatnej, ale masz zablokowane DM-y :/",
@@ -3184,30 +3210,7 @@ export default {
 		"Nie znaleziono konfiguracji modułu na tym serwerze!",
 	rc_delete_command_ok:
 		'${author}, właśnie usunąłeś przycisk "AuthRestore": członkowie nie mogą się już przez niego weryfikować. Twój klucz i już zweryfikowani członkowie zostają, więc nadal możesz ich przywrócić przez `/authrestore force-join`.',
-	rc_get_mainEmbed_title: "Informacje ogólne AuthRestore",
-	rc_get_mainEmbed_field1_name: "ID serwera",
-	rc_get_mainEmbed_field2_name: "Rola nadawana po weryfikacji",
-	rc_get_mainEmbed_field3_name: "Utworzono",
-	rc_get_mainEmbed_field3_value: "*data jest w formacie MM/DD/YYYY HH:mm*",
-	rc_get_mainEmbed_field4_name: "Liczba użyć klucza",
-	rc_get_mainEmbed_field5_name: "Autor konfiguracji",
-	rc_get_secondEmbed_title: "Zapisani użytkownicy",
-	rc_get_secondEmbed_footer: "Strona ${from} / ${to}",
-	rc_get_locale: "Język",
-	rc_get_username: "Nazwa użytkownika",
-	rc_get_unkwnon_user: "Nieznany użytkownik (${authorId})",
 	rc_forceJoin_embed_title: "AuthRestore - Wymuszone dołączenie",
-	rc_forceJoin_embed_desc:
-		"## Czy na pewno chcesz wymusić dołączenie członków do tego serwera?\n### PRZECZYTAJ UWAŻNIE:\nJEŚLI POTWIERDZISZ TĘ AKCJĘ, OBECNY KLUCZ PRYWATNY ZOSTANIE ZNISZCZONY. OTRZYMASZ NOWY KLUCZ.\n\n\n",
-	rc_forceJoin_embed_field1: "Znalezieni członkowie",
-	rc_forceJoin_embed_field2: "Członkowie już obecni",
-	rc_forceJoin_embed_field3: "Możliwe dołączenia",
-	rc_forceJoin_embed_2_field1: "Możliwe dołączenia",
-	rc_forceJoin_embed_2_field2: "Dołączyli",
-	rc_forceJoin_ws_size:
-		"# Przygotowuję dodanie **${value2}** członków do serwera.",
-	rc_forceJoin_ws_start: "# Wymuszone dołączanie w toku...",
-	rc_forceJoin_ws_end: "# Proces wymuszonego dołączania zakończony.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# PRZECZYTAJ UWAŻNIE\nOTO PRYWATNY KOD, KTÓREGO NIE WOLNO NIKOMU UJAWNIAĆ. OSOBA Z TYM KODEM MOGŁABY GO USUNĄĆ, DODAWAĆ CZŁONKÓW DO SWOJEGO SERWERA... PRZECHOWUJ GO W BEZPIECZNYM MIEJSCU. iHorizon NIGDY WIĘCEJ GO CI NIE PODA:\n```${value2}```",
 	media_gen_cooldown:
@@ -4551,6 +4554,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Wyznaj",
+	confession_card_title: "Anonimowe wyznania",
+	confession_card_text:
+		"Masz coś na sercu? Napisz to tutaj, nikt nie musi wiedzieć, że to ty.",
+	confession_card_anonymous:
+		"**Domyślnie anonimowe**: twoje imię pojawi się tylko wtedy, gdy zdecydujesz się je pokazać w formularzu.",
+	confession_card_logs:
+		"**Moderowane**: jeśli logi wyznań są włączone, ekipa serwera może zobaczyć, kto napisał wyznanie.",
+	confession_card_thread:
+		"**Odpowiedzi**: każde wyznanie otwiera wątek, a jego przycisk pozwala wszystkim odpowiadać anonimowo.",
+	confession_card_cooldown: "**Czas między dwoma wyznaniami**: ${time}",
+	confession_card_paused: "Wyznania są na razie wyłączone.",
+	confession_card_signed: "Podpisane przez ${author}",
+	confession_card_unsigned: "Anonimowe",
+	confession_reply_card: "Anonimowa odpowiedź",
 	confession_panel_title: "Panel wyznań",
 	confession_panel_state_on: "Wyznania są włączone",
 	confession_panel_state_off: "Wyznania są wyłączone",
@@ -4561,7 +4578,7 @@ export default {
 	confession_panel_value_off: "wyłączone",
 	confession_panel_field_cooldown: "Czas oczekiwania",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "domyślny",
+	confession_panel_embed_default: "karta iHorizon",
 	confession_panel_embed_missing:
 		"Nie znaleziono `${code}`, wyświetlany jest domyślny embed",
 	confession_panel_field_button: "Przycisk",

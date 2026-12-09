@@ -19,11 +19,17 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { ChatInputCommandInteraction, Client, EmbedBuilder } from "discord.js";
+import { ChatInputCommandInteraction, Client } from "discord.js";
 import {
+	AUTHRESTORE_ACCENT,
 	changeRoleAuthRestore,
 	getGuildDataPerSecretCode
 } from "../../../core/functions/authRestoreHelper.js";
+import {
+	botSignature,
+	buildCard,
+	cardPayload
+} from "../../../core/modules/uiCard.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
@@ -63,28 +69,21 @@ export const subCommand: SubCommand = {
 			roleId: role.id
 		});
 
-		const footer = await client.func.displayBotName.footerBuilder(
-			interaction.guildId!
+		await client.func.method.interactionSend(
+			interaction,
+			cardPayload(
+				buildCard({
+					accent: AUTHRESTORE_ACCENT,
+					emoji: client.iHorizon_Emojis.AuthRestore_Verified,
+					title: lang.rc_card_role_title,
+					description: lang.rc_card_role_changed.replace(
+						"${role}",
+						role.toString()
+					),
+					signature: await botSignature(client, interaction.guildId)
+				})
+			) as never
 		);
-
-		const mainEmbed = new EmbedBuilder()
-			.setColor(2829617)
-			.setTitle(lang.rc_role_embed_title)
-			.setFields({
-				name: lang.rc_role_embed_field1_name,
-				value: role.toString(),
-				inline: true
-			})
-			.setFooter(footer);
-
-		await client.func.method.interactionSend(interaction, {
-			embeds: [mainEmbed],
-			files: [
-				await client.func.displayBotName.footerAttachmentBuilder(
-					interaction
-				)
-			]
-		});
 		return;
 	}
 };

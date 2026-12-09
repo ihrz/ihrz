@@ -28,6 +28,7 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { DatabaseStructure } from "../../../../types/database_structure.js";
+import { removeVerifyButton } from "../../../core/functions/authRestoreHelper.js";
 
 import { SubCommand } from "../../../../types/command.js";
 
@@ -93,7 +94,7 @@ export const subCommand: SubCommand = {
 			});
 		}
 
-		await msg.edit({ components: [] }).catch(() => undefined);
+		await removeVerifyButton(msg, client.user!.id).catch(() => undefined);
 		await done();
 		return;
 	}

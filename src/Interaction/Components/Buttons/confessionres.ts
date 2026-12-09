@@ -24,7 +24,6 @@ import {
 	ButtonBuilder,
 	ButtonInteraction,
 	ButtonStyle,
-	EmbedBuilder,
 	TextInputStyle
 } from "discord.js";
 import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
@@ -32,18 +31,14 @@ import { sendLogCard } from "../../../core/modules/logCard.js";
 import maskLink from "../../../core/functions/maskLink.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { tempTable } from "../../../Events/client/ready.js";
-import { isConfessionBanned } from "../../../core/modules/confessionManager.js";
+import {
+	confessionList,
+	confessionReplyCard,
+	isConfessionBanned
+} from "../../../core/modules/confessionManager.js";
 
 export default async function (interaction: ButtonInteraction<"cached">) {
 	const confessionId = interaction.customId.split("%")[1];
-	const baseData = (await interaction.client.db.get(
-		`${interaction.guildId}.GUILD.CONFESSION.ALL_CONFESSIONS`
-	)) as
-		| DatabaseStructure.ConfessionSchema["ALL_CONFESSIONS"]
-		| undefined
-		| null;
-	if (!baseData) return;
-
 	const lang = await interaction.client.func.getLanguageData(
 		interaction.guildId
 	);
@@ -52,6 +47,18 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		`${interaction.guildId}.GUILD.CONFESSION`
 	)) as DatabaseStructure.ConfessionSchema;
 	if (allDataConfession?.disable) return;
+
+	// Deleted, or never recorded: said before the form is opened.
+	const confessionData = confessionList(
+		allDataConfession?.ALL_CONFESSIONS
+	).find((x) => x.code === confessionId);
+	if (!confessionData) {
+		await interaction.reply({
+			content: lang.confession_not_found.replace("${code}", confessionId),
+			flags: [1 << 6]
+		});
+		return;
+	}
 
 	if (isConfessionBanned(allDataConfession, interaction.user.id)) {
 		await interaction.reply({
@@ -110,63 +117,56 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		submitInteraction.fields.getTextInputValue("case_name")
 	);
 
-	const confessionData = baseData.find((x) => x.code === confessionId);
-	const embed = new EmbedBuilder()
-		.setColor(2829617)
-		.setDescription("`" + name + "`")
-		.setTimestamp();
-	if (confessionData) {
-		const message = await interaction.channel?.messages
-			.fetch(confessionData.messageId)
-			.catch(() => null);
+	const message = await interaction.channel?.messages
+		.fetch(confessionData.messageId)
+		.catch(() => null);
 
-		message?.thread?.send({
-			embeds: [embed]
-		});
+	message?.thread
+		?.send(confessionReplyCard(interaction.client, lang, name, Date.now()))
+		.catch(() => undefined);
 
-		await tempTable.set(
-			`CONFESSION_COOLDOWN.${interaction.guildId}.${interaction.user.id}`,
-			Date.now()
-		);
+	await tempTable.set(
+		`CONFESSION_COOLDOWN.${interaction.guildId}.${interaction.user.id}`,
+		Date.now()
+	);
 
-		const someinfo = await client.db.get(
-			`${interaction.guildId}.GUILD.SERVER_LOGS.confession`
-		);
-		if (someinfo) {
-			const channel =
-				interaction.guild.channels.cache.get(someinfo) ||
-				(await interaction.guild.channels
-					.fetch(someinfo)
-					.catch(() => null));
-			if (!channel) {
-				await client.db.delete(
-					`${interaction.guildId}.GUILD.SERVER_LOGS.confession`
-				);
-				return;
-			}
-
-			await sendLogCard(
-				await client.func.logChannel.getLogChannel(
-					interaction.guild,
-					"confession"
-				),
-				{
-					kind: "info",
-					emoji: interaction.client.iHorizon_Emojis.Pages,
-					title: `${lang.confession_1_embed_log_title}: ${confessionData.code}`,
-					description: name,
-					rows: [
-						new ActionRowBuilder<ButtonBuilder>().addComponents(
-							new ButtonBuilder()
-								.setStyle(ButtonStyle.Secondary)
-								.setLabel(lang.userinfo_button_label)
-								.setCustomId(
-									`confessionauthor%${interaction.user.id}`
-								)
-						)
-					]
-				}
+	const someinfo = await client.db.get(
+		`${interaction.guildId}.GUILD.SERVER_LOGS.confession`
+	);
+	if (someinfo) {
+		const channel =
+			interaction.guild.channels.cache.get(someinfo) ||
+			(await interaction.guild.channels
+				.fetch(someinfo)
+				.catch(() => null));
+		if (!channel) {
+			await client.db.delete(
+				`${interaction.guildId}.GUILD.SERVER_LOGS.confession`
 			);
+			return;
 		}
+
+		await sendLogCard(
+			await client.func.logChannel.getLogChannel(
+				interaction.guild,
+				"confession"
+			),
+			{
+				kind: "info",
+				emoji: interaction.client.iHorizon_Emojis.Pages,
+				title: `${lang.confession_1_embed_log_title}: ${confessionData.code}`,
+				description: name,
+				rows: [
+					new ActionRowBuilder<ButtonBuilder>().addComponents(
+						new ButtonBuilder()
+							.setStyle(ButtonStyle.Secondary)
+							.setLabel(lang.userinfo_button_label)
+							.setCustomId(
+								`confessionauthor%${interaction.user.id}`
+							)
+					)
+				]
+			}
+		);
 	}
 }

@@ -107,9 +107,21 @@ Le panneau du titre en cours a un cœur **Love** : un clic ajoute le titre à vo
 
 ---
 
+## 🛡️ AuthRestore — des cartes à la place des embeds
+
+- **`/authrestore get`** tient en une carte à trois onglets : **Aperçu** (rôle, membres vérifiés et combien sont sur le serveur, utilisations de la clé, création, dernière vérification), **Membres** (8 par page, avec leur langue et la date de leur vérification) et **Statistiques**, une image désormais bleu ciel, datée dans la langue du serveur, avec les vérifications des 30 derniers jours comptées par jour (un chiffre apparaissait deux fois)
+- **`/authrestore force-join`**, **`/authrestore roles`** et la confirmation de **`/authrestore set`** deviennent aussi des cartes, avec leurs propres emojis ; la clé s'affiche en spoiler
+- **Corrigé** : le bouton **Vérifier** n'efface plus le message sur lequel il est posé : une carte Components V2 ne gardait que le bouton, et les autres boutons étaient retirés. `/authrestore delete` et le dashboard ne retirent ou ne remettent que ce bouton
+
+---
+
 ## 🤫 Confessions — un seul panneau pour tout
 
-`/confession channel`, `/confession config`, `/confession thread` et `/confession cooldown` sont remplacées par **`/confession panel`** (administrateurs) : une seule carte pour publier le panneau dans un salon, activer ou couper les confessions et les fils, régler le délai, et **personnaliser le panneau** : texte, emoji (unicode ou du serveur) et couleur du bouton (bleu, gris, vert, rouge), et un **embed enregistré avec `/embed`** affiché à la place de celui par défaut, grâce à son code. Chaque changement met à jour le panneau publié tout de suite, et la carte montre un aperçu du bouton. `/confession delete`, `ban` et `unban` ne changent pas.
+`/confession channel`, `/confession config`, `/confession thread` et `/confession cooldown` sont remplacées par **`/confession panel`** (administrateurs) : une seule carte pour publier le panneau dans un salon, activer ou couper les confessions et les fils, régler le délai, et **personnaliser le panneau** : texte, emoji (unicode ou du serveur) et couleur du bouton (bleu, gris, vert, rouge), et un **embed enregistré avec `/embed`** affiché à la place de la carte d'iHorizon, grâce à son code. Chaque changement (bouton, embed, délai, fils, activation) met à jour le panneau publié tout de suite, et la carte montre un aperçu du bouton. `/confession delete`, `ban` et `unban` ne changent pas.
+
+- **Un nouveau look** : le panneau, chaque confession et chaque réponse anonyme sont maintenant des cartes Components V2, avec leurs propres emojis. Le panneau explique à quel point les confessions sont anonymes (et que l'équipe voit l'auteur si les logs de confessions sont activés), affiche le délai et les fils, et grise son bouton quand les confessions sont coupées. Le bouton prend une enveloppe si aucun emoji n'est choisi
+- **Les confessions telles qu'écrites** : le texte s'affiche dans une citation, sans mise en forme, et une mention reste écrite telle quelle au lieu de devenir un nom. Une confession signée montre la mention et l'avatar de son auteur
+- **Corrigé** : sur un serveur dont la liste des confessions était enregistrée sous une ancienne forme, une nouvelle confession était publiée mais jamais enregistrée : le panneau ne revenait plus en dessous, et **Répondre anonymement**, `/confession delete` et `/confession ban` ne marchaient pas. La liste est réparée à la confession suivante, et répondre à une confession inconnue le dit au lieu de ne rien faire
 
 ---
 
@@ -650,3 +662,6 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **`/gw go`** : en commande textuelle, l'alias `+ggo` devient `+giveaway`
 - **Dashboard › Avertissements** : le bouton Enregistrer est de retour (les réglages ne pouvaient pas être enregistrés)
 - **Dashboard › Embeds** : un bouton **Variables** (bienvenue, boosts, tickets, giveaways) avec l'explication de chacune, et les emojis et variables directement dans le titre, l'auteur, le pied de page et les champs
+- **Dashboard › Permissions** : page refaite. Une règle couvre plusieurs commandes d'un coup, choisies dans une fenêtre avec recherche (par nom ou par ce qu'elles font) et groupes entiers ; les niveaux montrent leur rôle, leurs membres et le nombre de commandes qu'ils ouvrent ; les limites se règlent aussi sur plusieurs commandes. Une règle ignorée par iHorizon (commande disparue, ou sous-groupe comme `/guildconfig set`) est signalée, avec un bouton pour la corriger
+- **Dashboard** : le choix de la langue a son propre menu, avec les drapeaux, et les listes s'utilisent au clavier
+- **Dashboard › Assistant** (téléphone) : le panneau tient dans la partie visible de l'écran quand le clavier est ouvert, son en-tête ne disparaît plus, la page derrière ne défile plus et le clavier ne s'ouvre qu'en touchant le champ

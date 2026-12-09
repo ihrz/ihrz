@@ -26,14 +26,26 @@ import {
 	ChatInputCommandInteraction,
 	Client,
 	ComponentType,
-	EmbedBuilder
+	ContainerBuilder,
+	MessageFlags,
+	SeparatorBuilder,
+	SeparatorSpacingSize,
+	TextDisplayBuilder
 } from "discord.js";
 import WebSocket from "ws";
 import {
+	AUTHRESTORE_ACCENT,
 	forceJoinInBatches,
 	getGuildDataPerSecretCode,
 	sendKeyByDm
 } from "../../../core/functions/authRestoreHelper.js";
+import {
+	ACCENT,
+	botSignature,
+	cardPayload
+} from "../../../core/modules/uiCard.js";
+
+const text = (content: string) => new TextDisplayBuilder().setContent(content);
 
 import { LanguageData } from "../../../../types/languageData.js";
 
@@ -65,50 +77,80 @@ export const subCommand: SubCommand = {
 				flags: [1 << 6]
 			});
 
+		const emojis = client.iHorizon_Emojis;
 		const members = Data.data.members || [];
-		const membersAlreadyHere = members.filter((userId) => {
-			return interaction.guild.members.cache.has(userId);
-		});
+		const hereCount = members.filter((userId) =>
+			interaction.guild.members.cache.has(userId)
+		).length;
+		const signature = await botSignature(client, interaction.guildId);
 
-		const embed = new EmbedBuilder()
-			.setTitle(lang.rc_forceJoin_embed_title)
-			.setDescription(lang.rc_forceJoin_embed_desc)
-			.setColor(2829617)
-			.setFields(
-				{
-					name: lang.rc_forceJoin_embed_field1,
-					value: String(members.length),
-					inline: true
-				},
-				{
-					name: lang.rc_forceJoin_embed_field2,
-					value: String(membersAlreadyHere.length),
-					inline: true
-				},
-				{
-					name: lang.rc_forceJoin_embed_field3,
-					value: String(members.length - membersAlreadyHere.length),
-					inline: true
-				}
-			);
+		type Phase =
+			| { kind: "confirm" }
+			| {
+					kind: "running" | "done";
+					added: number;
+					total: number;
+					status: string;
+					ok: boolean;
+			  };
+		let phase: Phase = { kind: "confirm" };
+
+		// The whole card is drawn again at each step: a Components V2 message
+		// edited with `components: []` would lose its content too.
+		const card = (buttons: boolean): ContainerBuilder => {
+			const failed = phase.kind === "done" && !phase.ok;
+			const container = new ContainerBuilder()
+				.setAccentColor(failed ? ACCENT.danger : AUTHRESTORE_ACCENT)
+				.addTextDisplayComponents(
+					text(
+						phase.kind === "confirm"
+							? `## ${emojis.AuthRestore_Warning} ${lang.rc_forceJoin_embed_title}\n${lang.rc_card_forcejoin_text}`
+							: `## ${emojis.AuthRestore_Shield} ${lang.rc_forceJoin_embed_title}\n${phase.kind === "done" ? (phase.ok ? emojis.AuthRestore_Verified : emojis.AuthRestore_Cross) : emojis.AuthRestore_Sparkles} ${phase.status}`
+					)
+				)
+				.addSeparatorComponents(
+					new SeparatorBuilder().setSpacing(
+						SeparatorSpacingSize.Large
+					)
+				);
+			const lines =
+				phase.kind === "confirm"
+					? [
+							`${emojis.AuthRestore_Members} ${lang.rc_card_members.replace("${memberCount}", String(members.length)).replace("${hereCount}", String(hereCount))}`,
+							`${emojis.AuthRestore_Sparkles} ${lang.rc_card_forcejoin_todo.replace("${addCount}", String(members.length - hereCount))}`
+						]
+					: [
+							`${emojis.AuthRestore_Members} ${lang.rc_card_forcejoin_added.replace("${addedCount}", String(phase.added)).replace("${addCount}", String(phase.total))}`
+						];
+			container.addTextDisplayComponents(text(lines.join("\n")));
+			if (buttons && phase.kind === "confirm") {
+				container.addActionRowComponents(
+					new ActionRowBuilder<ButtonBuilder>().addComponents(
+						new ButtonBuilder()
+							.setCustomId("yes")
+							.setStyle(ButtonStyle.Danger)
+							.setLabel(lang.var_confirm),
+						new ButtonBuilder()
+							.setCustomId("no")
+							.setStyle(ButtonStyle.Secondary)
+							.setLabel(lang.embed_btn_cancel)
+					)
+				);
+			}
+			return container.addTextDisplayComponents(text(`-# ${signature}`));
+		};
+		const show = (buttons = false) =>
+			interaction
+				.editReply({
+					components: [card(buttons)],
+					flags: [MessageFlags.IsComponentsV2]
+				})
+				.catch(() => undefined);
 
 		const response = await client.func.method.interactionSend(interaction, {
-			embeds: [embed],
-			ephemeral: false,
-			withResponse: true,
-			components: [
-				new ActionRowBuilder<ButtonBuilder>().addComponents(
-					new ButtonBuilder()
-						.setCustomId("yes")
-						.setStyle(ButtonStyle.Danger)
-						.setLabel(lang.var_confirm),
-					new ButtonBuilder()
-						.setCustomId("no")
-						.setStyle(ButtonStyle.Success)
-						.setLabel(lang.embed_btn_cancel)
-				)
-			]
-		});
+			...cardPayload(card(true)),
+			withResponse: true
+		} as never);
 
 		const collector = response.createMessageComponentCollector({
 			componentType: ComponentType.Button,
@@ -134,36 +176,32 @@ export const subCommand: SubCommand = {
 				);
 				// The gateway refuses an empty list: nothing would ever happen.
 				if (!forceJoinMembers.length) {
-					await interaction.editReply({
-						embeds: [
-							embed.setDescription(lang.rc_forcejoin_nobody)
-						],
-						components: []
-					});
+					phase = {
+						kind: "done",
+						added: 0,
+						total: 0,
+						status: lang.rc_forcejoin_nobody,
+						ok: true
+					};
+					await show();
 					return;
 				}
 
-				let addedCount = 0;
+				let added = 0;
 				let lastUpdateTime = 0;
-				const updateEmbed = (force = false) => {
+				const progress = (status: string, force = false) => {
+					phase = {
+						kind: "running",
+						added,
+						total: forceJoinMembers.length,
+						status,
+						ok: true
+					};
 					if (!force && Date.now() - lastUpdateTime < 2_000) return;
 					lastUpdateTime = Date.now();
-					embed.setFields(
-						{
-							name: lang.rc_forceJoin_embed_2_field1,
-							value: String(forceJoinMembers.length),
-							inline: true
-						},
-						{
-							name: lang.rc_forceJoin_embed_2_field2,
-							value: String(addedCount),
-							inline: true
-						}
-					);
-					interaction
-						.editReply({ embeds: [embed] })
-						.catch(() => undefined);
+					void show();
 				};
+				progress(lang.rc_card_forcejoin_running, true);
 
 				const result = await forceJoinInBatches({
 					members: forceJoinMembers,
@@ -176,36 +214,31 @@ export const subCommand: SubCommand = {
 						ws.on("error", (err) => logger.err(err));
 						return ws;
 					},
-					onSize: (total) => {
-						embed.setDescription(
-							lang.rc_forceJoin_ws_size.replace(
-								"${value2}",
-								String(total)
-							)
-						);
-						updateEmbed(true);
-					},
-					onStart: () => {
-						embed.setDescription(lang.rc_forceJoin_ws_start);
-						updateEmbed(true);
-					},
+					onSize: () =>
+						progress(lang.rc_card_forcejoin_running, true),
+					onStart: () =>
+						progress(lang.rc_card_forcejoin_running, true),
 					onAdd: () => {
-						addedCount++;
-						updateEmbed();
+						added++;
+						progress(lang.rc_card_forcejoin_running);
 					}
 				});
 
 				if (result.error) {
 					logger.err(`AuthRestore force-join: ${result.error}`);
 				}
-				embed.setDescription(
-					result.error
+				phase = {
+					kind: "done",
+					added,
+					total: forceJoinMembers.length,
+					status: result.error
 						? result.renewed
 							? lang.rc_forcejoin_stopped
 							: lang.rc_forcejoin_failed
-						: lang.rc_forceJoin_ws_end
-				);
-				updateEmbed(true);
+						: lang.rc_card_forcejoin_done,
+					ok: !result.error
+				};
+				await show();
 
 				// The old key no longer works: hand over the new one.
 				if (!result.renewed) return;
@@ -234,13 +267,14 @@ export const subCommand: SubCommand = {
 						})
 				);
 			} else {
-				await response.delete();
-				collector.stop();
+				collector.stop("cancelled");
+				await response.delete().catch(() => undefined);
 			}
 		});
 
-		collector.on("end", async () => {
-			await interaction.editReply({ components: [] }).catch(() => false);
+		collector.on("end", async (_, reason) => {
+			// Timed out while asking: the card stays, without its buttons.
+			if (reason === "time" && phase.kind === "confirm") await show();
 		});
 	}
 };

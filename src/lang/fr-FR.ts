@@ -3685,8 +3685,6 @@ export default {
 	// /confession channel
 	confession_channel_command_work:
 		"Le panneau de confession a été envoyé à ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Confessions Anonymes**\n\nCliquez sur le bouton ci-dessous pour ouvrir le formulaire de confession. Vous pouvez écrire ce que vous avez besoin de confesser. Si vous le souhaitez, vous pouvez choisir de rendre votre confession privée.\nGardez à l’esprit que les confessions peuvent ne pas rester anonymes : les propriétaires du serveur ou toute personne ayant accès aux journaux de confessions peuvent identifier les utilisateurs si ces journaux sont activés.\n\n## **Faire une Confession**\n\n*Remarque : Pour rendre votre confession privée, écrivez l'option correspondante dans le formulaire.*",
 	confession_channel_log_embed_title: "Module SetChannel Confession",
 	confession_channel_log_embed_desc:
 		"${author} a défini le canal sur ${channel}",
@@ -3711,7 +3709,7 @@ export default {
 
 	// /confession delete
 	confession_sent_confirmation:
-		"Votre confession **#${code}** a été publiée.",
+		"${emoji_Confession_Sent} Votre confession **#${code}** a été publiée.",
 	confession_not_found:
 		"Aucune confession trouvée avec le code **#${code}**.",
 	confession_delete_command_work:
@@ -3975,14 +3973,42 @@ export default {
 	rc_key_doesnt_exist:
 		"${emoji_No} Le module AuthRestore avec la clé : **${secretCode}** n'existe pas !",
 	rc_verify: "Vérifier",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Aperçu",
+	rc_card_tab_members: "Membres",
+	rc_card_tab_stats: "Statistiques",
+	rc_card_role: "**Rôle après vérification** : ${role}",
+	rc_card_members:
+		"**Membres vérifiés** : ${memberCount} (${hereCount} sur le serveur)",
+	rc_card_key_uses: "**Utilisations de la clé** : ${useCount}",
+	rc_card_created: "**Créé** ${date} par ${author}",
+	rc_card_last: "**Dernière vérification** : ${date}",
+	rc_card_key_note:
+		"Gardez votre clé privée : qui l'a peut voir vos membres vérifiés et les ramener sur son propre serveur.",
+	rc_card_members_empty: "Personne ne s'est encore vérifié.",
+	rc_card_member_verified: "vérifié ${date}",
+	rc_card_stats_failed:
+		"Les statistiques n'ont pas pu être dessinées. Réessayez dans un instant.",
+	rc_stats_last_30_days: "30 derniers jours",
+	rc_stats_here: "Sur le serveur",
+	rc_card_role_title: "Rôle modifié",
+	rc_card_role_changed:
+		"Les membres qui se vérifient à partir de maintenant reçoivent ${role}. Ceux déjà vérifiés gardent leur rôle.",
+	rc_card_forcejoin_text:
+		"Ajoute tous les membres vérifiés qui ne sont pas encore sur ce serveur. Votre clé actuelle est ensuite remplacée par une nouvelle, envoyée en privé.",
+	rc_card_forcejoin_todo: "**À ajouter** : ${addCount}",
+	rc_card_forcejoin_added: "**Ajoutés** : ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "Ajout des membres en cours…",
+	rc_card_forcejoin_done:
+		"Terminé : les membres comptés ci-dessous ont été ajoutés.",
+	rc_card_ready_title: "AuthRestore est prêt",
+	rc_card_ready_text:
+		"Les membres qui cliquent sur **${verify}** dans ${msgLink} et se connectent avec Discord sont enregistrés et reçoivent ${role}. Avec votre clé, `/authrestore force-join` les ramène sur un serveur.",
+	rc_card_key: "**Votre clé** : ||${secretCode}||",
 
 	// /authrestore role
-	rc_role_embed_title: "Nouvelle Modification AuthRestore",
-	rc_role_embed_field1_name: "Nouveau rôle attribué après vérification",
 
 	// /authrestore set
-	rc_command_ok:
-		'${author}, vous venez de configurer le module "AuthRestore". Désormais, lorsqu\'un membre du serveur Discord clique sur le bouton et se connecte via OAuth2, il sera ajouté à la base de données. Il pourra éventuellement rejoindre automatiquement le serveur avec OAuth2.\n# À LIRE ATTENTIVEMENT\nLe message ${msgLink} possède maintenant un bouton qui servira de vérification.\nVOICI LE CODE PRIVÉ QUI NE DOIT ÊTRE DIVULGUÉ À PERSONNE. UNE PERSONNE AVEC CE CODE POURRAIT LE SUPPRIMER, AJOUTER DES MEMBRES À SON SERVEUR... GARDEZ-LE EN LIEU SÛR. iHorizon NE VOUS LE DONNERA PLUS JAMAIS :\n```${secretCode}```',
 	rc_command_ok_dm:
 		"# Le code AuthRestore pour ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
@@ -3999,32 +4025,9 @@ export default {
 		'${author}, vous venez de retirer le bouton "AuthRestore" : les membres ne peuvent plus se vérifier depuis ce message. Votre clé et les membres déjà vérifiés sont conservés, vous pouvez donc toujours les faire revenir avec `/authrestore force-join`.',
 
 	// /authrestore get
-	rc_get_mainEmbed_title: "Informations Générales AuthRestore",
-	rc_get_mainEmbed_field1_name: "ID du Serveur",
-	rc_get_mainEmbed_field2_name: "Rôle attribué après vérification",
-	rc_get_mainEmbed_field3_name: "Créé le",
-	rc_get_mainEmbed_field3_value: "*la date est au format MM/JJ/AAAA HH:mm*",
-	rc_get_mainEmbed_field4_name: "Nombre d'utilisations de la clé",
-	rc_get_mainEmbed_field5_name: "Auteur de la configuration",
-	rc_get_secondEmbed_title: "Utilisateur(s) enregistré(s)",
-	rc_get_secondEmbed_footer: "Page ${from} / ${to}",
-	rc_get_locale: "Langue",
-	rc_get_username: "Nom d'utilisateur",
-	rc_get_unkwnon_user: "Utilisateur inconnu (${authorId})",
 
 	// /authrestore force-join
 	rc_forceJoin_embed_title: "AuthRestore - Ajout Forcé",
-	rc_forceJoin_embed_desc:
-		"## Êtes-vous sûr de vouloir forcer l'ajout de membres dans ce serveur ?\n### À LIRE ATTENTIVEMENT :\nSI VOUS CONFIRMEZ CETTE ACTION, LA CLÉ PRIVÉE ACTUELLE SERA DÉTRUITE. UNE NOUVELLE CLÉ VOUS SERA FOURNIE.\n\n\n",
-	rc_forceJoin_embed_field1: "Membres trouvés",
-	rc_forceJoin_embed_field2: "Membres déjà présents",
-	rc_forceJoin_embed_field3: "Ajouts possibles",
-	rc_forceJoin_embed_2_field1: "Ajouts possibles",
-	rc_forceJoin_embed_2_field2: "Ajoutés",
-	rc_forceJoin_ws_size:
-		"# Préparation à l'ajout de **${value2}** membres au serveur.",
-	rc_forceJoin_ws_start: "# Ajout forcé en cours...",
-	rc_forceJoin_ws_end: "# Processus d'ajout forcé terminé.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# À LIRE ATTENTIVEMENT\nVOICI LE CODE PRIVÉ QUI NE DOIT ÊTRE DIVULGUÉ À PERSONNE. UNE PERSONNE AVEC CE CODE POURRAIT LE SUPPRIMER, AJOUTER DES MEMBRES À SON SERVEUR... GARDEZ-LE EN LIEU SÛR. iHorizon NE VOUS LE DONNERA PLUS JAMAIS :\n```${value2}```",
 
@@ -5571,6 +5574,20 @@ export default {
 
 	// /confession panel
 	confession_panel_button_default_label: "Se confesser",
+	confession_card_title: "Confessions anonymes",
+	confession_card_text:
+		"Quelque chose sur le cœur ? Écrivez-le ici, personne n'a besoin de savoir que c'est vous.",
+	confession_card_anonymous:
+		"**Anonyme par défaut** : votre nom n'apparaît que si vous choisissez de le montrer dans le formulaire.",
+	confession_card_logs:
+		"**Modéré** : si les logs des confessions sont activés, l'équipe du serveur peut voir qui a écrit une confession.",
+	confession_card_thread:
+		"**Réponses** : chaque confession ouvre un fil, et son bouton permet à tout le monde de répondre anonymement.",
+	confession_card_cooldown: "**Délai entre deux confessions** : ${time}",
+	confession_card_paused: "Les confessions sont désactivées pour le moment.",
+	confession_card_signed: "Signée par ${author}",
+	confession_card_unsigned: "Anonyme",
+	confession_reply_card: "Réponse anonyme",
 	confession_panel_title: "Panneau des confessions",
 	confession_panel_state_on: "Les confessions sont activées",
 	confession_panel_state_off: "Les confessions sont désactivées",
@@ -5581,7 +5598,7 @@ export default {
 	confession_panel_value_off: "désactivés",
 	confession_panel_field_cooldown: "Délai",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "par défaut",
+	confession_panel_embed_default: "la carte d'iHorizon",
 	confession_panel_embed_missing:
 		"`${code}` introuvable, l'embed par défaut est affiché",
 	confession_panel_field_button: "Bouton",

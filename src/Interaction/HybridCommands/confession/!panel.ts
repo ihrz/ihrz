@@ -160,7 +160,8 @@ export const subCommand: SubCommand = {
 			const look = normalizeConfessionButton(
 				config.button,
 				lang.confession_panel_button_default_label,
-				(id) => botCanUseEmoji(client, guild, id)
+				(id) => botCanUseEmoji(client, guild, id),
+				emojis.Confession_Letter
 			);
 			const preview = `${STYLE_SWATCH[look.style]} **[ ${[
 				emojiText(look.emoji),
@@ -506,6 +507,8 @@ export const subCommand: SubCommand = {
 							flash = no(lang.confession_panel_cooldown_invalid);
 						} else {
 							await client.db.set(`${path}.cooldown`, time);
+							// The panel's card shows the cooldown.
+							await refreshConfessionPanel(client, guild);
 							const pretty =
 								client.timeCalculator.to_beautiful_string(
 									time,
@@ -644,6 +647,8 @@ export const subCommand: SubCommand = {
 					case ID.toggle: {
 						const disable = !config.disable;
 						await client.db.set(`${path}.disable`, disable);
+						// The panel says so and greys its button out.
+						await refreshConfessionPanel(client, guild);
 						flash = yes(
 							disable
 								? lang.confession_disable_command_work_off
@@ -661,6 +666,7 @@ export const subCommand: SubCommand = {
 					case ID.threads: {
 						const thread = config.thread === "yes" ? "no" : "yes";
 						await client.db.set(`${path}.thread`, thread);
+						await refreshConfessionPanel(client, guild);
 						flash = yes(
 							thread === "yes"
 								? lang.confession_thread_enabled

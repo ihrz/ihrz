@@ -3549,8 +3549,6 @@ const enUS = {
 	// /confession channel
 	confession_channel_command_work:
 		"The confession panel has been sent to ${channel}",
-	confession_channel_panel_embed_desc:
-		"# **Anonymous Confessions**\n\nClick the button below to open the confession form. You can write what you need to confess. If you wish, you can choose to make your confession private.\nKeep in mind that confessions may not remain anonymous—server owners or anyone with access to confession logs can identify users if logging is enabled.\n\n## **Make a Confession**\n\n*Note: To make your confession private, write the corresponding option in the form.*",
 	confession_channel_log_embed_title: "SetChannel Confession Module",
 	confession_channel_log_embed_desc:
 		"${author} has set the channel to ${channel}",
@@ -3574,7 +3572,7 @@ const enUS = {
 
 	// /confession delete
 	confession_sent_confirmation:
-		"Your confession **#${code}** has been posted.",
+		"${emoji_Confession_Sent} Your confession **#${code}** has been posted.",
 	confession_not_found: "No confession found with the code **#${code}**.",
 	confession_delete_command_work: "Confession **#${code}** has been deleted.",
 	confession_delete_log_embed_title: "Delete Confession",
@@ -3828,14 +3826,41 @@ const enUS = {
 	rc_key_doesnt_exist:
 		"${emoji_No} The AuthRestore module with the following key: **${secretCode}** doesn't exist!",
 	rc_verify: "Verify",
+	rc_card_title: "AuthRestore",
+	rc_card_tab_overview: "Overview",
+	rc_card_tab_members: "Members",
+	rc_card_tab_stats: "Statistics",
+	rc_card_role: "**Role after verification**: ${role}",
+	rc_card_members:
+		"**Verified members**: ${memberCount} (${hereCount} on the server)",
+	rc_card_key_uses: "**Key uses**: ${useCount}",
+	rc_card_created: "**Created** ${date} by ${author}",
+	rc_card_last: "**Last verification**: ${date}",
+	rc_card_key_note:
+		"Keep your key private: whoever has it can see your verified members and bring them to their own server.",
+	rc_card_members_empty: "Nobody has verified yet.",
+	rc_card_member_verified: "verified ${date}",
+	rc_card_stats_failed:
+		"The statistics could not be drawn. Try again in a moment.",
+	rc_stats_last_30_days: "Last 30 days",
+	rc_stats_here: "On the server",
+	rc_card_role_title: "Role updated",
+	rc_card_role_changed:
+		"Members who verify from now on get ${role}. Those already verified keep the role they have.",
+	rc_card_forcejoin_text:
+		"This adds every verified member who is not on this server yet. Your current key is then replaced by a new one, sent to you privately.",
+	rc_card_forcejoin_todo: "**To add**: ${addCount}",
+	rc_card_forcejoin_added: "**Added**: ${addedCount} / ${addCount}",
+	rc_card_forcejoin_running: "Adding the members…",
+	rc_card_forcejoin_done: "Done: the members counted below were added.",
+	rc_card_ready_title: "AuthRestore is ready",
+	rc_card_ready_text:
+		"Members who click **${verify}** on ${msgLink} and sign in with Discord are saved and get ${role}. With your key, `/authrestore force-join` brings them back to a server.",
+	rc_card_key: "**Your key**: ||${secretCode}||",
 
 	// /authrestore role
-	rc_role_embed_title: "AuthRestore New Modification",
-	rc_role_embed_field1_name: "New Given role after verify",
 
 	// /authrestore set
-	rc_command_ok:
-		'${author}, you have just set up the "AuthRestore" module. Now, when a member of the Discord server clicks on the button and logs in via OAuth2, they will be added to the database. They will eventually be able to automatically join the server with OAuth2.\n# READ CAREFULLY\nThe message ${msgLink} now has a button that will serve as a verification.\nHERE IS THE PRIVATE CODE THAT MUST NOT BE DISCLOSED TO ANYONE. A PERSON WITH THIS CODE COULD DELETE IT, ADD MEMBERS TO THEIR SERVER... KEEP IT SOMEWHERE SAFE. iHorizon WILL NEVER GIVE IT TO YOU AGAIN:\n```${secretCode}```',
 	rc_command_ok_dm:
 		"# The AuthRestore code for ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
@@ -3851,32 +3876,9 @@ const enUS = {
 		'${author}, you have just removed the "AuthRestore" button: members can no longer verify from it. Your key and the members already verified are kept, so you can still bring them back with `/authrestore force-join`.',
 
 	// /authrestore get
-	rc_get_mainEmbed_title: "AuthRestore General Infos",
-	rc_get_mainEmbed_field1_name: "Server ID",
-	rc_get_mainEmbed_field2_name: "Given role after verify",
-	rc_get_mainEmbed_field3_name: "Created at",
-	rc_get_mainEmbed_field3_value: "*the date is in MM/DD/YYYY HH:mm format*",
-	rc_get_mainEmbed_field4_name: "Key Used Count",
-	rc_get_mainEmbed_field5_name: "Configuration Author",
-	rc_get_secondEmbed_title: "Stored user(s)",
-	rc_get_secondEmbed_footer: "Page ${from} / ${to}",
-	rc_get_locale: "Locale",
-	rc_get_username: "Username",
-	rc_get_unkwnon_user: "Unknown user (${authorId})",
 
 	// /authrestore force-join
 	rc_forceJoin_embed_title: "AuthRestore - Force Join",
-	rc_forceJoin_embed_desc:
-		"## Are you sure to force-join members in this guild?\n### READ CAREFULLY:\nIF YOU CONFIRM THIS ACTION, THE CURRENT PRIVATE KEY WILL BE DESTROYED. A NEW KEY WILL BE PROVIDED TO YOU.\n\n\n",
-	rc_forceJoin_embed_field1: "Members found",
-	rc_forceJoin_embed_field2: "Members already here",
-	rc_forceJoin_embed_field3: "Possible join",
-	rc_forceJoin_embed_2_field1: "Possible join",
-	rc_forceJoin_embed_2_field2: "Joined",
-	rc_forceJoin_ws_size:
-		"# Preparing to add **${value2}** members to the guild.",
-	rc_forceJoin_ws_start: "# Force-joining in progress...",
-	rc_forceJoin_ws_end: "# Force-joining process completed.",
 	rc_forceJoin_ws_end_renew_msg:
 		"# READ CAREFULLY\nHERE IS THE PRIVATE CODE THAT MUST NOT BE DISCLOSED TO ANYONE. A PERSON WITH THIS CODE COULD DELETE IT, ADD MEMBERS TO THEIR SERVER... KEEP IT SOMEWHERE SAFE. iHorizon WILL NEVER GIVE IT TO YOU AGAIN:\n```${value2}```",
 
@@ -5393,6 +5395,20 @@ const enUS = {
 
 	// /confession panel
 	confession_panel_button_default_label: "Confess",
+	confession_card_title: "Anonymous confessions",
+	confession_card_text:
+		"Something on your mind? Write it here, nobody has to know it was you.",
+	confession_card_anonymous:
+		"**Anonymous by default**: your name only appears if you choose to show it in the form.",
+	confession_card_logs:
+		"**Moderated**: if confession logs are on, the server's staff can see who wrote a confession.",
+	confession_card_thread:
+		"**Replies**: each confession opens a thread, and its button lets everyone answer anonymously.",
+	confession_card_cooldown: "**Time between two confessions**: ${time}",
+	confession_card_paused: "Confessions are turned off for now.",
+	confession_card_signed: "Signed by ${author}",
+	confession_card_unsigned: "Anonymous",
+	confession_reply_card: "Anonymous reply",
 	confession_panel_title: "Confession panel",
 	confession_panel_state_on: "Confessions are on",
 	confession_panel_state_off: "Confessions are off",
@@ -5403,7 +5419,7 @@ const enUS = {
 	confession_panel_value_off: "off",
 	confession_panel_field_cooldown: "Cooldown",
 	confession_panel_field_embed: "Embed",
-	confession_panel_embed_default: "default",
+	confession_panel_embed_default: "iHorizon's card",
 	confession_panel_embed_missing:
 		"`${code}` not found, the default embed is shown",
 	confession_panel_field_button: "Button",
