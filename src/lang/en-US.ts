@@ -3867,6 +3867,93 @@ const enUS = {
 	rc_img_average: "${average} a day on average",
 	rc_img_since: "since ${date}",
 
+	// /verify
+	verify_panel_title: "Verification",
+	verify_panel_desc:
+		"Welcome to **${guild}**! Verify your account to get access: press the button and log in with Discord.",
+	verify_panel_privacy:
+		"Your IP address is never stored: only a secure print of your connection, unreadable and tied to this server, kept ${dayCount} days to spot alternate accounts.",
+	verify_panel_button: "Verify",
+	verify_panel_sent: "${emoji_Yes} The verification panel is in ${channel}.",
+	verify_panel_missing: "Not posted: use `/verify panel`",
+	verify_error_no_site:
+		"${emoji_No} This bot has no verification page: set `VERIFY_URL` in its `.env`.",
+	verify_error_channel:
+		"${emoji_No} I can't post in that channel: check my permissions there.",
+	verify_error_not_setup:
+		"${emoji_No} Turn the verification on first with `/verify setup`.",
+	verify_setup_title: "Anti-alt verification",
+	verify_setup_on: "On: new members verify with the panel's button.",
+	verify_setup_off: "Off: the panel's button says so and nobody is verified.",
+	verify_setup_role_unmanageable:
+		"${emoji_No} I can't give that role: pick a role below mine that no integration manages.",
+	verify_setup_retention_range:
+		"${emoji_No} Prints are kept from 30 to 365 days.",
+	verify_field_role: "Verified role",
+	verify_field_remove_role: "Role taken away",
+	verify_field_log: "Log channel",
+	verify_field_alt: "Alternate account",
+	verify_field_evasion: "Ban evasion",
+	verify_field_retention: "Prints kept",
+	verify_field_authrestore: "Saved for AuthRestore",
+	verify_field_panel: "Panel",
+	verify_retention_value: "${dayCount} days",
+	verify_action_allow: "Let in, logged",
+	verify_action_hold: "Held for the staff",
+	verify_action_kick: "Kicked",
+	verify_action_ban: "Banned",
+	verify_log_title_verified: "Member verified",
+	verify_log_title_alt: "Possible alternate account",
+	verify_log_title_evasion: "Ban evasion",
+	verify_log_title_approved: "Member verified (approved before)",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "Account created",
+	verify_log_outcome: "Result",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "Saved",
+	verify_log_matches: "Same connection as",
+	verify_log_banned: "banned",
+	verify_log_more: "and ${accountCount} more",
+	verify_log_decided_by: "Decided by ${author}",
+	verify_outcome_verified: "Verified, role given",
+	verify_outcome_held: "Held: waiting for the staff",
+	verify_outcome_kicked: "Kicked",
+	verify_outcome_banned: "Banned",
+	verify_outcome_not_member: "Not on the server",
+	verify_outcome_disabled: "Verification off",
+	verify_outcome_bot: "A bot",
+	verify_outcome_approved: "Approved by the staff",
+	verify_outcome_kicked_by_staff: "Kicked by the staff",
+	verify_outcome_banned_by_staff: "Banned by the staff",
+	verify_button_approve: "Approve",
+	verify_button_kick: "Kick",
+	verify_button_ban: "Ban",
+	verify_decide_forbidden:
+		"${emoji_No} You don't have the permission for that, or this member is above you.",
+	verify_decide_failed:
+		"${emoji_No} I couldn't do it: check my permissions and my role's position.",
+	verify_reason_verified: "Anti-alt verification: verified",
+	verify_reason_approved: "Anti-alt verification: approved by the staff",
+	verify_reason_alt: "Anti-alt verification: alternate account",
+	verify_reason_evasion: "Anti-alt verification: ban evasion",
+	verify_approve_done: "${emoji_Yes} ${member} is approved and verified.",
+	verify_approve_unknown:
+		"${emoji_No} This member never verified on this server.",
+	verify_forget_done:
+		"${emoji_Yes} Everything the verification kept about ${member} is erased.",
+	verify_forget_none: "Nothing is kept about ${member}.",
+	verify_info_title: "Verification of ${username}",
+	verify_info_none:
+		"${member} never verified on this server (or their data was erased).",
+	verify_info_status: "Status",
+	verify_info_at: "Last verification",
+	verify_info_approved_by: "Approved by",
+	verify_info_no_match: "No other account shares their connection.",
+	verify_status_verified: "Verified",
+	verify_status_alt: "Possible alternate account",
+	verify_status_evasion: "Ban evasion",
+	verify_status_approved: "Approved by the staff",
+
 	// /authrestore role
 
 	// /authrestore set

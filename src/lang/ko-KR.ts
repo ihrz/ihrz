@@ -3752,6 +3752,94 @@ export default {
 	rc_img_average: "하루 평균 ${average}",
 	rc_img_since: "${date}부터",
 
+	// /verify
+	verify_panel_title: "인증",
+	verify_panel_desc:
+		"**${guild}**에 오신 것을 환영해요! 계정을 인증하면 이용할 수 있어요. 버튼을 누르고 Discord로 로그인해 주세요.",
+	verify_panel_privacy:
+		"IP 주소는 절대 저장하지 않아요. 이 서버에만 연결된, 읽을 수 없는 안전한 접속 지문만 부계정을 찾기 위해 ${dayCount}일 동안 보관해요.",
+	verify_panel_button: "인증하기",
+	verify_panel_sent: "${emoji_Yes} 인증 패널을 ${channel}에 올렸어요.",
+	verify_panel_missing: "게시 안 됨: `/verify panel`을 사용하세요",
+	verify_error_no_site:
+		"${emoji_No} 이 봇에는 인증 페이지가 없어요. `.env`에 `VERIFY_URL`을 설정해 주세요.",
+	verify_error_channel:
+		"${emoji_No} 그 채널에 글을 올릴 수 없어요. 그 채널에서 제 권한을 확인해 주세요.",
+	verify_error_not_setup:
+		"${emoji_No} 먼저 `/verify setup`으로 인증을 켜 주세요.",
+	verify_setup_title: "부계정 방지 인증",
+	verify_setup_on: "켜짐: 새 멤버는 패널의 버튼으로 인증해요.",
+	verify_setup_off:
+		"꺼짐: 패널의 버튼에 그렇게 표시되고 아무도 인증되지 않아요.",
+	verify_setup_role_unmanageable:
+		"${emoji_No} 그 역할은 줄 수 없어요. 제 역할보다 낮고 어떤 연동도 관리하지 않는 역할을 골라 주세요.",
+	verify_setup_retention_range:
+		"${emoji_No} 지문은 30일에서 365일까지 보관할 수 있어요.",
+	verify_field_role: "인증 완료 역할",
+	verify_field_remove_role: "제거할 역할",
+	verify_field_log: "로그 채널",
+	verify_field_alt: "부계정",
+	verify_field_evasion: "차단 우회",
+	verify_field_retention: "지문 보관 기간",
+	verify_field_authrestore: "AuthRestore에 저장",
+	verify_field_panel: "패널",
+	verify_retention_value: "${dayCount}일",
+	verify_action_allow: "입장 허용, 로그 기록",
+	verify_action_hold: "스태프 판단까지 보류",
+	verify_action_kick: "추방",
+	verify_action_ban: "차단",
+	verify_log_title_verified: "멤버 인증됨",
+	verify_log_title_alt: "부계정 의심",
+	verify_log_title_evasion: "차단 우회",
+	verify_log_title_approved: "멤버 인증됨 (이전에 승인됨)",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "계정 생성",
+	verify_log_outcome: "결과",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "저장됨",
+	verify_log_matches: "같은 접속을 쓰는 계정",
+	verify_log_banned: "차단됨",
+	verify_log_more: "외 ${accountCount}개",
+	verify_log_decided_by: "${author} 님이 결정함",
+	verify_outcome_verified: "인증됨, 역할 지급",
+	verify_outcome_held: "보류: 스태프 판단 대기 중",
+	verify_outcome_kicked: "추방됨",
+	verify_outcome_banned: "차단됨",
+	verify_outcome_not_member: "서버에 없음",
+	verify_outcome_disabled: "인증 꺼짐",
+	verify_outcome_bot: "봇",
+	verify_outcome_approved: "스태프가 승인함",
+	verify_outcome_kicked_by_staff: "스태프가 추방함",
+	verify_outcome_banned_by_staff: "스태프가 차단함",
+	verify_button_approve: "승인",
+	verify_button_kick: "추방",
+	verify_button_ban: "차단",
+	verify_decide_forbidden:
+		"${emoji_No} 이 작업을 할 권한이 없거나, 이 멤버가 자신보다 위에 있어요.",
+	verify_decide_failed:
+		"${emoji_No} 실행하지 못했어요. 제 권한과 제 역할의 위치를 확인해 주세요.",
+	verify_reason_verified: "부계정 방지 인증: 인증됨",
+	verify_reason_approved: "부계정 방지 인증: 스태프가 승인함",
+	verify_reason_alt: "부계정 방지 인증: 부계정",
+	verify_reason_evasion: "부계정 방지 인증: 차단 우회",
+	verify_approve_done: "${emoji_Yes} ${member} 님을 승인하고 인증했어요.",
+	verify_approve_unknown:
+		"${emoji_No} 이 멤버는 이 서버에서 인증한 적이 없어요.",
+	verify_forget_done:
+		"${emoji_Yes} 인증 기능이 ${member} 님에 대해 보관하던 정보를 모두 지웠어요.",
+	verify_forget_none: "${member} 님에 대해 보관 중인 정보가 없어요.",
+	verify_info_title: "${username}의 인증",
+	verify_info_none:
+		"${member} 님은 이 서버에서 인증한 적이 없어요 (또는 데이터가 지워졌어요).",
+	verify_info_status: "상태",
+	verify_info_at: "마지막 인증",
+	verify_info_approved_by: "승인한 사람",
+	verify_info_no_match: "같은 접속을 쓰는 다른 계정이 없어요.",
+	verify_status_verified: "인증됨",
+	verify_status_alt: "부계정 의심",
+	verify_status_evasion: "차단 우회",
+	verify_status_approved: "스태프가 승인함",
+
 	// /authrestore role
 
 	// /authrestore set

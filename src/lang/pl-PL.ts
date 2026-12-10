@@ -3209,6 +3209,98 @@ export default {
 	rc_img_others: "Inne",
 	rc_img_average: "${average} dziennie średnio",
 	rc_img_since: "od ${date}",
+	// /verify
+	verify_panel_title: "Weryfikacja",
+	verify_panel_desc:
+		"Witaj na **${guild}**! Zweryfikuj konto, aby uzyskać dostęp: naciśnij przycisk i zaloguj się przez Discorda.",
+	verify_panel_privacy:
+		"Twój adres IP nigdy nie jest zapisywany: tylko bezpieczny odcisk twojego połączenia, nieczytelny i powiązany z tym serwerem, przechowywany przez ${dayCount} dni, aby wykrywać multikonta.",
+	verify_panel_button: "Zweryfikuj",
+	verify_panel_sent:
+		"${emoji_Yes} Panel weryfikacji jest na kanale ${channel}.",
+	verify_panel_missing: "Nie opublikowano: użyj `/verify panel`",
+	verify_error_no_site:
+		"${emoji_No} Ten bot nie ma strony weryfikacji: ustaw `VERIFY_URL` w jego `.env`.",
+	verify_error_channel:
+		"${emoji_No} Nie mogę pisać na tym kanale: sprawdź tam moje uprawnienia.",
+	verify_error_not_setup:
+		"${emoji_No} Najpierw włącz weryfikację przez `/verify setup`.",
+	verify_setup_title: "Weryfikacja przeciw multikontom",
+	verify_setup_on:
+		"Włączona: nowi członkowie weryfikują się przyciskiem z panelu.",
+	verify_setup_off:
+		"Wyłączona: przycisk panelu o tym informuje i nikt nie jest weryfikowany.",
+	verify_setup_role_unmanageable:
+		"${emoji_No} Nie mogę nadać tej roli: wybierz rolę poniżej mojej, którą nie zarządza żadna integracja.",
+	verify_setup_retention_range:
+		"${emoji_No} Odciski są przechowywane od 30 do 365 dni.",
+	verify_field_role: "Rola zweryfikowanych",
+	verify_field_remove_role: "Odbierana rola",
+	verify_field_log: "Kanał logów",
+	verify_field_alt: "Multikonto",
+	verify_field_evasion: "Obejście bana",
+	verify_field_retention: "Przechowywanie odcisków",
+	verify_field_authrestore: "Zapis do AuthRestore",
+	verify_field_panel: "Panel",
+	verify_retention_value: "${dayCount} dni",
+	verify_action_allow: "Wpuszczenie, z wpisem w logach",
+	verify_action_hold: "Wstrzymanie do decyzji staffu",
+	verify_action_kick: "Wyrzucenie",
+	verify_action_ban: "Ban",
+	verify_log_title_verified: "Członek zweryfikowany",
+	verify_log_title_alt: "Możliwe multikonto",
+	verify_log_title_evasion: "Obejście bana",
+	verify_log_title_approved: "Członek zweryfikowany (wcześniej zatwierdzony)",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "Konto utworzone",
+	verify_log_outcome: "Wynik",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "Zapisano",
+	verify_log_matches: "To samo połączenie co",
+	verify_log_banned: "zbanowany",
+	verify_log_more: "i jeszcze ${accountCount}",
+	verify_log_decided_by: "Decyzja: ${author}",
+	verify_outcome_verified: "Zweryfikowany, rola nadana",
+	verify_outcome_held: "Wstrzymany: czeka na staff",
+	verify_outcome_kicked: "Wyrzucony",
+	verify_outcome_banned: "Zbanowany",
+	verify_outcome_not_member: "Nie ma go na serwerze",
+	verify_outcome_disabled: "Weryfikacja wyłączona",
+	verify_outcome_bot: "Bot",
+	verify_outcome_approved: "Zatwierdzony przez staff",
+	verify_outcome_kicked_by_staff: "Wyrzucony przez staff",
+	verify_outcome_banned_by_staff: "Zbanowany przez staff",
+	verify_button_approve: "Zatwierdź",
+	verify_button_kick: "Wyrzuć",
+	verify_button_ban: "Zbanuj",
+	verify_decide_forbidden:
+		"${emoji_No} Nie masz do tego uprawnień albo ten członek jest wyżej od ciebie.",
+	verify_decide_failed:
+		"${emoji_No} Nie udało mi się: sprawdź moje uprawnienia i pozycję mojej roli.",
+	verify_reason_verified: "Weryfikacja przeciw multikontom: zweryfikowany",
+	verify_reason_approved:
+		"Weryfikacja przeciw multikontom: zatwierdzony przez staff",
+	verify_reason_alt: "Weryfikacja przeciw multikontom: multikonto",
+	verify_reason_evasion: "Weryfikacja przeciw multikontom: obejście bana",
+	verify_approve_done:
+		"${emoji_Yes} ${member} jest zatwierdzony i zweryfikowany.",
+	verify_approve_unknown:
+		"${emoji_No} Ten członek nigdy nie weryfikował się na tym serwerze.",
+	verify_forget_done:
+		"${emoji_Yes} Usunięto wszystko, co weryfikacja przechowywała o ${member}.",
+	verify_forget_none: "O ${member} nic nie jest przechowywane.",
+	verify_info_title: "Weryfikacja ${username}",
+	verify_info_none:
+		"${member} nigdy nie weryfikował się na tym serwerze (albo jego dane zostały usunięte).",
+	verify_info_status: "Status",
+	verify_info_at: "Ostatnia weryfikacja",
+	verify_info_approved_by: "Zatwierdzone przez",
+	verify_info_no_match: "Żadne inne konto nie dzieli tego połączenia.",
+	verify_status_verified: "Zweryfikowany",
+	verify_status_alt: "Możliwe multikonto",
+	verify_status_evasion: "Obejście bana",
+	verify_status_approved: "Zatwierdzony przez staff",
+
 	rc_command_ok_dm: "# Kod AuthRestore dla ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
 		"Próbowałem wysłać Ci kod w wiadomości prywatnej, ale masz zablokowane DM-y :/",

@@ -47,6 +47,7 @@ import * as m21 from "../Interaction/Components/Buttons/temporary_voice_unblock_
 import * as m22 from "../Interaction/Components/Buttons/temporary_voice_untrust_button.ts";
 import * as m23 from "../Interaction/Components/Buttons/ticket-open-button-v2.ts";
 import * as m24 from "../Interaction/Components/Buttons/ticket-thread-summary.ts";
+import * as m25 from "../Interaction/Components/Buttons/verify-decide.ts";
 
 const files: Record<string, unknown> = {
 	"button_reaction.ts": m0,
@@ -73,7 +74,8 @@ const files: Record<string, unknown> = {
 	"temporary_voice_unblock_button.ts": m21,
 	"temporary_voice_untrust_button.ts": m22,
 	"ticket-open-button-v2.ts": m23,
-	"ticket-thread-summary.ts": m24
+	"ticket-thread-summary.ts": m24,
+	"verify-decide.ts": m25
 };
 
 export default files;

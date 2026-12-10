@@ -3894,6 +3894,94 @@ export default {
 	rc_img_average: "1日平均 ${average}",
 	rc_img_since: "${date} から",
 
+	// /verify
+	verify_panel_title: "認証",
+	verify_panel_desc:
+		"**${guild}** へようこそ！アカウントを認証すると参加できます。ボタンを押して Discord でログインしてください。",
+	verify_panel_privacy:
+		"IP アドレスは一切保存されません。保存されるのは、このサーバーに紐づいた読み取り不能な安全な接続のフィンガープリントだけで、サブアカウントを見つけるために ${dayCount} 日間保管されます。",
+	verify_panel_button: "認証する",
+	verify_panel_sent: "${emoji_Yes} 認証パネルを ${channel} に設置しました。",
+	verify_panel_missing: "未設置：`/verify panel` を使ってください",
+	verify_error_no_site:
+		"${emoji_No} このボットには認証ページがありません。`.env` に `VERIFY_URL` を設定してください。",
+	verify_error_channel:
+		"${emoji_No} そのチャンネルに投稿できません。そこでの私の権限を確認してください。",
+	verify_error_not_setup:
+		"${emoji_No} 先に `/verify setup` で認証を有効にしてください。",
+	verify_setup_title: "サブアカウント対策認証",
+	verify_setup_on: "オン：新しいメンバーはパネルのボタンで認証します。",
+	verify_setup_off:
+		"オフ：パネルのボタンにその旨が表示され、誰も認証されません。",
+	verify_setup_role_unmanageable:
+		"${emoji_No} そのロールは付与できません。私のロールより下にあり、どの連携にも管理されていないロールを選んでください。",
+	verify_setup_retention_range:
+		"${emoji_No} フィンガープリントの保管期間は 30〜365 日です。",
+	verify_field_role: "認証済みロール",
+	verify_field_remove_role: "外すロール",
+	verify_field_log: "ログチャンネル",
+	verify_field_alt: "サブアカウント",
+	verify_field_evasion: "BAN 回避",
+	verify_field_retention: "フィンガープリントの保管期間",
+	verify_field_authrestore: "AuthRestore に保存",
+	verify_field_panel: "パネル",
+	verify_retention_value: "${dayCount} 日",
+	verify_action_allow: "通過させてログに記録",
+	verify_action_hold: "スタッフの判断まで保留",
+	verify_action_kick: "キック",
+	verify_action_ban: "BAN",
+	verify_log_title_verified: "メンバーを認証しました",
+	verify_log_title_alt: "サブアカウントの可能性",
+	verify_log_title_evasion: "BAN 回避",
+	verify_log_title_approved: "メンバーを認証しました（承認済み）",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "アカウント作成",
+	verify_log_outcome: "結果",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "保存済み",
+	verify_log_matches: "同じ接続のアカウント",
+	verify_log_banned: "BAN 済み",
+	verify_log_more: "ほか ${accountCount} 件",
+	verify_log_decided_by: "判断：${author}",
+	verify_outcome_verified: "認証済み、ロール付与",
+	verify_outcome_held: "保留中：スタッフの判断待ち",
+	verify_outcome_kicked: "キック済み",
+	verify_outcome_banned: "BAN 済み",
+	verify_outcome_not_member: "サーバーにいません",
+	verify_outcome_disabled: "認証はオフ",
+	verify_outcome_bot: "ボット",
+	verify_outcome_approved: "スタッフが承認",
+	verify_outcome_kicked_by_staff: "スタッフがキック",
+	verify_outcome_banned_by_staff: "スタッフが BAN",
+	verify_button_approve: "承認",
+	verify_button_kick: "キック",
+	verify_button_ban: "BAN",
+	verify_decide_forbidden:
+		"${emoji_No} その権限がないか、このメンバーがあなたより上です。",
+	verify_decide_failed:
+		"${emoji_No} 実行できませんでした。私の権限とロールの位置を確認してください。",
+	verify_reason_verified: "サブアカウント対策認証：認証済み",
+	verify_reason_approved: "サブアカウント対策認証：スタッフが承認",
+	verify_reason_alt: "サブアカウント対策認証：サブアカウント",
+	verify_reason_evasion: "サブアカウント対策認証：BAN 回避",
+	verify_approve_done: "${emoji_Yes} ${member} を承認し、認証しました。",
+	verify_approve_unknown:
+		"${emoji_No} このメンバーはこのサーバーで一度も認証していません。",
+	verify_forget_done:
+		"${emoji_Yes} 認証機能が保管していた ${member} のデータをすべて削除しました。",
+	verify_forget_none: "${member} について保管しているデータはありません。",
+	verify_info_title: "${username} の認証",
+	verify_info_none:
+		"${member} はこのサーバーで一度も認証していません（またはデータが削除されました）。",
+	verify_info_status: "状態",
+	verify_info_at: "最後の認証",
+	verify_info_approved_by: "承認者",
+	verify_info_no_match: "この接続を共有している他のアカウントはありません。",
+	verify_status_verified: "認証済み",
+	verify_status_alt: "サブアカウントの可能性",
+	verify_status_evasion: "BAN 回避",
+	verify_status_approved: "スタッフが承認",
+
 	// /authrestore ロール
 
 	// /authrestore 設定

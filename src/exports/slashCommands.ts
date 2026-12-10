@@ -77,21 +77,27 @@ import * as m51 from "../Interaction/SlashCommands/notifier/!message.ts";
 import * as m52 from "../Interaction/SlashCommands/notifier/!remove.ts";
 import * as m53 from "../Interaction/SlashCommands/notifier/init.json" with { type: "json" };
 import * as m54 from "../Interaction/SlashCommands/notifier/notifier.ts";
-import * as m55 from "../Interaction/SlashCommands/suggestion/init.json" with { type: "json" };
-import * as m56 from "../Interaction/SlashCommands/suggestion/setsuggest/!channel.ts";
-import * as m57 from "../Interaction/SlashCommands/suggestion/setsuggest/!config.ts";
-import * as m58 from "../Interaction/SlashCommands/suggestion/setsuggest/!staff-role.ts";
-import * as m59 from "../Interaction/SlashCommands/suggestion/setsuggest/setsuggest.ts";
-import * as m60 from "../Interaction/SlashCommands/suggestion/suggest/!accept.ts";
-import * as m61 from "../Interaction/SlashCommands/suggestion/suggest/!delete.ts";
-import * as m62 from "../Interaction/SlashCommands/suggestion/suggest/!deny.ts";
-import * as m63 from "../Interaction/SlashCommands/suggestion/suggest/!list.ts";
-import * as m64 from "../Interaction/SlashCommands/suggestion/suggest/!reply.ts";
-import * as m65 from "../Interaction/SlashCommands/suggestion/suggest/!status.ts";
-import * as m66 from "../Interaction/SlashCommands/suggestion/suggest/suggest.ts";
-import * as m67 from "../Interaction/SlashCommands/voicedashboard/!tempvoice.ts";
-import * as m68 from "../Interaction/SlashCommands/voicedashboard/init.json" with { type: "json" };
-import * as m69 from "../Interaction/SlashCommands/voicedashboard/voicedashboard.ts";
+import * as m55 from "../Interaction/SlashCommands/security/!approve.ts";
+import * as m56 from "../Interaction/SlashCommands/security/!forget.ts";
+import * as m57 from "../Interaction/SlashCommands/security/!info.ts";
+import * as m58 from "../Interaction/SlashCommands/security/!panel.ts";
+import * as m59 from "../Interaction/SlashCommands/security/!setup.ts";
+import * as m60 from "../Interaction/SlashCommands/security/verify.ts";
+import * as m61 from "../Interaction/SlashCommands/suggestion/init.json" with { type: "json" };
+import * as m62 from "../Interaction/SlashCommands/suggestion/setsuggest/!channel.ts";
+import * as m63 from "../Interaction/SlashCommands/suggestion/setsuggest/!config.ts";
+import * as m64 from "../Interaction/SlashCommands/suggestion/setsuggest/!staff-role.ts";
+import * as m65 from "../Interaction/SlashCommands/suggestion/setsuggest/setsuggest.ts";
+import * as m66 from "../Interaction/SlashCommands/suggestion/suggest/!accept.ts";
+import * as m67 from "../Interaction/SlashCommands/suggestion/suggest/!delete.ts";
+import * as m68 from "../Interaction/SlashCommands/suggestion/suggest/!deny.ts";
+import * as m69 from "../Interaction/SlashCommands/suggestion/suggest/!list.ts";
+import * as m70 from "../Interaction/SlashCommands/suggestion/suggest/!reply.ts";
+import * as m71 from "../Interaction/SlashCommands/suggestion/suggest/!status.ts";
+import * as m72 from "../Interaction/SlashCommands/suggestion/suggest/suggest.ts";
+import * as m73 from "../Interaction/SlashCommands/voicedashboard/!tempvoice.ts";
+import * as m74 from "../Interaction/SlashCommands/voicedashboard/init.json" with { type: "json" };
+import * as m75 from "../Interaction/SlashCommands/voicedashboard/voicedashboard.ts";
 
 const files: Record<string, unknown> = {
 	"authrestore/!delete.ts": m0,
@@ -149,21 +155,27 @@ const files: Record<string, unknown> = {
 	"notifier/!remove.ts": m52,
 	"notifier/init.json": m53,
 	"notifier/notifier.ts": m54,
-	"suggestion/init.json": m55,
-	"suggestion/setsuggest/!channel.ts": m56,
-	"suggestion/setsuggest/!config.ts": m57,
-	"suggestion/setsuggest/!staff-role.ts": m58,
-	"suggestion/setsuggest/setsuggest.ts": m59,
-	"suggestion/suggest/!accept.ts": m60,
-	"suggestion/suggest/!delete.ts": m61,
-	"suggestion/suggest/!deny.ts": m62,
-	"suggestion/suggest/!list.ts": m63,
-	"suggestion/suggest/!reply.ts": m64,
-	"suggestion/suggest/!status.ts": m65,
-	"suggestion/suggest/suggest.ts": m66,
-	"voicedashboard/!tempvoice.ts": m67,
-	"voicedashboard/init.json": m68,
-	"voicedashboard/voicedashboard.ts": m69
+	"security/!approve.ts": m55,
+	"security/!forget.ts": m56,
+	"security/!info.ts": m57,
+	"security/!panel.ts": m58,
+	"security/!setup.ts": m59,
+	"security/verify.ts": m60,
+	"suggestion/init.json": m61,
+	"suggestion/setsuggest/!channel.ts": m62,
+	"suggestion/setsuggest/!config.ts": m63,
+	"suggestion/setsuggest/!staff-role.ts": m64,
+	"suggestion/setsuggest/setsuggest.ts": m65,
+	"suggestion/suggest/!accept.ts": m66,
+	"suggestion/suggest/!delete.ts": m67,
+	"suggestion/suggest/!deny.ts": m68,
+	"suggestion/suggest/!list.ts": m69,
+	"suggestion/suggest/!reply.ts": m70,
+	"suggestion/suggest/!status.ts": m71,
+	"suggestion/suggest/suggest.ts": m72,
+	"voicedashboard/!tempvoice.ts": m73,
+	"voicedashboard/init.json": m74,
+	"voicedashboard/voicedashboard.ts": m75
 };
 
 export default files;

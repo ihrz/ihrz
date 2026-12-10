@@ -4,6 +4,15 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🛡️ Verification — catch alternate accounts and ban evasion
+
+- **`/verify`**: members press **Verify** on a panel, log in with Discord on iHorizon's verification page (verify.ihorizon.org), and get their role. An account that verifies from the same connection as another account of the server is flagged as a **possible alt**; from the same connection as a **banned** account, as **ban evasion**
+- You choose what happens: let them in and log it, **hold them for the staff** (default for alts: the log card has **Approve**, **Kick** and **Ban** buttons), kick or ban (default for ban evasion). `/verify setup`, `/verify panel`, `/verify approve`, `/verify info`, `/verify forget`, or the **Verification** module of the dashboard
+- **Privacy first**: your IP address is **never stored**. Only an unreadable print of your connection is kept, tied to one server (it can't follow you from server to server), for 90 days by default (30 to 365). No browser fingerprinting, no IP sent to any third party. Members can erase their data from the verification page at any time (a banned member's print stays until it expires), and everything is erased when iHorizon leaves the server
+- **Linked with AuthRestore** if you want: the same button also saves the member so your server can bring them back
+
+---
+
 ## 🤖 Ask iHorizon — mention the bot with your question
 
 Mention iHorizon at the start of a message followed by a question (`@iHorizon how do I set up the welcome message?`) and its AI assistant answers in reply, with up to 3 links to its sources and a note that the answer comes from an AI and can be wrong. It works on servers whose language is English or French, and answers in the language of the question. Each account can ask 200 questions a day (shared with the dashboard) and 10 every 30 minutes at most, one at a time; when a limit is reached, the bot says when you can ask again. The mention still works as the prefix: `@iHorizon help` runs `help` as before, and a mention alone still shows the bot's info. On a server with its own prefix, everything written after the mention is a question. To ask another question, simply reply to one of its answers, without mentioning it again (each question is answered on its own: the assistant does not remember the previous one). When iHorizon joins a server in English or French, it explains how to ask it a question right after its welcome card. Questions and their answers are kept 90 days, readable by the iHorizon team only, to check and improve the assistant (ask on the support server to have yours deleted); the bot's owners browse them in the dashboard (Settings › AI). The note under each answer and the arrival card say so, with a link to the privacy policy.

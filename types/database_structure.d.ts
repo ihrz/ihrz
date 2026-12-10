@@ -872,6 +872,7 @@ export namespace DatabaseStructure {
 		ANTISPAM?: AntiSpam.AntiSpamOptions;
 		HONEYPOT?: HoneypotSchema;
 		RESTORECORD?: AuthRestoreSchema;
+		VERIFY?: VerifyConfig;
 		ROLE_SELECT?: RoleReactData;
 		BACKUP: BackupConfig;
 		STARBOARD: StarboardConfigSchema;
@@ -1198,6 +1199,79 @@ export namespace DatabaseStructure {
 
 	/** Shard ids that wrote logs, with their last write (Unix ms). */
 	export type SlashLogShards = Record<string, number>;
+
+	// Anti-alt verification (`GUILD.VERIFY`, src/core/modules/verification.ts).
+	// A member opens the verification page (HorizonGateway, verify.ihorizon.org
+	// in production), logs in with Discord, and the gateway turns their address
+	// into a print: HMAC-SHA256(gateway secret, server id + address, IPv6 /64).
+	// The address itself is never stored nor sent to the bot. A print is tied
+	// to one server and cannot be reversed without the gateway's secret: the
+	// bot compares prints within the server only.
+
+	/** What happens to a member who shares a print with another account. */
+	export type VerifyAction =
+		| "allow" // verified anyway (the log says so)
+		| "hold" // no role: the staff decide from the log card
+		| "kick"
+		| "ban";
+
+	export interface VerifyConfig {
+		enabled?: boolean;
+		/** Given once verified: required to turn the verification on. */
+		roleId?: string | null;
+		/** Taken away once verified (an "unverified" role), optional. */
+		removeRoleId?: string | null;
+		/** Where verifications are logged, with the staff's buttons. */
+		logChannelId?: string | null;
+		/** Another account of the server verified from the same address. Default "hold". */
+		altAction?: VerifyAction;
+		/** An account banned from the server verified from the same address. Default "ban". */
+		evasionAction?: Exclude<VerifyAction, "allow">;
+		/** Days a print is kept, 30..365 (default 90). */
+		retentionDays?: number;
+		/** The verification also saves the member for AuthRestore (Discord scope guilds.join). */
+		authRestore?: boolean;
+		/** Where the panel goes (/verify panel, the dashboard). */
+		channelId?: string | null;
+		/** The posted panel: written by the bot only. */
+		panel?: { channelId: string; messageId: string } | null;
+	}
+
+	// Table `verify`, no dot in keys (a dot is a path):
+	//   P_{guildId}_{print}    -> VerifyPrint (accounts verified with this print)
+	//   M_{guildId}_{userId}   -> VerifyMember
+	//   D_{guildId}_{YYYYMMDD} -> string[] (members verified that UTC day)
+	//   I_{guildId}            -> VerifyIndex
+	// Written by the bot only. Older than retentionDays: erased at the next
+	// verification in the server; everything is erased when the bot leaves it.
+
+	export interface VerifyPrint {
+		/** userId -> when they verified with it, and since when they are banned. */
+		accounts: Record<string, { at: number; banned?: number }>;
+	}
+
+	export type VerifyStatus =
+		| "verified"
+		| "alt" // shares its print with another account
+		| "evasion" // shares it with a banned account
+		| "approved"; // the staff let an alt or an evader in
+
+	export interface VerifyMember {
+		print: string;
+		/** Last verification (ms) and its UTC day (YYYYMMDD). */
+		at: number;
+		day: string;
+		status: VerifyStatus;
+		/** The other accounts it shared its print with, at that time. */
+		matches: string[];
+		/** The staff member who approved it. */
+		approvedBy?: string;
+	}
+
+	export interface VerifyIndex {
+		/** UTC days (YYYYMMDD) with a D_ list, oldest first. */
+		days: string[];
+	}
 
 	// Release DMs to the server owners, table `metas`
 	// (src/core/modules/releaseNotifier.ts). `{v}` = the version, dots turned

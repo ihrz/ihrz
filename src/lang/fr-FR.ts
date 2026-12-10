@@ -4015,6 +4015,98 @@ export default {
 	rc_img_average: "${average} par jour en moyenne",
 	rc_img_since: "depuis le ${date}",
 
+	// /verify
+	verify_panel_title: "Vérification",
+	verify_panel_desc:
+		"Bienvenue sur **${guild}** ! Vérifiez votre compte pour accéder au serveur : appuyez sur le bouton et connectez-vous avec Discord.",
+	verify_panel_privacy:
+		"Votre adresse IP n'est jamais enregistrée : seule une empreinte sécurisée de votre connexion, illisible et liée à ce serveur, est gardée ${dayCount} jours pour repérer les doubles comptes.",
+	verify_panel_button: "Vérifier",
+	verify_panel_sent:
+		"${emoji_Yes} Le panneau de vérification est dans ${channel}.",
+	verify_panel_missing: "Pas publié : utilisez `/verify panel`",
+	verify_error_no_site:
+		"${emoji_No} Ce bot n'a pas de page de vérification : définissez `VERIFY_URL` dans son `.env`.",
+	verify_error_channel:
+		"${emoji_No} Je ne peux pas publier dans ce salon : vérifiez mes permissions dedans.",
+	verify_error_not_setup:
+		"${emoji_No} Activez d'abord la vérification avec `/verify setup`.",
+	verify_setup_title: "Vérification anti-doubles comptes",
+	verify_setup_on:
+		"Activée : les nouveaux membres se vérifient avec le bouton du panneau.",
+	verify_setup_off:
+		"Désactivée : le bouton du panneau le signale et personne n'est vérifié.",
+	verify_setup_role_unmanageable:
+		"${emoji_No} Je ne peux pas donner ce rôle : choisissez un rôle en dessous du mien qu'aucune intégration ne gère.",
+	verify_setup_retention_range:
+		"${emoji_No} Les empreintes sont gardées de 30 à 365 jours.",
+	verify_field_role: "Rôle des vérifiés",
+	verify_field_remove_role: "Rôle retiré",
+	verify_field_log: "Salon de logs",
+	verify_field_alt: "Double compte",
+	verify_field_evasion: "Contournement de ban",
+	verify_field_retention: "Empreintes gardées",
+	verify_field_authrestore: "Enregistré pour AuthRestore",
+	verify_field_panel: "Panneau",
+	verify_retention_value: "${dayCount} jours",
+	verify_action_allow: "Laissé entrer, noté dans les logs",
+	verify_action_hold: "Mis en attente pour le staff",
+	verify_action_kick: "Expulsé",
+	verify_action_ban: "Banni",
+	verify_log_title_verified: "Membre vérifié",
+	verify_log_title_alt: "Double compte possible",
+	verify_log_title_evasion: "Contournement de ban",
+	verify_log_title_approved: "Membre vérifié (déjà approuvé)",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "Compte créé",
+	verify_log_outcome: "Résultat",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "Enregistré",
+	verify_log_matches: "Même connexion que",
+	verify_log_banned: "banni",
+	verify_log_more: "et ${accountCount} de plus",
+	verify_log_decided_by: "Décidé par ${author}",
+	verify_outcome_verified: "Vérifié, rôle donné",
+	verify_outcome_held: "En attente : le staff doit décider",
+	verify_outcome_kicked: "Expulsé",
+	verify_outcome_banned: "Banni",
+	verify_outcome_not_member: "Pas sur le serveur",
+	verify_outcome_disabled: "Vérification désactivée",
+	verify_outcome_bot: "Un bot",
+	verify_outcome_approved: "Approuvé par le staff",
+	verify_outcome_kicked_by_staff: "Expulsé par le staff",
+	verify_outcome_banned_by_staff: "Banni par le staff",
+	verify_button_approve: "Approuver",
+	verify_button_kick: "Expulser",
+	verify_button_ban: "Bannir",
+	verify_decide_forbidden:
+		"${emoji_No} Vous n'avez pas la permission pour ça, ou ce membre est au-dessus de vous.",
+	verify_decide_failed:
+		"${emoji_No} Je n'ai pas pu le faire : vérifiez mes permissions et la position de mon rôle.",
+	verify_reason_verified: "Vérification anti-doubles comptes : vérifié",
+	verify_reason_approved:
+		"Vérification anti-doubles comptes : approuvé par le staff",
+	verify_reason_alt: "Vérification anti-doubles comptes : double compte",
+	verify_reason_evasion:
+		"Vérification anti-doubles comptes : contournement de ban",
+	verify_approve_done: "${emoji_Yes} ${member} est approuvé et vérifié.",
+	verify_approve_unknown:
+		"${emoji_No} Ce membre ne s'est jamais vérifié sur ce serveur.",
+	verify_forget_done:
+		"${emoji_Yes} Tout ce que la vérification gardait sur ${member} est effacé.",
+	verify_forget_none: "Rien n'est gardé sur ${member}.",
+	verify_info_title: "Vérification de ${username}",
+	verify_info_none:
+		"${member} ne s'est jamais vérifié sur ce serveur (ou ses données ont été effacées).",
+	verify_info_status: "Statut",
+	verify_info_at: "Dernière vérification",
+	verify_info_approved_by: "Approuvé par",
+	verify_info_no_match: "Aucun autre compte ne partage sa connexion.",
+	verify_status_verified: "Vérifié",
+	verify_status_alt: "Double compte possible",
+	verify_status_evasion: "Contournement de ban",
+	verify_status_approved: "Approuvé par le staff",
+
 	// /authrestore role
 
 	// /authrestore set

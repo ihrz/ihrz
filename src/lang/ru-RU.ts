@@ -3901,6 +3901,96 @@ export default {
 	rc_img_average: "${average} в день в среднем",
 	rc_img_since: "с ${date}",
 
+	// /verify
+	verify_panel_title: "Верификация",
+	verify_panel_desc:
+		"Добро пожаловать на **${guild}**! Подтвердите аккаунт, чтобы получить доступ: нажмите кнопку и войдите через Discord.",
+	verify_panel_privacy:
+		"Ваш IP-адрес никогда не сохраняется: только защищённый отпечаток подключения, нечитаемый и привязанный к этому серверу. Он хранится ${dayCount} дн., чтобы находить твинки.",
+	verify_panel_button: "Пройти верификацию",
+	verify_panel_sent: "${emoji_Yes} Панель верификации в ${channel}.",
+	verify_panel_missing: "Не опубликована: используйте `/verify panel`",
+	verify_error_no_site:
+		"${emoji_No} У этого бота нет страницы верификации: задайте `VERIFY_URL` в его `.env`.",
+	verify_error_channel:
+		"${emoji_No} Я не могу писать в этот канал: проверьте мои права там.",
+	verify_error_not_setup:
+		"${emoji_No} Сначала включите верификацию через `/verify setup`.",
+	verify_setup_title: "Верификация против твинков",
+	verify_setup_on:
+		"Включена: новые участники проходят верификацию кнопкой на панели.",
+	verify_setup_off:
+		"Выключена: кнопка на панели сообщает об этом, и никто не проходит верификацию.",
+	verify_setup_role_unmanageable:
+		"${emoji_No} Я не могу выдать эту роль: выберите роль ниже моей, которой не управляет ни одна интеграция.",
+	verify_setup_retention_range:
+		"${emoji_No} Отпечатки хранятся от 30 до 365 дней.",
+	verify_field_role: "Роль верифицированных",
+	verify_field_remove_role: "Снимаемая роль",
+	verify_field_log: "Канал логов",
+	verify_field_alt: "Твинк",
+	verify_field_evasion: "Обход бана",
+	verify_field_retention: "Хранение отпечатков",
+	verify_field_authrestore: "Сохранение для AuthRestore",
+	verify_field_panel: "Панель",
+	verify_retention_value: "${dayCount} дн.",
+	verify_action_allow: "Пропускается, с записью в лог",
+	verify_action_hold: "Задерживается до решения стаффа",
+	verify_action_kick: "Кик",
+	verify_action_ban: "Бан",
+	verify_log_title_verified: "Участник верифицирован",
+	verify_log_title_alt: "Возможный твинк",
+	verify_log_title_evasion: "Обход бана",
+	verify_log_title_approved: "Участник верифицирован (ранее одобрен)",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "Аккаунт создан",
+	verify_log_outcome: "Итог",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "Сохранён",
+	verify_log_matches: "То же подключение, что и у",
+	verify_log_banned: "забанен",
+	verify_log_more: "и ещё ${accountCount}",
+	verify_log_decided_by: "Решение: ${author}",
+	verify_outcome_verified: "Верифицирован, роль выдана",
+	verify_outcome_held: "Задержан: ждёт решения стаффа",
+	verify_outcome_kicked: "Выгнан",
+	verify_outcome_banned: "Забанен",
+	verify_outcome_not_member: "Не на сервере",
+	verify_outcome_disabled: "Верификация выключена",
+	verify_outcome_bot: "Бот",
+	verify_outcome_approved: "Одобрен стаффом",
+	verify_outcome_kicked_by_staff: "Выгнан стаффом",
+	verify_outcome_banned_by_staff: "Забанен стаффом",
+	verify_button_approve: "Одобрить",
+	verify_button_kick: "Выгнать",
+	verify_button_ban: "Забанить",
+	verify_decide_forbidden:
+		"${emoji_No} У вас нет на это прав, или этот участник выше вас.",
+	verify_decide_failed:
+		"${emoji_No} Не получилось: проверьте мои права и позицию моей роли.",
+	verify_reason_verified: "Верификация против твинков: верифицирован",
+	verify_reason_approved: "Верификация против твинков: одобрен стаффом",
+	verify_reason_alt: "Верификация против твинков: твинк",
+	verify_reason_evasion: "Верификация против твинков: обход бана",
+	verify_approve_done: "${emoji_Yes} ${member} одобрен и верифицирован.",
+	verify_approve_unknown:
+		"${emoji_No} Этот участник ни разу не проходил верификацию на этом сервере.",
+	verify_forget_done:
+		"${emoji_Yes} Всё, что верификация хранила о ${member}, удалено.",
+	verify_forget_none: "О ${member} ничего не хранится.",
+	verify_info_title: "Верификация ${username}",
+	verify_info_none:
+		"${member} ни разу не проходил верификацию на этом сервере (или данные были удалены).",
+	verify_info_status: "Статус",
+	verify_info_at: "Последняя верификация",
+	verify_info_approved_by: "Кем одобрен",
+	verify_info_no_match:
+		"Ни один другой аккаунт не использует это подключение.",
+	verify_status_verified: "Верифицирован",
+	verify_status_alt: "Возможный твинк",
+	verify_status_evasion: "Обход бана",
+	verify_status_approved: "Одобрен стаффом",
+
 	// /authrestore роль
 
 	// /authrestore установить

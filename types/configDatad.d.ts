@@ -137,6 +137,11 @@ export interface ConfigData {
 		 * @description Not required for Self-Hosting. Site of the HorizonGateway that shows ticket transcripts (`<url>/<channelId>`). Empty: transcripts are only sent as HTML files.
 		 */
 		ticketTranscriptUrl?: string;
+		/**
+		 * @example "https://verify.ihorizon.org"
+		 * @description Not required for Self-Hosting. Site of the HorizonGateway that runs the anti-alt verification (`<url>/<guildId>`). Empty: no verification panel.
+		 */
+		verifyUrl?: string;
 	};
 
 	/** Who runs this instance and where, shown in the System tab of /about. */

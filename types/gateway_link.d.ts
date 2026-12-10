@@ -153,8 +153,62 @@ export namespace GatewayLink {
 		autoRefused?: true;
 	}
 
+	// A member verified on the verification page (`GUILD.VERIFY`): the gateway
+	// logged them in with Discord and turned their address into `print`
+	// (DatabaseStructure.VerifyConfig: keyed hash, never the address). The bot
+	// compares it with the server's other members, gives the role or applies
+	// the server's action (src/core/modules/verification.ts) and answers
+	// VerifyAck. Independent of config events.
+	export interface VerifySubmittedEvent {
+		op: "event";
+		id: string;
+		type: "guild.verify.submitted";
+		guildId: string;
+		userId: string;
+		// 64 lowercase hex.
+		print: string;
+		// The gateway saved them for AuthRestore (linked, scope guilds.join granted).
+		authRestore: boolean;
+	}
+
+	// `Ack.data` of `guild.verify.submitted`.
+	export interface VerifyAck {
+		status:
+			| "verified" // role given (or no conflict)
+			| "held" // waits for the staff
+			| "kicked"
+			| "banned"
+			| "not_member" // not on the server: join it first
+			| "disabled" // verification off, or no role set
+			| "bot";
+		roleGiven: boolean;
+	}
+
+	// "Erase my data" on the verification page: the gateway checked who asks
+	// (Discord login). A banned member's print is kept until it expires, so that
+	// erasing it never lets them back in (VerifyForgetAck.kept).
+	export interface VerifyForgetEvent {
+		op: "event";
+		id: string;
+		type: "guild.verify.forget";
+		guildId: string;
+		userId: string;
+	}
+
+	// `Ack.data` of `guild.verify.forget`.
+	export interface VerifyForgetAck {
+		erased: boolean;
+		// Banned from the server: the print stays until it expires.
+		kept: boolean;
+	}
+
 	export type Event =
-		ConfigUpdatedEvent | ActionEvent | FormSubmittedEvent | FormReviewEvent;
+		| ConfigUpdatedEvent
+		| ActionEvent
+		| FormSubmittedEvent
+		| FormReviewEvent
+		| VerifySubmittedEvent
+		| VerifyForgetEvent;
 
 	export interface ChangeResult {
 		path: string;

@@ -104,9 +104,10 @@ export const event: BotEvent = {
 			"authRestoreTable",
 			"prevnamesTable",
 			// Before recoverPendingGuildDataDeletions: leaving a server erases its
-			// transcripts and its Google Forms responses.
+			// transcripts, its Google Forms responses and its verification prints.
 			"ticketTranscriptsTable",
-			"googleFormsTable"
+			"googleFormsTable",
+			"verifyTable"
 		]);
 		await recoverPendingGuildDataDeletions(client);
 		await initTables(client, [

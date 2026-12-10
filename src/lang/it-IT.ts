@@ -3973,6 +3973,96 @@ export default {
 	rc_img_average: "${average} al giorno in media",
 	rc_img_since: "dal ${date}",
 
+	// /verify
+	verify_panel_title: "Verifica",
+	verify_panel_desc:
+		"Ti diamo il benvenuto su **${guild}**! Verifica il tuo account per entrare: premi il pulsante e accedi con Discord.",
+	verify_panel_privacy:
+		"Il tuo indirizzo IP non viene mai salvato: solo un'impronta sicura della tua connessione, illeggibile e legata a questo server, conservata ${dayCount} giorni per individuare gli account secondari.",
+	verify_panel_button: "Verifica",
+	verify_panel_sent: "${emoji_Yes} Il pannello di verifica è in ${channel}.",
+	verify_panel_missing: "Non pubblicato: usa `/verify panel`",
+	verify_error_no_site:
+		"${emoji_No} Questo bot non ha una pagina di verifica: imposta `VERIFY_URL` nel suo `.env`.",
+	verify_error_channel:
+		"${emoji_No} Non posso scrivere in quel canale: controlla i miei permessi lì.",
+	verify_error_not_setup:
+		"${emoji_No} Prima attiva la verifica con `/verify setup`.",
+	verify_setup_title: "Verifica anti-account secondari",
+	verify_setup_on:
+		"Attivata: i nuovi membri si verificano con il pulsante del pannello.",
+	verify_setup_off:
+		"Disattivata: il pulsante del pannello lo indica e nessuno viene verificato.",
+	verify_setup_role_unmanageable:
+		"${emoji_No} Non posso dare quel ruolo: scegline uno sotto il mio che nessuna integrazione gestisce.",
+	verify_setup_retention_range:
+		"${emoji_No} Le impronte si conservano da 30 a 365 giorni.",
+	verify_field_role: "Ruolo dei verificati",
+	verify_field_remove_role: "Ruolo rimosso",
+	verify_field_log: "Canale dei log",
+	verify_field_alt: "Account secondario",
+	verify_field_evasion: "Elusione del ban",
+	verify_field_retention: "Impronte conservate",
+	verify_field_authrestore: "Salvato per AuthRestore",
+	verify_field_panel: "Pannello",
+	verify_retention_value: "${dayCount} giorni",
+	verify_action_allow: "Fatto entrare, registrato nei log",
+	verify_action_hold: "Trattenuto per lo staff",
+	verify_action_kick: "Espulso",
+	verify_action_ban: "Bannato",
+	verify_log_title_verified: "Membro verificato",
+	verify_log_title_alt: "Possibile account secondario",
+	verify_log_title_evasion: "Elusione del ban",
+	verify_log_title_approved: "Membro verificato (già approvato)",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "Account creato",
+	verify_log_outcome: "Esito",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "Salvato",
+	verify_log_matches: "Stessa connessione di",
+	verify_log_banned: "bannato",
+	verify_log_more: "e altri ${accountCount}",
+	verify_log_decided_by: "Deciso da ${author}",
+	verify_outcome_verified: "Verificato, ruolo assegnato",
+	verify_outcome_held: "In attesa: deve decidere lo staff",
+	verify_outcome_kicked: "Espulso",
+	verify_outcome_banned: "Bannato",
+	verify_outcome_not_member: "Non è nel server",
+	verify_outcome_disabled: "Verifica disattivata",
+	verify_outcome_bot: "Un bot",
+	verify_outcome_approved: "Approvato dallo staff",
+	verify_outcome_kicked_by_staff: "Espulso dallo staff",
+	verify_outcome_banned_by_staff: "Bannato dallo staff",
+	verify_button_approve: "Approva",
+	verify_button_kick: "Espelli",
+	verify_button_ban: "Banna",
+	verify_decide_forbidden:
+		"${emoji_No} Non hai il permesso per farlo, oppure questo membro è sopra di te.",
+	verify_decide_failed:
+		"${emoji_No} Non ci sono riuscito: controlla i miei permessi e la posizione del mio ruolo.",
+	verify_reason_verified: "Verifica anti-account secondari: verificato",
+	verify_reason_approved:
+		"Verifica anti-account secondari: approvato dallo staff",
+	verify_reason_alt: "Verifica anti-account secondari: account secondario",
+	verify_reason_evasion: "Verifica anti-account secondari: elusione del ban",
+	verify_approve_done: "${emoji_Yes} ${member} è approvato e verificato.",
+	verify_approve_unknown:
+		"${emoji_No} Questo membro non si è mai verificato su questo server.",
+	verify_forget_done:
+		"${emoji_Yes} Tutto ciò che la verifica conservava su ${member} è stato cancellato.",
+	verify_forget_none: "Non è conservato nulla su ${member}.",
+	verify_info_title: "Verifica di ${username}",
+	verify_info_none:
+		"${member} non si è mai verificato su questo server (o i suoi dati sono stati cancellati).",
+	verify_info_status: "Stato",
+	verify_info_at: "Ultima verifica",
+	verify_info_approved_by: "Approvato da",
+	verify_info_no_match: "Nessun altro account condivide la sua connessione.",
+	verify_status_verified: "Verificato",
+	verify_status_alt: "Possibile account secondario",
+	verify_status_evasion: "Elusione del ban",
+	verify_status_approved: "Approvato dallo staff",
+
 	// /authrestore role
 
 	// /authrestore set

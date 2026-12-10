@@ -105,7 +105,9 @@ import * as m79 from "../Events/utils/roleLimit.ts";
 import * as m80 from "../Events/utils/snipeModule.ts";
 import * as m81 from "../Events/utils/supportModule.ts";
 import * as m82 from "../Events/utils/voiceTalkFreeze.ts";
-import * as m83 from "../Events/voicedashboard/voiceState.ts";
+import * as m83 from "../Events/verify/verifyBanAdd.ts";
+import * as m84 from "../Events/verify/verifyBanRemove.ts";
+import * as m85 from "../Events/voicedashboard/voiceState.ts";
 
 const files: Record<string, unknown> = {
 	"antispam/onNewMessage.ts": m0,
@@ -191,7 +193,9 @@ const files: Record<string, unknown> = {
 	"utils/snipeModule.ts": m80,
 	"utils/supportModule.ts": m81,
 	"utils/voiceTalkFreeze.ts": m82,
-	"voicedashboard/voiceState.ts": m83
+	"verify/verifyBanAdd.ts": m83,
+	"verify/verifyBanRemove.ts": m84,
+	"voicedashboard/voiceState.ts": m85
 };
 
 export default files;
