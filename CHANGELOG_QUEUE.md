@@ -98,6 +98,7 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 
 - Every long message field (welcome, leave and DM messages, boost messages, level-up, tags, sticky messages, embeds, the notifier, suggestions, messages sent in a channel…) now has the same tools: the formatting bar, the variables, a channel link and an **emoji picker** with two tabs, the **server's emojis** and **Discord's own emojis** (1,898, searchable by name)
 - **Night mode** has its own module (Protection group)
+- **Release notes** (bot owners, self-hosters included): **Settings › Release notes** follows, live, the DMs the bot sends to every server owner after an update: progress, time left, DMs sent, closed or to retry, unsubscribed owners, the latest DMs and the previous runs
 - **Bot profile**: set the bot's name on your server from the same page as its bio, banner and avatar
 - **Confessions**: the panel's appearance (button text, emoji, colour, embed) is editable with a live preview, and administrators see who wrote each confession
 - **Level-up message**: its variables are shown as chips you can click

@@ -98,6 +98,7 @@ Le panneau du titre en cours a un cœur **Love** : un clic ajoute le titre à vo
 
 - Chaque long champ de message (messages de bienvenue, de départ et en MP, messages de boost, passage de niveau, tags, messages épinglés, embeds, notifier, suggestions, messages envoyés dans un salon…) a maintenant les mêmes outils : la barre de mise en forme, les variables, un lien de salon et un **sélecteur d'emojis** à deux onglets, les **emojis du serveur** et **ceux de Discord** (1 898, cherchables par nom)
 - Le **mode nuit** a son propre module (groupe Protection)
+- **Notes de version** (owners du bot, auto-hébergement compris) : **Réglages › Notes de version** suit en direct les MP que le bot envoie à chaque propriétaire de serveur après une mise à jour : avancement, temps restant, MP envoyés, fermés ou à réessayer, propriétaires désabonnés, derniers MP et envois précédents
 - **Profil du bot** : changez le nom du bot sur votre serveur depuis la même page que sa bio, sa bannière et son avatar
 - **Confessions** : l'apparence du panneau (texte du bouton, emoji, couleur, embed) se règle avec un aperçu en direct, et les administrateurs voient qui a écrit chaque confession
 - **Message de passage de niveau** : ses variables s'affichent en pastilles cliquables
