@@ -109,7 +109,7 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 
 ## 🛡️ AuthRestore — cards instead of embeds
 
-- **`/authrestore get`** is one card with three tabs: **Overview** (role, verified members and how many are on the server, key uses, creation, last verification), **Members** (8 per page, with their language and when they verified) and **Statistics**, an image now in sky blue, dated in the server's language, with the verifications of the last 30 days counted by day (one figure was shown twice)
+- **`/authrestore get`** is one card with three tabs: **Overview** (role, verified members and how many are on the server, key uses, creation, last verification), **Members** (8 per page, with their language and when they verified) and **Statistics**, a new image made for it: four figures with their context (latest verification, trend against the 30 days before, share of the members on the server), the verifications of the last 30 days on a smooth curve that never dips below zero, the languages with their share and the latest verifications, dated in the server's language (one figure was shown twice)
 - **`/authrestore force-join`**, **`/authrestore roles`** and the confirmation of **`/authrestore set`** are cards too, with their own emojis; the key shows as a spoiler
 - **Fixed**: the **Verify** button no longer wipes the message it is put on: a Components V2 card kept only the button, and other buttons were removed. `/authrestore delete` and the dashboard take off or put back the button only
 
@@ -665,3 +665,5 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Dashboard › Permissions**: the page is rebuilt. A rule covers several commands at once, chosen in a window with a search (by name or by what they do) and whole groups; levels show their role, their members and how many commands they open; limits can be set on several commands too. A rule iHorizon ignores (a command that is gone, or a subgroup such as `/guildconfig set`) is pointed out, with a button to fix it
 - **Dashboard**: the language has its own menu, with the flags, and lists can be used with the keyboard
 - **Dashboard › Assistant** (phone): the panel fits the visible part of the screen while the keyboard is open, its header no longer slides away, the page behind stays still, and the keyboard only opens when the field is touched
+- **Dashboard** (phone): a module you can't open (administrators or owner only) no longer scrolls for nothing, and has an arrow back to the server's modules
+- **ihorizon.org** (phone): the code page no longer scrolls sideways

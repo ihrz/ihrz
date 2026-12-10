@@ -3200,6 +3200,15 @@ export default {
 	rc_card_ready_text:
 		"Członkowie, którzy klikną **${verify}** w ${msgLink} i zalogują się przez Discorda, zostają zapisani i dostają ${role}. Z twoim kluczem `/authrestore force-join` sprowadzi ich na serwer.",
 	rc_card_key: "**Twój klucz**: ||${secretCode}||",
+	rc_img_created: "utworzono ${date}, autor: ${author}",
+	rc_img_role: "Rola: ${role}",
+	rc_img_trend: "względem 30 dni wcześniej",
+	rc_img_summary: "${totalCount} łącznie · szczyt ${peakCount} dnia ${date}",
+	rc_img_empty: "Brak weryfikacji w ostatnich 30 dniach",
+	rc_img_last: "Ostatnia ${date}",
+	rc_img_others: "Inne",
+	rc_img_average: "${average} dziennie średnio",
+	rc_img_since: "od ${date}",
 	rc_command_ok_dm: "# Kod AuthRestore dla ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
 		"Próbowałem wysłać Ci kod w wiadomości prywatnej, ale masz zablokowane DM-y :/",
@@ -3578,14 +3587,11 @@ export default {
 	rolepanel_logs_embed_title_apply: "Logi użycia panelu ról",
 	rolepanel_logs_embed_desc_apply:
 		"<@${authorId}> zmienił role użytkownika <@${memberId}> przez panel. Dodano: ${addedRoles} | Usunięto: ${removedRoles}",
-	rc_created_by: "Utworzył:",
-	rc_created_on: "Utworzono:",
-	rc_total_membres: "Łączna liczba członków",
-	rc_total_verification: "Łączna liczba weryfikacji",
-	rc_total_key_used_count: "Liczba użyć klucza",
-	rc_recent_locales_distribution: "Rozkład języków członków",
+	rc_total_membres: "Zweryfikowani członkowie",
+	rc_total_key_used_count: "Użycia klucza",
+	rc_recent_locales_distribution: "Języki",
 	rc_recent_verifications: "Ostatnie weryfikacje",
-	rc_registration_over_time: "Rejestracje w czasie",
+	rc_registration_over_time: "Weryfikacje w 30 dni",
 	piconly_module_punish_msg:
 		"${messageAuthor}, otrzymujesz wyciszenie na 10 minut za wysyłanie zbyt wielu wiadomości bez obrazków na kanale tylko dla obrazków.",
 	piconly_module_warn_msg:

@@ -109,7 +109,7 @@ Le panneau du titre en cours a un cœur **Love** : un clic ajoute le titre à vo
 
 ## 🛡️ AuthRestore — des cartes à la place des embeds
 
-- **`/authrestore get`** tient en une carte à trois onglets : **Aperçu** (rôle, membres vérifiés et combien sont sur le serveur, utilisations de la clé, création, dernière vérification), **Membres** (8 par page, avec leur langue et la date de leur vérification) et **Statistiques**, une image désormais bleu ciel, datée dans la langue du serveur, avec les vérifications des 30 derniers jours comptées par jour (un chiffre apparaissait deux fois)
+- **`/authrestore get`** tient en une carte à trois onglets : **Aperçu** (rôle, membres vérifiés et combien sont sur le serveur, utilisations de la clé, création, dernière vérification), **Membres** (8 par page, avec leur langue et la date de leur vérification) et **Statistiques**, une nouvelle image faite pour elle : quatre chiffres avec leur contexte (dernière vérification, évolution par rapport aux 30 jours d'avant, part des membres présents sur le serveur), les vérifications des 30 derniers jours sur une courbe lisse qui ne passe jamais sous zéro, les langues avec leur part et les dernières vérifications, datées dans la langue du serveur (un chiffre apparaissait deux fois)
 - **`/authrestore force-join`**, **`/authrestore roles`** et la confirmation de **`/authrestore set`** deviennent aussi des cartes, avec leurs propres emojis ; la clé s'affiche en spoiler
 - **Corrigé** : le bouton **Vérifier** n'efface plus le message sur lequel il est posé : une carte Components V2 ne gardait que le bouton, et les autres boutons étaient retirés. `/authrestore delete` et le dashboard ne retirent ou ne remettent que ce bouton
 
@@ -665,3 +665,5 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **Dashboard › Permissions** : page refaite. Une règle couvre plusieurs commandes d'un coup, choisies dans une fenêtre avec recherche (par nom ou par ce qu'elles font) et groupes entiers ; les niveaux montrent leur rôle, leurs membres et le nombre de commandes qu'ils ouvrent ; les limites se règlent aussi sur plusieurs commandes. Une règle ignorée par iHorizon (commande disparue, ou sous-groupe comme `/guildconfig set`) est signalée, avec un bouton pour la corriger
 - **Dashboard** : le choix de la langue a son propre menu, avec les drapeaux, et les listes s'utilisent au clavier
 - **Dashboard › Assistant** (téléphone) : le panneau tient dans la partie visible de l'écran quand le clavier est ouvert, son en-tête ne disparaît plus, la page derrière ne défile plus et le clavier ne s'ouvre qu'en touchant le champ
+- **Dashboard** (téléphone) : un module qu'on ne peut pas ouvrir (réservé aux administrateurs ou au propriétaire) ne défile plus pour rien, et a une flèche pour revenir aux modules du serveur
+- **ihorizon.org** (téléphone) : la page du code ne défile plus sur le côté

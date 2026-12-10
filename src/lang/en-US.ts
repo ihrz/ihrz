@@ -3857,6 +3857,15 @@ const enUS = {
 	rc_card_ready_text:
 		"Members who click **${verify}** on ${msgLink} and sign in with Discord are saved and get ${role}. With your key, `/authrestore force-join` brings them back to a server.",
 	rc_card_key: "**Your key**: ||${secretCode}||",
+	rc_img_created: "created on ${date} by ${author}",
+	rc_img_role: "Role: ${role}",
+	rc_img_trend: "vs the 30 days before",
+	rc_img_summary: "${totalCount} in all · peak of ${peakCount} on ${date}",
+	rc_img_empty: "No verification in the last 30 days",
+	rc_img_last: "Last one ${date}",
+	rc_img_others: "Others",
+	rc_img_average: "${average} a day on average",
+	rc_img_since: "since ${date}",
 
 	// /authrestore role
 
@@ -4335,14 +4344,11 @@ const enUS = {
 		"<@${authorId}> changed roles for <@${memberId}> through a panel. Added: ${addedRoles} | Removed: ${removedRoles}",
 
 	// AuthRestore HTML
-	rc_created_by: "Created by:",
-	rc_created_on: "Created on:",
-	rc_total_membres: "Total Members",
-	rc_total_verification: "Total Verifications",
-	rc_total_key_used_count: "Key Used Count",
-	rc_recent_locales_distribution: "Member Locales Distribution",
-	rc_recent_verifications: "Recent Verifications",
-	rc_registration_over_time: "Registrations Over Time",
+	rc_total_membres: "Verified members",
+	rc_total_key_used_count: "Key uses",
+	rc_recent_locales_distribution: "Languages",
+	rc_recent_verifications: "Latest verifications",
+	rc_registration_over_time: "Verifications over 30 days",
 
 	// PicOnly Module
 	piconly_module_punish_msg:

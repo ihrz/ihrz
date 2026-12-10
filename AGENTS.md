@@ -186,7 +186,7 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 
 ## AuthRestore (`/authrestore`, `authRestoreHelper.ts`)
 
-- Replies are Components V2 cards in the sky blue of its emojis (`AUTHRESTORE_ACCENT`, `AuthRestore_*` emojis from emoji.gg). `get` is one card with tabs (overview, members 8 per page, statistics): the statistics image (`statsPage`, dates in `lang.stats_locale`) is drawn the first time its tab opens and attached only while it is shown. `get` and `set` are deferred privately (`ephemeral` in the command): the key is shown there only, as a spoiler.
+- Replies are Components V2 cards in the sky blue of its emojis (`AUTHRESTORE_ACCENT`, `AuthRestore_*` emojis from emoji.gg). `get` is one card with tabs (overview, members 8 per page, statistics): the statistics image (`authRestoreImage.ts`, its own layout: four figures, a monotone curve that never dips below zero, languages, latest verifications; dates and names in `lang.stats_locale`; Arabic names without parentheses or direction marks, which its font lacks) is drawn the first time its tab opens and attached only while it is shown. `get` and `set` are deferred privately (`ephemeral` in the command): the key is shown there only, as a spoiler.
 - The **Verify** button is put on and taken off with `setVerifyButton` / `removeVerifyButton` only (`/authrestore set`, `/authrestore delete`, the `GUILD.RESTORECORD` handler): they change the button's row (a link to the bot's OAuth2 page) and keep everything else. `message.edit({ components: [row] })` wiped a Components V2 card.
 - A card's buttons go away by drawing the card again without them, never with `components: []` (that empties a Components V2 message).
 

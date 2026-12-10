@@ -3204,6 +3204,15 @@ export default {
 	rc_card_ready_text:
 		"Учасники, які натиснуть **${verify}** у ${msgLink} і ввійдуть через Discord, зберігаються й отримують ${role}. З вашим ключем `/authrestore force-join` поверне їх на сервер.",
 	rc_card_key: "**Ваш ключ**: ||${secretCode}||",
+	rc_img_created: "створено ${date}, автор: ${author}",
+	rc_img_role: "Роль: ${role}",
+	rc_img_trend: "порівняно з 30 днями раніше",
+	rc_img_summary: "${totalCount} загалом · пік ${peakCount} — ${date}",
+	rc_img_empty: "Жодної верифікації за останні 30 днів",
+	rc_img_last: "Остання ${date}",
+	rc_img_others: "Інші",
+	rc_img_average: "${average} на день у середньому",
+	rc_img_since: "з ${date}",
 	rc_command_ok_dm: "# Код AuthRestore для ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
 		"Я спробував надіслати вам код в особисті повідомлення, але ви їх заблокували :/",
@@ -3577,14 +3586,11 @@ export default {
 	rolepanel_logs_embed_title_apply: "Журнал використання панелей ролей",
 	rolepanel_logs_embed_desc_apply:
 		"<@${authorId}> змінив ролі <@${memberId}> через панель. Додано: ${addedRoles} | Забрано: ${removedRoles}",
-	rc_created_by: "Створив:",
-	rc_created_on: "Створено:",
-	rc_total_membres: "Усього учасників",
-	rc_total_verification: "Усього підтверджень",
-	rc_total_key_used_count: "Кількість використань ключа",
-	rc_recent_locales_distribution: "Розподіл мов учасників",
-	rc_recent_verifications: "Останні підтвердження",
-	rc_registration_over_time: "Реєстрації з часом",
+	rc_total_membres: "Верифіковані учасники",
+	rc_total_key_used_count: "Використань ключа",
+	rc_recent_locales_distribution: "Мови",
+	rc_recent_verifications: "Останні верифікації",
+	rc_registration_over_time: "Верифікації за 30 днів",
 	piconly_module_punish_msg:
 		"${messageAuthor}, вам видано тайм-аут на 10 хвилин за надсилання забагатьох повідомлень без зображень у каналі лише для зображень.",
 	piconly_module_warn_msg:

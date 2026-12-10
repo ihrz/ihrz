@@ -47,15 +47,11 @@ import { discordLocales } from "../../../core/locales.js";
 
 import { SubCommand } from "../../../../types/command.js";
 import { authRestoreTable } from "../../../Events/client/ready.js";
-import {
-	fetchAvatar,
-	renderStatsPage
-} from "../../../core/modules/statsPage.js";
+import { fetchAvatar } from "../../../core/modules/statsPage.js";
+import { renderAuthRestoreImage } from "../../../core/modules/authRestoreImage.js";
 import { botSignature, pageLabel } from "../../../core/modules/uiCard.js";
 
-const DAY = 24 * 60 * 60 * 1000;
 const PER_PAGE = 8;
-const CHART_DAYS = 30;
 const IMAGE = "authrestore.png";
 
 type Tab = "overview" | "members" | "stats";
@@ -130,136 +126,23 @@ export const subCommand: SubCommand = {
 		let image: Buffer | null | undefined;
 
 		const drawImage = async (): Promise<Buffer | null> => {
-			const locale = lang.stats_locale;
-			const day = new Intl.DateTimeFormat(locale, {
-				month: "short",
-				day: "numeric"
+			const iconURL = restoreGuild?.iconURL({
+				size: 256,
+				extension: "png"
 			});
-			const today = new Date();
-			today.setHours(0, 0, 0, 0);
-			const start = today.getTime() - (CHART_DAYS - 1) * DAY;
-			const perDay = new Array<number>(CHART_DAYS).fill(0);
-			for (const member of members) {
-				if (!member.registerTimestamp) continue;
-				const index = Math.floor(
-					(member.registerTimestamp - start) / DAY
-				);
-				if (index >= 0 && index < CHART_DAYS) perDay[index]++;
-			}
-			const locales = Object.entries(
-				members.reduce((acc: Record<string, number>, member) => {
-					acc[member.locale] = (acc[member.locale] || 0) + 1;
-					return acc;
-				}, {})
-			).sort(([, a], [, b]) => b - a);
-			const when = new Intl.DateTimeFormat(locale, {
-				month: "short",
-				day: "numeric",
-				hour: "2-digit",
-				minute: "2-digit"
-			});
-			const created = new Intl.DateTimeFormat(locale, {
-				year: "numeric",
-				month: "long",
-				day: "numeric"
-			}).format(new Date(config.createDate || 0));
-
-			return renderStatsPage({
-				title: lang.rc_card_title,
-				accent: "#7CB7FF",
-				meta: [
-					guildName,
-					`${lang.rc_created_by} ${config.author.username}`,
-					`${lang.rc_created_on} ${created}`,
-					`${lang.var_roles}: ${role ? `@${role.name}` : config.roleId}`
-				],
-				avatar: await fetchAvatar(
-					restoreGuild?.iconURL({ size: 256, extension: "png" }) ??
-						interaction.user.displayAvatarURL({
-							size: 256,
-							extension: "png"
-						})
-				),
-				footer: guildName,
-				blocks: [
-					{
-						type: "metrics",
-						title: lang.rc_card_title,
-						icon: "🔐",
-						columns: 4,
-						items: [
-							{
-								value: String(members.length),
-								label: lang.rc_total_membres
-							},
-							{
-								value: String(
-									perDay.reduce((a, b) => a + b, 0)
-								),
-								label: lang.rc_stats_last_30_days
-							},
-							{
-								value: String(hereCount),
-								label: lang.rc_stats_here
-							},
-							{
-								value: String(config.securityCodeUsed || 0),
-								label: lang.rc_total_key_used_count
-							}
-						]
-					},
-					{
-						type: "chart",
-						title: lang.rc_registration_over_time,
-						icon: "📈",
-						labels: perDay.map((_, i) =>
-							day.format(new Date(start + i * DAY))
-						),
-						series: [
-							{
-								name: lang.rc_total_verification,
-								color: "#7CB7FF",
-								values: perDay
-							}
-						]
-					},
-					{
-						type: "columns",
-						blocks: [
-							{
-								type: "list",
-								title: lang.rc_recent_locales_distribution,
-								icon: "🌐",
-								empty: lang.var_none,
-								rows: locales
-									.slice(0, 10)
-									.map(([name, count]) => ({
-										icon: discordLocales[name] || "🌐",
-										name,
-										value: String(count)
-									}))
-							},
-							{
-								type: "list",
-								title: lang.rc_recent_verifications,
-								icon: "✅",
-								empty: lang.var_none,
-								rows: members.slice(0, 10).map((member) => ({
-									icon: "👤",
-									name: member.username,
-									detail: member.registerTimestamp
-										? when.format(
-												new Date(
-													member.registerTimestamp
-												)
-											)
-										: "",
-									value: ""
-								}))
-							}
-						]
-					}
-				]
+			return renderAuthRestoreImage({
+				guildName,
+				guildIcon: iconURL ? await fetchAvatar(iconURL) : null,
+				roleName: role?.name ?? null,
+				authorName: config.author.username,
+				createdAt: config.createDate || 0,
+				members,
+				hereCount,
+				keyUses: config.securityCodeUsed || 0,
+				now: Date.now(),
+				locale: lang.stats_locale,
+				flags: discordLocales,
+				lang
 			}).catch((err) => {
 				logger.err(err as Error);
 				return null;

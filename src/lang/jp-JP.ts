@@ -3884,6 +3884,15 @@ export default {
 	rc_card_ready_text:
 		"${msgLink} の **${verify}** を押して Discord でログインしたメンバーは保存され、${role} が付与されます。キーがあれば、`/authrestore force-join` でサーバーに呼び戻せます。",
 	rc_card_key: "**あなたのキー**：||${secretCode}||",
+	rc_img_created: "${date} に ${author} が作成",
+	rc_img_role: "ロール：${role}",
+	rc_img_trend: "前の30日と比較",
+	rc_img_summary: "合計 ${totalCount} · ピーク ${peakCount}（${date}）",
+	rc_img_empty: "過去30日間に認証はありません",
+	rc_img_last: "最新：${date}",
+	rc_img_others: "その他",
+	rc_img_average: "1日平均 ${average}",
+	rc_img_since: "${date} から",
 
 	// /authrestore ロール
 
@@ -4358,14 +4367,11 @@ export default {
 		"<@${authorId}> がパネルで <@${memberId}> のロールを変更しました。追加: ${addedRoles} | 削除: ${removedRoles}",
 
 	// AuthRestore HTML
-	rc_created_by: "作成者:",
-	rc_created_on: "作成日:",
-	rc_total_membres: "メンバー総数",
-	rc_total_verification: "総認証数",
-	rc_total_key_used_count: "キー使用回数",
-	rc_recent_locales_distribution: "メンバーのロケール分布",
+	rc_total_membres: "認証済みメンバー",
+	rc_total_key_used_count: "キーの使用回数",
+	rc_recent_locales_distribution: "言語",
 	rc_recent_verifications: "最近の認証",
-	rc_registration_over_time: "時間経過による登録",
+	rc_registration_over_time: "30日間の認証",
 
 	// 画像専用モジュール
 	piconly_module_punish_msg:

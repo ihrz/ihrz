@@ -3742,6 +3742,15 @@ export default {
 	rc_card_ready_text:
 		"${msgLink}에서 **${verify}**를 누르고 Discord로 로그인한 멤버는 저장되고 ${role} 역할을 받아요. 키가 있으면 `/authrestore force-join`으로 서버에 다시 데려올 수 있어요.",
 	rc_card_key: "**내 키**: ||${secretCode}||",
+	rc_img_created: "${date}에 ${author} 님이 만듦",
+	rc_img_role: "역할: ${role}",
+	rc_img_trend: "이전 30일 대비",
+	rc_img_summary: "총 ${totalCount} · 최고 ${peakCount} (${date})",
+	rc_img_empty: "최근 30일 동안 인증이 없어요",
+	rc_img_last: "최근 ${date}",
+	rc_img_others: "기타",
+	rc_img_average: "하루 평균 ${average}",
+	rc_img_since: "${date}부터",
 
 	// /authrestore role
 
@@ -4204,14 +4213,11 @@ export default {
 		"<@${authorId}>님이 패널로 <@${memberId}>님의 역할을 변경했어요. 추가됨: ${addedRoles} | 제거됨: ${removedRoles}",
 
 	// AuthRestore HTML
-	rc_created_by: "만든 사람:",
-	rc_created_on: "생성일:",
-	rc_total_membres: "총 멤버 수",
-	rc_total_verification: "총 인증 수",
+	rc_total_membres: "인증된 멤버",
 	rc_total_key_used_count: "키 사용 횟수",
-	rc_recent_locales_distribution: "멤버 언어 분포",
+	rc_recent_locales_distribution: "언어",
 	rc_recent_verifications: "최근 인증",
-	rc_registration_over_time: "기간별 등록 수",
+	rc_registration_over_time: "30일 인증",
 
 	// PicOnly Module
 	piconly_module_punish_msg:

@@ -3891,6 +3891,15 @@ export default {
 	rc_card_ready_text:
 		"Участники, которые нажмут **${verify}** в ${msgLink} и войдут через Discord, сохраняются и получают ${role}. С вашим ключом `/authrestore force-join` вернёт их на сервер.",
 	rc_card_key: "**Ваш ключ**: ||${secretCode}||",
+	rc_img_created: "создано ${date}, автор: ${author}",
+	rc_img_role: "Роль: ${role}",
+	rc_img_trend: "по сравнению с 30 днями ранее",
+	rc_img_summary: "${totalCount} всего · пик ${peakCount} — ${date}",
+	rc_img_empty: "Ни одной верификации за последние 30 дней",
+	rc_img_last: "Последняя ${date}",
+	rc_img_others: "Другие",
+	rc_img_average: "${average} в день в среднем",
+	rc_img_since: "с ${date}",
 
 	// /authrestore роль
 
@@ -4370,14 +4379,11 @@ export default {
 		"<@${authorId}> изменил роли <@${memberId}> через панель. Добавлены: ${addedRoles} | Удалены: ${removedRoles}",
 
 	// AuthRestore HTML
-	rc_created_by: "Создано пользователем:",
-	rc_created_on: "Создано на:",
-	rc_total_membres: "Всего участников",
-	rc_total_verification: "Всего проверок",
-	rc_total_key_used_count: "Количество использований ключа",
-	rc_recent_locales_distribution: "Распределение локалей участников",
-	rc_recent_verifications: "Недавние проверки",
-	rc_registration_over_time: "Регистрации с течением времени",
+	rc_total_membres: "Верифицированные участники",
+	rc_total_key_used_count: "Использований ключа",
+	rc_recent_locales_distribution: "Языки",
+	rc_recent_verifications: "Последние верификации",
+	rc_registration_over_time: "Верификации за 30 дней",
 
 	// Модуль ТолькоКартинки
 	piconly_module_punish_msg:

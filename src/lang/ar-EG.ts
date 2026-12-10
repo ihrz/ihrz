@@ -3694,6 +3694,15 @@ export default {
 	rc_card_ready_text:
 		"الأعضاء الذين يضغطون على **${verify}** في ${msgLink} ويسجلون الدخول عبر Discord يُحفظون ويحصلون على ${role}. بمفتاحك، يعيدهم `/authrestore force-join` إلى خادم.",
 	rc_card_key: "**مفتاحك**: ||${secretCode}||",
+	rc_img_created: "أُنشئ في ${date} بواسطة ${author}",
+	rc_img_role: "الدور: ${role}",
+	rc_img_trend: "مقارنةً بالـ30 يومًا السابقة",
+	rc_img_summary: "${totalCount} إجمالًا، الذروة ${peakCount} في ${date}",
+	rc_img_empty: "لا توجد عمليات تحقق في آخر 30 يومًا",
+	rc_img_last: "الأخير ${date}",
+	rc_img_others: "أخرى",
+	rc_img_average: "${average} يوميًا في المتوسط",
+	rc_img_since: "منذ ${date}",
 
 	// /authrestore دور
 
@@ -4143,14 +4152,11 @@ export default {
 		"<@${authorId}> عدّل أدوار <@${memberId}> عبر لوحة. تمت الإضافة: ${addedRoles} | تمت الإزالة: ${removedRoles}",
 
 	// AuthRestore HTML
-	rc_created_by: "تم الإنشاء بواسطة:",
-	rc_created_on: "تاريخ الإنشاء:",
-	rc_total_membres: "إجمالي الأعضاء",
-	rc_total_verification: "إجمالي عمليات التحقق",
-	rc_total_key_used_count: "عدد مرات استخدام المفتاح",
-	rc_recent_locales_distribution: "توزيع مواقع الأعضاء",
-	rc_recent_verifications: "عمليات التحقق الأخيرة",
-	rc_registration_over_time: "التسجيلات عبر الزمن",
+	rc_total_membres: "الأعضاء الموثقون",
+	rc_total_key_used_count: "مرات استخدام المفتاح",
+	rc_recent_locales_distribution: "اللغات",
+	rc_recent_verifications: "آخر عمليات التحقق",
+	rc_registration_over_time: "عمليات التحقق خلال 30 يومًا",
 
 	// وحدة الصور فقط
 	piconly_module_punish_msg:

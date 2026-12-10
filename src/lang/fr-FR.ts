@@ -4005,6 +4005,15 @@ export default {
 	rc_card_ready_text:
 		"Les membres qui cliquent sur **${verify}** dans ${msgLink} et se connectent avec Discord sont enregistrés et reçoivent ${role}. Avec votre clé, `/authrestore force-join` les ramène sur un serveur.",
 	rc_card_key: "**Votre clé** : ||${secretCode}||",
+	rc_img_created: "créé le ${date} par ${author}",
+	rc_img_role: "Rôle : ${role}",
+	rc_img_trend: "vs les 30 jours d'avant",
+	rc_img_summary: "${totalCount} au total · pic de ${peakCount} le ${date}",
+	rc_img_empty: "Aucune vérification ces 30 derniers jours",
+	rc_img_last: "Dernière ${date}",
+	rc_img_others: "Autres",
+	rc_img_average: "${average} par jour en moyenne",
+	rc_img_since: "depuis le ${date}",
 
 	// /authrestore role
 
@@ -4493,14 +4502,11 @@ export default {
 		"<@${authorId}> a modifié les rôles de <@${memberId}> via un panel. Ajoutés : ${addedRoles} | Retirés : ${removedRoles}",
 
 	// AuthRestore HTML
-	rc_created_by: "Créé par :",
-	rc_created_on: "Créé le :",
-	rc_total_membres: "Nombre Total de Membres",
-	rc_total_verification: "Nombre Total de Vérifications",
-	rc_total_key_used_count: "Nombre d'Utilisations de la Clé",
-	rc_recent_locales_distribution: "Répartition des Locales des Membres",
-	rc_recent_verifications: "Vérifications Récentes",
-	rc_registration_over_time: "Inscriptions au Fil du Temps",
+	rc_total_membres: "Membres vérifiés",
+	rc_total_key_used_count: "Utilisations de la clé",
+	rc_recent_locales_distribution: "Langues",
+	rc_recent_verifications: "Dernières vérifications",
+	rc_registration_over_time: "Vérifications sur 30 jours",
 
 	// PicOnly Module
 	piconly_module_punish_msg:
