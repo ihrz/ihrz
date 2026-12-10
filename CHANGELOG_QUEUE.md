@@ -665,5 +665,5 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Dashboard › Permissions**: the page is rebuilt. A rule covers several commands at once, chosen in a window with a search (by name or by what they do) and whole groups; levels show their role, their members and how many commands they open; limits can be set on several commands too. A rule iHorizon ignores (a command that is gone, or a subgroup such as `/guildconfig set`) is pointed out, with a button to fix it
 - **Dashboard**: the language has its own menu, with the flags, and lists can be used with the keyboard
 - **Dashboard › Assistant** (phone): the panel fits the visible part of the screen while the keyboard is open, its header no longer slides away, the page behind stays still, and the keyboard only opens when the field is touched
-- **Dashboard** (phone): a module you can't open (administrators or owner only) no longer scrolls for nothing, and has an arrow back to the server's modules
+- **Dashboard** (phone): a module you can't open (administrators or owner only) no longer scrolls for nothing, and has an arrow back to the server's modules at the top left, like every module; a page opened from far down a list starts at its top
 - **ihorizon.org** (phone): the code page no longer scrolls sideways
