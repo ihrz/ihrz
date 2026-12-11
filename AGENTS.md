@@ -338,7 +338,9 @@ Any change you make (on request or on your own initiative) that is visible to us
     - New page: add it in both languages and to `docs/menu.mjs`. Never change a page's address or an existing anchor (the bot, Google and the AI assistant link to them).
     - Commit in the `ihorizon.org` repo separately, style `docs(<area>): ...` (e.g. `docs(music): /music play replies with the live player panel`).
 
-Report both updates (queue + docs) in your final summary.
+3. Be in the `README.md` when it adds, renames or removes a feature: the matching category under "Key Features", in one line, and only what the bot really does. "The markdown" in a request means this file first. Its figures (commands, categories, users, servers) are the ones the bot publishes itself (`content` and `info` of HorizonGateway's public `GET /api/ihorizon/v1/bot`, shown on the website): update them with it, and `STATS` in `../ihorizon.org/scripts/seo-pages.mjs`, which follows this README (`pnpm og` there).
+
+Report the three updates (queue, docs, README) in your final summary.
 
 ## Release (version + changelog + newsletter)
 
