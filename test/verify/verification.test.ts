@@ -36,8 +36,10 @@ import {
 	markBanned,
 	memberKey,
 	printKey,
+	readMember,
 	recordVerification,
-	retentionDays
+	retentionDays,
+	sweepExpired
 } from "../../src/core/modules/verification.ts";
 
 // The anti-alt verification's storage: prints compared within one server, bans
@@ -123,13 +125,31 @@ describe("anti-alt verification", () => {
 		expect(await verifyTable.get(memberKey(G, A))).not.toBeNull();
 	});
 
-	test("a new address leaves the old print", async () => {
+	test("verifying again from another network doesn't free the first one", async () => {
 		await recordVerification(G, A, HOME, NOW, 90);
 		await recordVerification(G, A, PHONE, NOW + 1, 90);
-		expect(await verifyTable.get(printKey(G, HOME))).toBeNull();
-		expect((await recordVerification(G, B, HOME, NOW + 2, 90)).status).toBe(
-			"verified"
+		const alt = await recordVerification(G, B, HOME, NOW + 2, 90);
+		expect(alt.status).toBe("alt");
+		expect(alt.judgement.matches).toEqual([A]);
+		// A ban marks every connection of the account.
+		await markBanned(G, A, true, NOW + 3);
+		expect((await recordVerification(G, B, HOME, NOW + 4, 90)).status).toBe(
+			"evasion"
 		);
+		expect(
+			(await recordVerification(G, C, PHONE, NOW + 5, 90)).status
+		).toBe("evasion");
+	});
+
+	test("an earlier connection expires on its own day, the last one stays", async () => {
+		await recordVerification(G, A, HOME, NOW - 100 * DAY, 90);
+		await recordVerification(G, A, PHONE, NOW - DAY, 90);
+		await recordVerification(G, B, "c".repeat(64), NOW, 90);
+		expect(await verifyTable.get(printKey(G, HOME))).toBeNull();
+		expect(await verifyTable.get(printKey(G, PHONE))).not.toBeNull();
+		const member = (await readMember(G, A))!;
+		expect(member.print).toBe(PHONE);
+		expect(member.older ?? []).toEqual([]);
 	});
 
 	test("an approval holds when verifying again, not against a banned account", async () => {
@@ -147,22 +167,44 @@ describe("anti-alt verification", () => {
 		);
 	});
 
-	test("erasure: a member is erased, a banned one keeps its print unless the staff erase it", async () => {
-		await recordVerification(G, A, HOME, NOW, 90);
+	test("erasure by the staff: every connection and the day lists, a banned member's too", async () => {
+		await recordVerification(G, A, HOME, NOW - DAY, 90);
+		await recordVerification(G, A, PHONE, NOW, 90);
 		await recordVerification(G, B, PHONE, NOW, 90);
-		expect(await forgetMember(G, B)).toEqual({ erased: true, kept: false });
-		expect(await verifyTable.get(memberKey(G, B))).toBeNull();
-		expect(await verifyTable.get(printKey(G, PHONE))).toBeNull();
 		await markBanned(G, A, true, NOW);
-		expect(await forgetMember(G, A)).toEqual({ erased: false, kept: true });
-		expect(await forgetMember(G, A, true)).toEqual({
-			erased: true,
-			kept: false
-		});
-		expect(await forgetMember(G, A)).toEqual({
-			erased: false,
-			kept: false
-		});
+		expect(await forgetMember(G, A)).toBe(true);
+		expect(await verifyTable.get(memberKey(G, A))).toBeNull();
+		expect(await verifyTable.get(printKey(G, HOME))).toBeNull();
+		expect(await verifyTable.get(dayKey(G, "20261209"))).toEqual([]);
+		expect(await verifyTable.get(dayKey(G, "20261210"))).toEqual([B]);
+		expect(await verifyTable.get(memberKey(G, B))).not.toBeNull();
+		expect(await forgetMember(G, A)).toBe(false);
+	});
+
+	test("the daily sweep erases a quiet server by itself, within each server's retention", async () => {
+		await recordVerification(G, A, HOME, NOW - 366 * DAY, 365);
+		await recordVerification(G, B, PHONE, NOW - 300 * DAY, 365);
+		await recordVerification(OTHER_G, A, HOME, NOW - 40 * DAY, 365);
+		const configs: Record<string, unknown> = {
+			[`${OTHER_G}.GUILD.VERIFY`]: { retentionDays: 30 }
+		};
+		const client = {
+			guilds: {
+				cache: new Map([
+					[G, {}],
+					[OTHER_G, {}],
+					["1", {}]
+				])
+			},
+			db: { get: async (key: string) => configs[key] ?? null }
+		};
+		expect(await sweepExpired(client as never, NOW)).toBe(2);
+		expect(await verifyTable.get(memberKey(G, A))).toBeNull();
+		expect(await verifyTable.get(printKey(G, HOME))).toBeNull();
+		expect(await verifyTable.get(memberKey(G, B))).not.toBeNull();
+		expect(await verifyTable.get(memberKey(OTHER_G, A))).toBeNull();
+		expect(await verifyTable.get(indexKey(OTHER_G))).toBeNull();
+		expect(await sweepExpired(client as never, NOW)).toBe(0);
 	});
 
 	test("leaving a server erases its prints, members and days, not another server's", async () => {
@@ -192,9 +234,9 @@ describe("anti-alt verification", () => {
 			banned: [B]
 		});
 		expect(judge(doc, C, 200).verdict).toBe("clear");
-		expect(retentionDays({ retentionDays: 12 })).toBe(90);
+		expect(retentionDays({ retentionDays: 12 })).toBe(365);
 		expect(retentionDays({ retentionDays: 30 })).toBe(30);
-		expect(retentionDays({ retentionDays: 400 })).toBe(90);
-		expect(retentionDays(null)).toBe(90);
+		expect(retentionDays({ retentionDays: 400 })).toBe(365);
+		expect(retentionDays(null)).toBe(365);
 	});
 });

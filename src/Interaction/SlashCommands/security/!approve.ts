@@ -25,7 +25,8 @@ import { SubCommand } from "../../../../types/command.js";
 import {
 	approveMember,
 	getVerifyConfig,
-	giveVerifiedRole
+	giveVerifiedRole,
+	notifyDecision
 } from "../../../core/modules/verification.js";
 import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
@@ -53,6 +54,14 @@ export const subCommand: SubCommand = {
 			.catch(() => null);
 		if (member && config)
 			await giveVerifiedRole(member, config, lang.verify_reason_approved);
+		await notifyDecision(
+			client,
+			interaction.guild,
+			config,
+			lang,
+			user.id,
+			"approved"
+		);
 		return sendCard(
 			client,
 			interaction,

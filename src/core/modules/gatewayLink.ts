@@ -30,7 +30,7 @@ import {
 import { applyConfigChanges } from "./gatewayLinkHandlers.js";
 import { runAction } from "./gatewayLinkActions/index.js";
 import { handleFormReview, handleFormSubmitted } from "./googleForms.js";
-import { handleVerifyForget, handleVerifySubmitted } from "./verification.js";
+import { handleVerifySubmitted } from "./verification.js";
 import {
 	errorMessage,
 	hasErrorName,
@@ -151,8 +151,7 @@ export class GatewayLink {
 				(frame.type === "guild.action" ||
 					frame.type === "guild.form.submitted" ||
 					frame.type === "guild.form.review" ||
-					frame.type === "guild.verify.submitted" ||
-					frame.type === "guild.verify.forget")
+					frame.type === "guild.verify.submitted")
 			) {
 				// Independent of config events: never queued behind them.
 				void this.handle(frame);
@@ -212,11 +211,6 @@ export class GatewayLink {
 			}
 			if (event.type === "guild.verify.submitted") {
 				const data = await handleVerifySubmitted(this.client, event);
-				this.send({ op: "ack", id: event.id, ok: true, data });
-				return;
-			}
-			if (event.type === "guild.verify.forget") {
-				const data = await handleVerifyForget(event);
 				this.send({ op: "ack", id: event.id, ok: true, data });
 				return;
 			}

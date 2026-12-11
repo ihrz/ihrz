@@ -51,6 +51,7 @@ import {
 	cleanupOrphanedTTS
 } from "../../core/modules/ttsManager.js";
 import { checkAndNotifyRelease } from "../../core/modules/releaseNotifier.js";
+import { sweepExpired } from "../../core/modules/verification.js";
 import { commandLogs } from "../logs/slashCommandLogger.js";
 import {
 	recoverH247Sessions,
@@ -488,6 +489,12 @@ export const event: BotEvent = {
 			60_000
 		);
 
+		const sweepVerifications = () =>
+			sweepExpired(client).catch((err) => {
+				logger.err("Verification retention sweep failed:", err);
+			});
+		setInterval(sweepVerifications, 86_400_000);
+
 		if (client.isMainShard()) {
 			logger.log(
 				`refreshBotData interval scheduled (shard #${client.shard?.ids[0] ?? 0})`
@@ -503,6 +510,7 @@ export const event: BotEvent = {
 		void quotesPresence();
 		void refreshSchedule();
 		void statsRefresher();
+		void sweepVerifications();
 
 		// BOT push is main-shard only: every shard overwriting the key at
 		// boot raced, and non-main shards have no use for broadcastEval here.

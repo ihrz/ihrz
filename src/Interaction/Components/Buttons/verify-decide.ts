@@ -30,6 +30,7 @@ import {
 	approveMember,
 	getVerifyConfig,
 	giveVerifiedRole,
+	notifyDecision,
 	readMember,
 	verifyLogOptions
 } from "../../../core/modules/verification.js";
@@ -67,15 +68,20 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 	)
 		return reply(lang.verify_decide_forbidden);
 
+	const config = await getVerifyConfig(interaction.client, guild.id);
+	const tell = (d: "approved" | "kicked" | "banned") =>
+		notifyDecision(interaction.client, guild, config, lang, userId, d);
 	let outcome: "approved" | "kicked_by_staff" | "banned_by_staff";
 	if (decision === "approve") {
 		await approveMember(guild.id, userId, actor.id);
-		const config = await getVerifyConfig(interaction.client, guild.id);
 		if (member && config)
 			await giveVerifiedRole(member, config, lang.verify_reason_approved);
+		await tell("approved");
 		outcome = "approved";
 	} else if (decision === "kick") {
 		if (!member?.kickable) return reply(lang.verify_decide_failed);
+		// Before the kick: afterwards the bot can no longer DM them.
+		await tell("kicked");
 		const ok = await member
 			.kick(lang.verify_reason_alt)
 			.then(() => true)
@@ -83,6 +89,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		if (!ok) return reply(lang.verify_decide_failed);
 		outcome = "kicked_by_staff";
 	} else {
+		await tell("banned");
 		const ok = await guild.members
 			.ban(userId, { reason: lang.verify_reason_alt })
 			.then(() => true)

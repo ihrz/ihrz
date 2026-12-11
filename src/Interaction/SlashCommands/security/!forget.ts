@@ -33,11 +33,7 @@ export const subCommand: SubCommand = {
 		lang: LanguageData
 	) => {
 		const user = interaction.options.getUser("member", true);
-		const { erased } = await forgetMember(
-			interaction.guildId,
-			user.id,
-			true
-		);
+		const erased = await forgetMember(interaction.guildId, user.id);
 		return sendCard(
 			client,
 			interaction,

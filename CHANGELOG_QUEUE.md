@@ -8,8 +8,10 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 - **`/verify`**: members press **Verify** on a panel, log in with Discord on iHorizon's verification page (verify.ihorizon.org), and get their role. An account that verifies from the same connection as another account of the server is flagged as a **possible alt**; from the same connection as a **banned** account, as **ban evasion**
 - You choose what happens: let them in and log it, **hold them for the staff** (default for alts: the log card has **Approve**, **Kick** and **Ban** buttons), kick or ban (default for ban evasion). `/verify setup`, `/verify panel`, `/verify approve`, `/verify info`, `/verify forget`, or the **Verification** module of the dashboard
-- **Privacy first**: your IP address is **never stored**. Only an unreadable print of your connection is kept, tied to one server (it can't follow you from server to server), for 90 days by default (30 to 365). No browser fingerprinting, no IP sent to any third party. Members can erase their data from the verification page at any time (a banned member's print stays until it expires), and everything is erased when iHorizon leaves the server
-- **Linked with AuthRestore** if you want: the same button also saves the member so your server can bring them back
+- **Privacy first**: your IP address is **never stored**. Only an unreadable print of your connection is kept, tied to one server (it can't follow you from server to server), for one year at most, then erased by itself (you can choose less, from 30 days). No browser fingerprinting, no IP sent to any third party. Everything is also erased when iHorizon leaves the server, and the staff can erase a member with `/verify forget`
+- **Linked with AuthRestore** if you want: every member who verifies is also saved for AuthRestore, and the page tells them before they log in. `/verify setup` and the dashboard say when the AuthRestore isn't set up yet, and the dashboard shows how many members are saved
+- **A DM after the staff's decision**: a held member is told by DM when the staff approve, kick or ban them (on by default, `/verify setup dm`)
+- **VPN, Tor and proxies**: a verification through a VPN, Tor, a hosting company or iCloud Private Relay is refused by default (the page asks to turn it off), held for the staff or let in, your choice. Detected with public lists checked on iHorizon's own server: the address is never sent to any service. Such connections are shared by many people, so they are never used to flag an alt
 
 ---
 

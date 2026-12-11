@@ -23,6 +23,7 @@ import {
 	ActionRowBuilder,
 	ButtonBuilder,
 	ButtonStyle,
+	escapeMarkdown,
 	type Client,
 	type Guild,
 	type GuildMember
@@ -31,7 +32,8 @@ import {
 import type { DatabaseStructure } from "../../../types/database_structure.js";
 import type { GatewayLink } from "../../../types/gateway_link.js";
 import type { LanguageData } from "../../../types/languageData.js";
-import { verifyTable } from "../database/tables.js";
+import { authRestoreTable, verifyTable } from "../database/tables.js";
+import logger from "../logger.js";
 import { type LogCardOptions, type LogKind, sendLogCard } from "./logCard.js";
 import { buildCard, cardPayload } from "./uiCard.js";
 
@@ -45,8 +47,10 @@ type VerifyAction = DatabaseStructure.VerifyAction;
 const DAY = 86_400_000;
 export const RETENTION_MIN = 30;
 export const RETENTION_MAX = 365;
-export const RETENTION_DEFAULT = 90;
+export const RETENTION_DEFAULT = 365;
 export const PRINT_RE = /^[a-f0-9]{64}$/;
+/** Connections kept per member besides the last one. */
+const OLDER_MAX = 20;
 /** The log card lists this many matching accounts at most. */
 const MATCHES_SHOWN = 10;
 export const VERIFY_ACCENT = 0x38bdf8;
@@ -74,6 +78,20 @@ export const altActionOf = (config?: VerifyConfig | null): VerifyAction =>
 	config?.altAction ?? "hold";
 export const evasionActionOf = (config?: VerifyConfig | null): VerifyAction =>
 	config?.evasionAction ?? "ban";
+export const vpnActionOf = (
+	config?: VerifyConfig | null
+): NonNullable<VerifyConfig["vpnAction"]> => config?.vpnAction ?? "refuse";
+const NETWORKS: GatewayLink.VerifyNetwork[] = [
+	"tor",
+	"vpn",
+	"relay",
+	"hosting"
+];
+/** The shared network of a verification, if the gateway found one. */
+export const networkOf = (
+	event: Pick<GatewayLink.VerifySubmittedEvent, "network">
+): GatewayLink.VerifyNetwork | null =>
+	event.network && NETWORKS.includes(event.network) ? event.network : null;
 
 export async function getVerifyConfig(
 	client: Client,
@@ -143,6 +161,12 @@ async function dropFromPrint(guildId: string, print: string, userId: string) {
 	else await verifyTable.delete(key);
 }
 
+/** Every print kept about a member: the last one, then the older ones. */
+const printsOf = (member: VerifyMember) => [
+	member.print,
+	...(member.older ?? []).map((o) => o.print)
+];
+
 /** Erases the days older than the retention (their members, unless they verified again since). */
 async function purgeExpired(guildId: string, now: number, retention: number) {
 	const index = (await verifyTable.get(
@@ -159,8 +183,21 @@ async function purgeExpired(guildId: string, now: number, retention: number) {
 			const member = (await verifyTable.get(
 				memberKey(guildId, userId)
 			)) as VerifyMember | null;
-			if (!member || member.day !== day) continue;
-			await dropFromPrint(guildId, member.print, userId);
+			if (!member) continue;
+			if (member.day !== day) {
+				// Verified again since: only the prints of that day go.
+				const gone = member.older?.filter((o) => dayOf(o.at) <= day);
+				if (!gone?.length) continue;
+				for (const o of gone)
+					await dropFromPrint(guildId, o.print, userId);
+				await verifyTable.set(memberKey(guildId, userId), {
+					...member,
+					older: member.older?.filter((o) => !gone.includes(o))
+				});
+				continue;
+			}
+			for (const print of printsOf(member))
+				await dropFromPrint(guildId, print, userId);
 			await verifyTable.delete(memberKey(guildId, userId));
 			erased++;
 		}
@@ -191,8 +228,13 @@ export function recordVerification(
 		const previous = (await verifyTable.get(
 			memberKey(guildId, userId)
 		)) as VerifyMember | null;
+		// The earlier connections stay until they expire: dropping them would let
+		// an alternate account in after verifying once more from another network.
+		const older = (previous?.older ?? []).filter((o) => o.print !== print);
 		if (previous && previous.print !== print)
-			await dropFromPrint(guildId, previous.print, userId);
+			older.unshift({ print: previous.print, at: previous.at });
+		for (const o of older.splice(OLDER_MAX))
+			await dropFromPrint(guildId, o.print, userId);
 
 		const key = printKey(guildId, print);
 		const doc = ((await verifyTable.get(key)) as VerifyPrint | null) ?? {
@@ -213,6 +255,7 @@ export function recordVerification(
 			status,
 			matches: judgement.matches
 		};
+		if (older.length) member.older = older;
 		if (status === "approved" && previous?.approvedBy)
 			member.approvedBy = previous.approvedBy;
 		await verifyTable.set(memberKey(guildId, userId), member);
@@ -232,7 +275,7 @@ export function recordVerification(
 	});
 }
 
-/** A member was banned (or unbanned): their print marks every account that shares it. */
+/** A member was banned (or unbanned): their prints mark every account that shares them. */
 export function markBanned(
 	guildId: string,
 	userId: string,
@@ -244,14 +287,18 @@ export function markBanned(
 			memberKey(guildId, userId)
 		)) as VerifyMember | null;
 		if (!member) return false;
-		const key = printKey(guildId, member.print);
-		const doc = (await verifyTable.get(key)) as VerifyPrint | null;
-		const entry = doc?.accounts?.[userId];
-		if (!doc || !entry) return false;
-		if (banned) entry.banned = now;
-		else delete entry.banned;
-		await verifyTable.set(key, doc);
-		return true;
+		let marked = false;
+		for (const print of printsOf(member)) {
+			const key = printKey(guildId, print);
+			const doc = (await verifyTable.get(key)) as VerifyPrint | null;
+			const entry = doc?.accounts?.[userId];
+			if (!doc || !entry) continue;
+			if (banned) entry.banned = now;
+			else delete entry.banned;
+			await verifyTable.set(key, doc);
+			marked = true;
+		}
+		return marked;
 	});
 }
 
@@ -284,27 +331,59 @@ export function approveMember(
 }
 
 /**
- * Erases what is kept about a member. Asked by the member themselves, a
- * banned member's print stays until it expires (`kept`): erasing it would let
- * them back in with another account. The staff (`force`) erase everything.
+ * Erases what is kept about a member: the staff only (/verify forget). Members
+ * can't do it themselves: they would erase their print, then let another
+ * account in. Otherwise it goes by itself after the retention.
  */
 export function forgetMember(
 	guildId: string,
-	userId: string,
-	force = false
-): Promise<GatewayLink.VerifyForgetAck> {
+	userId: string
+): Promise<boolean> {
 	return inGuild(guildId, async () => {
 		const member = await readMember(guildId, userId);
-		if (!member) return { erased: false, kept: false };
-		const doc = (await verifyTable.get(
-			printKey(guildId, member.print)
-		)) as VerifyPrint | null;
-		if (!force && doc?.accounts?.[userId]?.banned)
-			return { erased: false, kept: true };
-		await dropFromPrint(guildId, member.print, userId);
+		if (!member) return false;
+		for (const print of printsOf(member))
+			await dropFromPrint(guildId, print, userId);
+		const index = (await verifyTable.get(
+			indexKey(guildId)
+		)) as VerifyIndex | null;
+		for (const day of index?.days ?? []) {
+			const ids = ((await verifyTable.get(dayKey(guildId, day))) ??
+				[]) as string[];
+			if (ids.includes(userId))
+				await verifyTable.set(
+					dayKey(guildId, day),
+					ids.filter((id) => id !== userId)
+				);
+		}
 		await verifyTable.delete(memberKey(guildId, userId));
-		return { erased: true, kept: false };
+		return true;
 	});
+}
+
+/**
+ * Erases what is past the retention on every server of this shard, run at boot
+ * then once a day: a server where nobody verifies anymore keeps nothing longer.
+ */
+export async function sweepExpired(
+	client: Client,
+	now = Date.now()
+): Promise<number> {
+	let erased = 0;
+	for (const guildId of [...client.guilds.cache.keys()]) {
+		try {
+			if (!(await verifyTable.get(indexKey(guildId)))) continue;
+			const retention = retentionDays(
+				await getVerifyConfig(client, guildId)
+			);
+			erased += await inGuild(guildId, () =>
+				purgeExpired(guildId, now, retention)
+			);
+		} catch (err) {
+			logger.err("Verification retention sweep failed:", err);
+		}
+	}
+	return erased;
 }
 
 /** Everything of a server, when the bot leaves it. */
@@ -319,7 +398,8 @@ export function deleteGuildVerify(guildId: string): Promise<void> {
 			for (const userId of ids) {
 				const member = await readMember(guildId, userId);
 				if (member) {
-					await verifyTable.delete(printKey(guildId, member.print));
+					for (const print of printsOf(member))
+						await verifyTable.delete(printKey(guildId, print));
 					await verifyTable.delete(memberKey(guildId, userId));
 				}
 			}
@@ -373,20 +453,23 @@ export interface LogDetails {
 	userId: string;
 	username: string;
 	createdAt: number;
-	status: VerifyStatus;
+	/** "network": from a shared network, nothing compared. */
+	status: VerifyStatus | "network";
 	outcome: Outcome | "approved" | "kicked_by_staff" | "banned_by_staff";
 	matches: string[];
 	banned: string[];
 	authRestore: boolean;
 	/** Who decided, from the card's buttons. */
 	decidedBy?: string;
+	network?: GatewayLink.VerifyNetwork | null;
 }
 
-const KIND: Record<VerifyStatus, LogKind> = {
+const KIND: Record<VerifyStatus | "network", LogKind> = {
 	verified: "success",
 	approved: "success",
 	alt: "edit",
-	evasion: "danger"
+	evasion: "danger",
+	network: "edit"
 };
 
 /** Buttons the staff decide with, on a held member's card. */
@@ -448,6 +531,12 @@ export function verifyLogOptions(
 				label: lang.verify_log_outcome,
 				value: lang[`verify_outcome_${d.outcome}`]
 			},
+			d.network
+				? {
+						label: lang.verify_log_network,
+						value: lang[`verify_network_${d.network}`]
+					}
+				: null,
 			d.authRestore && {
 				label: lang.verify_log_authrestore,
 				value: lang.verify_log_authrestore_saved
@@ -564,6 +653,9 @@ export async function handleVerifySubmitted(
 	if (member.user.bot) return { status: "bot", roleGiven: false };
 
 	const lang = await client.func.getLanguageData(guild.id);
+	const network = networkOf(event);
+	if (network)
+		return verifyFromNetwork(guild, config, lang, member, network, event);
 	const { judgement, status } = await recordVerification(
 		guild.id,
 		member.id,
@@ -616,18 +708,107 @@ export async function handleVerifySubmitted(
 	return { status: outcome, roleGiven };
 }
 
-/** "Erase my data" from the page (gateway event guild.verify.forget). */
-export function handleVerifyForget(
-	event: GatewayLink.VerifyForgetEvent
-): Promise<GatewayLink.VerifyForgetAck> {
-	return forgetMember(event.guildId, event.userId);
+/**
+ * From a shared network (Tor, VPN, Private Relay, hosting): its address is
+ * shared by many people, so the print is neither compared nor kept, and the
+ * server's vpnAction decides (refuse by default: the page asks to verify
+ * again without the VPN).
+ */
+async function verifyFromNetwork(
+	guild: Guild,
+	config: VerifyConfig,
+	lang: LanguageData,
+	member: GuildMember,
+	network: GatewayLink.VerifyNetwork,
+	event: GatewayLink.VerifySubmittedEvent
+): Promise<GatewayLink.VerifyAck> {
+	const action = vpnActionOf(config);
+	let outcome: Outcome = action === "refuse" ? "vpn" : "held";
+	let roleGiven = false;
+	if (action === "allow") {
+		roleGiven = await giveVerifiedRole(
+			member,
+			config,
+			lang.verify_reason_verified
+		);
+		outcome = "verified";
+	}
+	await sendVerifyLog(guild, config, lang, {
+		userId: member.id,
+		username: member.user.username,
+		createdAt: member.user.createdTimestamp,
+		status: "network",
+		outcome,
+		matches: [],
+		banned: [],
+		authRestore: event.authRestore,
+		network
+	});
+	return { status: outcome, roleGiven };
+}
+
+export type Decision = "approved" | "kicked" | "banned";
+
+/**
+ * DMs the member the staff's decision on their verification
+ * (VerifyConfig.notifyMember, on by default). Send it before a kick or a ban:
+ * the bot can no longer reach them once they share no server. Never throws.
+ */
+export async function notifyDecision(
+	client: Client,
+	guild: Guild,
+	config: VerifyConfig | null,
+	lang: LanguageData,
+	userId: string,
+	decision: Decision
+): Promise<boolean> {
+	if (config?.notifyMember === false) return false;
+	const user = await client.users.fetch(userId).catch(() => null);
+	if (!user || user.bot) return false;
+	const approved = decision === "approved";
+	const emojis = client.iHorizon_Emojis;
+	const card = buildCard({
+		accent: approved ? VERIFY_ACCENT : 0xed4245,
+		emoji: approved
+			? emojis.AuthRestore_Verified
+			: emojis.AuthRestore_Cross,
+		title: approved
+			? lang.verify_dm_approved_title
+			: lang.verify_dm_refused_title,
+		description: lang[`verify_dm_${decision}_desc`].replace(
+			"${guild}",
+			escapeMarkdown(guild.name)
+		)
+	});
+	if (approved)
+		card.addActionRowComponents(
+			new ActionRowBuilder<ButtonBuilder>().addComponents(
+				new ButtonBuilder()
+					.setStyle(ButtonStyle.Link)
+					.setURL(`https://discord.com/channels/${guild.id}`)
+					.setLabel(lang.verify_dm_open)
+			)
+		);
+	return user
+		.send(cardPayload(card))
+		.then(() => true)
+		.catch(() => false);
+}
+
+/** AuthRestore exists on the server (created by /authrestore set: a role to give). */
+export async function authRestoreReady(guildId: string): Promise<boolean> {
+	const roleId = await authRestoreTable
+		.get(`${guildId}.config.roleId`)
+		.catch(() => null);
+	return typeof roleId === "string" && roleId.length > 0;
 }
 
 /** The server's verification settings, as /verify setup shows them. */
 export function verifyConfigCard(
 	client: Client,
 	lang: LanguageData,
-	config: VerifyConfig
+	config: VerifyConfig,
+	authRestoreConfigured = true
 ) {
 	const emojis = client.iHorizon_Emojis;
 	const action = (a: VerifyAction) => lang[`verify_action_${a}`];
@@ -663,6 +844,10 @@ export function verifyConfigCard(
 				value: action(evasionActionOf(config))
 			},
 			{
+				label: lang.verify_field_vpn,
+				value: lang[`verify_action_${vpnActionOf(config)}`]
+			},
+			{
 				label: lang.verify_field_retention,
 				value: lang.verify_retention_value.replace(
 					"${dayCount}",
@@ -671,7 +856,16 @@ export function verifyConfigCard(
 			},
 			{
 				label: lang.verify_field_authrestore,
-				value: config.authRestore ? lang.var_yes : lang.var_no
+				value: !config.authRestore
+					? lang.var_no
+					: authRestoreConfigured
+						? lang.verify_authrestore_on
+						: lang.verify_authrestore_not_setup
+			},
+			{
+				label: lang.verify_field_dm,
+				value:
+					config.notifyMember === false ? lang.var_no : lang.var_yes
 			},
 			{
 				label: lang.verify_field_panel,

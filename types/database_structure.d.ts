@@ -1227,7 +1227,16 @@ export namespace DatabaseStructure {
 		altAction?: VerifyAction;
 		/** An account banned from the server verified from the same address. Default "ban". */
 		evasionAction?: Exclude<VerifyAction, "allow">;
-		/** Days a print is kept, 30..365 (default 90). */
+		/**
+		 * Verified from a shared network (Tor, a VPN, iCloud Private Relay, a
+		 * hosting company: VerifySubmittedEvent.network). Its address is shared
+		 * by many people: the print is never compared nor kept. Default "refuse":
+		 * the page asks to turn the VPN off and verify again.
+		 */
+		vpnAction?: "refuse" | "hold" | "allow";
+		/** DM the member when the staff approve, kick or ban them. Default true. */
+		notifyMember?: boolean;
+		/** Days a print is kept, 30..365 (default 365), then erased by itself. */
 		retentionDays?: number;
 		/** The verification also saves the member for AuthRestore (Discord scope guilds.join). */
 		authRestore?: boolean;
@@ -1242,8 +1251,9 @@ export namespace DatabaseStructure {
 	//   M_{guildId}_{userId}   -> VerifyMember
 	//   D_{guildId}_{YYYYMMDD} -> string[] (members verified that UTC day)
 	//   I_{guildId}            -> VerifyIndex
-	// Written by the bot only. Older than retentionDays: erased at the next
-	// verification in the server; everything is erased when the bot leaves it.
+	// Written by the bot only. Older than retentionDays: erased at boot, once a
+	// day and at the server's next verification; everything is erased when the
+	// bot leaves it. Members can't erase it themselves (/verify forget: staff).
 
 	export interface VerifyPrint {
 		/** userId -> when they verified with it, and since when they are banned. */
@@ -1266,6 +1276,8 @@ export namespace DatabaseStructure {
 		matches: string[];
 		/** The staff member who approved it. */
 		approvedBy?: string;
+		/** Other connections they verified from (20 at most, newest first), still compared. */
+		older?: { print: string; at: number }[];
 	}
 
 	export interface VerifyIndex {

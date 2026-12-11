@@ -4105,6 +4105,26 @@ export default {
 	verify_status_alt: "Möglicher Zweitaccount",
 	verify_status_evasion: "Bann-Umgehung",
 	verify_status_approved: "Vom Team freigegeben",
+	verify_log_title_network: "Verifizierung über ein geteiltes Netzwerk",
+	verify_log_network: "Netzwerk",
+	verify_network_tor: "Tor",
+	verify_network_vpn: "VPN",
+	verify_network_relay: "iCloud Private Relay",
+	verify_network_hosting: "Hosting-Anbieter (VPN oder Proxy)",
+	verify_outcome_vpn:
+		"Abgelehnt: VPN oder Proxy, zum Ausschalten aufgefordert",
+	verify_field_vpn: "VPN, Tor oder Proxy",
+	verify_action_refuse: "Abgelehnt (zum Ausschalten aufgefordert)",
+	verify_dm_approved_title: "Du bist verifiziert",
+	verify_dm_approved_desc: "Das Team von **${guild}** hat deine Verifizierung bestätigt: Du hast jetzt Zugriff auf den Server.",
+	verify_dm_refused_title: "Verifizierung abgelehnt",
+	verify_dm_kicked_desc: "Das Team von **${guild}** hat deine Verifizierung abgelehnt und dich vom Server entfernt.",
+	verify_dm_banned_desc: "Das Team von **${guild}** hat deine Verifizierung abgelehnt und dich vom Server gebannt.",
+	verify_dm_open: "Server öffnen",
+	verify_field_dm: "DM nach einer Entscheidung",
+	verify_setup_authrestore_missing: "AuthRestore ist auf diesem Server noch nicht eingerichtet: Erstelle es mit `/authrestore set`. Bis dahin werden verifizierte Mitglieder nicht dafür gespeichert.",
+	verify_authrestore_on: "Ja: jedes verifizierte Mitglied wird gespeichert",
+	verify_authrestore_not_setup: "An, aber AuthRestore ist nicht eingerichtet (`/authrestore set`)",
 
 	// /authrestore role
 

@@ -24,6 +24,7 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import {
+	authRestoreReady,
 	getVerifyConfig,
 	RETENTION_MAX,
 	RETENTION_MIN,
@@ -78,15 +79,23 @@ export const subCommand: SubCommand = {
 		if (evasion)
 			next.evasionAction =
 				evasion as DatabaseStructure.VerifyConfig["evasionAction"];
+		const vpn = interaction.options.getString("vpn-action");
+		if (vpn)
+			next.vpnAction = vpn as DatabaseStructure.VerifyConfig["vpnAction"];
 		if (retention !== null) next.retentionDays = retention;
+		const dm = interaction.options.getBoolean("dm");
+		if (dm !== null) next.notifyMember = dm;
 		const authRestore = interaction.options.getBoolean("authrestore");
 		if (authRestore !== null) next.authRestore = authRestore;
 
 		await client.db.set(`${guild.id}.GUILD.VERIFY`, next);
-		return sendCard(
-			client,
-			interaction,
-			verifyConfigCard(client, lang, next)
-		);
+		const ready = await authRestoreReady(guild.id);
+		const cards = [verifyConfigCard(client, lang, next, ready)];
+		// Linked, but there is no AuthRestore to save members in yet.
+		if (next.authRestore && !ready)
+			cards.push(
+				notice("warning", lang.verify_setup_authrestore_missing)
+			);
+		return sendCard(client, interaction, ...cards);
 	}
 };

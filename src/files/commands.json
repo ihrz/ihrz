@@ -20761,6 +20761,24 @@
                         "required": false
                     },
                     {
+                        "name": "dm",
+                        "description": "DM the member when the staff approve, kick or ban them (on by default)",
+                        "description_localizations": {
+                            "fr": "Prévenir le membre en MP quand le staff l'approuve, l'expulse ou le bannit (activé par défaut)",
+                            "ja": "スタッフが承認・キック・BANしたときにメンバーへDMする(既定でオン)",
+                            "ru": "Писать участнику в ЛС, когда персонал одобряет, исключает или банит его (по умолчанию вкл.)",
+                            "es-ES": "Avisar al miembro por MD cuando el staff lo aprueba, expulsa o banea (activado por defecto)",
+                            "ko": "스태프가 승인, 추방 또는 차단할 때 멤버에게 DM 보내기 (기본값 켜짐)",
+                            "uk": "Писати учаснику в ПП, коли персонал схвалює, виганяє або блокує його (типово увімк.)",
+                            "de": "Dem Mitglied eine DM senden, wenn das Team es bestätigt, kickt oder bannt (standardmäßig an)",
+                            "it": "Avvisa il membro in DM quando lo staff lo approva, espelle o banna (attivo di default)",
+                            "pt-BR": "Avisar o membro por DM quando a equipe aprova, expulsa ou bane (ativado por padrão)",
+                            "pl": "Wysyłaj członkowi PW, gdy ekipa go zatwierdzi, wyrzuci lub zbanuje (domyślnie włączone)"
+                        },
+                        "type": 5,
+                        "required": false
+                    },
+                    {
                         "name": "enabled",
                         "description": "Turn the verification on or off (on by default)",
                         "description_localizations": {
@@ -20888,18 +20906,18 @@
                     },
                     {
                         "name": "retention",
-                        "description": "Days a connection print is kept (30 to 365, default 90)",
+                        "description": "Days a connection print is kept (30 to 365, default 365)",
                         "description_localizations": {
-                            "fr": "Jours de conservation de l'empreinte de connexion (30 à 365, 90 par défaut)",
-                            "ja": "接続フィンガープリントの保管日数（30〜365、既定 90）",
-                            "ru": "Сколько дней хранится отпечаток подключения (30–365, по умолчанию 90)",
-                            "es-ES": "Días que se conserva la huella de conexión (30 a 365, 90 por defecto)",
-                            "ko": "접속 지문 보관 일수 (30~365, 기본 90)",
-                            "uk": "Скільки днів зберігається відбиток підключення (30–365, типово 90)",
-                            "de": "Tage, die ein Verbindungs-Fingerabdruck aufbewahrt wird (30 bis 365, Standard 90)",
-                            "it": "Giorni di conservazione dell'impronta di connessione (da 30 a 365, predefinito 90)",
-                            "pt-BR": "Dias que a impressão digital da conexão é guardada (30 a 365, padrão 90)",
-                            "pl": "Ile dni przechowywany jest odcisk połączenia (30–365, domyślnie 90)"
+                            "fr": "Jours de conservation de l'empreinte de connexion (30 à 365, 365 par défaut)",
+                            "ja": "接続フィンガープリントの保管日数（30〜365、既定 365）",
+                            "ru": "Сколько дней хранится отпечаток подключения (30–365, по умолчанию 365)",
+                            "es-ES": "Días que se conserva la huella de conexión (30 a 365, 365 por defecto)",
+                            "ko": "접속 지문 보관 일수 (30~365, 기본 365)",
+                            "uk": "Скільки днів зберігається відбиток підключення (30–365, типово 365)",
+                            "de": "Tage, die ein Verbindungs-Fingerabdruck aufbewahrt wird (30 bis 365, Standard 365)",
+                            "it": "Giorni di conservazione dell'impronta di connessione (da 30 a 365, predefinito 365)",
+                            "pt-BR": "Dias que a impressão digital da conexão é guardada (30 a 365, padrão 365)",
+                            "pl": "Ile dni przechowywany jest odcisk połączenia (30–365, domyślnie 365)"
                         },
                         "type": 4,
                         "required": false
@@ -20921,6 +20939,74 @@
                         },
                         "type": 8,
                         "required": true
+                    },
+                    {
+                        "name": "vpn-action",
+                        "description": "When someone verifies through a VPN, Tor or a proxy",
+                        "description_localizations": {
+                            "fr": "Quand quelqu'un se vérifie via un VPN, Tor ou un proxy",
+                            "ja": "VPN、Tor またはプロキシ経由で認証した場合",
+                            "ru": "Если кто-то проходит верификацию через VPN, Tor или прокси",
+                            "es-ES": "Si alguien se verifica a través de una VPN, Tor o un proxy",
+                            "ko": "VPN, Tor 또는 프록시로 인증한 경우",
+                            "uk": "Якщо хтось проходить верифікацію через VPN, Tor або проксі",
+                            "de": "Wenn sich jemand über ein VPN, Tor oder einen Proxy verifiziert",
+                            "it": "Se qualcuno si verifica tramite una VPN, Tor o un proxy",
+                            "pt-BR": "Quando alguém se verifica por uma VPN, Tor ou um proxy",
+                            "pl": "Gdy ktoś weryfikuje się przez VPN, Tor lub proxy"
+                        },
+                        "type": 3,
+                        "choices": [
+                            {
+                                "name": "Refuse: ask to turn it off",
+                                "name_localizations": {
+                                    "fr": "Refuser : demander de le couper",
+                                    "ja": "拒否：オフにするよう依頼",
+                                    "ru": "Отклонить: попросить отключить",
+                                    "es-ES": "Rechazar: pedir que lo desactive",
+                                    "ko": "거부: 끄도록 요청",
+                                    "uk": "Відхилити: попросити вимкнути",
+                                    "de": "Ablehnen: zum Ausschalten auffordern",
+                                    "it": "Rifiutare: chiedere di disattivarlo",
+                                    "pt-BR": "Recusar: pedir para desativar",
+                                    "pl": "Odrzuć: poproś o wyłączenie"
+                                },
+                                "value": "refuse"
+                            },
+                            {
+                                "name": "Hold for the staff",
+                                "name_localizations": {
+                                    "fr": "Mettre en attente pour le staff",
+                                    "ja": "スタッフの判断まで保留",
+                                    "ru": "Задержать до решения стаффа",
+                                    "es-ES": "Retener para el staff",
+                                    "ko": "스태프 판단까지 보류",
+                                    "uk": "Затримати до рішення персоналу",
+                                    "de": "Für das Team zurückhalten",
+                                    "it": "Trattenere per lo staff",
+                                    "pt-BR": "Reter para a equipe",
+                                    "pl": "Wstrzymaj do decyzji staffu"
+                                },
+                                "value": "hold"
+                            },
+                            {
+                                "name": "Let them in (log only)",
+                                "name_localizations": {
+                                    "fr": "Les laisser entrer (logs seulement)",
+                                    "ja": "通過させる（ログのみ）",
+                                    "ru": "Пропустить (только лог)",
+                                    "es-ES": "Dejarles entrar (solo registro)",
+                                    "ko": "입장 허용 (로그만)",
+                                    "uk": "Пропустити (лише лог)",
+                                    "de": "Reinlassen (nur loggen)",
+                                    "it": "Farli entrare (solo log)",
+                                    "pt-BR": "Deixar entrar (só registrar)",
+                                    "pl": "Wpuść (tylko log)"
+                                },
+                                "value": "allow"
+                            }
+                        ],
+                        "required": false
                     }
                 ],
                 "permissions": [

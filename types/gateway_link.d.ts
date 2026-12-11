@@ -169,7 +169,13 @@ export namespace GatewayLink {
 		print: string;
 		// The gateway saved them for AuthRestore (linked, scope guilds.join granted).
 		authRestore: boolean;
+		// The address is in a public list of shared networks (HorizonGateway
+		// src/net_lists.rs, kept in memory): Tor, a VPN, iCloud Private Relay, a
+		// hosting company. Absent or null: none. The print is then not compared.
+		network?: VerifyNetwork | null;
 	}
+
+	export type VerifyNetwork = "tor" | "vpn" | "relay" | "hosting";
 
 	// `Ack.data` of `guild.verify.submitted`.
 	export interface VerifyAck {
@@ -178,28 +184,11 @@ export namespace GatewayLink {
 			| "held" // waits for the staff
 			| "kicked"
 			| "banned"
+			| "vpn" // refused: verify again without a VPN or proxy (vpnAction "refuse")
 			| "not_member" // not on the server: join it first
 			| "disabled" // verification off, or no role set
 			| "bot";
 		roleGiven: boolean;
-	}
-
-	// "Erase my data" on the verification page: the gateway checked who asks
-	// (Discord login). A banned member's print is kept until it expires, so that
-	// erasing it never lets them back in (VerifyForgetAck.kept).
-	export interface VerifyForgetEvent {
-		op: "event";
-		id: string;
-		type: "guild.verify.forget";
-		guildId: string;
-		userId: string;
-	}
-
-	// `Ack.data` of `guild.verify.forget`.
-	export interface VerifyForgetAck {
-		erased: boolean;
-		// Banned from the server: the print stays until it expires.
-		kept: boolean;
 	}
 
 	export type Event =
@@ -207,8 +196,7 @@ export namespace GatewayLink {
 		| ActionEvent
 		| FormSubmittedEvent
 		| FormReviewEvent
-		| VerifySubmittedEvent
-		| VerifyForgetEvent;
+		| VerifySubmittedEvent;
 
 	export interface ChangeResult {
 		path: string;
