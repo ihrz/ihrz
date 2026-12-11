@@ -71,7 +71,11 @@ import { authRestoreTable } from "../../Events/client/ready.js";
 import { applyApoFilter, checkApo } from "./musicApo.js";
 import { activeConfig, migrate } from "./musicApoState.js";
 import { musicInUse } from "./audioNode.js";
-import { refreshVerifyPanel, sendVerifyPanel } from "./verification.js";
+import {
+	refreshVerifyPanel,
+	roleProblem,
+	sendVerifyPanel
+} from "./verification.js";
 
 type Schema = DatabaseStructure.DbGuildObject;
 
@@ -821,6 +825,7 @@ const handlers: Record<string, ChangeHandler> = {
 		type Config = {
 			enabled?: boolean;
 			roleId?: string | null;
+			removeRoleId?: string | null;
 			channelId?: string | null;
 			retentionDays?: number;
 			panel?: { channelId: string; messageId: string } | null;
@@ -841,10 +846,25 @@ const handlers: Record<string, ChangeHandler> = {
 						: "the bot cannot post in that channel";
 				}
 			);
-			return;
-		}
-		if (next.panel && prev.retentionDays !== next.retentionDays)
+		} else if (next.panel && prev.retentionDays !== next.retentionDays)
 			await refreshVerifyPanel(client, guild, lang);
+		// Last: the settings are kept and the panel is posted, but nobody would
+		// get the role until this is fixed on Discord.
+		if (!next.enabled) return;
+		const why = {
+			missing: "that role no longer exists",
+			unmanageable: "that role is managed by an integration",
+			dangerous:
+				"it has moderator permissions, every verified member would get them",
+			permission: "the bot lacks the Manage Roles permission",
+			position: "move the bot's role above it in Server Settings > Roles",
+			failed: "Discord refused"
+		};
+		const given = roleProblem(guild, next.roleId);
+		if (given) throw `the bot cannot give the verified role: ${why[given]}`;
+		const taken =
+			next.removeRoleId && roleProblem(guild, next.removeRoleId, false);
+		if (taken) throw `the bot cannot remove the old role: ${why[taken]}`;
 	},
 
 	// /music apo panel: the gateway already applied the panel's rules (limits,

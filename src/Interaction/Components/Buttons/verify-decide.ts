@@ -32,6 +32,7 @@ import {
 	giveVerifiedRole,
 	notifyDecision,
 	readMember,
+	roleProblemText,
 	verifyLogOptions
 } from "../../../core/modules/verification.js";
 
@@ -71,11 +72,22 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 	const config = await getVerifyConfig(interaction.client, guild.id);
 	const tell = (d: "approved" | "kicked" | "banned") =>
 		notifyDecision(interaction.client, guild, config, lang, userId, d);
+	const before = await readMember(guild.id, userId);
 	let outcome: "approved" | "kicked_by_staff" | "banned_by_staff";
 	if (decision === "approve") {
-		await approveMember(guild.id, userId, actor.id);
-		if (member && config)
-			await giveVerifiedRole(member, config, lang.verify_reason_approved);
+		if (member && config) {
+			const problem = await giveVerifiedRole(
+				member,
+				config,
+				lang.verify_reason_approved
+			);
+			// Nothing is decided without the role: the buttons stay.
+			if (problem)
+				return reply(roleProblemText(lang, problem, config.roleId));
+		}
+		// Nothing was held against a "verified" member: only the role was missing.
+		if (before?.status !== "verified")
+			await approveMember(guild.id, userId, actor.id);
 		await tell("approved");
 		outcome = "approved";
 	} else if (decision === "kick") {
@@ -98,7 +110,6 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		outcome = "banned_by_staff";
 	}
 
-	const stored = await readMember(guild.id, userId);
 	const user =
 		member?.user ??
 		(await interaction.client.users.fetch(userId).catch(() => null));
@@ -111,12 +122,14 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 				userId,
 				username: user?.username ?? userId,
 				createdAt: SnowflakeUtil.timestampFrom(userId),
-				status:
-					stored?.status === "approved"
+				// Nothing is stored for a shared network (VPN, Tor…).
+				status: !before
+					? "network"
+					: before.status === "approved"
 						? "alt"
-						: (stored?.status ?? "alt"),
+						: before.status,
 				outcome,
-				matches: stored?.matches ?? [],
+				matches: before?.matches ?? [],
 				banned: [],
 				authRestore: false,
 				decidedBy: actor.id

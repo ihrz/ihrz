@@ -4022,15 +4022,13 @@ export default {
 	verify_panel_privacy:
 		"Votre adresse IP n'est jamais enregistrée : seule une empreinte sécurisée de votre connexion, illisible et liée à ce serveur, est gardée ${dayCount} jours pour repérer les doubles comptes.",
 	verify_panel_button: "Vérifier",
-	verify_panel_sent:
-		"${emoji_Yes} Le panneau de vérification est dans ${channel}.",
-	verify_panel_missing: "Pas publié : utilisez `/verify panel`",
+	verify_panel_sent: "${emoji_Yes} Le message avec le bouton Vérifier est dans ${channel}.",
+	verify_panel_missing: "Pas encore publié",
 	verify_error_no_site:
 		"${emoji_No} Ce bot n'a pas de page de vérification : définissez `VERIFY_URL` dans son `.env`.",
 	verify_error_channel:
 		"${emoji_No} Je ne peux pas publier dans ce salon : vérifiez mes permissions dedans.",
-	verify_error_not_setup:
-		"${emoji_No} Activez d'abord la vérification avec `/verify setup`.",
+	verify_error_not_setup: "Choisissez d'abord le rôle vérifié et activez la vérification avec `/verify panel`.",
 	verify_setup_title: "Vérification anti-doubles comptes",
 	verify_setup_on:
 		"Activée : les nouveaux membres se vérifient avec le bouton du panneau.",
@@ -4038,8 +4036,6 @@ export default {
 		"Désactivée : le bouton du panneau le signale et personne n'est vérifié.",
 	verify_setup_role_unmanageable:
 		"${emoji_No} Je ne peux pas donner ce rôle : choisissez un rôle en dessous du mien qu'aucune intégration ne gère.",
-	verify_setup_retention_range:
-		"${emoji_No} Les empreintes sont gardées de 30 à 365 jours.",
 	verify_field_role: "Rôle des vérifiés",
 	verify_field_remove_role: "Rôle retiré",
 	verify_field_log: "Salon de logs",
@@ -4047,7 +4043,7 @@ export default {
 	verify_field_evasion: "Contournement de ban",
 	verify_field_retention: "Empreintes gardées",
 	verify_field_authrestore: "Enregistré pour AuthRestore",
-	verify_field_panel: "Panneau",
+	verify_field_panel: "Message de vérification",
 	verify_retention_value: "${dayCount} jours",
 	verify_action_allow: "Laissé entrer, noté dans les logs",
 	verify_action_hold: "Mis en attente pour le staff",
@@ -4125,6 +4121,36 @@ export default {
 	verify_setup_authrestore_missing: "L'AuthRestore n'est pas encore installée sur ce serveur : créez-la avec `/authrestore set`. D'ici là, les membres vérifiés n'y sont pas enregistrés.",
 	verify_authrestore_on: "Oui : chaque membre vérifié est enregistré",
 	verify_authrestore_not_setup: "Activé, mais l'AuthRestore n'est pas installée (`/authrestore set`)",
+	verify_outcome_no_role: "Vérifié, mais je n'ai pas pu donner le rôle",
+	verify_role_missing: "Le rôle vérifié n'existe plus : choisissez-en un autre avec `/verify panel`.",
+	verify_role_permission: "Je n'ai pas la permission **Gérer les rôles** : sans elle, je ne peux pas donner ${role}.",
+	verify_role_position: "${role} est au même niveau ou au-dessus de mon rôle le plus haut : dans Paramètres du serveur › Rôles, placez mon rôle au-dessus.",
+	verify_role_failed: "Discord a refusé que je donne ${role}. Réessayez dans un instant.",
+	verify_role_then_approve: "Une fois corrigé, appuyez sur **Approuver** : le membre reçoit le rôle sans se vérifier à nouveau.",
+	verify_setup_same_role: "Le rôle à donner et le rôle à retirer ne peuvent pas être le même.",
+	verify_cfg_role_none: "Pas encore choisi",
+	verify_cfg_pick_role: "Choisissez un rôle",
+	verify_cfg_pick_channel: "Choisissez un salon",
+	verify_cfg_expired: "Panneau fermé : relancez `/verify panel`",
+	verify_cfg_turn_on: "Activer",
+	verify_cfg_turn_off: "Désactiver",
+	verify_cfg_repost: "Republier le message",
+	verify_cfg_open_page: "Ouvrir la page",
+	verify_cfg_saved: "Enregistré.",
+	verify_cfg_need_role: "Choisissez d'abord le rôle vérifié.",
+	verify_cfg_log_title: "Réglages de la vérification",
+	verify_cfg_log_desc: "${author} a modifié : **${setting}**",
+	verify_role_dangerous: "${role} a des permissions de modération : chaque membre vérifié les recevrait. Choisissez un autre rôle, ou retirez-lui ces permissions.",
+	verify_cfg_help_role: "Donné aux membres une fois vérifiés. Il doit être sous mon rôle et n'avoir aucune permission de modération.",
+	verify_cfg_help_remove_role: "Retiré aux membres une fois vérifiés, par exemple un rôle « Non vérifié ». Facultatif : laissez vide pour aucun.",
+	verify_cfg_help_log: "Chaque vérification est publiée ici, avec des boutons pour le staff sur les membres retenus. Laissez vide pour aucun.",
+	verify_cfg_help_panel: "Salon du message avec le bouton **Vérifier**. En choisir un l'y publie et supprime l'ancien.",
+	verify_cfg_help_alt: "Ce qui arrive à un membre qui partage sa connexion avec un autre compte du serveur.",
+	verify_cfg_help_evasion: "Ce qui arrive à un membre qui partage sa connexion avec un compte banni.",
+	verify_cfg_help_vpn: "Ce qui arrive à un membre qui se vérifie à travers un VPN, Tor ou un proxy.",
+	verify_cfg_help_retention: "Durée de conservation des empreintes de connexion. Elles sont ensuite effacées toutes seules.",
+	verify_cfg_help_dm: "Si un membre retenu reçoit un MP quand le staff l'approuve, l'expulse ou le bannit.",
+	verify_cfg_help_authrestore: "Chaque membre vérifié est aussi enregistré pour l'AuthRestore, pour que le serveur puisse le faire revenir. Créez-la d'abord avec `/authrestore set`.",
 
 	// /authrestore role
 
