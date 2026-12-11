@@ -606,7 +606,8 @@ export default {
 	about_members: "Członkowie",
 	about_channels: "Kanały",
 	about_shards: "Shardy",
-	about_shards_value: "${shardCount} (ten serwer jest na shardzie ${shardId})",
+	about_shards_value:
+		"${shardCount} (ten serwer jest na shardzie ${shardId})",
 	about_created: "Utworzony",
 	about_creator: "Twórca",
 	about_library: "Zbudowany z",
@@ -636,7 +637,8 @@ export default {
 	about_btn_releases: "Wydania",
 	about_btn_commit: "Commit",
 	about_btn_changelog: "Lista zmian (PDF)",
-	about_changelog_missing: "Dla tej wersji nie ma jeszcze pliku z listą zmian.",
+	about_changelog_missing:
+		"Dla tej wersji nie ma jeszcze pliku z listą zmian.",
 	kisakay_message:
 		"${emoji_Sparkles} Kisakay jest zarówno moją twórczynią, jak i deweloperką. To dzięki niej i jej klawiaturze powstałem. Jestem jej głęboko wdzięczny!✨ ❤️❤️",
 	andru_message:
@@ -1821,24 +1823,64 @@ export default {
 		"Wybierz kanał, który chcesz usunąć z modułu autoreact.",
 	autoreact_remove_command_ok:
 		"Konfiguracja autoreact dla tego kanału została usunięta.",
-	setmembercount_not_admin:
-		":x: | Musisz być administratorem tego serwera, aby użyć tej komendy!",
-	setmembercount_helpembed_title: "Pomoc: Set MemberCount",
-	setmembercount_helpembed_description:
-		"/membercount <Włącz / Wyłącz> <Nazwa kanału>",
-	setmembercount_helpembed_fields_name: "Jak tego używać?",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = liczba członków na serwerze\n{RolesCount} = liczba ról\n{BotCount} = liczba botów na serwerze\n{ChannelCount} = liczba kanałów na serwerze\n{BoostCount} = liczba boostów na serwerze\n{VoiceCount} = łączna liczba członków na kanałach głosowych serwera\n{OnlineCount} = łączna liczba członków online na serwerze",
-	setmembercount_logs_embed_title_on_enable: "Logi Set MemberCount",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}> ustawił MemberCount kanału <#${channelId}> na `${messagei}`!",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | Pomyślnie ustawiono MemberCount.",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | Pomyślnie usunięto MemberCount.",
-	setmembercount_logs_embed_title_on_disable: "Logi Set MemberCount",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}> usunął MemberCount tego serwera!",
+	// /membercount
+	membercount_title: "Liczniki członków",
+	membercount_state_on:
+		"${emoji_Yes} Aktywne liczniki: ${counterCount}. iHorizon aktualizuje je co 5 minut.",
+	membercount_state_off:
+		"${emoji_No} Nie ma jeszcze liczników: wybierz jeden poniżej, a potem jego kanał głosowy, albo pozwól iHorizon go utworzyć.",
+	membercount_counter_member: "Członkowie",
+	membercount_counter_online: "Członkowie online",
+	membercount_counter_bot: "Boty",
+	membercount_counter_voice: "Członkowie na głosowym",
+	membercount_counter_boost: "Boosty",
+	membercount_counter_roles: "Role",
+	membercount_counter_channel: "Kanały",
+	membercount_help_member: "Wszyscy członkowie serwera, łącznie z botami.",
+	membercount_help_online: "Członkowie online, zaraz wracam lub zajęci.",
+	membercount_help_bot: "Boty na serwerze.",
+	membercount_help_voice: "Członkowie na kanale głosowym w tej chwili.",
+	membercount_help_boost: "Boosty serwera.",
+	membercount_help_roles: "Role serwera, łącznie z @everyone.",
+	membercount_help_channel: "Kanały serwera, łącznie z kategoriami.",
+	membercount_default_member: "Członkowie: {MemberCount}",
+	membercount_default_online: "Online: {OnlineCount}",
+	membercount_default_bot: "Boty: {BotCount}",
+	membercount_default_voice: "Na głosowym: {VoiceCount}",
+	membercount_default_boost: "Boosty: {BoostCount}",
+	membercount_default_roles: "Role: {RolesCount}",
+	membercount_default_channel: "Kanały: {ChannelCount}",
+	membercount_name_hint:
+		"W nazwie kanału ${placeholder} zamienia się w liczbę.",
+	membercount_value_off: "Wyłączony",
+	membercount_value_gone: "kanał usunięty",
+	membercount_value_paused: "wstrzymany",
+	membercount_pick_channel: "Kanał głosowy, który pokazuje ten licznik",
+	membercount_create: "Utwórz kanał",
+	membercount_rename: "Zmień nazwę",
+	membercount_turn_off: "Wyłącz",
+	membercount_turn_on: "Włącz",
+	membercount_remove: "Usuń",
+	membercount_modal_title: "Nazwa kanału licznika",
+	membercount_name_missing:
+		"${emoji_No} Nazwa musi zawierać ${placeholder}: zamienia się w liczbę.",
+	membercount_channel_used:
+		"${emoji_No} ${channel} pokazuje już licznik **${counter}**.",
+	membercount_channel_cant:
+		"${emoji_No} iHorizon nie może zmienić nazwy ${channel}: nadaj mu na tym kanale ${permissions}.",
+	membercount_created:
+		"${emoji_Yes} Utworzono ${channel} na górze serwera. Nikt nie może do niego dołączyć: pokazuje tylko liczbę.",
+	membercount_create_failed:
+		"${emoji_No} iHorizon nie mógł utworzyć kanału: potrzebuje uprawnienia Zarządzanie kanałami.",
+	membercount_saved: "Zapisano.",
+	membercount_removed:
+		"Licznik usunięty. Jego kanał zostaje: usuń go na Discordzie, jeśli nie jest już potrzebny.",
+	membercount_rename_limit:
+		"Discord pozwala zmienić nazwę kanału tylko dwa razy na 10 minut: zmiana może pojawić się po kilku minutach.",
+	membercount_expired: "Panel zamknięty: użyj ponownie `/membercount`",
+	membercount_log_title: "Liczniki członków",
+	membercount_log_desc:
+		"<@${authorId}> zmienił licznik **${counter}** przez `/membercount`.",
 	music_library_liked_name: "Polubione utwory",
 	music_audio_unavailable:
 		"🔄 Serwer muzyczny się restartuje. Twoja muzyka za kilka sekund sama wróci do miejsca, w którym była, spróbuj ponownie za chwilę.",
@@ -2778,7 +2820,8 @@ export default {
 	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
 	schedule_delete_placeholder: "Wybierz przypomnienie do usunięcia",
 	schedule_delete_pick: "Wybierz w menu poniżej przypomnienie do usunięcia.",
-	schedule_deleteall_ask: "Usunąć wszystkie twoje przypomnienia? Tego nie da się cofnąć.",
+	schedule_deleteall_ask:
+		"Usunąć wszystkie twoje przypomnienia? Tego nie da się cofnąć.",
 	schedule_delete_not_found: "Ten użytkownik nie ma harmonogramów (${arg0})!",
 	schedule_delete_title_embed: "Usuwanie harmonogramu (${arg0})",
 	schedule_delete_confirm: "Harmonogram usunięty!",
@@ -3216,13 +3259,15 @@ export default {
 	verify_panel_privacy:
 		"Twój adres IP nigdy nie jest zapisywany: tylko bezpieczny odcisk twojego połączenia, nieczytelny i powiązany z tym serwerem, przechowywany przez ${dayCount} dni, aby wykrywać multikonta.",
 	verify_panel_button: "Zweryfikuj",
-	verify_panel_sent: "${emoji_Yes} Wiadomość z przyciskiem weryfikacji jest na ${channel}.",
+	verify_panel_sent:
+		"${emoji_Yes} Wiadomość z przyciskiem weryfikacji jest na ${channel}.",
 	verify_panel_missing: "Jeszcze nie opublikowano",
 	verify_error_no_site:
 		"${emoji_No} Ten bot nie ma strony weryfikacji: ustaw `VERIFY_URL` w jego `.env`.",
 	verify_error_channel:
 		"${emoji_No} Nie mogę pisać na tym kanale: sprawdź tam moje uprawnienia.",
-	verify_error_not_setup: "Najpierw wybierz rolę zweryfikowanego i włącz weryfikację przez `/verify panel`.",
+	verify_error_not_setup:
+		"Najpierw wybierz rolę zweryfikowanego i włącz weryfikację przez `/verify panel`.",
 	verify_setup_title: "Weryfikacja przeciw multikontom",
 	verify_setup_on:
 		"Włączona: nowi członkowie weryfikują się przyciskiem z panelu.",
@@ -3306,22 +3351,33 @@ export default {
 	verify_field_vpn: "VPN, Tor lub proxy",
 	verify_action_refuse: "Odrzucenie (z prośbą o wyłączenie)",
 	verify_dm_approved_title: "Jesteś zweryfikowany",
-	verify_dm_approved_desc: "Ekipa **${guild}** zatwierdziła twoją weryfikację: masz teraz dostęp do serwera.",
+	verify_dm_approved_desc:
+		"Ekipa **${guild}** zatwierdziła twoją weryfikację: masz teraz dostęp do serwera.",
 	verify_dm_refused_title: "Weryfikacja odrzucona",
-	verify_dm_kicked_desc: "Ekipa **${guild}** odrzuciła twoją weryfikację i wyrzuciła cię z serwera.",
-	verify_dm_banned_desc: "Ekipa **${guild}** odrzuciła twoją weryfikację i zbanowała cię na serwerze.",
+	verify_dm_kicked_desc:
+		"Ekipa **${guild}** odrzuciła twoją weryfikację i wyrzuciła cię z serwera.",
+	verify_dm_banned_desc:
+		"Ekipa **${guild}** odrzuciła twoją weryfikację i zbanowała cię na serwerze.",
 	verify_dm_open: "Otwórz serwer",
 	verify_field_dm: "PW po decyzji",
-	verify_setup_authrestore_missing: "AuthRestore nie jest jeszcze skonfigurowany na tym serwerze: utwórz go przez `/authrestore set`. Do tego czasu zweryfikowani członkowie nie są w nim zapisywani.",
+	verify_setup_authrestore_missing:
+		"AuthRestore nie jest jeszcze skonfigurowany na tym serwerze: utwórz go przez `/authrestore set`. Do tego czasu zweryfikowani członkowie nie są w nim zapisywani.",
 	verify_authrestore_on: "Tak: każdy zweryfikowany członek jest zapisywany",
-	verify_authrestore_not_setup: "Włączone, ale AuthRestore nie jest skonfigurowany (`/authrestore set`)",
+	verify_authrestore_not_setup:
+		"Włączone, ale AuthRestore nie jest skonfigurowany (`/authrestore set`)",
 	verify_outcome_no_role: "Zweryfikowano, ale nie udało mi się nadać roli",
-	verify_role_missing: "Rola zweryfikowanego już nie istnieje: wybierz inną przez `/verify panel`.",
-	verify_role_permission: "Nie mam uprawnienia **Zarządzanie rolami**: bez niego nie mogę nadać ${role}.",
-	verify_role_position: "${role} jest na równi z moją najwyższą rolą lub wyżej: w Ustawieniach serwera › Role przesuń moją rolę wyżej.",
-	verify_role_failed: "Discord nie pozwolił mi nadać ${role}. Spróbuj ponownie za chwilę.",
-	verify_role_then_approve: "Gdy to naprawisz, naciśnij **Zatwierdź**: członek dostanie rolę bez ponownej weryfikacji.",
-	verify_setup_same_role: "Rola nadawana i rola odbierana nie mogą być tą samą rolą.",
+	verify_role_missing:
+		"Rola zweryfikowanego już nie istnieje: wybierz inną przez `/verify panel`.",
+	verify_role_permission:
+		"Nie mam uprawnienia **Zarządzanie rolami**: bez niego nie mogę nadać ${role}.",
+	verify_role_position:
+		"${role} jest na równi z moją najwyższą rolą lub wyżej: w Ustawieniach serwera › Role przesuń moją rolę wyżej.",
+	verify_role_failed:
+		"Discord nie pozwolił mi nadać ${role}. Spróbuj ponownie za chwilę.",
+	verify_role_then_approve:
+		"Gdy to naprawisz, naciśnij **Zatwierdź**: członek dostanie rolę bez ponownej weryfikacji.",
+	verify_setup_same_role:
+		"Rola nadawana i rola odbierana nie mogą być tą samą rolą.",
 	verify_cfg_role_none: "Jeszcze nie wybrano",
 	verify_cfg_pick_role: "Wybierz rolę",
 	verify_cfg_pick_channel: "Wybierz kanał",
@@ -3334,17 +3390,28 @@ export default {
 	verify_cfg_need_role: "Najpierw wybierz rolę zweryfikowanego.",
 	verify_cfg_log_title: "Ustawienia weryfikacji",
 	verify_cfg_log_desc: "${author} zmienia: **${setting}**",
-	verify_role_dangerous: "${role} ma uprawnienia moderatora: dostałby je każdy zweryfikowany członek. Wybierz inną rolę albo odbierz jej te uprawnienia.",
-	verify_cfg_help_role: "Nadawana członkom po weryfikacji. Musi być niżej niż moja rola i nie mieć uprawnień moderatora.",
-	verify_cfg_help_remove_role: "Odbierana członkom po weryfikacji, na przykład rola „Niezweryfikowany”. Opcjonalnie: zostaw puste, jeśli żadna.",
-	verify_cfg_help_log: "Każda weryfikacja trafia tutaj, z przyciskami dla ekipy przy wstrzymanych członkach. Zostaw puste, jeśli żaden.",
-	verify_cfg_help_panel: "Kanał wiadomości z przyciskiem **Zweryfikuj**. Wybranie kanału publikuje ją tam i usuwa starą.",
-	verify_cfg_help_alt: "Co dzieje się z członkiem, który dzieli połączenie z innym kontem na serwerze.",
-	verify_cfg_help_evasion: "Co dzieje się z członkiem, który dzieli połączenie ze zbanowanym kontem.",
-	verify_cfg_help_vpn: "Co dzieje się z członkiem, który weryfikuje się przez VPN, Tor lub proxy.",
-	verify_cfg_help_retention: "Jak długo przechowywane są odciski połączeń. Potem usuwają się same.",
-	verify_cfg_help_dm: "Czy wstrzymany członek dostaje PW, gdy ekipa go zatwierdzi, wyrzuci lub zbanuje.",
-	verify_cfg_help_authrestore: "Każdy zweryfikowany członek jest też zapisywany w AuthRestore, aby serwer mógł go przywrócić. Najpierw utwórz go przez `/authrestore set`.",
+	verify_role_dangerous:
+		"${role} ma uprawnienia moderatora: dostałby je każdy zweryfikowany członek. Wybierz inną rolę albo odbierz jej te uprawnienia.",
+	verify_cfg_help_role:
+		"Nadawana członkom po weryfikacji. Musi być niżej niż moja rola i nie mieć uprawnień moderatora.",
+	verify_cfg_help_remove_role:
+		"Odbierana członkom po weryfikacji, na przykład rola „Niezweryfikowany”. Opcjonalnie: zostaw puste, jeśli żadna.",
+	verify_cfg_help_log:
+		"Każda weryfikacja trafia tutaj, z przyciskami dla ekipy przy wstrzymanych członkach. Zostaw puste, jeśli żaden.",
+	verify_cfg_help_panel:
+		"Kanał wiadomości z przyciskiem **Zweryfikuj**. Wybranie kanału publikuje ją tam i usuwa starą.",
+	verify_cfg_help_alt:
+		"Co dzieje się z członkiem, który dzieli połączenie z innym kontem na serwerze.",
+	verify_cfg_help_evasion:
+		"Co dzieje się z członkiem, który dzieli połączenie ze zbanowanym kontem.",
+	verify_cfg_help_vpn:
+		"Co dzieje się z członkiem, który weryfikuje się przez VPN, Tor lub proxy.",
+	verify_cfg_help_retention:
+		"Jak długo przechowywane są odciski połączeń. Potem usuwają się same.",
+	verify_cfg_help_dm:
+		"Czy wstrzymany członek dostaje PW, gdy ekipa go zatwierdzi, wyrzuci lub zbanuje.",
+	verify_cfg_help_authrestore:
+		"Każdy zweryfikowany członek jest też zapisywany w AuthRestore, aby serwer mógł go przywrócić. Najpierw utwórz go przez `/authrestore set`.",
 
 	rc_command_ok_dm: "# Kod AuthRestore dla ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
@@ -3658,8 +3725,7 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} Nie podoba Ci się mój prefiks? Użyj **`/guildconfig bot prefix`**, aby go zmienić!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"Zapytajcie mnie o iHorizon",
+	ai_intro_title: "Zapytajcie mnie o iHorizon",
 	ai_intro_text:
 		"Odpowiadam na podstawie dokumentacji iHorizon: jego komend, modułów i panelu. Wspomnijcie mnie na początku wiadomości, a odpowiem od razu tutaj, po angielsku lub po francusku.",
 	ai_intro_examples:
@@ -4468,7 +4534,8 @@ export default {
 	shards_browse: "Przewijaj strony, aby zobaczyć każdy shard.",
 	shards_this_server: "Shard tego serwera",
 	shards_share: "${percent}% serwerów",
-	shards_offline: "Ten shard nie odpowiada: uruchamia się ponownie albo się zawiesił.",
+	shards_offline:
+		"Ten shard nie odpowiada: uruchamia się ponownie albo się zawiesił.",
 	// /shards (bot owners) and the shard card
 	shardinfo_title: "Informacje o shardach",
 	shardinfo_location:
@@ -4553,6 +4620,8 @@ export default {
 	reactionroles_help_embed_title: "/reactionroles help",
 	command_error_title: "**Komenda napotkała problem.**",
 	command_error_report: "**Zgłoś ten problem za pomocą `/report`.**",
+	command_cannot_answer_dm:
+		"${emoji_No} Nie mogłem odpowiedzieć na twoją komendę w ${channel} na serwerze **${guildName}**: brakuje mi uprawnień ${permissions} na tym kanale. Poproś administratora serwera, żeby mi je nadał, albo użyj komendy na innym kanale.",
 	guild_blacklisted_leave_desc:
 		"Drogi <@${ownerId}>, przykro mi, ale zostałeś umieszczony na czarnej liście iHorizon.\nW związku z tym opuszczam Twój serwer. Jeśli masz pytania, skontaktuj się z moimi twórcami.\n\nDziękuję za zrozumienie.",
 	owner_guild_title: "Właściciele serwerów",

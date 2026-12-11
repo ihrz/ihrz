@@ -7766,117 +7766,25 @@
     },
     {
         "name": "membercount",
-        "description": "Set a member count channels!",
+        "description": "Show the member count and other figures in channel names",
         "description_translated": {
-            "fr": "Parametrer un canal vocal pour afficher des statistique",
-            "ja": "メンバーカウントチャンネルを設定！",
-            "ru": "Установить каналы счетчика участников!",
-            "es-ES": "Establecer canales de conteo de miembros!",
-            "ko": "멤버 수 채널을 설정해요!",
-            "uk": "Налаштувати канали лічильника учасників!",
-            "de": "Legt Mitgliederzähler-Kanäle fest!",
-            "it": "Imposta i canali contatore dei membri!",
-            "pt-BR": "Define canais de contagem de membros!",
-            "pl": "Ustawia kanały licznika członków!"
+            "fr": "Afficher le nombre de membres et d'autres chiffres dans le nom de salons",
+            "ja": "メンバー数などの数字をチャンネル名に表示",
+            "ru": "Показывать число участников и другие цифры в названиях каналов",
+            "es-ES": "Mostrar el número de miembros y otras cifras en nombres de canales",
+            "ko": "멤버 수 같은 숫자를 채널 이름에 표시해요",
+            "uk": "Показувати кількість учасників та інші цифри в назвах каналів",
+            "de": "Zeigt die Mitgliederzahl und andere Zahlen in Kanalnamen",
+            "it": "Mostra il numero di membri e altre cifre nei nomi dei canali",
+            "pt-BR": "Mostra o número de membros e outros números no nome de canais",
+            "pl": "Pokazuje liczbę członków i inne liczby w nazwach kanałów"
         },
         "category": "membercount",
         "permissions": [
             "Administrator"
         ],
-        "options": [
-            {
-                "name": "action",
-                "description": "<Power on /Power off>",
-                "description_localizations": {
-                    "fr": "<Power on /Power off>",
-                    "ja": "<オン / オフ>",
-                    "ru": "<Вкл / Выкл>",
-                    "es-ES": "<Encender / Apagar>",
-                    "ko": "<켜기 /끄기>",
-                    "uk": "<Увімкнути / Вимкнути>",
-                    "de": "<Einschalten / Ausschalten>",
-                    "it": "<Attiva / Disattiva>",
-                    "pt-BR": "<Ligar / Desligar>",
-                    "pl": "<Włącz / Wyłącz>"
-                },
-                "type": 3,
-                "required": true,
-                "choices": [
-                    {
-                        "name": "Power on",
-                        "name_localizations": {
-                            "fr": "Activer",
-                            "ja": "power_on",
-                            "ru": "power_on",
-                            "es-ES": "power_on",
-                            "ko": "켜기",
-                            "uk": "Увімкнути",
-                            "de": "Einschalten",
-                            "it": "Attiva",
-                            "pt-BR": "Ligar",
-                            "pl": "Włącz"
-                        },
-                        "value": "on"
-                    },
-                    {
-                        "name": "Power off",
-                        "name_localizations": {
-                            "fr": "Désactiver",
-                            "ja": "power_off",
-                            "ru": "power_off",
-                            "es-ES": "power_off",
-                            "ko": "끄기",
-                            "uk": "Вимкнути",
-                            "de": "Ausschalten",
-                            "it": "Disattiva",
-                            "pt-BR": "Desligar",
-                            "pl": "Wyłącz"
-                        },
-                        "value": "off"
-                    }
-                ]
-            },
-            {
-                "name": "channel",
-                "description": "The channel to set the member count",
-                "description_localizations": {
-                    "fr": "Le cannal pour définir le module membercount",
-                    "ja": "メンバーカウントを設定するチャンネル",
-                    "ru": "Канал для установки счетчика участников",
-                    "es-ES": "El canal para establecer el conteo de miembros",
-                    "ko": "멤버 수를 표시할 채널",
-                    "uk": "<Увімкнути / Вимкнути>",
-                    "de": "<Einschalten / Ausschalten>",
-                    "it": "<Attiva / Disattiva>",
-                    "pt-BR": "<Ligar / Desligar>",
-                    "pl": "<Włącz / Wyłącz>"
-                },
-                "channel_types": [
-                    2
-                ],
-                "type": 7,
-                "required": true
-            },
-            {
-                "name": "name",
-                "required": false,
-                "type": 3,
-                "description": "{BotCount}, {RolesCount}, {MemberCount}, {ChannelCount}, {BoostCount} {VoiceCount}, {OnlineCount}",
-                "description_localizations": {
-                    "fr": "{BotCount}, {RolesCount}, {MemberCount}, {ChannelCount}, {BoostCount} {VoiceCount}, {OnlineCount}",
-                    "ja": "{BotCount}, {RolesCount}, {MemberCount}, {ChannelCount}, {BoostCount} {VoiceCount}, {OnlineCount}",
-                    "ru": "{BotCount}, {RolesCount}, {MemberCount}, {ChannelCount}, {BoostCount} {VoiceCount}, {OnlineCount}",
-                    "es-ES": "{BotCount}, {RolesCount}, {MemberCount}, {ChannelCount}, {BoostCount} {VoiceCount}, {OnlineCount}",
-                    "ko": "{BotCount}, {RolesCount}, {MemberCount}, {ChannelCount}, {BoostCount} {VoiceCount}, {OnlineCount}",
-                    "uk": "<Увімкнути / Вимкнути>",
-                    "de": "<Einschalten / Ausschalten>",
-                    "it": "<Attiva / Disattiva>",
-                    "pt-BR": "<Ligar / Desligar>",
-                    "pl": "<Włącz / Wyłącz>"
-                }
-            }
-        ],
-        "thinking": true
+        "thinking": true,
+        "ephemeral": true
     },
     {
         "name": "mod",

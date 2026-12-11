@@ -163,9 +163,11 @@ export const subCommand: SubCommand = {
 						PermissionFlagsBits.ManageRoles
 					)
 				) {
-					await client.func.method.interactionSend(interaction, {
+					// The panel is a Components V2 card: it cannot take plain
+					// text, so the warning goes in an ephemeral message.
+					await roleInteraction.followUp({
 						content: lang.setjoinroles_var_perm_issue,
-						flags: [1 << 6]
+						flags: [MessageFlags.Ephemeral]
 					});
 					return;
 				}
@@ -201,9 +203,9 @@ export const subCommand: SubCommand = {
 				await buttonInteraction.deferUpdate();
 
 				if (selectedRoles.length === 0) {
-					await client.func.method.interactionSend(interaction, {
+					await buttonInteraction.followUp({
 						content: lang.rolepanel_setup_no_roles,
-						flags: [1 << 6]
+						flags: [MessageFlags.Ephemeral]
 					});
 					return;
 				}

@@ -1820,27 +1820,63 @@ export default {
 	autoreact_awaiting_remove_msg:
 		"Будь ласка, виберіть канал, який прибрати з модуля автореакцій.",
 	autoreact_remove_command_ok: "Автореакцію для цього каналу прибрано.",
-	setmembercount_not_admin:
-		":x: | Ви повинні бути адміністратором цього сервера, щоб використовувати цю команду!",
-	setmembercount_helpembed_title:
-		"Помічник з налаштування лічильника учасників!",
-	setmembercount_helpembed_description:
-		"/setmembercount <Увімкнути / Вимкнути> <Назва каналу>",
-	setmembercount_helpembed_fields_name: "Як використовувати?",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = кількість учасників на сервері\n{RolesCount} = кількість ролей\n{BotCount} = кількість ботів на сервері\n{ChannelCount} = кількість каналів на сервері\n{BoostCount} = кількість бустів сервера\n{VoiceCount} = кількість учасників у голосових каналах сервера\n{OnlineCount} = кількість учасників онлайн на сервері",
-	setmembercount_logs_embed_title_on_enable:
-		"Журнал встановлення лічильника учасників",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}> встановив лічильник учасників на <#${channelId}> у `${messagei}`!",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | Лічильник учасників успішно встановлено.",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | Лічильник учасників успішно видалено.",
-	setmembercount_logs_embed_title_on_disable:
-		"Журнал видалення лічильника учасників",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}> видалив лічильник учасників з цього сервера!",
+	// /membercount
+	membercount_title: "Лічильники учасників",
+	membercount_state_on:
+		"${emoji_Yes} Активних лічильників: ${counterCount}. iHorizon оновлює їх кожні 5 хвилин.",
+	membercount_state_off:
+		"${emoji_No} Лічильників ще немає: оберіть один нижче, потім його голосовий канал, або дозвольте iHorizon створити канал.",
+	membercount_counter_member: "Учасники",
+	membercount_counter_online: "Учасники в мережі",
+	membercount_counter_bot: "Боти",
+	membercount_counter_voice: "Учасники в голосі",
+	membercount_counter_boost: "Бусти",
+	membercount_counter_roles: "Ролі",
+	membercount_counter_channel: "Канали",
+	membercount_help_member: "Усі учасники сервера, разом із ботами.",
+	membercount_help_online: "Учасники в мережі, неактивні або зайняті.",
+	membercount_help_bot: "Боти на сервері.",
+	membercount_help_voice: "Учасники в голосових каналах просто зараз.",
+	membercount_help_boost: "Бусти сервера.",
+	membercount_help_roles: "Ролі сервера, разом із @everyone.",
+	membercount_help_channel: "Канали сервера, разом із категоріями.",
+	membercount_default_member: "Учасники: {MemberCount}",
+	membercount_default_online: "У мережі: {OnlineCount}",
+	membercount_default_bot: "Боти: {BotCount}",
+	membercount_default_voice: "У голосі: {VoiceCount}",
+	membercount_default_boost: "Бусти: {BoostCount}",
+	membercount_default_roles: "Ролі: {RolesCount}",
+	membercount_default_channel: "Канали: {ChannelCount}",
+	membercount_name_hint: "У назві каналу ${placeholder} замінюється числом.",
+	membercount_value_off: "Вимкнено",
+	membercount_value_gone: "канал видалено",
+	membercount_value_paused: "на паузі",
+	membercount_pick_channel: "Голосовий канал, який показує цей лічильник",
+	membercount_create: "Створити канал",
+	membercount_rename: "Змінити назву",
+	membercount_turn_off: "Вимкнути",
+	membercount_turn_on: "Увімкнути",
+	membercount_remove: "Прибрати",
+	membercount_modal_title: "Назва каналу лічильника",
+	membercount_name_missing:
+		"${emoji_No} У назві має бути ${placeholder}: воно замінюється числом.",
+	membercount_channel_used:
+		"${emoji_No} ${channel} уже показує лічильник **${counter}**.",
+	membercount_channel_cant:
+		"${emoji_No} iHorizon не може перейменувати ${channel}: надайте йому в цьому каналі права ${permissions}.",
+	membercount_created:
+		"${emoji_Yes} Канал ${channel} створено вгорі сервера. До нього не можна приєднатися: він лише показує число.",
+	membercount_create_failed:
+		"${emoji_No} iHorizon не зміг створити канал: потрібне право «Керувати каналами».",
+	membercount_saved: "Збережено.",
+	membercount_removed:
+		"Лічильник прибрано. Його канал лишається: видаліть його в Discord, якщо він більше не потрібен.",
+	membercount_rename_limit:
+		"Discord дозволяє перейменувати канал лише двічі за 10 хвилин: зміна може з'явитися за кілька хвилин.",
+	membercount_expired: "Панель закрито: знову скористайтеся `/membercount`",
+	membercount_log_title: "Лічильники учасників",
+	membercount_log_desc:
+		"<@${authorId}> змінив лічильник **${counter}** через `/membercount`.",
 	music_library_liked_name: "Вподобані треки",
 	music_audio_unavailable:
 		"🔄 Музичний сервер перезапускається. За кілька секунд ваша музика сама продовжиться з того ж місця, спробуйте трохи згодом.",
@@ -2768,8 +2804,10 @@ export default {
 	schedule_modal_fields_3_label: "Через скільки? (6d, 2h, 10m, 10s)",
 	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
 	schedule_delete_placeholder: "Виберіть нагадування для видалення",
-	schedule_delete_pick: "Виберіть у меню нижче нагадування, яке треба видалити.",
-	schedule_deleteall_ask: "Видалити всі ваші нагадування? Це не можна скасувати.",
+	schedule_delete_pick:
+		"Виберіть у меню нижче нагадування, яке треба видалити.",
+	schedule_deleteall_ask:
+		"Видалити всі ваші нагадування? Це не можна скасувати.",
 	schedule_delete_not_found:
 		"РОЗКЛАД (${arg0}) для цього учасника не знайдено!",
 	schedule_delete_title_embed: "Видалення розкладу (${arg0})",
@@ -3220,13 +3258,15 @@ export default {
 	verify_panel_privacy:
 		"Ваша IP-адреса ніколи не зберігається: лише захищений відбиток вашого підключення, нечитабельний і прив'язаний до цього сервера. Він зберігається ${dayCount} дн., щоб виявляти твінки.",
 	verify_panel_button: "Пройти верифікацію",
-	verify_panel_sent: "${emoji_Yes} Повідомлення з кнопкою верифікації у ${channel}.",
+	verify_panel_sent:
+		"${emoji_Yes} Повідомлення з кнопкою верифікації у ${channel}.",
 	verify_panel_missing: "Ще не надіслано",
 	verify_error_no_site:
 		"${emoji_No} У цього бота немає сторінки верифікації: задайте `VERIFY_URL` у його `.env`.",
 	verify_error_channel:
 		"${emoji_No} Я не можу писати в цей канал: перевірте мої дозволи там.",
-	verify_error_not_setup: "Спершу оберіть роль верифікованого й увімкніть верифікацію через `/verify panel`.",
+	verify_error_not_setup:
+		"Спершу оберіть роль верифікованого й увімкніть верифікацію через `/verify panel`.",
 	verify_setup_title: "Верифікація проти твінків",
 	verify_setup_on:
 		"Увімкнено: нові учасники проходять верифікацію кнопкою на панелі.",
@@ -3308,22 +3348,33 @@ export default {
 	verify_field_vpn: "VPN, Tor або проксі",
 	verify_action_refuse: "Відхиляється (з проханням вимкнути)",
 	verify_dm_approved_title: "Вас верифіковано",
-	verify_dm_approved_desc: "Персонал **${guild}** схвалив вашу верифікацію: тепер у вас є доступ до сервера.",
+	verify_dm_approved_desc:
+		"Персонал **${guild}** схвалив вашу верифікацію: тепер у вас є доступ до сервера.",
 	verify_dm_refused_title: "Верифікацію відхилено",
-	verify_dm_kicked_desc: "Персонал **${guild}** відхилив вашу верифікацію та вигнав вас із сервера.",
-	verify_dm_banned_desc: "Персонал **${guild}** відхилив вашу верифікацію та заблокував вас на сервері.",
+	verify_dm_kicked_desc:
+		"Персонал **${guild}** відхилив вашу верифікацію та вигнав вас із сервера.",
+	verify_dm_banned_desc:
+		"Персонал **${guild}** відхилив вашу верифікацію та заблокував вас на сервері.",
 	verify_dm_open: "Відкрити сервер",
 	verify_field_dm: "ПП після рішення",
-	verify_setup_authrestore_missing: "AuthRestore на цьому сервері ще не налаштовано: створіть його командою `/authrestore set`. До того верифіковані учасники в ньому не зберігаються.",
+	verify_setup_authrestore_missing:
+		"AuthRestore на цьому сервері ще не налаштовано: створіть його командою `/authrestore set`. До того верифіковані учасники в ньому не зберігаються.",
 	verify_authrestore_on: "Так: кожен верифікований учасник зберігається",
-	verify_authrestore_not_setup: "Увімкнено, але AuthRestore не налаштовано (`/authrestore set`)",
+	verify_authrestore_not_setup:
+		"Увімкнено, але AuthRestore не налаштовано (`/authrestore set`)",
 	verify_outcome_no_role: "Верифіковано, але видати роль не вдалося",
-	verify_role_missing: "Роль верифікованого більше не існує: оберіть іншу командою `/verify panel`.",
-	verify_role_permission: "Я не маю права **Керувати ролями**: без нього я не можу видати ${role}.",
-	verify_role_position: "${role} на рівні моєї найвищої ролі або вище: у Налаштуваннях сервера › Ролі перемістіть мою роль вище.",
-	verify_role_failed: "Discord не дозволив видати ${role}. Спробуйте трохи згодом.",
-	verify_role_then_approve: "Коли виправите, натисніть **Схвалити**: учасник отримає роль без повторної верифікації.",
-	verify_setup_same_role: "Роль, яку видають, і роль, яку знімають, не можуть збігатися.",
+	verify_role_missing:
+		"Роль верифікованого більше не існує: оберіть іншу командою `/verify panel`.",
+	verify_role_permission:
+		"Я не маю права **Керувати ролями**: без нього я не можу видати ${role}.",
+	verify_role_position:
+		"${role} на рівні моєї найвищої ролі або вище: у Налаштуваннях сервера › Ролі перемістіть мою роль вище.",
+	verify_role_failed:
+		"Discord не дозволив видати ${role}. Спробуйте трохи згодом.",
+	verify_role_then_approve:
+		"Коли виправите, натисніть **Схвалити**: учасник отримає роль без повторної верифікації.",
+	verify_setup_same_role:
+		"Роль, яку видають, і роль, яку знімають, не можуть збігатися.",
 	verify_cfg_role_none: "Ще не обрано",
 	verify_cfg_pick_role: "Оберіть роль",
 	verify_cfg_pick_channel: "Оберіть канал",
@@ -3336,17 +3387,28 @@ export default {
 	verify_cfg_need_role: "Спершу оберіть роль верифікованого.",
 	verify_cfg_log_title: "Налаштування верифікації",
 	verify_cfg_log_desc: "${author} змінює: **${setting}**",
-	verify_role_dangerous: "${role} має права модератора: їх отримав би кожен верифікований учасник. Оберіть іншу роль або заберіть у неї ці права.",
-	verify_cfg_help_role: "Видається учасникам після верифікації. Має бути нижче моєї ролі й без прав модератора.",
-	verify_cfg_help_remove_role: "Знімається з учасників після верифікації, наприклад роль «Не верифікований». Необов'язково: залиште порожнім, якщо не потрібно.",
-	verify_cfg_help_log: "Сюди надсилається кожна верифікація, з кнопками для команди біля затриманих учасників. Залиште порожнім, якщо не потрібно.",
-	verify_cfg_help_panel: "Канал повідомлення з кнопкою **Верифікація**. Після вибору воно надсилається туди, а старе видаляється.",
-	verify_cfg_help_alt: "Що стається з учасником, який має спільне підключення з іншим акаунтом сервера.",
-	verify_cfg_help_evasion: "Що стається з учасником, який має спільне підключення із забаненим акаунтом.",
-	verify_cfg_help_vpn: "Що стається з учасником, який проходить верифікацію через VPN, Tor або проксі.",
-	verify_cfg_help_retention: "Скільки зберігаються відбитки підключення. Потім вони видаляються самі.",
-	verify_cfg_help_dm: "Чи отримує затриманий учасник ПП, коли команда схвалює, виганяє або банить його.",
-	verify_cfg_help_authrestore: "Кожен верифікований учасник також зберігається для AuthRestore, щоб сервер міг його повернути. Спершу створіть його командою `/authrestore set`.",
+	verify_role_dangerous:
+		"${role} має права модератора: їх отримав би кожен верифікований учасник. Оберіть іншу роль або заберіть у неї ці права.",
+	verify_cfg_help_role:
+		"Видається учасникам після верифікації. Має бути нижче моєї ролі й без прав модератора.",
+	verify_cfg_help_remove_role:
+		"Знімається з учасників після верифікації, наприклад роль «Не верифікований». Необов'язково: залиште порожнім, якщо не потрібно.",
+	verify_cfg_help_log:
+		"Сюди надсилається кожна верифікація, з кнопками для команди біля затриманих учасників. Залиште порожнім, якщо не потрібно.",
+	verify_cfg_help_panel:
+		"Канал повідомлення з кнопкою **Верифікація**. Після вибору воно надсилається туди, а старе видаляється.",
+	verify_cfg_help_alt:
+		"Що стається з учасником, який має спільне підключення з іншим акаунтом сервера.",
+	verify_cfg_help_evasion:
+		"Що стається з учасником, який має спільне підключення із забаненим акаунтом.",
+	verify_cfg_help_vpn:
+		"Що стається з учасником, який проходить верифікацію через VPN, Tor або проксі.",
+	verify_cfg_help_retention:
+		"Скільки зберігаються відбитки підключення. Потім вони видаляються самі.",
+	verify_cfg_help_dm:
+		"Чи отримує затриманий учасник ПП, коли команда схвалює, виганяє або банить його.",
+	verify_cfg_help_authrestore:
+		"Кожен верифікований учасник також зберігається для AuthRestore, щоб сервер міг його повернути. Спершу створіть його командою `/authrestore set`.",
 
 	rc_command_ok_dm: "# Код AuthRestore для ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:
@@ -3657,8 +3719,7 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} Не подобається мій префікс? Змініть його командою **`/guildconfig bot prefix`**!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"Запитайте мене про iHorizon",
+	ai_intro_title: "Запитайте мене про iHorizon",
 	ai_intro_text:
 		"Я відповідаю за документацією iHorizon: його команди, модулі та панель керування. Згадайте мене на початку повідомлення, і я відповім просто тут, англійською або французькою.",
 	ai_intro_examples:
@@ -4548,6 +4609,8 @@ export default {
 	command_error_title: "**Під час виконання команди сталася помилка.**",
 	command_error_report:
 		"**Будь ласка, повідомте про цю проблему через `/report`.**",
+	command_cannot_answer_dm:
+		"${emoji_No} Я не зміг відповісти на вашу команду в ${channel} на сервері **${guildName}**: у цьому каналі мені бракує прав ${permissions}. Попросіть адміністратора сервера надати їх мені або скористайтеся командою в іншому каналі.",
 	guild_blacklisted_leave_desc:
 		"Вітаємо, <@${ownerId}>. На жаль, ви в чорному списку iHorizon.\nТому я залишаю ваш сервер. Якщо маєте запитання, зверніться до моїх розробників.\n\nДякуємо за розуміння.",
 	owner_guild_title: "Власники сервера",

@@ -19,7 +19,7 @@
 [![Discord](https://img.shields.io/discord/972538524790304788?style=for-the-badge&logo=discord&color=7289DA&label=Support%20Server)](http://discord.ihorizon.org/)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-orange?style=for-the-badge)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-**iHorizon** is a powerful and feature-rich Discord bot built with [TypeScript](https://www.typescriptlang.org/) and [discord.js](https://npmjs.com/discord.js). Designed to simplify Discord server management, it combines stability, performance, and a robust modular architecture: **710 commands** in **36 categories**, **13 languages**, a full **web dashboard**, and modern Discord cards (Components V2) everywhere.
+**iHorizon** is a powerful and feature-rich Discord bot built with [TypeScript](https://www.typescriptlang.org/) and [discord.js](https://npmjs.com/discord.js). Designed to simplify Discord server management, it combines stability, performance, and a robust modular architecture: **715 commands** in **36 categories**, **13 languages**, a full **web dashboard**, an **AI assistant** that knows the bot inside out, and modern Discord cards (Components V2) everywhere.
 
 [**📚 Documentation (BETA)**](https://www.ihorizon.org/docs) • [**🖥️ Dashboard**](https://dash.ihorizon.org) • [**🔍 Command Search**](https://www.ihorizon.org/search) • [**💬 Support Server**](http://discord.gg/ihorizon) • [**➕ Invite the Bot**](https://discord.com/api/oauth2/authorize?client_id=945202900907470899&permissions=8&scope=bot)
 
@@ -32,8 +32,19 @@
 Click a category to see what it includes.
 
 <details>
+<summary><b>🤖 AI Assistant</b></summary>
+
+- **Ask in Discord**: Mention iHorizon with your question (`@iHorizon how do I set up the logs?`) and it answers, with links to its sources (servers in English or French)
+- **Ask Anywhere**: The same assistant is in the dashboard, on the website and in the documentation, where no account is needed
+- **Grounded Answers**: It searches the documentation, the commands and the bot's code first, then writes its answer from what it found
+- **Self-Hosted**: A small model running on our own server: your questions are never sent to another AI company
+
+</details>
+
+<details>
 <summary><b>🛡️ Moderation & Security</b></summary>
 
+- **Real-Time Protection**: `/protect` watches Discord's audit log: deleted channels and roles, mass bans and Administrator grants are undone, and their author is sanctioned
 - **Complete Moderation Tools**: Ban, kick, warn, tempban, tempmute, temprole with detailed reason tracking, all answered with clean Components V2 cards
 - **Smart Warn System**: Private staff notes, automatic expiry, and automatic sanctions per threshold (timeout, kick or ban at N active warnings), configurable with `/mod warnconfig` or the dashboard
 - **Infraction Management**: Track, remove, and clear warnings across members
@@ -43,18 +54,21 @@ Click a category to see what it includes.
 - **Mass Moderation**: Unban all, clear all warns, and bulk role operations
 - **Channel Control**: Lock/unlock channels, hide/unhide, and permission management
 - **User Protection**: Block too-new accounts, mass mention protection, and bot addition controls
+- **Night Mode**: Takes Administrator off your roles during the hours you choose, and gives it back in the morning
 
 </details>
 
 <details>
 <summary><b>🎉 Community Engagement & Events</b></summary>
 
-- **Giveaway System**: Create timed giveaways with custom requirements, winner selection, and reroll capabilities
-- **Advanced Ticket System**: Customizable support tickets with panels, member management, and category organization, plus web transcripts at `transcript.ihorizon.org` that look like Discord (sign-in required, readable only by the ticket's members and the server staff)
-- **Suggestion Module**: Structured suggestion system with accept/deny/reply functionality
+- **Giveaway System**: Create timed giveaways with custom requirements, winner selection, and reroll capabilities, shown as an embed, as your own embeds or as an iHorizon card with your image
+- **Advanced Ticket System**: Customizable support tickets in channels or private threads, with panels, forms, member management, and category organization, plus web transcripts at `transcript.ihorizon.org` that look like Discord (sign-in required, readable only by the ticket's members and the server staff)
+- **Google Forms**: Link a form to a channel: each response becomes a card, and applications can be accepted or refused by your staff, with the role given on acceptance
+- **Boost Messages**: Thank the members who boost the server, in a channel, by DM, or both
+- **Suggestion Module**: Structured suggestion system with votes, accept/deny/reply buttons and statuses, from pending to implemented
 - **Role Management**: Role reactions, role buttons, role selection menus, and automated role assignment
 - **Invite Tracking**: Complete invite system with leaderboards, add/remove invites, and detailed analytics
-- **Member Counter**: Dynamic channels showing member count, bot count, boost count, and more with custom formatting
+- **Member Counter**: Voice channels showing members, online members, bots, members in voice, boosts, roles or channels with your own text, set up from one `/membercount` panel that can create the channel for you
 - **Voice Dashboard**: Join-to-create voice channels with customizable interface and permission management
 
 </details>
@@ -104,11 +118,11 @@ Click a category to see what it includes.
 - **Web & Discord Activity Player**: Control the music from the dashboard, or open the player right inside Discord from a voice channel
 - **Playlists & Likes**: Personal playlists and liked tracks, importable from music sites and shareable on `music.ihorizon.org`
 - **Synced Lyrics**: Karaoke-style lyrics that follow the track, Equalizer APO presets and 24/7 mode
-- **Playback Controls**: Play, pause, resume, skip, stop, and shuffle
-- **Queue System**: View current queue and song history
+- **Live Player Panel**: Artwork, progress, what comes next and the controls in one card that follows the queue, with cross-fades between tracks
+- **Fair Controls**: Everyone manages their own tracks, managers keep control of everything
+- **Queue & History**: Browse, shuffle or jump into the queue, and see what the server played over the last 30 days
 - **Loop Modes**: Track loop, queue loop, and autoplay
-- **Now Playing**: Real-time display of current track with progress
-- **Lyrics Finder**: Search and display song lyrics instantly
+- **Lyrics Finder**: Search and display song lyrics instantly, with track suggestions as you type
 - **Last.fm & TTS**: Scrobbling stats and a text-to-speech voice in voice channels
 
 </details>
@@ -130,10 +144,11 @@ Click a category to see what it includes.
 <details>
 <summary><b>💾 Backup & Configuration</b></summary>
 
-- **Complete Server Backup**: Save entire server structure including roles, channels, and permissions
+- **Complete Server Backup**: Save roles, channels, permissions, emojis, stickers, bans, AutoMod rules, events, messages and members: you choose what goes in, and what comes back out
+- **Automatic Backups**: From every day to every year, the last 5 are kept
 - **Member Backup**: OAuth2-based role restoration system with verification buttons
 - **Message Archival**: Optional message history backup
-- **Easy Restoration**: One-command server recovery from backups
+- **Easy Restoration**: One-command server recovery from backups, with a report per category
 - **Backup Management**: List, load, and delete multiple backup versions
 - **Guild-Specific Settings**: Owner-only backup restrictions and security controls
 
@@ -142,9 +157,9 @@ Click a category to see what it includes.
 <details>
 <summary><b>📢 Content Notifications</b></summary>
 
-- **Multi-Platform Support**: Track YouTube channels, Twitch streamers, and blogs (Blogger)
+- **Multi-Platform Support**: Track YouTube channels, Twitch and Kick streamers, Bluesky and Mastodon accounts, and blogs (Blogger)
 - **Custom Notifications**: Set custom messages for new content alerts
-- **Channel Routing**: Designate specific channels for notification delivery
+- **Channel Routing**: One channel for everything, or one per account
 - **Author Management**: Add, remove, and list followed content creators
 
 </details>
@@ -152,11 +167,14 @@ Click a category to see what it includes.
 <details>
 <summary><b>🔐 Security & Verification</b></summary>
 
+- **Anti-Alt Verification**: Members log in with Discord on `verify.ihorizon.org`, and iHorizon spots alternate accounts and banned people coming back: held for your staff, refused, kicked or banned, your choice. Set up on one card with `/verify panel`
+- **Private by Design**: IP addresses are never stored: only an unreadable print of the connection, tied to one server and erased after a year at most
+- **VPN Detection**: VPNs, Tor and proxies recognised with public data, checked on our own server
 - **Captcha System**: Custom captcha verification for new members
 - **Role Management**: Automatic role assignment/removal upon verification
 - **Security Channel**: Designated verification channel setup
-- **AuthRestore**: Link-based verification system with role recovery
-- **Force Join**: Bulk member invite system for backup restoration
+- **AuthRestore**: Members agree once, and your staff can bring them back if the server is ever lost; works with the verification
+- **Force Join**: Bring back every AuthRestore member with the server's secret key
 
 </details>
 
@@ -167,7 +185,7 @@ Click a category to see what it includes.
 - **User Profiles**: Set age, gender, pronouns, birthday, and personal description
 - **Public Profile Card**: An opt-in public card at `discord.wf/@username` with badges, links, Last.fm and stats
 - **Profile Display**: Rich profile cards with statistics and customization
-- **Support Badges**: Auto-role for members with server info in bio
+- **Supporter Role**: A role for members who show your server in their status or wear its tag
 - **Auto-React**: Set automatic emoji reactions in specific channels
 
 </details>
@@ -178,9 +196,8 @@ Click a category to see what it includes.
 - **Auto-Renew**: Automatically recreate channels at set intervals
 - **Scheduled Tasks**: Time-based command execution and automation
 - **Cooldowns**: Channel-specific slowmode management
-- **Member Counter**: Auto-updating member statistics channels
+- **Member Counter**: Statistics channels refreshed every 5 minutes
 - **PFPS Module**: Automatic random profile picture sharing
-- **Night Mode**: Advanced time-based feature toggles
 
 </details>
 
@@ -190,19 +207,20 @@ Click a category to see what it includes.
 - **Permission System**: Granular command permissions, custom roles, and user-specific access
 - **Prefix Customization**: Change bot prefix per server
 - **Language Selection**: Choose from 13 supported languages with `/setlang`
-- **Web Dashboard**: Configure every module, read the activity journal, manage sanctions, members, tickets, giveaways and backups at [dash.ihorizon.org](https://dash.ihorizon.org)
+- **Web Dashboard**: Configure every module, read the activity journal, manage sanctions, members, tickets, transcripts, giveaways and backups at [dash.ihorizon.org](https://dash.ihorizon.org), on a computer or a phone; changes apply at once
 - **Module Toggles**: Enable/disable entire feature categories
 - **Join/Leave System**: Custom messages, ghost ping prevention, and welcome DMs
 - **Auto-Moderation**: Link blocking, invite filtering, and configurable punishments
-- **Confession System**: Anonymous confession channel with cooldowns and threading
+- **Confession System**: Anonymous confession channel with cooldowns, threads and a panel you can customise
 
 </details>
 
 <details>
 <summary><b>📈 Statistics & Analytics</b></summary>
 
-- **User Statistics**: Individual member activity tracking and leaderboards
-- **Guild Statistics**: Server-wide analytics and progression metrics
+- **User Statistics**: Messages, voice time, streaks, favourite channels and a weekly rhythm, drawn as an image
+- **Guild Statistics**: Peak hours, top members and channels, trends against last week
+- **Compare**: Two members face to face on six measures
 - **Command Usage**: Track most-used commands and features
 - **Invite Analytics**: Detailed invite tracking and attribution
 - **Economy Rankings**: Wealth distribution and top earners
@@ -250,10 +268,10 @@ Slash command descriptions and choices are also translated in Discord's `/` menu
 
 | Metric                   | Value                   |
 | ------------------------ | ----------------------- |
-| 👥 **Users**             | 460,000+                |
+| 👥 **Users**             | 500,000+                |
 | 🏢 **Servers**           | 3,300+                  |
 | 🧩 **Shards**            | 6                       |
-| ⌨️ **Commands**          | 710 in 36 categories    |
+| ⌨️ **Commands**          | 715 in 36 categories    |
 | 🌍 **Languages**         | 13                      |
 | ✅ **Discord Certified** | Verified since Jun 2023 |
 | ⭐ **GitHub Stars**      | 80+                     |

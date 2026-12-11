@@ -74,6 +74,7 @@ import {
 	openNowPlayingPanel
 } from "../modules/nowPlayingPanel.js";
 import { secureRandomFloat } from "./random.js";
+import { errorMessage } from "./typeGuards.js";
 import { profilTable } from "../../Events/client/ready.js";
 
 export type PlayInteraction =
@@ -220,7 +221,12 @@ export async function handleSpotify(
 	const whole = await playlistFromNode(node, query, requester);
 	if (whole) return whole;
 
-	const spotifyRes = await spotify.getDetails(query);
+	// A private or deleted playlist, an unavailable episode: Spotify's page has
+	// nothing to read. Like the other sites, it ends in no result.
+	const spotifyRes = await spotify.getDetails(query).catch((err) => {
+		logger.debug("Spotify link unreadable:", query, errorMessage(err));
+		return undefined;
+	});
 
 	if (!spotifyRes?.tracks?.length) {
 		return undefined;

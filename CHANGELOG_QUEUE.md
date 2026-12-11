@@ -16,6 +16,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 📊 Member counters — one panel for every counter
+
+- **`/membercount`** opens a panel instead of taking three options: pick a counter (members, online members, bots, members in voice, boosts, roles, channels), then its voice channel, or press **Create the channel** and iHorizon makes a locked voice channel at the top of the server. **Change the name** keeps your own text around the number, **Turn off** pauses a counter, **Remove** forgets it; every change is saved and shown at once, and the card shows what each channel displays right now
+- A channel another counter already uses, or one iHorizon can't rename, is refused with the permissions to give it
+- Counters are renamed only when their number changes: Discord allows two renames per channel every 10 minutes, and the 5-minute refresh used them all, so a change of yours could wait 10 minutes
+
+---
+
 ## 🤖 Ask iHorizon — mention the bot with your question
 
 Mention iHorizon at the start of a message followed by a question (`@iHorizon how do I set up the welcome message?`) and its AI assistant answers in reply, with up to 3 links to its sources and a note that the answer comes from an AI and can be wrong. It works on servers whose language is English or French, and answers in the language of the question. Each account can ask 200 questions a day (shared with the dashboard) and 10 every 30 minutes at most, one at a time; when a limit is reached, the bot says when you can ask again. The mention still works as the prefix: `@iHorizon help` runs `help` as before, and a mention alone still shows the bot's info. On a server with its own prefix, everything written after the mention is a question. To ask another question, simply reply to one of its answers, without mentioning it again (each question is answered on its own: the assistant does not remember the previous one). When iHorizon joins a server in English or French, it explains how to ask it a question right after its welcome card. Questions and their answers are kept 90 days, readable by the iHorizon team only, to check and improve the assistant (ask on the support server to have yours deleted); the bot's owners browse them in the dashboard (Settings › AI). The note under each answer and the arrival card say so, with a link to the privacy policy.
@@ -108,7 +116,9 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 
 ## 🖥️ Dashboard — one message editor everywhere, and more
 
+- **Public cards** (`discord.wf/@username`): a calm loading screen on the card's own dark background, with the iHorizon logo (without the grey frame it had) and a thin bar, instead of a spinning, pulsing logo on a light page
 - Every long message field (welcome, leave and DM messages, boost messages, level-up, tags, sticky messages, embeds, the notifier, suggestions, messages sent in a channel…) now has the same tools: the formatting bar, the variables, a channel link and an **emoji picker** with two tabs, the **server's emojis** and **Discord's own emojis** (1,898, searchable by name)
+- **Roles iHorizon can't give are greyed out**, with the reason (above its own role, managed by an integration, Manage Roles missing), everywhere it gives one: join roles, verification, levels, shop, reaction roles, role menus, Google Forms, supporter role, temporary roles. A role with sensitive permissions (Administrator, Ban Members…) is flagged, with what everyone would get, and refused for the verification. Roles saved before are checked too
 - **Night mode** has its own module (Protection group)
 - **Release notes** (bot owners, self-hosters included): **Settings › Release notes** follows, live, the DMs the bot sends to every server owner after an update: progress, time left, DMs sent, closed or to retry, unsubscribed owners, the latest DMs and the previous runs
 - **Bot profile**: set the bot's name on your server from the same page as its bio, banner and avatar
@@ -413,7 +423,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ## 🖥️ Dashboard — public card, activity log, colours and more
 
 - **Command palette** (`Ctrl+K`, `⌘K` on macOS): jump to any page, server, module, member (`@`), channel (`#`) or bot command (`/`), run quick actions and change your preferences, from anywhere
-- **Your iHorizon card** at `dash.ihorizon.org/@username`, like a link-in-bio page: avatar, badges earned with iHorizon (staff, early access, servers you run with the bot, your member network, commands used, Last.fm, backups, veteran, popularity, birthday), a tagline, your `/profil` bio, your links, the music you are playing on Last.fm, your numbers and a unique visitors counter. Pick its colour and background (aurora, your banner, gradient, mesh, plain) and choose exactly what is shown; it stays off until you turn it on (Settings › Public profile)
+- **Your iHorizon card** at `discord.wf/@username`, like a link-in-bio page: avatar, badges earned with iHorizon (staff, early access, servers you run with the bot, your member network, commands used, Last.fm, backups, veteran, popularity, birthday), a tagline, your `/profil` bio, your links, the music you are playing on Last.fm, your numbers and a unique visitors counter. Pick its colour and background (aurora, your banner, gradient, mesh, plain) and choose exactly what is shown; it stays off until you turn it on (Settings › Public profile)
 - **Activity log**: each server now has a read-only journal of what its managers did on the dashboard, with the author and the time, kept 90 days: every setting changed with its old and new value (channels, roles and members by name), every action run through the bot, embeds, ticket panels and the vanity link, refused or failed attempts included. Search it by text, type, author, status and dates, and export it as CSV. It is written by iHorizon itself and nobody can edit or delete it
 - **Accent colour**: Settings › Appearance lets everyone pick the dashboard's colour (14 palettes or any colour; contrast stays readable), the theme (system, light, dark) and the language
 - **Report a bug** from anywhere (profile menu, `Ctrl+K`): a title, what happened and a screenshot (file, drag and drop, paste or a capture of your screen). Follow your reports and the team's answers in Settings › Bug reports
@@ -422,7 +432,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Role limits**: limits set on roles that were deleted from the server are removed automatically
 - **Night mode**: its settings on the dashboard are reserved to the server owner, like the command
 - **Music player** rebuilt as a full-screen player in the style of Spotify and TIDAL: the artwork blurred behind everything, a big cover, a side panel with the queue, the lyrics, your library and the search, and a play bar at the bottom (the mouse wheel over the volume changes it); on phones, a now-playing screen (your phone's own media controls take over the keyboard shortcuts). It says when the music server is restarting, and long links (Apple Music, Amazon, Spotify) and TIDAL playlists now work from it
-- **Your card on `discord.wf/@username`**, a short address that also opens server invites (`discord.wf/your-server`). Cards can have a **custom background image** (up to 5 MB), links show the **logo of their site** (Telegram, Instagram, Facebook, YouTube, Spotify, Steam, TikTok, Twitch, GitHub and about 80 more), and a card shared on Discord or a social network gets **its own preview**: your name, tagline, colour and a picture made from your avatar and numbers
+- **Make your card yours**: it can have a **custom background image** (up to 5 MB), its links show the **logo of their site** (Telegram, Instagram, Facebook, YouTube, Spotify, Steam, TikTok, Twitch, GitHub and about 80 more), and a card shared on Discord or a social network gets **its own preview**: your name, tagline, colour and a picture made from your avatar and numbers. `discord.wf` also opens server invites (`discord.wf/your-server`)
 - **Bot profile**: set the bot's avatar on your server, like `/custom avatar`
 - **Previous names** (Tools): see your name history and erase it, like the button of `/utils prevnames`
 - **Every language of the bot**: the dashboard is now also in German, Portuguese, Japanese, Arabic (right to left) and "vulgar French"
@@ -431,6 +441,10 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Prefix commands** (`+ban`, `+snipe`…) no longer crash when iHorizon can't reply in the channel: without Read Message History it answers in the channel without quoting your message, and when it can't write there at all it tells you in a private message which permissions it lacks there (once every 10 minutes per channel). The real error is no longer hidden behind a "Components V2" one
+- **`/music play`** with a private or deleted Spotify playlist, or an unavailable episode, says it found nothing instead of crashing
+- **`/mod rolepanel`**: picking roles while iHorizon can't manage roles, or pressing apply with no role picked, answered with an error instead of the warning; the warning now shows to you only
+- **Errors**: when a slash command fails after showing its card, the error message comes as a new message only you see, instead of failing to replace the card
 - **Transcripts on the web**: bots have the same **APP** badge as in Discord, with its check for the ones Discord verified, iHorizon included
 - **`+transcript`** (the prefix form of `/ticket transcript`) no longer ends in an error: the transcript arrives in your DMs, and the bot says so in the channel if they are closed
 - **`/fun random gay`, `stench` and `trans`** work in DMs, group DMs and as a user-installed app without picking anyone: the score is then yours

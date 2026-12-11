@@ -23,6 +23,7 @@ import { expect, test } from "bun:test";
 
 import {
 	LINK_PLAYLIST_MAX,
+	handleSpotify,
 	mapLimit,
 	playlistFromNode
 } from "../../src/core/functions/musicPlay.ts";
@@ -99,4 +100,26 @@ test("matching runs a few searches at a time, results in order", async () => {
 	);
 	expect(peak).toBeLessThanOrEqual(8);
 	expect(out).toEqual(Array.from({ length: 40 }, (_, i) => i * 2));
+});
+
+test("a Spotify link whose page holds nothing (private or deleted playlist) is no result, not a crash", async () => {
+	const realFetch = globalThis.fetch;
+	globalThis.fetch = (async () =>
+		new Response("<html><body>Page not found</body></html>")) as never;
+	try {
+		const node = {
+			search: async () => {
+				throw new Error("Lavalink Node has not 'spotify' enabled");
+			}
+		};
+		expect(
+			await handleSpotify(
+				requester,
+				node as never,
+				"https://open.spotify.com/playlist/0000000000000000000000"
+			)
+		).toBeUndefined();
+	} finally {
+		globalThis.fetch = realFetch;
+	}
 });

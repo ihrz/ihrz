@@ -52,6 +52,7 @@ import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { getPermissionByValue } from "../permissonsCalculator.js";
 import { boldStringifyOption, hasSubCommand } from "./args.js";
 import { LangsData, languageForLocale } from "../getLanguageData.js";
+import { answerPrefixCommand } from "../../modules/prefixReply.js";
 import {
 	addTopggButonToTheActualComponents,
 	shouldAdvertiseTheTopggVoteButton
@@ -248,11 +249,7 @@ export async function interactionSend(
 			};
 		}
 
-		try {
-			return await interaction.reply(replyOptions);
-		} catch {
-			return await interaction.edit(replyOptions as MessageEditOptions);
-		}
+		return await answerPrefixCommand(interaction, replyOptions);
 	}
 }
 

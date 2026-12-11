@@ -668,7 +668,8 @@ export default {
 	links_gitlab: "내 GitLab",
 
 	// /about
-	about_tagline: "모더레이션, 보호, 음악, 티켓 등: ${botName}은(는) 2020년부터 Discord 서버를 지켜 왔어요.",
+	about_tagline:
+		"모더레이션, 보호, 음악, 티켓 등: ${botName}은(는) 2020년부터 Discord 서버를 지켜 왔어요.",
 	about_tab_overview: "개요",
 	about_tab_system: "시스템",
 	about_tab_latency: "지연 시간",
@@ -681,7 +682,8 @@ export default {
 	about_created: "만든 날",
 	about_creator: "만든 사람",
 	about_library: "사용 기술",
-	about_invite_text: "${botName}이(가) 마음에 드나요? 무료로 서버에 추가하세요.",
+	about_invite_text:
+		"${botName}이(가) 마음에 드나요? 무료로 서버에 추가하세요.",
 	about_btn_invite: "서버에 추가",
 	about_hoster: "호스팅",
 	about_cpu: "CPU",
@@ -691,7 +693,8 @@ export default {
 	about_bot_started: "봇 시작",
 	about_version: "봇 버전",
 	about_bun: "Bun 버전",
-	about_latency_text: "${botName}이(가) Discord와 웹에 닿는 속도예요. 방금 측정했어요.",
+	about_latency_text:
+		"${botName}이(가) Discord와 웹에 닿는 속도예요. 방금 측정했어요.",
 	about_latency_measuring: "측정 중…",
 	about_latency_gateway: "Discord 게이트웨이",
 	about_latency_website: "iHorizon 웹사이트",
@@ -2135,27 +2138,65 @@ export default {
 	autoreact_remove_command_ok: "이 채널의 자동 반응 설정을 제거했어요.",
 
 	// Member Count commands
-	// /setmembercount
+	// /membercount
 
-	// /setmembercount
-	setmembercount_not_admin:
-		":x: | 이 명령어를 사용하려면 이 서버의 관리자여야 해요!",
-	setmembercount_helpembed_title: "멤버 수 설정 도움말!",
-	setmembercount_helpembed_description:
-		"/membercount <Enable / Disable> <Channel Name>",
-	setmembercount_helpembed_fields_name: "어떻게 사용하나요?",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = 서버의 멤버 수\n{RolesCount} = 역할 수\n{BotCount} = 서버의 봇 수\n{ChannelCount} = 서버의 채널 수\n{BoostCount} = 서버의 부스트 수\n{VoiceCount} = 서버 음성 채널에 있는 전체 멤버 수\n{OnlineCount} = 서버의 전체 온라인 멤버 수",
-	setmembercount_logs_embed_title_on_enable: "멤버 수 설정 로그",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}> 님이 <#${channelId}>의 멤버 수를 `${messagei}`(으)로 설정했어요!",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | 멤버 수를 설정했어요.",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | 멤버 수를 제거했어요.",
-	setmembercount_logs_embed_title_on_disable: "멤버 수 설정 로그",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}> 님이 이 서버의 멤버 수를 제거했어요!",
+	// /membercount
+	membercount_title: "멤버 카운터",
+	membercount_state_on:
+		"${emoji_Yes} 켜진 카운터: ${counterCount}개. iHorizon이 5분마다 갱신해요.",
+	membercount_state_off:
+		"${emoji_No} 아직 카운터가 없어요. 아래에서 하나를 고르고 음성 채널을 지정하거나 iHorizon이 채널을 만들게 하세요.",
+	membercount_counter_member: "멤버",
+	membercount_counter_online: "온라인 멤버",
+	membercount_counter_bot: "봇",
+	membercount_counter_voice: "음성 채널 멤버",
+	membercount_counter_boost: "부스트",
+	membercount_counter_roles: "역할",
+	membercount_counter_channel: "채널",
+	membercount_help_member: "봇을 포함한 서버의 모든 멤버.",
+	membercount_help_online: "온라인, 자리 비움, 방해 금지 상태의 멤버.",
+	membercount_help_bot: "서버의 봇.",
+	membercount_help_voice: "지금 음성 채널에 있는 멤버.",
+	membercount_help_boost: "서버 부스트.",
+	membercount_help_roles: "@everyone을 포함한 서버의 역할.",
+	membercount_help_channel: "카테고리를 포함한 서버의 채널.",
+	membercount_default_member: "멤버: {MemberCount}",
+	membercount_default_online: "온라인: {OnlineCount}",
+	membercount_default_bot: "봇: {BotCount}",
+	membercount_default_voice: "음성: {VoiceCount}",
+	membercount_default_boost: "부스트: {BoostCount}",
+	membercount_default_roles: "역할: {RolesCount}",
+	membercount_default_channel: "채널: {ChannelCount}",
+	membercount_name_hint: "채널 이름의 ${placeholder} 부분이 숫자로 바뀌어요.",
+	membercount_value_off: "꺼짐",
+	membercount_value_gone: "채널 삭제됨",
+	membercount_value_paused: "일시 중지됨",
+	membercount_pick_channel: "이 카운터를 보여 줄 음성 채널",
+	membercount_create: "채널 만들기",
+	membercount_rename: "이름 바꾸기",
+	membercount_turn_off: "끄기",
+	membercount_turn_on: "켜기",
+	membercount_remove: "삭제",
+	membercount_modal_title: "카운터 채널 이름",
+	membercount_name_missing:
+		"${emoji_No} 이름에 ${placeholder} 부분이 있어야 해요. 그 부분이 숫자로 바뀌어요.",
+	membercount_channel_used:
+		"${emoji_No} ${channel} 채널은 이미 **${counter}** 카운터를 보여 주고 있어요.",
+	membercount_channel_cant:
+		"${emoji_No} iHorizon이 ${channel} 채널 이름을 바꿀 수 없어요. 그 채널에서 ${permissions} 권한을 주세요.",
+	membercount_created:
+		"${emoji_Yes} 서버 맨 위에 ${channel} 채널을 만들었어요. 아무도 들어갈 수 없고 숫자만 보여 줘요.",
+	membercount_create_failed:
+		"${emoji_No} iHorizon이 채널을 만들지 못했어요. 채널 관리하기 권한이 필요해요.",
+	membercount_saved: "저장했어요.",
+	membercount_removed:
+		"카운터를 삭제했어요. 채널은 남아 있으니 필요 없으면 Discord에서 삭제하세요.",
+	membercount_rename_limit:
+		"Discord에서는 채널 이름을 10분에 두 번까지만 바꿀 수 있어서 반영까지 몇 분 걸릴 수 있어요.",
+	membercount_expired: "패널이 닫혔어요. `/membercount`를 다시 사용하세요",
+	membercount_log_title: "멤버 카운터",
+	membercount_log_desc:
+		"<@${authorId}> 님이 `/membercount`로 **${counter}** 카운터를 바꿨어요.",
 
 	// Music commands
 	// /p, /loop, /nowplaying, /pause, /resume, /skip, /stop, /queue, /shuffle
@@ -3765,7 +3806,8 @@ export default {
 		"${emoji_No} 이 봇에는 인증 페이지가 없어요. `.env`에 `VERIFY_URL`을 설정해 주세요.",
 	verify_error_channel:
 		"${emoji_No} 그 채널에 글을 올릴 수 없어요. 그 채널에서 제 권한을 확인해 주세요.",
-	verify_error_not_setup: "먼저 `/verify panel`에서 인증 역할을 선택하고 인증을 켜세요.",
+	verify_error_not_setup:
+		"먼저 `/verify panel`에서 인증 역할을 선택하고 인증을 켜세요.",
 	verify_setup_title: "부계정 방지 인증",
 	verify_setup_on: "켜짐: 새 멤버는 패널의 버튼으로 인증해요.",
 	verify_setup_off:
@@ -3846,21 +3888,31 @@ export default {
 	verify_field_vpn: "VPN, Tor 또는 프록시",
 	verify_action_refuse: "거부 (끄도록 요청)",
 	verify_dm_approved_title: "인증되었습니다",
-	verify_dm_approved_desc: "**${guild}** 스태프가 인증을 승인했습니다. 이제 서버에 접근할 수 있습니다.",
+	verify_dm_approved_desc:
+		"**${guild}** 스태프가 인증을 승인했습니다. 이제 서버에 접근할 수 있습니다.",
 	verify_dm_refused_title: "인증 거부됨",
-	verify_dm_kicked_desc: "**${guild}** 스태프가 인증을 거부하고 서버에서 추방했습니다.",
-	verify_dm_banned_desc: "**${guild}** 스태프가 인증을 거부하고 서버에서 차단했습니다.",
+	verify_dm_kicked_desc:
+		"**${guild}** 스태프가 인증을 거부하고 서버에서 추방했습니다.",
+	verify_dm_banned_desc:
+		"**${guild}** 스태프가 인증을 거부하고 서버에서 차단했습니다.",
 	verify_dm_open: "서버 열기",
 	verify_field_dm: "결정 후 DM",
-	verify_setup_authrestore_missing: "이 서버에는 아직 AuthRestore가 설정되지 않았습니다. `/authrestore set`으로 만드세요. 그때까지 인증한 멤버는 저장되지 않습니다.",
+	verify_setup_authrestore_missing:
+		"이 서버에는 아직 AuthRestore가 설정되지 않았습니다. `/authrestore set`으로 만드세요. 그때까지 인증한 멤버는 저장되지 않습니다.",
 	verify_authrestore_on: "예: 인증한 모든 멤버가 저장됩니다",
-	verify_authrestore_not_setup: "켜짐, 하지만 AuthRestore가 설정되지 않음 (`/authrestore set`)",
+	verify_authrestore_not_setup:
+		"켜짐, 하지만 AuthRestore가 설정되지 않음 (`/authrestore set`)",
 	verify_outcome_no_role: "인증되었지만 역할을 지급하지 못했습니다",
-	verify_role_missing: "인증 역할이 더 이상 존재하지 않습니다. `/verify panel`으로 다른 역할을 선택하세요.",
-	verify_role_permission: "**역할 관리하기** 권한이 없어 ${role} 역할을 지급할 수 없습니다.",
-	verify_role_position: "${role} 역할이 제 최상위 역할과 같거나 더 위에 있습니다. 서버 설정 › 역할에서 제 역할을 위로 옮겨 주세요.",
-	verify_role_failed: "Discord가 ${role} 역할 지급을 거부했습니다. 잠시 후 다시 시도하세요.",
-	verify_role_then_approve: "해결한 뒤 **승인**을 누르면 멤버가 다시 인증하지 않아도 역할을 받습니다.",
+	verify_role_missing:
+		"인증 역할이 더 이상 존재하지 않습니다. `/verify panel`으로 다른 역할을 선택하세요.",
+	verify_role_permission:
+		"**역할 관리하기** 권한이 없어 ${role} 역할을 지급할 수 없습니다.",
+	verify_role_position:
+		"${role} 역할이 제 최상위 역할과 같거나 더 위에 있습니다. 서버 설정 › 역할에서 제 역할을 위로 옮겨 주세요.",
+	verify_role_failed:
+		"Discord가 ${role} 역할 지급을 거부했습니다. 잠시 후 다시 시도하세요.",
+	verify_role_then_approve:
+		"해결한 뒤 **승인**을 누르면 멤버가 다시 인증하지 않아도 역할을 받습니다.",
 	verify_setup_same_role: "지급할 역할과 제거할 역할은 같을 수 없습니다.",
 	verify_cfg_role_none: "아직 선택 안 함",
 	verify_cfg_pick_role: "역할 선택",
@@ -3874,17 +3926,28 @@ export default {
 	verify_cfg_need_role: "먼저 인증 역할을 선택하세요.",
 	verify_cfg_log_title: "인증 설정",
 	verify_cfg_log_desc: "${author} 님이 변경: **${setting}**",
-	verify_role_dangerous: "${role} 역할에 관리 권한이 있습니다. 인증한 모든 멤버가 그 권한을 받게 됩니다. 다른 역할을 선택하거나 해당 권한을 빼 주세요.",
-	verify_cfg_help_role: "인증한 멤버에게 지급됩니다. 제 역할보다 아래에 있고 관리 권한이 없어야 합니다.",
-	verify_cfg_help_remove_role: "인증한 멤버에게서 제거됩니다(예: '미인증' 역할). 선택 사항: 없으면 비워 두세요.",
-	verify_cfg_help_log: "모든 인증이 여기에 올라오며, 보류된 멤버에는 스태프용 버튼이 붙습니다. 없으면 비워 두세요.",
-	verify_cfg_help_panel: "**인증** 버튼 메시지의 채널입니다. 선택하면 그곳에 올라가고 이전 메시지는 삭제됩니다.",
-	verify_cfg_help_alt: "서버의 다른 계정과 같은 연결을 쓰는 멤버에게 적용할 조치입니다.",
-	verify_cfg_help_evasion: "차단된 계정과 같은 연결을 쓰는 멤버에게 적용할 조치입니다.",
-	verify_cfg_help_vpn: "VPN, Tor, 프록시로 인증하는 멤버에게 적용할 조치입니다.",
-	verify_cfg_help_retention: "연결 지문을 보관하는 기간입니다. 이후 자동으로 삭제됩니다.",
-	verify_cfg_help_dm: "스태프가 승인, 추방, 차단할 때 보류된 멤버에게 DM을 보낼지 정합니다.",
-	verify_cfg_help_authrestore: "인증한 모든 멤버가 AuthRestore에도 저장되어 서버가 다시 데려올 수 있습니다. 먼저 `/authrestore set`으로 만드세요.",
+	verify_role_dangerous:
+		"${role} 역할에 관리 권한이 있습니다. 인증한 모든 멤버가 그 권한을 받게 됩니다. 다른 역할을 선택하거나 해당 권한을 빼 주세요.",
+	verify_cfg_help_role:
+		"인증한 멤버에게 지급됩니다. 제 역할보다 아래에 있고 관리 권한이 없어야 합니다.",
+	verify_cfg_help_remove_role:
+		"인증한 멤버에게서 제거됩니다(예: '미인증' 역할). 선택 사항: 없으면 비워 두세요.",
+	verify_cfg_help_log:
+		"모든 인증이 여기에 올라오며, 보류된 멤버에는 스태프용 버튼이 붙습니다. 없으면 비워 두세요.",
+	verify_cfg_help_panel:
+		"**인증** 버튼 메시지의 채널입니다. 선택하면 그곳에 올라가고 이전 메시지는 삭제됩니다.",
+	verify_cfg_help_alt:
+		"서버의 다른 계정과 같은 연결을 쓰는 멤버에게 적용할 조치입니다.",
+	verify_cfg_help_evasion:
+		"차단된 계정과 같은 연결을 쓰는 멤버에게 적용할 조치입니다.",
+	verify_cfg_help_vpn:
+		"VPN, Tor, 프록시로 인증하는 멤버에게 적용할 조치입니다.",
+	verify_cfg_help_retention:
+		"연결 지문을 보관하는 기간입니다. 이후 자동으로 삭제됩니다.",
+	verify_cfg_help_dm:
+		"스태프가 승인, 추방, 차단할 때 보류된 멤버에게 DM을 보낼지 정합니다.",
+	verify_cfg_help_authrestore:
+		"인증한 모든 멤버가 AuthRestore에도 저장되어 서버가 다시 데려올 수 있습니다. 먼저 `/authrestore set`으로 만드세요.",
 
 	// /authrestore role
 
@@ -4279,8 +4342,7 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} 접두사가 마음에 안 드시나요? **`/guildconfig bot prefix`**로 바꿀 수 있어요!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"iHorizon에 대해 무엇이든 물어보세요",
+	ai_intro_title: "iHorizon에 대해 무엇이든 물어보세요",
 	ai_intro_text:
 		"iHorizon 문서(명령어, 모듈, 대시보드)를 바탕으로 답해요. 메시지 맨 앞에서 저를 멘션하면 여기서 바로 영어나 프랑스어로 답할게요.",
 	ai_intro_examples:
@@ -5146,7 +5208,8 @@ export default {
 	music_apo_saved: "${emoji} **${name}** 저장 완료 (${stages}단계).",
 	// /shards
 	shards_title: "샤드",
-	shards_description: "${botName}은(는) ${shardCount}개의 샤드에서 실행돼요. 각 샤드는 서버 일부를 맡는 프로세스예요.",
+	shards_description:
+		"${botName}은(는) ${shardCount}개의 샤드에서 실행돼요. 각 샤드는 서버 일부를 맡는 프로세스예요.",
 	shards_state: "상태",
 	shards_here: "이 서버는 샤드 **${shardId}**에 있어요.",
 	shards_browse: "페이지를 넘겨 각 샤드를 확인하세요.",
@@ -5239,6 +5302,8 @@ export default {
 	reactionroles_help_embed_title: "/reactionroles 도움말",
 	command_error_title: "**명령어 실행 중 문제가 발생했어요.**",
 	command_error_report: "**`/report`로 이 문제를 신고해 주세요.**",
+	command_cannot_answer_dm:
+		"${emoji_No} **${guildName}** 서버의 ${channel} 채널에서 명령어에 답할 수 없었어요. 그 채널에서 다음 권한이 없어요: ${permissions}. 서버 관리자에게 권한을 요청하거나 다른 채널에서 명령어를 사용하세요.",
 	guild_blacklisted_leave_desc:
 		"<@${ownerId}> 님, 죄송하지만 iHorizon 블랙리스트에 등록되어 있어요.\n그래서 서버를 떠날게요. 궁금한 점은 개발자에게 문의해 주세요.\n\n양해해 주셔서 감사해요.",
 	owner_guild_title: "서버 소유자",

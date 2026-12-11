@@ -614,10 +614,13 @@ class InfrastructureMonitoring {
 			await client.func.getLanguageData(guildId)
 		);
 
-		// content and embeds are cleared so a legacy panel converts in place.
+		// A legacy panel has its content and embeds cleared to convert in place;
+		// a Components V2 one must get no legacy field at all, not even empty.
+		const legacy = message.flags.has(MessageFlags.IsComponentsV2)
+			? {}
+			: { content: null, embeds: [] };
 		await message.edit({
-			content: null,
-			embeds: [],
+			...legacy,
 			components: [container],
 			files: card
 				? [new AttachmentBuilder(card, { name: CARD_NAME })]

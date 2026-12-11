@@ -726,7 +726,8 @@ export default {
 	about_members: "Mitglieder",
 	about_channels: "Kanäle",
 	about_shards: "Shards",
-	about_shards_value: "${shardCount} (dieser Server ist auf Shard ${shardId})",
+	about_shards_value:
+		"${shardCount} (dieser Server ist auf Shard ${shardId})",
 	about_created: "Erstellt",
 	about_creator: "Erstellt von",
 	about_library: "Gebaut mit",
@@ -749,14 +750,16 @@ export default {
 	about_latency_average: "Durchschnitt",
 	about_latency_down: "nicht erreichbar",
 	about_latency_again: "Erneut messen",
-	about_updates_text: "Hier sind die neuesten Änderungen und Updates für iHorizon.",
+	about_updates_text:
+		"Hier sind die neuesten Änderungen und Updates für iHorizon.",
 	about_release: "Version",
 	about_commit: "Letzter Commit",
 	about_branch: "Branch",
 	about_btn_releases: "Releases",
 	about_btn_commit: "Commit",
 	about_btn_changelog: "Changelog (PDF)",
-	about_changelog_missing: "Für diese Version gibt es noch keine Changelog-Datei.",
+	about_changelog_missing:
+		"Für diese Version gibt es noch keine Changelog-Datei.",
 
 	// /kisakay
 	kisakay_message:
@@ -2285,27 +2288,67 @@ export default {
 		"Die Autoreact-Konfiguration für diesen Kanal wurde entfernt.",
 
 	// Member Count commands
-	// /setmembercount
+	// /membercount
 
-	// /setmembercount
-	setmembercount_not_admin:
-		":x: | Sie müssen ein Administrator dieses Servers sein, um diesen Befehl auszuführen!",
-	setmembercount_helpembed_title: "Set MemberCount Hilfe!",
-	setmembercount_helpembed_description:
-		"/membercount <Aktivieren / Deaktivieren> <Kanalname>",
-	setmembercount_helpembed_fields_name: "Wie benutzt man es?",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = Anzahl der Mitglieder auf dem Server\n{RolesCount} = Anzahl der Rollen\n{BotCount} = Anzahl der Bots auf dem Server\n{ChannelCount} = Anzahl der Kanäle auf dem Server\n{BoostCount} = Anzahl der Server-Boosts\n{VoiceCount} = Gesamtzahl der Mitglieder in Sprachkanälen auf dem Server\n{OnlineCount} = Gesamtzahl der online Mitglieder auf dem Server",
-	setmembercount_logs_embed_title_on_enable: "Set MemberCount Logs",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}> hat den MemberCount von <#${channelId}> auf `${messagei}` gesetzt!",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | MemberCount erfolgreich eingerichtet.",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | MemberCount erfolgreich entfernt.",
-	setmembercount_logs_embed_title_on_disable: "Set MemberCount Logs",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}> hat den MemberCount dieser Gilde entfernt!",
+	// /membercount
+	membercount_title: "Mitgliederzähler",
+	membercount_state_on:
+		"${emoji_Yes} Aktive Zähler: ${counterCount}. iHorizon aktualisiert sie alle 5 Minuten.",
+	membercount_state_off:
+		"${emoji_No} Noch kein Zähler: Wähle unten einen aus und dann seinen Sprachkanal, oder lass iHorizon ihn erstellen.",
+	membercount_counter_member: "Mitglieder",
+	membercount_counter_online: "Mitglieder online",
+	membercount_counter_bot: "Bots",
+	membercount_counter_voice: "Mitglieder im Sprachkanal",
+	membercount_counter_boost: "Boosts",
+	membercount_counter_roles: "Rollen",
+	membercount_counter_channel: "Kanäle",
+	membercount_help_member:
+		"Alle Mitglieder des Servers, Bots eingeschlossen.",
+	membercount_help_online:
+		"Mitglieder, die online, abwesend oder beschäftigt sind.",
+	membercount_help_bot: "Bots auf dem Server.",
+	membercount_help_voice: "Mitglieder, die gerade in einem Sprachkanal sind.",
+	membercount_help_boost: "Server-Boosts.",
+	membercount_help_roles: "Rollen des Servers, @everyone eingeschlossen.",
+	membercount_help_channel: "Kanäle des Servers, Kategorien eingeschlossen.",
+	membercount_default_member: "Mitglieder: {MemberCount}",
+	membercount_default_online: "Online: {OnlineCount}",
+	membercount_default_bot: "Bots: {BotCount}",
+	membercount_default_voice: "Im Sprachkanal: {VoiceCount}",
+	membercount_default_boost: "Boosts: {BoostCount}",
+	membercount_default_roles: "Rollen: {RolesCount}",
+	membercount_default_channel: "Kanäle: {ChannelCount}",
+	membercount_name_hint: "Im Kanalnamen wird ${placeholder} zur Zahl.",
+	membercount_value_off: "Aus",
+	membercount_value_gone: "Kanal gelöscht",
+	membercount_value_paused: "pausiert",
+	membercount_pick_channel: "Sprachkanal, der diesen Zähler zeigt",
+	membercount_create: "Kanal erstellen",
+	membercount_rename: "Namen ändern",
+	membercount_turn_off: "Ausschalten",
+	membercount_turn_on: "Einschalten",
+	membercount_remove: "Entfernen",
+	membercount_modal_title: "Name des Zählerkanals",
+	membercount_name_missing:
+		"${emoji_No} Der Name braucht ${placeholder}: Daraus wird die Zahl.",
+	membercount_channel_used:
+		"${emoji_No} ${channel} zeigt schon den Zähler **${counter}**.",
+	membercount_channel_cant:
+		"${emoji_No} iHorizon kann ${channel} nicht umbenennen: Gib ihm dort ${permissions}.",
+	membercount_created:
+		"${emoji_Yes} ${channel} wurde oben im Server erstellt. Niemand kann beitreten: Der Kanal zeigt nur die Zahl.",
+	membercount_create_failed:
+		"${emoji_No} iHorizon konnte den Kanal nicht erstellen: Es braucht die Berechtigung Kanäle verwalten.",
+	membercount_saved: "Gespeichert.",
+	membercount_removed:
+		"Zähler entfernt. Sein Kanal bleibt: Lösche ihn auf Discord, wenn du ihn nicht mehr brauchst.",
+	membercount_rename_limit:
+		"Discord erlaubt nur zwei Umbenennungen eines Kanals alle 10 Minuten: Eine Änderung kann ein paar Minuten dauern.",
+	membercount_expired: "Panel geschlossen: Starte `/membercount` erneut",
+	membercount_log_title: "Mitgliederzähler",
+	membercount_log_desc:
+		"<@${authorId}> hat den Zähler **${counter}** mit `/membercount` geändert.",
 
 	// Music commands
 	// /p, /loop, /nowplaying, /pause, /resume, /skip, /stop, /queue, /shuffle
@@ -3451,7 +3494,8 @@ export default {
 	schedule_modal_fields_3_label: "Wann? (in 6d, 2h, 10m, 10s)",
 	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
 	schedule_delete_placeholder: "Erinnerung zum Löschen wählen",
-	schedule_delete_pick: "Wähle unten im Menü die Erinnerung, die gelöscht werden soll.",
+	schedule_delete_pick:
+		"Wähle unten im Menü die Erinnerung, die gelöscht werden soll.",
 	schedule_deleteall_ask:
 		"Alle deine Erinnerungen löschen? Das lässt sich nicht rückgängig machen.",
 	schedule_delete_not_found:
@@ -4022,13 +4066,15 @@ export default {
 	verify_panel_privacy:
 		"Deine IP-Adresse wird nie gespeichert: nur ein sicherer, unlesbarer Fingerabdruck deiner Verbindung, an diesen Server gebunden und ${dayCount} Tage aufbewahrt, um Zweitaccounts zu erkennen.",
 	verify_panel_button: "Verifizieren",
-	verify_panel_sent: "${emoji_Yes} Die Nachricht mit dem Button „Verifizieren“ ist in ${channel}.",
+	verify_panel_sent:
+		"${emoji_Yes} Die Nachricht mit dem Button „Verifizieren“ ist in ${channel}.",
 	verify_panel_missing: "Noch nicht gepostet",
 	verify_error_no_site:
 		"${emoji_No} Dieser Bot hat keine Verifizierungsseite: setze `VERIFY_URL` in seiner `.env`.",
 	verify_error_channel:
 		"${emoji_No} Ich kann in diesem Kanal nicht posten: Prüfe dort meine Berechtigungen.",
-	verify_error_not_setup: "Wähle zuerst die Verifiziert-Rolle und schalte die Verifizierung mit `/verify panel` ein.",
+	verify_error_not_setup:
+		"Wähle zuerst die Verifiziert-Rolle und schalte die Verifizierung mit `/verify panel` ein.",
 	verify_setup_title: "Anti-Alt-Verifizierung",
 	verify_setup_on:
 		"An: Neue Mitglieder verifizieren sich über den Button des Panels.",
@@ -4112,22 +4158,34 @@ export default {
 	verify_field_vpn: "VPN, Tor oder Proxy",
 	verify_action_refuse: "Abgelehnt (zum Ausschalten aufgefordert)",
 	verify_dm_approved_title: "Du bist verifiziert",
-	verify_dm_approved_desc: "Das Team von **${guild}** hat deine Verifizierung bestätigt: Du hast jetzt Zugriff auf den Server.",
+	verify_dm_approved_desc:
+		"Das Team von **${guild}** hat deine Verifizierung bestätigt: Du hast jetzt Zugriff auf den Server.",
 	verify_dm_refused_title: "Verifizierung abgelehnt",
-	verify_dm_kicked_desc: "Das Team von **${guild}** hat deine Verifizierung abgelehnt und dich vom Server entfernt.",
-	verify_dm_banned_desc: "Das Team von **${guild}** hat deine Verifizierung abgelehnt und dich vom Server gebannt.",
+	verify_dm_kicked_desc:
+		"Das Team von **${guild}** hat deine Verifizierung abgelehnt und dich vom Server entfernt.",
+	verify_dm_banned_desc:
+		"Das Team von **${guild}** hat deine Verifizierung abgelehnt und dich vom Server gebannt.",
 	verify_dm_open: "Server öffnen",
 	verify_field_dm: "DM nach einer Entscheidung",
-	verify_setup_authrestore_missing: "AuthRestore ist auf diesem Server noch nicht eingerichtet: Erstelle es mit `/authrestore set`. Bis dahin werden verifizierte Mitglieder nicht dafür gespeichert.",
+	verify_setup_authrestore_missing:
+		"AuthRestore ist auf diesem Server noch nicht eingerichtet: Erstelle es mit `/authrestore set`. Bis dahin werden verifizierte Mitglieder nicht dafür gespeichert.",
 	verify_authrestore_on: "Ja: jedes verifizierte Mitglied wird gespeichert",
-	verify_authrestore_not_setup: "An, aber AuthRestore ist nicht eingerichtet (`/authrestore set`)",
-	verify_outcome_no_role: "Verifiziert, aber ich konnte die Rolle nicht vergeben",
-	verify_role_missing: "Die Verifiziert-Rolle existiert nicht mehr: Wähle mit `/verify panel` eine andere.",
-	verify_role_permission: "Mir fehlt die Berechtigung **Rollen verwalten**: Ohne sie kann ich ${role} nicht vergeben.",
-	verify_role_position: "${role} steht auf gleicher Höhe oder über meiner höchsten Rolle: Ziehe meine Rolle unter Servereinstellungen › Rollen darüber.",
-	verify_role_failed: "Discord hat die Vergabe von ${role} abgelehnt. Versuche es gleich noch einmal.",
-	verify_role_then_approve: "Wenn es behoben ist, drücke **Freigeben**: Das Mitglied bekommt die Rolle, ohne sich erneut zu verifizieren.",
-	verify_setup_same_role: "Die zu vergebende und die zu entfernende Rolle dürfen nicht dieselbe sein.",
+	verify_authrestore_not_setup:
+		"An, aber AuthRestore ist nicht eingerichtet (`/authrestore set`)",
+	verify_outcome_no_role:
+		"Verifiziert, aber ich konnte die Rolle nicht vergeben",
+	verify_role_missing:
+		"Die Verifiziert-Rolle existiert nicht mehr: Wähle mit `/verify panel` eine andere.",
+	verify_role_permission:
+		"Mir fehlt die Berechtigung **Rollen verwalten**: Ohne sie kann ich ${role} nicht vergeben.",
+	verify_role_position:
+		"${role} steht auf gleicher Höhe oder über meiner höchsten Rolle: Ziehe meine Rolle unter Servereinstellungen › Rollen darüber.",
+	verify_role_failed:
+		"Discord hat die Vergabe von ${role} abgelehnt. Versuche es gleich noch einmal.",
+	verify_role_then_approve:
+		"Wenn es behoben ist, drücke **Freigeben**: Das Mitglied bekommt die Rolle, ohne sich erneut zu verifizieren.",
+	verify_setup_same_role:
+		"Die zu vergebende und die zu entfernende Rolle dürfen nicht dieselbe sein.",
 	verify_cfg_role_none: "Noch nicht gewählt",
 	verify_cfg_pick_role: "Rolle wählen",
 	verify_cfg_pick_channel: "Kanal wählen",
@@ -4140,17 +4198,28 @@ export default {
 	verify_cfg_need_role: "Wähle zuerst die Verifiziert-Rolle.",
 	verify_cfg_log_title: "Einstellungen der Verifizierung",
 	verify_cfg_log_desc: "${author} hat geändert: **${setting}**",
-	verify_role_dangerous: "${role} hat Moderationsrechte: Jedes verifizierte Mitglied würde sie bekommen. Wähle eine andere Rolle oder entziehe ihr diese Rechte.",
-	verify_cfg_help_role: "Bekommen Mitglieder nach der Verifizierung. Sie muss unter meiner Rolle stehen und darf keine Moderationsrechte haben.",
-	verify_cfg_help_remove_role: "Wird Mitgliedern nach der Verifizierung entzogen, zum Beispiel eine Rolle „Nicht verifiziert“. Optional: leer lassen für keine.",
-	verify_cfg_help_log: "Jede Verifizierung wird hier gepostet, bei zurückgehaltenen Mitgliedern mit Buttons für das Team. Leer lassen für keinen.",
-	verify_cfg_help_panel: "Kanal der Nachricht mit dem Button **Verifizieren**. Bei der Auswahl wird sie dort gepostet und die alte gelöscht.",
-	verify_cfg_help_alt: "Was mit einem Mitglied passiert, das seine Verbindung mit einem anderen Konto des Servers teilt.",
-	verify_cfg_help_evasion: "Was mit einem Mitglied passiert, das seine Verbindung mit einem gebannten Konto teilt.",
-	verify_cfg_help_vpn: "Was mit einem Mitglied passiert, das sich über ein VPN, Tor oder einen Proxy verifiziert.",
-	verify_cfg_help_retention: "Wie lange Verbindungs-Fingerabdrücke aufbewahrt werden. Danach werden sie von selbst gelöscht.",
-	verify_cfg_help_dm: "Ob ein zurückgehaltenes Mitglied eine DM bekommt, wenn das Team es freigibt, kickt oder bannt.",
-	verify_cfg_help_authrestore: "Jedes verifizierte Mitglied wird auch für AuthRestore gespeichert, damit der Server es zurückholen kann. Erstelle es zuerst mit `/authrestore set`.",
+	verify_role_dangerous:
+		"${role} hat Moderationsrechte: Jedes verifizierte Mitglied würde sie bekommen. Wähle eine andere Rolle oder entziehe ihr diese Rechte.",
+	verify_cfg_help_role:
+		"Bekommen Mitglieder nach der Verifizierung. Sie muss unter meiner Rolle stehen und darf keine Moderationsrechte haben.",
+	verify_cfg_help_remove_role:
+		"Wird Mitgliedern nach der Verifizierung entzogen, zum Beispiel eine Rolle „Nicht verifiziert“. Optional: leer lassen für keine.",
+	verify_cfg_help_log:
+		"Jede Verifizierung wird hier gepostet, bei zurückgehaltenen Mitgliedern mit Buttons für das Team. Leer lassen für keinen.",
+	verify_cfg_help_panel:
+		"Kanal der Nachricht mit dem Button **Verifizieren**. Bei der Auswahl wird sie dort gepostet und die alte gelöscht.",
+	verify_cfg_help_alt:
+		"Was mit einem Mitglied passiert, das seine Verbindung mit einem anderen Konto des Servers teilt.",
+	verify_cfg_help_evasion:
+		"Was mit einem Mitglied passiert, das seine Verbindung mit einem gebannten Konto teilt.",
+	verify_cfg_help_vpn:
+		"Was mit einem Mitglied passiert, das sich über ein VPN, Tor oder einen Proxy verifiziert.",
+	verify_cfg_help_retention:
+		"Wie lange Verbindungs-Fingerabdrücke aufbewahrt werden. Danach werden sie von selbst gelöscht.",
+	verify_cfg_help_dm:
+		"Ob ein zurückgehaltenes Mitglied eine DM bekommt, wenn das Team es freigibt, kickt oder bannt.",
+	verify_cfg_help_authrestore:
+		"Jedes verifizierte Mitglied wird auch für AuthRestore gespeichert, damit der Server es zurückholen kann. Erstelle es zuerst mit `/authrestore set`.",
 
 	// /authrestore role
 
@@ -4565,8 +4634,7 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} Mein Präfix stört dich? Nutze **`/guildconfig bot prefix`**, um ihn zu ändern!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"Fragt mich alles zu iHorizon",
+	ai_intro_title: "Fragt mich alles zu iHorizon",
 	ai_intro_text:
 		"Ich antworte anhand der Dokumentation von iHorizon: seine Befehle, seine Module und das Dashboard. Erwähnt mich am Anfang einer Nachricht und ich antworte direkt hier, auf Englisch oder Französisch.",
 	ai_intro_examples:
@@ -5569,6 +5637,8 @@ export default {
 	reactionroles_help_embed_title: "Hilfe zu /reactionroles",
 	command_error_title: "**Beim Befehl ist ein Problem aufgetreten.**",
 	command_error_report: "**Bitte melde dieses Problem mit `/report`.**",
+	command_cannot_answer_dm:
+		"${emoji_No} Ich konnte auf deinen Befehl in ${channel} auf **${guildName}** nicht antworten: Mir fehlt dort ${permissions}. Bitte einen Server-Administrator, sie mir zu geben, oder nutze den Befehl in einem anderen Kanal.",
 	guild_blacklisted_leave_desc:
 		"Hallo <@${ownerId}>, es tut mir leid, aber du stehst auf der Blacklist von iHorizon.\nDeshalb verlasse ich deinen Server. Bei Fragen wende dich bitte an meine Entwickler.\n\nDanke für dein Verständnis.",
 	owner_guild_title: "Server-Besitzer",
