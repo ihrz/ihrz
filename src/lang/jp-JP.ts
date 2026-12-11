@@ -688,7 +688,8 @@ export default {
 	links_gitlab: "私のGitLab",
 
 	// /about
-	about_tagline: "モデレーション、保護、音楽、チケットなど：${botName}は2020年からDiscordサーバーを見守っています。",
+	about_tagline:
+		"モデレーション、保護、音楽、チケットなど：${botName}は2020年からDiscordサーバーを見守っています。",
 	about_tab_overview: "概要",
 	about_tab_system: "システム",
 	about_tab_latency: "レイテンシ",
@@ -701,7 +702,8 @@ export default {
 	about_created: "作成日",
 	about_creator: "作成者",
 	about_library: "使用技術",
-	about_invite_text: "${botName}を気に入りましたか？無料でサーバーに追加できます。",
+	about_invite_text:
+		"${botName}を気に入りましたか？無料でサーバーに追加できます。",
 	about_btn_invite: "サーバーに追加",
 	about_hoster: "ホスト",
 	about_cpu: "CPU",
@@ -725,7 +727,8 @@ export default {
 	about_btn_releases: "リリース",
 	about_btn_commit: "コミット",
 	about_btn_changelog: "変更履歴（PDF）",
-	about_changelog_missing: "このバージョンの変更履歴ファイルはまだありません。",
+	about_changelog_missing:
+		"このバージョンの変更履歴ファイルはまだありません。",
 
 	// /kisakay
 	kisakay_message:
@@ -2210,27 +2213,67 @@ export default {
 		"このチャンネルのオートリアクト設定が削除されました。",
 
 	// Member Count commands
-	// /setmembercount
+	// /membercount
 
-	// /setmembercount
-	setmembercount_not_admin:
-		":x: | このコマンドを要求するには、このサーバーの管理者である必要があります！",
-	setmembercount_helpembed_title: "メンバーカウント設定ヘルプ！",
-	setmembercount_helpembed_description:
-		"/membercount <有効 / 無効> <チャンネル名>",
-	setmembercount_helpembed_fields_name: "使い方",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = サーバーのメンバー数\n{RolesCount} = ロール数\n{BotCount} = サーバーのボット数\n{ChannelCount} = サーバーのチャンネル数\n{BoostCount} = サーバーのブースト数\n{VoiceCount} = サーバーのボイスチャンネルにいるメンバーの総数\n{OnlineCount} = サーバーのオンラインメンバーの総数",
-	setmembercount_logs_embed_title_on_enable: "メンバーカウントログ",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}>さんが <#${channelId}> チャンネルのメンバーカウントを ${messagei} に設定しました！",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | メンバーカウントを設定しました。",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | メンバーカウントを削除しました。",
-	setmembercount_logs_embed_title_on_disable: "メンバーカウントの設定ログ",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}>さんがこのサーバーのメンバーカウントを削除しました！",
+	// /membercount
+	membercount_title: "メンバーカウンター",
+	membercount_state_on:
+		"${emoji_Yes} 有効なカウンター：${counterCount}。iHorizon が 5 分ごとに更新します。",
+	membercount_state_off:
+		"${emoji_No} カウンターはまだありません。下で 1 つ選んでボイスチャンネルを指定するか、iHorizon に作成させてください。",
+	membercount_counter_member: "メンバー",
+	membercount_counter_online: "オンラインのメンバー",
+	membercount_counter_bot: "ボット",
+	membercount_counter_voice: "ボイス中のメンバー",
+	membercount_counter_boost: "ブースト",
+	membercount_counter_roles: "ロール",
+	membercount_counter_channel: "チャンネル",
+	membercount_help_member: "サーバーの全メンバー（ボットを含む）。",
+	membercount_help_online: "オンライン・退席中・取り込み中のメンバー。",
+	membercount_help_bot: "サーバーのボット。",
+	membercount_help_voice: "いまボイスチャンネルにいるメンバー。",
+	membercount_help_boost: "サーバーブースト。",
+	membercount_help_roles: "サーバーのロール（@everyone を含む）。",
+	membercount_help_channel: "サーバーのチャンネル（カテゴリーを含む）。",
+	membercount_default_member: "メンバー：{MemberCount}",
+	membercount_default_online: "オンライン：{OnlineCount}",
+	membercount_default_bot: "ボット：{BotCount}",
+	membercount_default_voice: "ボイス中：{VoiceCount}",
+	membercount_default_boost: "ブースト：{BoostCount}",
+	membercount_default_roles: "ロール：{RolesCount}",
+	membercount_default_channel: "チャンネル：{ChannelCount}",
+	membercount_name_hint:
+		"チャンネル名の ${placeholder} が数字に置き換わります。",
+	membercount_value_off: "オフ",
+	membercount_value_gone: "チャンネル削除済み",
+	membercount_value_paused: "一時停止中",
+	membercount_pick_channel: "このカウンターを表示するボイスチャンネル",
+	membercount_create: "チャンネルを作成",
+	membercount_rename: "名前を変更",
+	membercount_turn_off: "オフにする",
+	membercount_turn_on: "オンにする",
+	membercount_remove: "削除",
+	membercount_modal_title: "カウンターのチャンネル名",
+	membercount_name_missing:
+		"${emoji_No} 名前に ${placeholder} が必要です。これが数字になります。",
+	membercount_channel_used:
+		"${emoji_No} ${channel} はすでにカウンター **${counter}** を表示しています。",
+	membercount_channel_cant:
+		"${emoji_No} iHorizon は ${channel} の名前を変更できません。そのチャンネルで次の権限を付与してください：${permissions}。",
+	membercount_created:
+		"${emoji_Yes} サーバーの一番上に ${channel} を作成しました。誰も参加できず、数字を表示するだけです。",
+	membercount_create_failed:
+		"${emoji_No} iHorizon はチャンネルを作成できませんでした。「チャンネルの管理」権限が必要です。",
+	membercount_saved: "保存しました。",
+	membercount_removed:
+		"カウンターを削除しました。チャンネルは残ります。不要なら Discord で削除してください。",
+	membercount_rename_limit:
+		"Discord ではチャンネル名の変更は 10 分間に 2 回までです。反映まで数分かかることがあります。",
+	membercount_expired:
+		"パネルを閉じました。もう一度 `/membercount` を使ってください",
+	membercount_log_title: "メンバーカウンター",
+	membercount_log_desc:
+		"<@${authorId}> が `/membercount` でカウンター **${counter}** を変更しました。",
 
 	// Music commands
 	// /p, /loop, /nowplaying, /pause, /resume, /skip, /stop, /queue, /shuffle
@@ -3341,8 +3384,10 @@ export default {
 	schedule_modal_fields_3_label: "いつ通知する？（6d, 2h, 10m, 10s）",
 	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
 	schedule_delete_placeholder: "削除するリマインダーを選択",
-	schedule_delete_pick: "下のメニューから削除するリマインダーを選んでください。",
-	schedule_deleteall_ask: "すべてのリマインダーを削除しますか？元に戻せません。",
+	schedule_delete_pick:
+		"下のメニューから削除するリマインダーを選んでください。",
+	schedule_deleteall_ask:
+		"すべてのリマインダーを削除しますか？元に戻せません。",
 	schedule_delete_not_found:
 		"このメンバーのSCHEDULE (${arg0}) は存在しません！",
 	schedule_delete_title_embed: "スケジュールの削除 (${arg0})",
@@ -3901,13 +3946,15 @@ export default {
 	verify_panel_privacy:
 		"IP アドレスは一切保存されません。保存されるのは、このサーバーに紐づいた読み取り不能な安全な接続のフィンガープリントだけで、サブアカウントを見つけるために ${dayCount} 日間保管されます。",
 	verify_panel_button: "認証する",
-	verify_panel_sent: "${emoji_Yes} 認証ボタン付きメッセージは ${channel} にあります。",
+	verify_panel_sent:
+		"${emoji_Yes} 認証ボタン付きメッセージは ${channel} にあります。",
 	verify_panel_missing: "未投稿",
 	verify_error_no_site:
 		"${emoji_No} このボットには認証ページがありません。`.env` に `VERIFY_URL` を設定してください。",
 	verify_error_channel:
 		"${emoji_No} そのチャンネルに投稿できません。そこでの私の権限を確認してください。",
-	verify_error_not_setup: "先に `/verify panel` で認証済みロールを選び、認証をオンにしてください。",
+	verify_error_not_setup:
+		"先に `/verify panel` で認証済みロールを選び、認証をオンにしてください。",
 	verify_setup_title: "サブアカウント対策認証",
 	verify_setup_on: "オン：新しいメンバーはパネルのボタンで認証します。",
 	verify_setup_off:
@@ -3988,26 +4035,38 @@ export default {
 	verify_field_vpn: "VPN、Tor またはプロキシ",
 	verify_action_refuse: "拒否（オフにするよう依頼）",
 	verify_dm_approved_title: "認証されました",
-	verify_dm_approved_desc: "**${guild}** のスタッフがあなたの認証を承認しました。サーバーにアクセスできるようになりました。",
+	verify_dm_approved_desc:
+		"**${guild}** のスタッフがあなたの認証を承認しました。サーバーにアクセスできるようになりました。",
 	verify_dm_refused_title: "認証が拒否されました",
-	verify_dm_kicked_desc: "**${guild}** のスタッフがあなたの認証を拒否し、サーバーからキックしました。",
-	verify_dm_banned_desc: "**${guild}** のスタッフがあなたの認証を拒否し、サーバーからBANしました。",
+	verify_dm_kicked_desc:
+		"**${guild}** のスタッフがあなたの認証を拒否し、サーバーからキックしました。",
+	verify_dm_banned_desc:
+		"**${guild}** のスタッフがあなたの認証を拒否し、サーバーからBANしました。",
 	verify_dm_open: "サーバーを開く",
 	verify_field_dm: "判断後にDM",
-	verify_setup_authrestore_missing: "このサーバーではまだAuthRestoreが設定されていません。`/authrestore set` で作成してください。それまでは認証したメンバーは登録されません。",
+	verify_setup_authrestore_missing:
+		"このサーバーではまだAuthRestoreが設定されていません。`/authrestore set` で作成してください。それまでは認証したメンバーは登録されません。",
 	verify_authrestore_on: "はい：認証したメンバー全員が登録されます",
-	verify_authrestore_not_setup: "オンですが、AuthRestoreが未設定です（`/authrestore set`）",
+	verify_authrestore_not_setup:
+		"オンですが、AuthRestoreが未設定です（`/authrestore set`）",
 	verify_outcome_no_role: "認証済みですが、ロールを付与できませんでした",
-	verify_role_missing: "認証済みロールが存在しません。`/verify panel` で別のロールを選んでください。",
-	verify_role_permission: "**ロールの管理** 権限がないため、${role} を付与できません。",
-	verify_role_position: "${role} が私の最上位ロールと同じか、それより上にあります。サーバー設定 › ロール で私のロールを上に移動してください。",
-	verify_role_failed: "Discord が ${role} の付与を拒否しました。少し待ってからもう一度お試しください。",
-	verify_role_then_approve: "修正後に **承認** を押すと、メンバーは再認証なしでロールを受け取れます。",
-	verify_setup_same_role: "付与するロールと外すロールを同じにすることはできません。",
+	verify_role_missing:
+		"認証済みロールが存在しません。`/verify panel` で別のロールを選んでください。",
+	verify_role_permission:
+		"**ロールの管理** 権限がないため、${role} を付与できません。",
+	verify_role_position:
+		"${role} が私の最上位ロールと同じか、それより上にあります。サーバー設定 › ロール で私のロールを上に移動してください。",
+	verify_role_failed:
+		"Discord が ${role} の付与を拒否しました。少し待ってからもう一度お試しください。",
+	verify_role_then_approve:
+		"修正後に **承認** を押すと、メンバーは再認証なしでロールを受け取れます。",
+	verify_setup_same_role:
+		"付与するロールと外すロールを同じにすることはできません。",
 	verify_cfg_role_none: "未選択",
 	verify_cfg_pick_role: "ロールを選択",
 	verify_cfg_pick_channel: "チャンネルを選択",
-	verify_cfg_expired: "パネルは終了しました。`/verify panel` をもう一度実行してください",
+	verify_cfg_expired:
+		"パネルは終了しました。`/verify panel` をもう一度実行してください",
 	verify_cfg_turn_on: "オンにする",
 	verify_cfg_turn_off: "オフにする",
 	verify_cfg_repost: "メッセージを再投稿",
@@ -4016,17 +4075,28 @@ export default {
 	verify_cfg_need_role: "先に認証済みロールを選んでください。",
 	verify_cfg_log_title: "認証の設定",
 	verify_cfg_log_desc: "${author} が変更：**${setting}**",
-	verify_role_dangerous: "${role} にはモデレーター権限があります。認証したメンバー全員に付与されてしまいます。別のロールを選ぶか、その権限を外してください。",
-	verify_cfg_help_role: "認証後にメンバーへ付与されます。私のロールより下にあり、モデレーター権限を持たない必要があります。",
-	verify_cfg_help_remove_role: "認証後にメンバーから外されます（例：「未認証」ロール）。任意：不要なら空のままにしてください。",
-	verify_cfg_help_log: "認証のたびにここへ投稿され、保留中のメンバーにはスタッフ用のボタンが付きます。不要なら空のままにしてください。",
-	verify_cfg_help_panel: "**認証** ボタン付きメッセージのチャンネルです。選ぶとそこに投稿され、古いものは削除されます。",
-	verify_cfg_help_alt: "サーバーの別アカウントと同じ接続を使うメンバーへの対応です。",
-	verify_cfg_help_evasion: "BANされたアカウントと同じ接続を使うメンバーへの対応です。",
-	verify_cfg_help_vpn: "VPN、Tor、プロキシ経由で認証するメンバーへの対応です。",
-	verify_cfg_help_retention: "接続フィンガープリントの保管期間です。期間が過ぎると自動で削除されます。",
-	verify_cfg_help_dm: "スタッフが承認・キック・BANしたとき、保留中のメンバーにDMを送るかどうかです。",
-	verify_cfg_help_authrestore: "認証したメンバーはAuthRestoreにも登録され、サーバーが復帰させられます。先に `/authrestore set` で作成してください。",
+	verify_role_dangerous:
+		"${role} にはモデレーター権限があります。認証したメンバー全員に付与されてしまいます。別のロールを選ぶか、その権限を外してください。",
+	verify_cfg_help_role:
+		"認証後にメンバーへ付与されます。私のロールより下にあり、モデレーター権限を持たない必要があります。",
+	verify_cfg_help_remove_role:
+		"認証後にメンバーから外されます（例：「未認証」ロール）。任意：不要なら空のままにしてください。",
+	verify_cfg_help_log:
+		"認証のたびにここへ投稿され、保留中のメンバーにはスタッフ用のボタンが付きます。不要なら空のままにしてください。",
+	verify_cfg_help_panel:
+		"**認証** ボタン付きメッセージのチャンネルです。選ぶとそこに投稿され、古いものは削除されます。",
+	verify_cfg_help_alt:
+		"サーバーの別アカウントと同じ接続を使うメンバーへの対応です。",
+	verify_cfg_help_evasion:
+		"BANされたアカウントと同じ接続を使うメンバーへの対応です。",
+	verify_cfg_help_vpn:
+		"VPN、Tor、プロキシ経由で認証するメンバーへの対応です。",
+	verify_cfg_help_retention:
+		"接続フィンガープリントの保管期間です。期間が過ぎると自動で削除されます。",
+	verify_cfg_help_dm:
+		"スタッフが承認・キック・BANしたとき、保留中のメンバーにDMを送るかどうかです。",
+	verify_cfg_help_authrestore:
+		"認証したメンバーはAuthRestoreにも登録され、サーバーが復帰させられます。先に `/authrestore set` で作成してください。",
 
 	// /authrestore ロール
 
@@ -4431,8 +4501,7 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} プレフィックスが気に入らない？ **`/guildconfig bot prefix`** を使って変更してね！",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"iHorizon について何でも聞いてください",
+	ai_intro_title: "iHorizon について何でも聞いてください",
 	ai_intro_text:
 		"iHorizon のドキュメント（コマンド、モジュール、ダッシュボード）をもとに答えます。メッセージの最初で私をメンションすると、ここで英語かフランス語で返信します。",
 	ai_intro_examples:
@@ -5318,13 +5387,15 @@ export default {
 		"${emoji} **${name}** を保存しました（${stages} ステージ）。",
 	// /shards
 	shards_title: "シャード",
-	shards_description: "${botName}は${shardCount}個のシャードで動いています：それぞれがサーバーの一部を担当するプロセスです。",
+	shards_description:
+		"${botName}は${shardCount}個のシャードで動いています：それぞれがサーバーの一部を担当するプロセスです。",
 	shards_state: "状態",
 	shards_here: "このサーバーはシャード **${shardId}** にあります。",
 	shards_browse: "ページをめくって各シャードを確認できます。",
 	shards_this_server: "このサーバーのシャード",
 	shards_share: "サーバーの${percent}%",
-	shards_offline: "このシャードは応答していません：再起動中か停止しています。",
+	shards_offline:
+		"このシャードは応答していません：再起動中か停止しています。",
 	// /shards (bot owners) and the shard card
 	shardinfo_title: "シャード情報",
 	shardinfo_location:
@@ -5411,6 +5482,8 @@ export default {
 	reactionroles_help_embed_title: "/reactionroles のヘルプ",
 	command_error_title: "**コマンドの実行中に問題が発生しました。**",
 	command_error_report: "**`/report` でこの問題を報告してください。**",
+	command_cannot_answer_dm:
+		"${emoji_No} **${guildName}** の ${channel} でコマンドに返信できませんでした。そのチャンネルで次の権限がありません：${permissions}。サーバーの管理者に権限を付与してもらうか、別のチャンネルでコマンドを使ってください。",
 	guild_blacklisted_leave_desc:
 		"<@${ownerId}> さん、申し訳ありませんが、あなたは iHorizon のブラックリストに登録されています。\nそのため、サーバーから退出します。ご質問があれば開発者までご連絡ください。\n\nご理解ありがとうございます。",
 	owner_guild_title: "サーバーのオーナー",

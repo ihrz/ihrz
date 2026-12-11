@@ -713,7 +713,8 @@ export default {
 	about_created: "Создан",
 	about_creator: "Создатель",
 	about_library: "Сделан на",
-	about_invite_text: "Нравится ${botName}? Добавьте его на свой сервер, это бесплатно.",
+	about_invite_text:
+		"Нравится ${botName}? Добавьте его на свой сервер, это бесплатно.",
 	about_btn_invite: "Добавить на сервер",
 	about_hoster: "Хостинг",
 	about_cpu: "ЦП",
@@ -738,7 +739,8 @@ export default {
 	about_btn_releases: "Релизы",
 	about_btn_commit: "Коммит",
 	about_btn_changelog: "Список изменений (PDF)",
-	about_changelog_missing: "Для этой версии пока нет файла со списком изменений.",
+	about_changelog_missing:
+		"Для этой версии пока нет файла со списком изменений.",
 
 	// /kisakay
 	kisakay_message:
@@ -2226,29 +2228,67 @@ export default {
 		"Настройка авто-реакции для этого канала была удалена.",
 
 	// Commandes de décompte des membres
-	// /setmembercount
+	// /membercount
 
-	// /setmembercount
-	setmembercount_not_admin:
-		":x: | Вы должны быть администратором этого сервера, чтобы использовать эту команду!",
-	setmembercount_helpembed_title: "Помощь по установке счетчика участников!",
-	setmembercount_helpembed_description:
-		"/membercount <Включить / Отключить> <Название канала>",
-	setmembercount_helpembed_fields_name: "Как это использовать?",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = количество участников на сервере\n{RolesCount} = количество ролей\n{BotCount} = количество ботов на сервере\n{ChannelCount} = количество каналов на сервере\n{BoostCount} = количество бустов на сервере\n{VoiceCount} = общее количество участников в голосовых каналах на сервере\n{OnlineCount} = общее количество участников онлайн на сервере",
-	setmembercount_logs_embed_title_on_enable:
-		"Журнал установки счетчика участников",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}> установил счетчик участников на <#${channelId}> в `${messagei}`!",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | Успешно установлен счетчик участников.",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | Успешно удален счетчик участников.",
-	setmembercount_logs_embed_title_on_disable:
-		"Журнал удаления счетчика участников",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}> удалил счетчик участников с этого сервера!",
+	// /membercount
+	membercount_title: "Счётчики участников",
+	membercount_state_on:
+		"${emoji_Yes} Активных счётчиков: ${counterCount}. iHorizon обновляет их каждые 5 минут.",
+	membercount_state_off:
+		"${emoji_No} Счётчиков пока нет: выберите один ниже, затем его голосовой канал, или позвольте iHorizon создать канал.",
+	membercount_counter_member: "Участники",
+	membercount_counter_online: "Участники в сети",
+	membercount_counter_bot: "Боты",
+	membercount_counter_voice: "Участники в голосе",
+	membercount_counter_boost: "Бусты",
+	membercount_counter_roles: "Роли",
+	membercount_counter_channel: "Каналы",
+	membercount_help_member: "Все участники сервера, включая ботов.",
+	membercount_help_online: "Участники в сети, неактивные или занятые.",
+	membercount_help_bot: "Боты на сервере.",
+	membercount_help_voice: "Участники в голосовых каналах прямо сейчас.",
+	membercount_help_boost: "Бусты сервера.",
+	membercount_help_roles: "Роли сервера, включая @everyone.",
+	membercount_help_channel: "Каналы сервера, включая категории.",
+	membercount_default_member: "Участники: {MemberCount}",
+	membercount_default_online: "В сети: {OnlineCount}",
+	membercount_default_bot: "Боты: {BotCount}",
+	membercount_default_voice: "В голосе: {VoiceCount}",
+	membercount_default_boost: "Бусты: {BoostCount}",
+	membercount_default_roles: "Роли: {RolesCount}",
+	membercount_default_channel: "Каналы: {ChannelCount}",
+	membercount_name_hint:
+		"В названии канала ${placeholder} заменяется числом.",
+	membercount_value_off: "Выключен",
+	membercount_value_gone: "канал удалён",
+	membercount_value_paused: "на паузе",
+	membercount_pick_channel:
+		"Голосовой канал, который показывает этот счётчик",
+	membercount_create: "Создать канал",
+	membercount_rename: "Изменить название",
+	membercount_turn_off: "Выключить",
+	membercount_turn_on: "Включить",
+	membercount_remove: "Убрать",
+	membercount_modal_title: "Название канала счётчика",
+	membercount_name_missing:
+		"${emoji_No} В названии должно быть ${placeholder}: оно заменяется числом.",
+	membercount_channel_used:
+		"${emoji_No} ${channel} уже показывает счётчик **${counter}**.",
+	membercount_channel_cant:
+		"${emoji_No} iHorizon не может переименовать ${channel}: выдайте ему в этом канале права ${permissions}.",
+	membercount_created:
+		"${emoji_Yes} Канал ${channel} создан вверху сервера. В него нельзя зайти: он только показывает число.",
+	membercount_create_failed:
+		"${emoji_No} iHorizon не смог создать канал: нужно право «Управлять каналами».",
+	membercount_saved: "Сохранено.",
+	membercount_removed:
+		"Счётчик убран. Его канал остаётся: удалите его в Discord, если он больше не нужен.",
+	membercount_rename_limit:
+		"Discord позволяет переименовать канал только дважды за 10 минут: изменение может появиться через несколько минут.",
+	membercount_expired: "Панель закрыта: снова используйте `/membercount`",
+	membercount_log_title: "Счётчики участников",
+	membercount_log_desc:
+		"<@${authorId}> изменил счётчик **${counter}** через `/membercount`.",
 
 	// Команды музыки
 	// /p, /loop, /nowplaying, /pause, /resume, /skip, /stop, /queue, /shuffle
@@ -3347,8 +3387,10 @@ export default {
 	schedule_modal_fields_3_label: "Через сколько? (6d, 2h, 10m, 10s)",
 	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
 	schedule_delete_placeholder: "Выберите напоминание для удаления",
-	schedule_delete_pick: "Выберите в меню ниже напоминание, которое нужно удалить.",
-	schedule_deleteall_ask: "Удалить все ваши напоминания? Это нельзя отменить.",
+	schedule_delete_pick:
+		"Выберите в меню ниже напоминание, которое нужно удалить.",
+	schedule_deleteall_ask:
+		"Удалить все ваши напоминания? Это нельзя отменить.",
 	schedule_delete_not_found:
 		"Не найдено РАСПИСАНИЕ (${arg0}) для этого участника!",
 	schedule_delete_title_embed: "Удаление расписания (${arg0})",
@@ -3908,13 +3950,15 @@ export default {
 	verify_panel_privacy:
 		"Ваш IP-адрес никогда не сохраняется: только защищённый отпечаток подключения, нечитаемый и привязанный к этому серверу. Он хранится ${dayCount} дн., чтобы находить твинки.",
 	verify_panel_button: "Пройти верификацию",
-	verify_panel_sent: "${emoji_Yes} Сообщение с кнопкой верификации находится в ${channel}.",
+	verify_panel_sent:
+		"${emoji_Yes} Сообщение с кнопкой верификации находится в ${channel}.",
 	verify_panel_missing: "Ещё не отправлено",
 	verify_error_no_site:
 		"${emoji_No} У этого бота нет страницы верификации: задайте `VERIFY_URL` в его `.env`.",
 	verify_error_channel:
 		"${emoji_No} Я не могу писать в этот канал: проверьте мои права там.",
-	verify_error_not_setup: "Сначала выберите роль верифицированного и включите верификацию через `/verify panel`.",
+	verify_error_not_setup:
+		"Сначала выберите роль верифицированного и включите верификацию через `/verify panel`.",
 	verify_setup_title: "Верификация против твинков",
 	verify_setup_on:
 		"Включена: новые участники проходят верификацию кнопкой на панели.",
@@ -3997,21 +4041,31 @@ export default {
 	verify_field_vpn: "VPN, Tor или прокси",
 	verify_action_refuse: "Отклоняется (с просьбой отключить)",
 	verify_dm_approved_title: "Вы верифицированы",
-	verify_dm_approved_desc: "Персонал **${guild}** одобрил вашу верификацию: теперь у вас есть доступ к серверу.",
+	verify_dm_approved_desc:
+		"Персонал **${guild}** одобрил вашу верификацию: теперь у вас есть доступ к серверу.",
 	verify_dm_refused_title: "Верификация отклонена",
-	verify_dm_kicked_desc: "Персонал **${guild}** отклонил вашу верификацию и исключил вас с сервера.",
-	verify_dm_banned_desc: "Персонал **${guild}** отклонил вашу верификацию и забанил вас на сервере.",
+	verify_dm_kicked_desc:
+		"Персонал **${guild}** отклонил вашу верификацию и исключил вас с сервера.",
+	verify_dm_banned_desc:
+		"Персонал **${guild}** отклонил вашу верификацию и забанил вас на сервере.",
 	verify_dm_open: "Открыть сервер",
 	verify_field_dm: "ЛС после решения",
-	verify_setup_authrestore_missing: "AuthRestore на этом сервере ещё не настроен: создайте его командой `/authrestore set`. До этого верифицированные участники в нём не сохраняются.",
+	verify_setup_authrestore_missing:
+		"AuthRestore на этом сервере ещё не настроен: создайте его командой `/authrestore set`. До этого верифицированные участники в нём не сохраняются.",
 	verify_authrestore_on: "Да: каждый верифицированный участник сохраняется",
-	verify_authrestore_not_setup: "Включено, но AuthRestore не настроен (`/authrestore set`)",
+	verify_authrestore_not_setup:
+		"Включено, но AuthRestore не настроен (`/authrestore set`)",
 	verify_outcome_no_role: "Верифицирован, но выдать роль не удалось",
-	verify_role_missing: "Роль верифицированного больше не существует: выберите другую командой `/verify panel`.",
-	verify_role_permission: "У меня нет права **Управлять ролями**: без него я не могу выдать ${role}.",
-	verify_role_position: "${role} находится на уровне моей высшей роли или выше: в Настройках сервера › Роли переместите мою роль выше.",
-	verify_role_failed: "Discord не разрешил выдать ${role}. Попробуйте чуть позже.",
-	verify_role_then_approve: "Когда исправите, нажмите **Одобрить**: участник получит роль без повторной верификации.",
+	verify_role_missing:
+		"Роль верифицированного больше не существует: выберите другую командой `/verify panel`.",
+	verify_role_permission:
+		"У меня нет права **Управлять ролями**: без него я не могу выдать ${role}.",
+	verify_role_position:
+		"${role} находится на уровне моей высшей роли или выше: в Настройках сервера › Роли переместите мою роль выше.",
+	verify_role_failed:
+		"Discord не разрешил выдать ${role}. Попробуйте чуть позже.",
+	verify_role_then_approve:
+		"Когда исправите, нажмите **Одобрить**: участник получит роль без повторной верификации.",
 	verify_setup_same_role: "Выдаваемая и снимаемая роль не могут совпадать.",
 	verify_cfg_role_none: "Ещё не выбрана",
 	verify_cfg_pick_role: "Выберите роль",
@@ -4025,17 +4079,28 @@ export default {
 	verify_cfg_need_role: "Сначала выберите роль верифицированного.",
 	verify_cfg_log_title: "Настройки верификации",
 	verify_cfg_log_desc: "${author} меняет: **${setting}**",
-	verify_role_dangerous: "У ${role} есть права модератора: их получил бы каждый верифицированный участник. Выберите другую роль или уберите у неё эти права.",
-	verify_cfg_help_role: "Выдаётся участникам после верификации. Должна быть ниже моей роли и без прав модератора.",
-	verify_cfg_help_remove_role: "Снимается с участников после верификации, например роль «Не верифицирован». Необязательно: оставьте пустым, если не нужно.",
-	verify_cfg_help_log: "Сюда отправляется каждая верификация, с кнопками для команды у задержанных участников. Оставьте пустым, если не нужно.",
-	verify_cfg_help_panel: "Канал сообщения с кнопкой **Верификация**. При выборе сообщение отправляется туда, а старое удаляется.",
-	verify_cfg_help_alt: "Что происходит с участником, у которого общее подключение с другим аккаунтом сервера.",
-	verify_cfg_help_evasion: "Что происходит с участником, у которого общее подключение с забаненным аккаунтом.",
-	verify_cfg_help_vpn: "Что происходит с участником, который проходит верификацию через VPN, Tor или прокси.",
-	verify_cfg_help_retention: "Сколько хранятся отпечатки подключения. Затем они удаляются сами.",
-	verify_cfg_help_dm: "Получает ли задержанный участник ЛС, когда команда одобряет, кикает или банит его.",
-	verify_cfg_help_authrestore: "Каждый верифицированный участник также сохраняется для AuthRestore, чтобы сервер мог его вернуть. Сначала создайте его командой `/authrestore set`.",
+	verify_role_dangerous:
+		"У ${role} есть права модератора: их получил бы каждый верифицированный участник. Выберите другую роль или уберите у неё эти права.",
+	verify_cfg_help_role:
+		"Выдаётся участникам после верификации. Должна быть ниже моей роли и без прав модератора.",
+	verify_cfg_help_remove_role:
+		"Снимается с участников после верификации, например роль «Не верифицирован». Необязательно: оставьте пустым, если не нужно.",
+	verify_cfg_help_log:
+		"Сюда отправляется каждая верификация, с кнопками для команды у задержанных участников. Оставьте пустым, если не нужно.",
+	verify_cfg_help_panel:
+		"Канал сообщения с кнопкой **Верификация**. При выборе сообщение отправляется туда, а старое удаляется.",
+	verify_cfg_help_alt:
+		"Что происходит с участником, у которого общее подключение с другим аккаунтом сервера.",
+	verify_cfg_help_evasion:
+		"Что происходит с участником, у которого общее подключение с забаненным аккаунтом.",
+	verify_cfg_help_vpn:
+		"Что происходит с участником, который проходит верификацию через VPN, Tor или прокси.",
+	verify_cfg_help_retention:
+		"Сколько хранятся отпечатки подключения. Затем они удаляются сами.",
+	verify_cfg_help_dm:
+		"Получает ли задержанный участник ЛС, когда команда одобряет, кикает или банит его.",
+	verify_cfg_help_authrestore:
+		"Каждый верифицированный участник также сохраняется для AuthRestore, чтобы сервер мог его вернуть. Сначала создайте его командой `/authrestore set`.",
 
 	// /authrestore роль
 
@@ -4443,8 +4508,7 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} Не нравится мой префикс? Используй **`/guildconfig bot prefix`**, чтобы изменить его!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"Спросите меня об iHorizon",
+	ai_intro_title: "Спросите меня об iHorizon",
 	ai_intro_text:
 		"Я отвечаю по документации iHorizon: его команды, модули и панель управления. Упомяните меня в начале сообщения, и я отвечу прямо здесь, на английском или французском.",
 	ai_intro_examples:
@@ -5416,6 +5480,8 @@ export default {
 	command_error_title: "**При выполнении команды возникла проблема.**",
 	command_error_report:
 		"**Пожалуйста, сообщите об этой проблеме через `/report`.**",
+	command_cannot_answer_dm:
+		"${emoji_No} Я не смог ответить на вашу команду в ${channel} на сервере **${guildName}**: в этом канале у меня нет прав ${permissions}. Попросите администратора сервера выдать их мне или используйте команду в другом канале.",
 	guild_blacklisted_leave_desc:
 		"Здравствуйте, <@${ownerId}>. К сожалению, вы в чёрном списке iHorizon.\nПоэтому я покидаю ваш сервер. Если есть вопросы, свяжитесь с моими разработчиками.\n\nСпасибо за понимание.",
 	owner_guild_title: "Владельцы сервера",

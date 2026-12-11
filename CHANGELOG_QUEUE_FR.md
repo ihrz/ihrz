@@ -16,6 +16,14 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 📊 Compteurs de membres — un panneau pour tous les compteurs
+
+- **`/membercount`** ouvre un panneau au lieu de demander trois options : choisissez un compteur (membres, membres en ligne, bots, membres en vocal, boosts, rôles, salons), puis son salon vocal, ou appuyez sur **Créer le salon** et iHorizon crée un salon vocal verrouillé en haut du serveur. **Changer le nom** garde votre texte autour du nombre, **Désactiver** met un compteur en pause, **Retirer** l'oublie ; chaque changement est enregistré et affiché tout de suite, et la carte montre ce qu'affiche chaque salon en ce moment
+- Un salon déjà utilisé par un autre compteur, ou qu'iHorizon ne peut pas renommer, est refusé avec les permissions à lui donner
+- Les compteurs ne sont renommés que quand leur nombre change : Discord n'autorise que deux renommages par salon toutes les 10 minutes, et la mise à jour toutes les 5 minutes les utilisait tous, si bien qu'un changement de votre part pouvait attendre 10 minutes
+
+---
+
 ## 🤖 Demandez à iHorizon — mentionnez le bot avec votre question
 
 Mentionnez iHorizon au début d'un message suivi d'une question (`@iHorizon comment configurer le message de bienvenue ?`) et son assistant IA vous répond directement sous votre message, avec jusqu'à 3 liens vers ses sources et une note rappelant que la réponse vient d'une IA et peut contenir des erreurs. Ça marche sur les serveurs en anglais ou en français, et l'assistant répond dans la langue de la question. Chaque compte peut poser 200 questions par jour (partagées avec le dashboard) et 10 toutes les 30 minutes au maximum, une à la fois ; quand une limite est atteinte, le bot dit quand vous pourrez en reposer une. La mention reste un préfixe : `@iHorizon help` lance `help` comme avant, et une mention seule affiche toujours les infos du bot. Sur un serveur qui a son propre préfixe, tout ce qui est écrit après la mention est une question. Pour poser une autre question, répondez simplement à l'une de ses réponses, sans le mentionner à nouveau (chaque question est traitée seule : l'assistant ne se souvient pas de la précédente). Quand iHorizon rejoint un serveur en anglais ou en français, il explique comment lui poser une question juste après sa carte d'arrivée. Les questions et leurs réponses sont conservées 90 jours, lisibles par l'équipe d'iHorizon seulement, pour vérifier et améliorer l'assistant (demandez sur le serveur support pour faire supprimer les vôtres) ; les owners du bot les consultent dans le dashboard (Réglages › IA). La note sous chaque réponse et la carte d'arrivée le disent, avec un lien vers la politique de confidentialité.
@@ -108,6 +116,7 @@ Le panneau du titre en cours a un cœur **Love** : un clic ajoute le titre à vo
 
 ## 🖥️ Dashboard — un seul éditeur de message partout, et plus
 
+- **Cartes publiques** (`discord.wf/@pseudo`) : un écran de chargement sobre sur le fond sombre de la carte, avec le logo d'iHorizon (sans le cadre gris qu'il avait) et une fine barre, au lieu d'un logo qui tournait et pulsait sur une page claire
 - Chaque long champ de message (messages de bienvenue, de départ et en MP, messages de boost, passage de niveau, tags, messages épinglés, embeds, notifier, suggestions, messages envoyés dans un salon…) a maintenant les mêmes outils : la barre de mise en forme, les variables, un lien de salon et un **sélecteur d'emojis** à deux onglets, les **emojis du serveur** et **ceux de Discord** (1 898, cherchables par nom)
 - **Les rôles qu'iHorizon ne peut pas donner sont grisés**, avec la raison (au-dessus du sien, géré par une intégration, Gérer les rôles manquante), partout où il en donne un : rôles d'arrivée, vérification, niveaux, boutique, rôles à réaction, menus de rôles, Google Forms, rôle de soutien, rôles temporaires. Un rôle avec des permissions sensibles (Administrateur, Bannir des membres…) est signalé, avec ce que chacun recevrait, et refusé pour la vérification. Les rôles enregistrés avant sont vérifiés aussi
 - Le **mode nuit** a son propre module (groupe Protection)
@@ -432,6 +441,10 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Commandes préfixe** (`+ban`, `+snipe`…) : elles ne plantent plus quand iHorizon ne peut pas répondre dans le salon. Sans Voir les anciens messages, il répond dans le salon sans citer votre message, et s'il ne peut pas y écrire du tout, il vous dit en message privé quelles permissions lui manquent dans ce salon (une fois toutes les 10 minutes par salon). La vraie erreur n'est plus masquée par une erreur « Components V2 »
+- **`/music play`** avec une playlist Spotify privée ou supprimée, ou un épisode indisponible, dit n'avoir rien trouvé au lieu de planter
+- **`/mod rolepanel`** : choisir des rôles quand iHorizon ne peut pas gérer les rôles, ou valider sans rôle choisi, répondait par une erreur au lieu de l'avertissement ; l'avertissement ne s'affiche plus que pour vous
+- **Erreurs** : quand une commande slash échoue après avoir affiché sa carte, le message d'erreur arrive dans un nouveau message que vous seul voyez, au lieu d'échouer à remplacer la carte
 - **Transcripts sur le web** : les bots ont le même badge **APP** que dans Discord, avec la coche pour ceux que Discord a vérifiés, iHorizon compris
 - **`+transcript`** (la forme à préfixe de `/ticket transcript`) ne finit plus en erreur : le transcript arrive dans vos MP, et le bot le dit dans le salon s'ils sont fermés
 - **`/fun random gay`, `stench` et `trans`** marchent en MP, en groupe et en application utilisateur sans choisir personne : le score est alors le vôtre

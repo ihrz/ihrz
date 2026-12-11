@@ -681,7 +681,8 @@ export default {
 	about_bot_started: "تشغيل البوت",
 	about_version: "نسخة البوت",
 	about_bun: "نسخة Bun",
-	about_latency_text: "مدى سرعة وصول ${botName} إلى Discord والويب، تم قياسه للتو.",
+	about_latency_text:
+		"مدى سرعة وصول ${botName} إلى Discord والويب، تم قياسه للتو.",
 	about_latency_measuring: "جارٍ القياس…",
 	about_latency_gateway: "بوابة Discord",
 	about_latency_website: "موقع iHorizon",
@@ -2110,27 +2111,65 @@ export default {
 		"تمت إزالة تكوين التفاعل التلقائي لهذه القناة.",
 
 	// Member Count commands
-	// /setmembercount
+	// /membercount
 
-	// /setmembercount
-	setmembercount_not_admin:
-		":x: | يجب أن تكون مسؤولًا عن الخادم لتطلب هذا الأمر!",
-	setmembercount_helpembed_title: "مساعدة Set MemberCount!",
-	setmembercount_helpembed_description:
-		"/membercount <تفعيل / إيقاف> <اسم القناة>",
-	setmembercount_helpembed_fields_name: "كيف تستخدمه؟",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = عدد الأعضاء في السيرفر\n{RolesCount} = عدد الرتب\n{BotCount} = عدد البوتات في السيرفر\n{ChannelCount} = عدد القنوات في السيرفر\n{BoostCount} = عدد التعزيزات في السيرفر\n{VoiceCount} = إجمالي عدد الأعضاء في القنوات الصوتية في السيرفر\n{OnlineCount} = إجمالي الأعضاء المتصلين في السيرفر",
-	setmembercount_logs_embed_title_on_enable: "سجلات Set MemberCount",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}> قام بتعيين MemberCount في <#${channelId}> إلى `${messagei}`!",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | تم تعيين MemberCount بنجاح.",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | تم إزالة MemberCount بنجاح.",
-	setmembercount_logs_embed_title_on_disable: "سجلات Set MemberCount",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}> قام بإزالة MemberCount من هذا الخادم!",
+	// /membercount
+	membercount_title: "عدادات الأعضاء",
+	membercount_state_on:
+		"${emoji_Yes} العدادات الشغالة: ${counterCount}. iHorizon بيحدثها كل 5 دقايق.",
+	membercount_state_off:
+		"${emoji_No} مفيش عداد لسه: اختار واحد تحت وبعدين قناته الصوتية، أو سيب iHorizon يعملها.",
+	membercount_counter_member: "الأعضاء",
+	membercount_counter_online: "الأعضاء الأونلاين",
+	membercount_counter_bot: "البوتات",
+	membercount_counter_voice: "الأعضاء في الصوت",
+	membercount_counter_boost: "البوستات",
+	membercount_counter_roles: "الرولات",
+	membercount_counter_channel: "القنوات",
+	membercount_help_member: "كل أعضاء السيرفر، البوتات معاهم.",
+	membercount_help_online: "الأعضاء الأونلاين أو بعيد أو مشغولين.",
+	membercount_help_bot: "بوتات السيرفر.",
+	membercount_help_voice: "الأعضاء اللي في قناة صوتية دلوقتي.",
+	membercount_help_boost: "بوستات السيرفر.",
+	membercount_help_roles: "رولات السيرفر، @everyone معاهم.",
+	membercount_help_channel: "قنوات السيرفر، الكاتيجوريز معاهم.",
+	membercount_default_member: "الأعضاء: {MemberCount}",
+	membercount_default_online: "أونلاين: {OnlineCount}",
+	membercount_default_bot: "البوتات: {BotCount}",
+	membercount_default_voice: "في الصوت: {VoiceCount}",
+	membercount_default_boost: "البوستات: {BoostCount}",
+	membercount_default_roles: "الرولات: {RolesCount}",
+	membercount_default_channel: "القنوات: {ChannelCount}",
+	membercount_name_hint: "في اسم القناة، ${placeholder} بيتحول للرقم.",
+	membercount_value_off: "مقفول",
+	membercount_value_gone: "القناة اتمسحت",
+	membercount_value_paused: "متوقف مؤقتًا",
+	membercount_pick_channel: "القناة الصوتية اللي بتعرض العداد ده",
+	membercount_create: "اعمل القناة",
+	membercount_rename: "غيّر الاسم",
+	membercount_turn_off: "اقفل",
+	membercount_turn_on: "شغّل",
+	membercount_remove: "شيل",
+	membercount_modal_title: "اسم قناة العداد",
+	membercount_name_missing:
+		"${emoji_No} الاسم لازم يكون فيه ${placeholder}: هو اللي بيتحول للرقم.",
+	membercount_channel_used:
+		"${emoji_No} ${channel} بتعرض العداد **${counter}** أصلًا.",
+	membercount_channel_cant:
+		"${emoji_No} iHorizon مش قادر يغيّر اسم ${channel}: اديله ${permissions} في القناة دي.",
+	membercount_created:
+		"${emoji_Yes} اتعملت ${channel} فوق خالص في السيرفر. محدش يقدر يدخلها: هي بس بتعرض الرقم.",
+	membercount_create_failed:
+		"${emoji_No} iHorizon مقدرش يعمل القناة: محتاج صلاحية إدارة القنوات.",
+	membercount_saved: "اتحفظ.",
+	membercount_removed:
+		"العداد اتشال. قناته لسه موجودة: امسحها من Discord لو مش محتاجها.",
+	membercount_rename_limit:
+		"Discord بيسمح بتغيير اسم القناة مرتين بس كل 10 دقايق: التغيير ممكن ياخد كام دقيقة.",
+	membercount_expired: "اللوحة اتقفلت: استخدم `/membercount` تاني",
+	membercount_log_title: "عدادات الأعضاء",
+	membercount_log_desc:
+		"<@${authorId}> غيّر العداد **${counter}** بـ `/membercount`.",
 
 	// Music commands
 	// /p, /loop, /nowplaying, /pause, /resume, /skip, /stop, /queue, /shuffle
@@ -3711,13 +3750,15 @@ export default {
 	verify_panel_privacy:
 		"لا يُحفظ عنوان IP الخاص بك أبدًا: تُحفظ فقط بصمة آمنة لاتصالك، غير قابلة للقراءة ومرتبطة بهذا الخادم، لمدة ${dayCount} يوم لكشف الحسابات البديلة.",
 	verify_panel_button: "تحقق",
-	verify_panel_sent: "${emoji_Yes} الرسالة التي تحتوي زر التحقق موجودة في ${channel}.",
+	verify_panel_sent:
+		"${emoji_Yes} الرسالة التي تحتوي زر التحقق موجودة في ${channel}.",
 	verify_panel_missing: "لم تُنشر بعد",
 	verify_error_no_site:
 		"${emoji_No} لا توجد صفحة تحقق لهذا البوت: عيّن `VERIFY_URL` في ملف `.env` الخاص به.",
 	verify_error_channel:
 		"${emoji_No} لا أستطيع النشر في هذه القناة: تحقق من صلاحياتي فيها.",
-	verify_error_not_setup: "اختر رتبة التحقق وفعّل التحقق أولاً باستخدام `/verify panel`.",
+	verify_error_not_setup:
+		"اختر رتبة التحقق وفعّل التحقق أولاً باستخدام `/verify panel`.",
 	verify_setup_title: "التحقق ضد الحسابات البديلة",
 	verify_setup_on: "مفعّل: الأعضاء الجدد يتحققون عبر زر اللوحة.",
 	verify_setup_off: "متوقف: زر اللوحة يوضح ذلك ولا يتم التحقق من أحد.",
@@ -3797,22 +3838,30 @@ export default {
 	verify_field_vpn: "VPN أو Tor أو بروكسي",
 	verify_action_refuse: "يُرفض (مع طلب إيقافه)",
 	verify_dm_approved_title: "تم التحقق منك",
-	verify_dm_approved_desc: "وافق طاقم **${guild}** على التحقق منك: يمكنك الآن الدخول إلى السيرفر.",
+	verify_dm_approved_desc:
+		"وافق طاقم **${guild}** على التحقق منك: يمكنك الآن الدخول إلى السيرفر.",
 	verify_dm_refused_title: "تم رفض التحقق",
 	verify_dm_kicked_desc: "رفض طاقم **${guild}** التحقق منك وطردك من السيرفر.",
 	verify_dm_banned_desc: "رفض طاقم **${guild}** التحقق منك وحظرك من السيرفر.",
 	verify_dm_open: "فتح السيرفر",
 	verify_field_dm: "رسالة خاصة بعد القرار",
-	verify_setup_authrestore_missing: "لم يتم إعداد AuthRestore على هذا السيرفر بعد: أنشئه باستخدام `/authrestore set`. حتى ذلك الحين لا يتم حفظ الأعضاء الذين تم التحقق منهم فيه.",
+	verify_setup_authrestore_missing:
+		"لم يتم إعداد AuthRestore على هذا السيرفر بعد: أنشئه باستخدام `/authrestore set`. حتى ذلك الحين لا يتم حفظ الأعضاء الذين تم التحقق منهم فيه.",
 	verify_authrestore_on: "نعم: يتم حفظ كل عضو تم التحقق منه",
-	verify_authrestore_not_setup: "مفعّل، لكن AuthRestore غير مُعد (`/authrestore set`)",
+	verify_authrestore_not_setup:
+		"مفعّل، لكن AuthRestore غير مُعد (`/authrestore set`)",
 	verify_outcome_no_role: "تم التحقق، لكن لم أستطع إعطاء الرتبة",
-	verify_role_missing: "رتبة التحقق لم تعد موجودة: اختر رتبة أخرى باستخدام `/verify panel`.",
-	verify_role_permission: "ليس لدي صلاحية **إدارة الرتب**: بدونها لا أستطيع إعطاء ${role}.",
-	verify_role_position: "${role} في نفس مستوى أعلى رتبة لدي أو فوقها: من إعدادات السيرفر › الرتب، ضع رتبتي فوقها.",
+	verify_role_missing:
+		"رتبة التحقق لم تعد موجودة: اختر رتبة أخرى باستخدام `/verify panel`.",
+	verify_role_permission:
+		"ليس لدي صلاحية **إدارة الرتب**: بدونها لا أستطيع إعطاء ${role}.",
+	verify_role_position:
+		"${role} في نفس مستوى أعلى رتبة لدي أو فوقها: من إعدادات السيرفر › الرتب، ضع رتبتي فوقها.",
 	verify_role_failed: "رفض Discord أن أعطي ${role}. حاول مرة أخرى بعد قليل.",
-	verify_role_then_approve: "بعد إصلاح المشكلة، اضغط **موافقة**: يحصل العضو على الرتبة دون التحقق من جديد.",
-	verify_setup_same_role: "لا يمكن أن تكون الرتبة المعطاة والرتبة المزالة هي نفسها.",
+	verify_role_then_approve:
+		"بعد إصلاح المشكلة، اضغط **موافقة**: يحصل العضو على الرتبة دون التحقق من جديد.",
+	verify_setup_same_role:
+		"لا يمكن أن تكون الرتبة المعطاة والرتبة المزالة هي نفسها.",
 	verify_cfg_role_none: "لم يتم الاختيار بعد",
 	verify_cfg_pick_role: "اختر رتبة",
 	verify_cfg_pick_channel: "اختر قناة",
@@ -3825,17 +3874,25 @@ export default {
 	verify_cfg_need_role: "اختر رتبة التحقق أولاً.",
 	verify_cfg_log_title: "إعدادات التحقق",
 	verify_cfg_log_desc: "قام ${author} بتغيير: **${setting}**",
-	verify_role_dangerous: "لدى ${role} صلاحيات إشراف: سيحصل عليها كل عضو تم التحقق منه. اختر رتبة أخرى أو أزل هذه الصلاحيات منها.",
-	verify_cfg_help_role: "تُعطى للأعضاء بعد التحقق. يجب أن تكون تحت رتبتي وبدون صلاحيات إشراف.",
-	verify_cfg_help_remove_role: "تُزال من الأعضاء بعد التحقق، مثل رتبة «غير موثّق». اختياري: اتركها فارغة إن لم تحتجها.",
-	verify_cfg_help_log: "تُنشر كل عملية تحقق هنا، مع أزرار للفريق على الأعضاء المعلّقين. اتركها فارغة إن لم تحتجها.",
-	verify_cfg_help_panel: "قناة الرسالة التي تحتوي زر **التحقق**. عند اختيار قناة تُنشر فيها وتُحذف القديمة.",
+	verify_role_dangerous:
+		"لدى ${role} صلاحيات إشراف: سيحصل عليها كل عضو تم التحقق منه. اختر رتبة أخرى أو أزل هذه الصلاحيات منها.",
+	verify_cfg_help_role:
+		"تُعطى للأعضاء بعد التحقق. يجب أن تكون تحت رتبتي وبدون صلاحيات إشراف.",
+	verify_cfg_help_remove_role:
+		"تُزال من الأعضاء بعد التحقق، مثل رتبة «غير موثّق». اختياري: اتركها فارغة إن لم تحتجها.",
+	verify_cfg_help_log:
+		"تُنشر كل عملية تحقق هنا، مع أزرار للفريق على الأعضاء المعلّقين. اتركها فارغة إن لم تحتجها.",
+	verify_cfg_help_panel:
+		"قناة الرسالة التي تحتوي زر **التحقق**. عند اختيار قناة تُنشر فيها وتُحذف القديمة.",
 	verify_cfg_help_alt: "ما يحدث لعضو يشارك اتصاله مع حساب آخر في السيرفر.",
 	verify_cfg_help_evasion: "ما يحدث لعضو يشارك اتصاله مع حساب محظور.",
 	verify_cfg_help_vpn: "ما يحدث لعضو يتحقق عبر VPN أو Tor أو بروكسي.",
-	verify_cfg_help_retention: "مدة الاحتفاظ ببصمات الاتصال. بعدها تُحذف تلقائياً.",
-	verify_cfg_help_dm: "هل يتلقى العضو المعلّق رسالة خاصة عندما يوافق عليه الفريق أو يطرده أو يحظره.",
-	verify_cfg_help_authrestore: "يُحفظ كل عضو تم التحقق منه أيضاً في AuthRestore ليتمكن السيرفر من إعادته. أنشئه أولاً باستخدام `/authrestore set`.",
+	verify_cfg_help_retention:
+		"مدة الاحتفاظ ببصمات الاتصال. بعدها تُحذف تلقائياً.",
+	verify_cfg_help_dm:
+		"هل يتلقى العضو المعلّق رسالة خاصة عندما يوافق عليه الفريق أو يطرده أو يحظره.",
+	verify_cfg_help_authrestore:
+		"يُحفظ كل عضو تم التحقق منه أيضاً في AuthRestore ليتمكن السيرفر من إعادته. أنشئه أولاً باستخدام `/authrestore set`.",
 
 	// /authrestore دور
 
@@ -4219,8 +4276,7 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} مش عاجبك البريفكس؟ استخدم **`/guildconfig bot prefix`** لتغييره!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"اسألوني عن أي شيء في iHorizon",
+	ai_intro_title: "اسألوني عن أي شيء في iHorizon",
 	ai_intro_text:
 		"أجيب استنادًا إلى توثيق iHorizon: أوامره ووحداته ولوحة التحكم. اذكروني في بداية الرسالة وسأجيبكم هنا مباشرةً، بالإنجليزية أو الفرنسية.",
 	ai_intro_examples:
@@ -5168,6 +5224,8 @@ export default {
 	reactionroles_help_embed_title: "مساعدة /reactionroles",
 	command_error_title: "**الأمر حصل فيه مشكلة.**",
 	command_error_report: "**بلّغ عن المشكلة دي بـ `/report` لو سمحت.**",
+	command_cannot_answer_dm:
+		"${emoji_No} مقدرتش أرد على أمرك في ${channel} في **${guildName}**: ناقصني ${permissions} في القناة دي. اطلب من أدمن السيرفر يديهالي، أو استخدم الأمر في قناة تانية.",
 	guild_blacklisted_leave_desc:
 		"أهلًا <@${ownerId}>، آسف بس إنت في البلاك ليست بتاعة iHorizon.\nعشان كده هسيب السيرفر بتاعك. لو عندك أي سؤال كلّم المطورين بتوعي.\n\nشكرًا لتفهمك.",
 	owner_guild_title: "أصحاب السيرفر",

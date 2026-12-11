@@ -16,6 +16,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 📊 Member counters — one panel for every counter
+
+- **`/membercount`** opens a panel instead of taking three options: pick a counter (members, online members, bots, members in voice, boosts, roles, channels), then its voice channel, or press **Create the channel** and iHorizon makes a locked voice channel at the top of the server. **Change the name** keeps your own text around the number, **Turn off** pauses a counter, **Remove** forgets it; every change is saved and shown at once, and the card shows what each channel displays right now
+- A channel another counter already uses, or one iHorizon can't rename, is refused with the permissions to give it
+- Counters are renamed only when their number changes: Discord allows two renames per channel every 10 minutes, and the 5-minute refresh used them all, so a change of yours could wait 10 minutes
+
+---
+
 ## 🤖 Ask iHorizon — mention the bot with your question
 
 Mention iHorizon at the start of a message followed by a question (`@iHorizon how do I set up the welcome message?`) and its AI assistant answers in reply, with up to 3 links to its sources and a note that the answer comes from an AI and can be wrong. It works on servers whose language is English or French, and answers in the language of the question. Each account can ask 200 questions a day (shared with the dashboard) and 10 every 30 minutes at most, one at a time; when a limit is reached, the bot says when you can ask again. The mention still works as the prefix: `@iHorizon help` runs `help` as before, and a mention alone still shows the bot's info. On a server with its own prefix, everything written after the mention is a question. To ask another question, simply reply to one of its answers, without mentioning it again (each question is answered on its own: the assistant does not remember the previous one). When iHorizon joins a server in English or French, it explains how to ask it a question right after its welcome card. Questions and their answers are kept 90 days, readable by the iHorizon team only, to check and improve the assistant (ask on the support server to have yours deleted); the bot's owners browse them in the dashboard (Settings › AI). The note under each answer and the arrival card say so, with a link to the privacy policy.
@@ -108,6 +116,7 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 
 ## 🖥️ Dashboard — one message editor everywhere, and more
 
+- **Public cards** (`discord.wf/@username`): a calm loading screen on the card's own dark background, with the iHorizon logo (without the grey frame it had) and a thin bar, instead of a spinning, pulsing logo on a light page
 - Every long message field (welcome, leave and DM messages, boost messages, level-up, tags, sticky messages, embeds, the notifier, suggestions, messages sent in a channel…) now has the same tools: the formatting bar, the variables, a channel link and an **emoji picker** with two tabs, the **server's emojis** and **Discord's own emojis** (1,898, searchable by name)
 - **Roles iHorizon can't give are greyed out**, with the reason (above its own role, managed by an integration, Manage Roles missing), everywhere it gives one: join roles, verification, levels, shop, reaction roles, role menus, Google Forms, supporter role, temporary roles. A role with sensitive permissions (Administrator, Ban Members…) is flagged, with what everyone would get, and refused for the verification. Roles saved before are checked too
 - **Night mode** has its own module (Protection group)
@@ -432,6 +441,10 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Prefix commands** (`+ban`, `+snipe`…) no longer crash when iHorizon can't reply in the channel: without Read Message History it answers in the channel without quoting your message, and when it can't write there at all it tells you in a private message which permissions it lacks there (once every 10 minutes per channel). The real error is no longer hidden behind a "Components V2" one
+- **`/music play`** with a private or deleted Spotify playlist, or an unavailable episode, says it found nothing instead of crashing
+- **`/mod rolepanel`**: picking roles while iHorizon can't manage roles, or pressing apply with no role picked, answered with an error instead of the warning; the warning now shows to you only
+- **Errors**: when a slash command fails after showing its card, the error message comes as a new message only you see, instead of failing to replace the card
 - **Transcripts on the web**: bots have the same **APP** badge as in Discord, with its check for the ones Discord verified, iHorizon included
 - **`+transcript`** (the prefix form of `/ticket transcript`) no longer ends in an error: the transcript arrives in your DMs, and the bot says so in the channel if they are closed
 - **`/fun random gay`, `stench` and `trans`** work in DMs, group DMs and as a user-installed app without picking anyone: the score is then yours

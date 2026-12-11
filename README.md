@@ -68,7 +68,7 @@ Click a category to see what it includes.
 - **Suggestion Module**: Structured suggestion system with votes, accept/deny/reply buttons and statuses, from pending to implemented
 - **Role Management**: Role reactions, role buttons, role selection menus, and automated role assignment
 - **Invite Tracking**: Complete invite system with leaderboards, add/remove invites, and detailed analytics
-- **Member Counter**: Dynamic channels showing member count, bot count, boost count, and more with custom formatting
+- **Member Counter**: Voice channels showing members, online members, bots, members in voice, boosts, roles or channels with your own text, set up from one `/membercount` panel that can create the channel for you
 - **Voice Dashboard**: Join-to-create voice channels with customizable interface and permission management
 
 </details>
@@ -196,7 +196,7 @@ Click a category to see what it includes.
 - **Auto-Renew**: Automatically recreate channels at set intervals
 - **Scheduled Tasks**: Time-based command execution and automation
 - **Cooldowns**: Channel-specific slowmode management
-- **Member Counter**: Auto-updating member statistics channels
+- **Member Counter**: Statistics channels refreshed every 5 minutes
 - **PFPS Module**: Automatic random profile picture sharing
 
 </details>

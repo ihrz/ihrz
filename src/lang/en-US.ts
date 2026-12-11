@@ -2203,27 +2203,66 @@ const enUS = {
 		"The autoreact configuration for this channel has been removed.",
 
 	// Member Count commands
-	// /setmembercount
+	// /membercount
 
-	// /setmembercount
-	setmembercount_not_admin:
-		":x: | You must be an administrator of this server to request this command!",
-	setmembercount_helpembed_title: "Set MemberCount Help!",
-	setmembercount_helpembed_description:
-		"/membercount <Enable / Disable> <Channel Name>",
-	setmembercount_helpembed_fields_name: "How to use it?",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = number of members in the server\n{RolesCount} = number of roles\n{BotCount} = number of bots in the server\n{ChannelCount} = number of channels in the server\n{BoostCount} = number of boosts on the server\n{VoiceCount} = total number of members in voice channel on the guild\n{OnlineCount} = total online members in the guild",
-	setmembercount_logs_embed_title_on_enable: "Set MemberCount Logs",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}> set the MemberCount of <#${channelId}> to `${messagei}`!",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | Successfully set MemberCount.",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | Successfully removed MemberCount.",
-	setmembercount_logs_embed_title_on_disable: "Set MemberCount Logs",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}> removed the MemberCount of this guild!",
+	// /membercount
+	membercount_title: "Member counters",
+	membercount_state_on:
+		"${emoji_Yes} Counters on: ${counterCount}. iHorizon updates them every 5 minutes.",
+	membercount_state_off:
+		"${emoji_No} No counter yet: pick one below, then its voice channel, or let iHorizon create it.",
+	membercount_counter_member: "Members",
+	membercount_counter_online: "Online members",
+	membercount_counter_bot: "Bots",
+	membercount_counter_voice: "Members in voice",
+	membercount_counter_boost: "Boosts",
+	membercount_counter_roles: "Roles",
+	membercount_counter_channel: "Channels",
+	membercount_help_member: "Every member of the server, bots included.",
+	membercount_help_online: "Members online, idle or busy.",
+	membercount_help_bot: "Bots on the server.",
+	membercount_help_voice: "Members in a voice channel right now.",
+	membercount_help_boost: "Server Boosts.",
+	membercount_help_roles: "Roles of the server, @everyone included.",
+	membercount_help_channel: "Channels of the server, categories included.",
+	membercount_default_member: "Members: {MemberCount}",
+	membercount_default_online: "Online: {OnlineCount}",
+	membercount_default_bot: "Bots: {BotCount}",
+	membercount_default_voice: "In voice: {VoiceCount}",
+	membercount_default_boost: "Boosts: {BoostCount}",
+	membercount_default_roles: "Roles: {RolesCount}",
+	membercount_default_channel: "Channels: {ChannelCount}",
+	membercount_name_hint:
+		"In the channel name, ${placeholder} becomes the number.",
+	membercount_value_off: "Off",
+	membercount_value_gone: "channel deleted",
+	membercount_value_paused: "paused",
+	membercount_pick_channel: "Voice channel that shows this counter",
+	membercount_create: "Create the channel",
+	membercount_rename: "Change the name",
+	membercount_turn_off: "Turn off",
+	membercount_turn_on: "Turn on",
+	membercount_remove: "Remove",
+	membercount_modal_title: "Counter channel name",
+	membercount_name_missing:
+		"${emoji_No} The name needs ${placeholder}: it becomes the number.",
+	membercount_channel_used:
+		"${emoji_No} ${channel} already shows the counter **${counter}**.",
+	membercount_channel_cant:
+		"${emoji_No} iHorizon can't rename ${channel}: give it ${permissions} in that channel.",
+	membercount_created:
+		"${emoji_Yes} ${channel} created at the top of the server. Nobody can join it: it only shows the number.",
+	membercount_create_failed:
+		"${emoji_No} iHorizon couldn't create the channel: it needs the Manage Channels permission.",
+	membercount_saved: "Saved.",
+	membercount_removed:
+		"Counter removed. Its channel stays: delete it on Discord if you no longer need it.",
+	membercount_rename_limit:
+		"Discord lets a channel be renamed twice every 10 minutes: a change can take a few minutes to show.",
+	membercount_expired: "Panel closed: run `/membercount` again",
+	membercount_log_title: "Member counters",
+	membercount_log_desc:
+		"<@${authorId}> changed the counter **${counter}** with `/membercount`.",
 
 	// Music commands
 	// /p, /loop, /nowplaying, /pause, /resume, /skip, /stop, /queue, /shuffle
@@ -3317,7 +3356,8 @@ const enUS = {
 	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
 	schedule_delete_placeholder: "Choose the reminder to delete",
 	schedule_delete_pick: "Pick the reminder to delete in the menu below.",
-	schedule_deleteall_ask: "Delete all of your reminders? This cannot be undone.",
+	schedule_deleteall_ask:
+		"Delete all of your reminders? This cannot be undone.",
 	schedule_delete_not_found:
 		"There are no SCHEDULES (${arg0}) for this member!",
 	schedule_delete_title_embed: "Deleting a Schedule (${arg0})",
@@ -3874,13 +3914,15 @@ const enUS = {
 	verify_panel_privacy:
 		"Your IP address is never stored: only a secure print of your connection, unreadable and tied to this server, kept ${dayCount} days to spot alternate accounts.",
 	verify_panel_button: "Verify",
-	verify_panel_sent: "${emoji_Yes} The message with the Verify button is in ${channel}.",
+	verify_panel_sent:
+		"${emoji_Yes} The message with the Verify button is in ${channel}.",
 	verify_panel_missing: "Not posted yet",
 	verify_error_no_site:
 		"${emoji_No} This bot has no verification page: set `VERIFY_URL` in its `.env`.",
 	verify_error_channel:
 		"${emoji_No} I can't post in that channel: check my permissions there.",
-	verify_error_not_setup: "Choose the verified role and turn the verification on first, with `/verify panel`.",
+	verify_error_not_setup:
+		"Choose the verified role and turn the verification on first, with `/verify panel`.",
 	verify_setup_title: "Anti-alt verification",
 	verify_setup_on: "On: new members verify with the panel's button.",
 	verify_setup_off: "Off: the panel's button says so and nobody is verified.",
@@ -3960,22 +4002,33 @@ const enUS = {
 	verify_field_vpn: "VPN, Tor or proxy",
 	verify_action_refuse: "Refused (asked to turn it off)",
 	verify_dm_approved_title: "You're verified",
-	verify_dm_approved_desc: "The staff of **${guild}** approved your verification: you now have access to the server.",
+	verify_dm_approved_desc:
+		"The staff of **${guild}** approved your verification: you now have access to the server.",
 	verify_dm_refused_title: "Verification refused",
-	verify_dm_kicked_desc: "The staff of **${guild}** refused your verification and removed you from the server.",
-	verify_dm_banned_desc: "The staff of **${guild}** refused your verification and banned you from the server.",
+	verify_dm_kicked_desc:
+		"The staff of **${guild}** refused your verification and removed you from the server.",
+	verify_dm_banned_desc:
+		"The staff of **${guild}** refused your verification and banned you from the server.",
 	verify_dm_open: "Open the server",
 	verify_field_dm: "DM after a decision",
-	verify_setup_authrestore_missing: "AuthRestore isn't set up on this server yet: create it with `/authrestore set`. Until then, verified members aren't saved for it.",
+	verify_setup_authrestore_missing:
+		"AuthRestore isn't set up on this server yet: create it with `/authrestore set`. Until then, verified members aren't saved for it.",
 	verify_authrestore_on: "Yes: every verified member is saved",
-	verify_authrestore_not_setup: "On, but AuthRestore isn't set up (`/authrestore set`)",
+	verify_authrestore_not_setup:
+		"On, but AuthRestore isn't set up (`/authrestore set`)",
 	verify_outcome_no_role: "Verified, but I couldn't give the role",
-	verify_role_missing: "The verified role no longer exists: choose another one with `/verify panel`.",
-	verify_role_permission: "I don't have the **Manage Roles** permission: without it I can't give ${role}.",
-	verify_role_position: "${role} is at or above my highest role: in Server Settings › Roles, drag my role above it.",
-	verify_role_failed: "Discord refused to let me give ${role}. Try again in a moment.",
-	verify_role_then_approve: "Once it's fixed, press **Approve**: the member gets the role without verifying again.",
-	verify_setup_same_role: "The role to give and the role to remove can't be the same.",
+	verify_role_missing:
+		"The verified role no longer exists: choose another one with `/verify panel`.",
+	verify_role_permission:
+		"I don't have the **Manage Roles** permission: without it I can't give ${role}.",
+	verify_role_position:
+		"${role} is at or above my highest role: in Server Settings › Roles, drag my role above it.",
+	verify_role_failed:
+		"Discord refused to let me give ${role}. Try again in a moment.",
+	verify_role_then_approve:
+		"Once it's fixed, press **Approve**: the member gets the role without verifying again.",
+	verify_setup_same_role:
+		"The role to give and the role to remove can't be the same.",
 	verify_cfg_role_none: "Not chosen yet",
 	verify_cfg_pick_role: "Choose a role",
 	verify_cfg_pick_channel: "Choose a channel",
@@ -3988,17 +4041,28 @@ const enUS = {
 	verify_cfg_need_role: "Choose the verified role first.",
 	verify_cfg_log_title: "Verification settings",
 	verify_cfg_log_desc: "${author} changed: **${setting}**",
-	verify_role_dangerous: "${role} has moderator permissions: every verified member would get them. Choose another role, or take these permissions off it.",
-	verify_cfg_help_role: "Given to members once they are verified. It must be below my role and hold no moderator permission.",
-	verify_cfg_help_remove_role: "Taken off members once they are verified, for example an \"Unverified\" role. Optional: leave it empty for none.",
-	verify_cfg_help_log: "Each verification is posted here, with buttons for the staff on held members. Leave it empty for none.",
-	verify_cfg_help_panel: "Channel of the message with the **Verify** button. Choosing one posts it there and deletes the old one.",
-	verify_cfg_help_alt: "What happens to a member who shares their connection with another account of the server.",
-	verify_cfg_help_evasion: "What happens to a member who shares their connection with a banned account.",
-	verify_cfg_help_vpn: "What happens to a member who verifies through a VPN, Tor or a proxy.",
-	verify_cfg_help_retention: "How long connection prints are kept. They are then erased by themselves.",
-	verify_cfg_help_dm: "Whether a held member gets a DM when the staff approve, kick or ban them.",
-	verify_cfg_help_authrestore: "Every verified member is also saved for AuthRestore, so the server can bring them back. Create it first with `/authrestore set`.",
+	verify_role_dangerous:
+		"${role} has moderator permissions: every verified member would get them. Choose another role, or take these permissions off it.",
+	verify_cfg_help_role:
+		"Given to members once they are verified. It must be below my role and hold no moderator permission.",
+	verify_cfg_help_remove_role:
+		'Taken off members once they are verified, for example an "Unverified" role. Optional: leave it empty for none.',
+	verify_cfg_help_log:
+		"Each verification is posted here, with buttons for the staff on held members. Leave it empty for none.",
+	verify_cfg_help_panel:
+		"Channel of the message with the **Verify** button. Choosing one posts it there and deletes the old one.",
+	verify_cfg_help_alt:
+		"What happens to a member who shares their connection with another account of the server.",
+	verify_cfg_help_evasion:
+		"What happens to a member who shares their connection with a banned account.",
+	verify_cfg_help_vpn:
+		"What happens to a member who verifies through a VPN, Tor or a proxy.",
+	verify_cfg_help_retention:
+		"How long connection prints are kept. They are then erased by themselves.",
+	verify_cfg_help_dm:
+		"Whether a held member gets a DM when the staff approve, kick or ban them.",
+	verify_cfg_help_authrestore:
+		"Every verified member is also saved for AuthRestore, so the server can bring them back. Create it first with `/authrestore set`.",
 
 	// /authrestore role
 
@@ -4406,8 +4470,7 @@ const enUS = {
 		"\n-# ${emoji_VC_OpenChat} Don’t like my prefix? Use **`/guildconfig bot prefix`** to change it!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"Ask me anything about iHorizon",
+	ai_intro_title: "Ask me anything about iHorizon",
 	ai_intro_text:
 		"I answer from iHorizon's documentation: its commands, its modules and the dashboard. Mention me at the start of a message and I reply right here, in English or French.",
 	ai_intro_examples:
@@ -5382,6 +5445,8 @@ const enUS = {
 	reactionroles_help_embed_title: "/reactionroles help",
 	command_error_title: "**The command ran into a problem.**",
 	command_error_report: "**Please report this issue with `/report`.**",
+	command_cannot_answer_dm:
+		"${emoji_No} I couldn't answer your command in ${channel} on **${guildName}**: I'm missing ${permissions} in that channel. Ask a server administrator to give them to me, or use the command in another channel.",
 	guild_blacklisted_leave_desc:
 		"Dear <@${ownerId}>, I'm sorry, but you have been blacklisted from iHorizon.\nAs a result, I am leaving your server. If you have any questions, please contact my developers.\n\nThank you for your understanding.",
 	owner_guild_title: "Server owners",

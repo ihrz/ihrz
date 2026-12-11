@@ -29,10 +29,12 @@ import {
 	Guild,
 	GuildMember,
 	Message,
+	MessageFlags,
 	PermissionFlagsBits,
 	PermissionResolvable,
 	PermissionsBitField
 } from "discord.js";
+import { isCannotAnswerError } from "./modules/prefixReply.js";
 import { LanguageData } from "../../types/languageData.js";
 import { Command } from "../../types/command";
 import { getPermissionByValue } from "./functions/permissonsCalculator.js";
@@ -351,13 +353,20 @@ export async function preExecutionCooldown(
 }
 
 async function handleExecutionError(ctx: ExecutionContext, error: unknown) {
+	// iHorizon can't write in the channel: the author was told in DM.
+	if (isCannotAnswerError(error)) return;
+
 	const interaction = isInteractionSource(ctx.source);
 	const errorBlock = `${ctx.lang.command_error_title}\n\`\`\`TS\n/${ctx.target.name}\n${error}\`\`\`\n`;
 
-	if (interaction) {
-		await ctx.client.func.method.interactionSend(ctx.source, {
-			content: errorBlock + ctx.lang.command_error_report
-		});
+	if (isInteractionSource(ctx.source)) {
+		const content = errorBlock + ctx.lang.command_error_report;
+		// A reply already there may be a card, which can't take text: the
+		// error goes in a message of its own.
+		const answer = ctx.source.replied
+			? ctx.source.followUp({ content, flags: MessageFlags.Ephemeral })
+			: ctx.client.func.method.interactionSend(ctx.source, { content });
+		await Promise.resolve(answer).catch(() => {});
 	}
 
 	const member = await getMember(ctx.source);

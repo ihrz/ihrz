@@ -712,11 +712,13 @@ export default {
 	about_members: "Membros",
 	about_channels: "Canais",
 	about_shards: "Shards",
-	about_shards_value: "${shardCount} (este servidor está no shard ${shardId})",
+	about_shards_value:
+		"${shardCount} (este servidor está no shard ${shardId})",
 	about_created: "Criado",
 	about_creator: "Criado por",
 	about_library: "Feito com",
-	about_invite_text: "Gosta do ${botName}? Adicione-o ao seu servidor, é grátis.",
+	about_invite_text:
+		"Gosta do ${botName}? Adicione-o ao seu servidor, é grátis.",
 	about_btn_invite: "Adicionar a um servidor",
 	about_hoster: "Hospedado por",
 	about_cpu: "CPU",
@@ -734,14 +736,16 @@ export default {
 	about_latency_average: "Média",
 	about_latency_down: "inacessível",
 	about_latency_again: "Medir outra vez",
-	about_updates_text: "Aqui estão as últimas alterações e atualizações do iHorizon.",
+	about_updates_text:
+		"Aqui estão as últimas alterações e atualizações do iHorizon.",
 	about_release: "Versão",
 	about_commit: "Último commit",
 	about_branch: "Ramo",
 	about_btn_releases: "Versões",
 	about_btn_commit: "Commit",
 	about_btn_changelog: "Changelog (PDF)",
-	about_changelog_missing: "Ainda não há arquivo de changelog para esta versão.",
+	about_changelog_missing:
+		"Ainda não há arquivo de changelog para esta versão.",
 
 	// /kisakay
 	kisakay_message:
@@ -2253,27 +2257,66 @@ export default {
 		"A configuração de reação automática para este canal foi removida.",
 
 	// Member Count commands
-	// /setmembercount
+	// /membercount
 
-	// /setmembercount
-	setmembercount_not_admin:
-		":x: | Você precisa ser um administrador deste servidor para usar este comando!",
-	setmembercount_helpembed_title: "Set MemberCount Help !",
-	setmembercount_helpembed_description:
-		"/membercount <Ativar / Desativar> <Nome do canal>",
-	setmembercount_helpembed_fields_name: "Como usá-lo?",
-	setmembercount_helpembed_fields_value:
-		"{MemberCount} = número de membros no servidor\n{RolesCount} = número de cargos\n{BotCount} = número de bots no servidor\n{ChannelCount} = número de canais no servidor\n{BoostCount} = número de impulsos no servidor\n{VoiceCount} = número total de membros nos canais de voz no servidor\n{OnlineCount} = total de membros online no servidor",
-	setmembercount_logs_embed_title_on_enable: "Set MemberCount Logs",
-	setmembercount_logs_embed_description_on_enable:
-		"<@${authorId}> set the MemberCount of <#${channelId}> to `${messagei}`!",
-	setmembercount_command_work_on_enable:
-		"${emoji_Yes} | Successfully set MemberCount.",
-	setmembercount_command_work_on_disable:
-		"${emoji_Yes} | Successfully removed MemberCount.",
-	setmembercount_logs_embed_title_on_disable: "Set MemberCount Logs",
-	setmembercount_logs_embed_description_on_disable:
-		"<@${authorId}> removeu o MemberCount deste servidor!",
+	// /membercount
+	membercount_title: "Contadores de membros",
+	membercount_state_on:
+		"${emoji_Yes} Contadores ativos: ${counterCount}. O iHorizon atualiza-os a cada 5 minutos.",
+	membercount_state_off:
+		"${emoji_No} Ainda não há contadores: escolhe um abaixo e depois o canal de voz, ou deixa o iHorizon criá-lo.",
+	membercount_counter_member: "Membros",
+	membercount_counter_online: "Membros online",
+	membercount_counter_bot: "Bots",
+	membercount_counter_voice: "Membros em voz",
+	membercount_counter_boost: "Boosts",
+	membercount_counter_roles: "Cargos",
+	membercount_counter_channel: "Canais",
+	membercount_help_member: "Todos os membros do servidor, bots incluídos.",
+	membercount_help_online: "Membros online, ausentes ou ocupados.",
+	membercount_help_bot: "Bots do servidor.",
+	membercount_help_voice: "Membros num canal de voz neste momento.",
+	membercount_help_boost: "Boosts do servidor.",
+	membercount_help_roles: "Cargos do servidor, @everyone incluído.",
+	membercount_help_channel: "Canais do servidor, categorias incluídas.",
+	membercount_default_member: "Membros: {MemberCount}",
+	membercount_default_online: "Online: {OnlineCount}",
+	membercount_default_bot: "Bots: {BotCount}",
+	membercount_default_voice: "Em voz: {VoiceCount}",
+	membercount_default_boost: "Boosts: {BoostCount}",
+	membercount_default_roles: "Cargos: {RolesCount}",
+	membercount_default_channel: "Canais: {ChannelCount}",
+	membercount_name_hint:
+		"No nome do canal, ${placeholder} passa a ser o número.",
+	membercount_value_off: "Desativado",
+	membercount_value_gone: "canal eliminado",
+	membercount_value_paused: "em pausa",
+	membercount_pick_channel: "Canal de voz que mostra este contador",
+	membercount_create: "Criar o canal",
+	membercount_rename: "Mudar o nome",
+	membercount_turn_off: "Desativar",
+	membercount_turn_on: "Ativar",
+	membercount_remove: "Remover",
+	membercount_modal_title: "Nome do canal do contador",
+	membercount_name_missing:
+		"${emoji_No} O nome precisa de ${placeholder}: passa a ser o número.",
+	membercount_channel_used:
+		"${emoji_No} ${channel} já mostra o contador **${counter}**.",
+	membercount_channel_cant:
+		"${emoji_No} O iHorizon não consegue mudar o nome de ${channel}: dá-lhe ${permissions} nesse canal.",
+	membercount_created:
+		"${emoji_Yes} ${channel} criado no topo do servidor. Ninguém pode entrar: só mostra o número.",
+	membercount_create_failed:
+		"${emoji_No} O iHorizon não conseguiu criar o canal: precisa da permissão Gerir canais.",
+	membercount_saved: "Guardado.",
+	membercount_removed:
+		"Contador removido. O canal fica: elimina-o no Discord se já não precisares dele.",
+	membercount_rename_limit:
+		"O Discord só deixa mudar o nome de um canal duas vezes a cada 10 minutos: uma alteração pode demorar alguns minutos.",
+	membercount_expired: "Painel fechado: usa `/membercount` de novo",
+	membercount_log_title: "Contadores de membros",
+	membercount_log_desc:
+		"<@${authorId}> alterou o contador **${counter}** com `/membercount`.",
 
 	// Music commands
 	// /p, /loop, /nowplaying, /pause, /resume, /skip, /stop, /queue, /shuffle
@@ -3382,7 +3425,8 @@ export default {
 	schedule_modal_fields_3_placeholder: "2h, 1d, 30m",
 	schedule_delete_placeholder: "Escolha o lembrete a apagar",
 	schedule_delete_pick: "Escolha no menu abaixo o lembrete que quer apagar.",
-	schedule_deleteall_ask: "Apagar todos os seus lembretes? Não dá para desfazer.",
+	schedule_deleteall_ask:
+		"Apagar todos os seus lembretes? Não dá para desfazer.",
 	schedule_delete_not_found: "Não há AGENDA (${arg0}) para este membro!",
 	schedule_delete_title_embed: "Deletando uma Agenda (${arg0})",
 	schedule_delete_confirm: "Agenda deletada!",
@@ -3952,13 +3996,15 @@ export default {
 	verify_panel_privacy:
 		"O teu endereço IP nunca é guardado: só uma impressão digital segura da tua ligação, ilegível e associada a este servidor, guardada durante ${dayCount} dias para detetar contas alternativas.",
 	verify_panel_button: "Verificar",
-	verify_panel_sent: "${emoji_Yes} A mensagem com o botão Verificar está em ${channel}.",
+	verify_panel_sent:
+		"${emoji_Yes} A mensagem com o botão Verificar está em ${channel}.",
 	verify_panel_missing: "Ainda não publicada",
 	verify_error_no_site:
 		"${emoji_No} Este bot não tem página de verificação: define `VERIFY_URL` no seu `.env`.",
 	verify_error_channel:
 		"${emoji_No} Não consigo publicar nesse canal: verifica as minhas permissões lá.",
-	verify_error_not_setup: "Escolhe primeiro o cargo de verificado e ativa a verificação com `/verify panel`.",
+	verify_error_not_setup:
+		"Escolhe primeiro o cargo de verificado e ativa a verificação com `/verify panel`.",
 	verify_setup_title: "Verificação contra contas alternativas",
 	verify_setup_on:
 		"Ativada: os novos membros verificam-se com o botão do painel.",
@@ -4044,22 +4090,33 @@ export default {
 	verify_field_vpn: "VPN, Tor ou proxy",
 	verify_action_refuse: "Recusado (pedido para o desligar)",
 	verify_dm_approved_title: "Estás verificado",
-	verify_dm_approved_desc: "A staff de **${guild}** aprovou a tua verificação: já tens acesso ao servidor.",
+	verify_dm_approved_desc:
+		"A staff de **${guild}** aprovou a tua verificação: já tens acesso ao servidor.",
 	verify_dm_refused_title: "Verificação recusada",
-	verify_dm_kicked_desc: "A staff de **${guild}** recusou a tua verificação e expulsou-te do servidor.",
-	verify_dm_banned_desc: "A staff de **${guild}** recusou a tua verificação e baniu-te do servidor.",
+	verify_dm_kicked_desc:
+		"A staff de **${guild}** recusou a tua verificação e expulsou-te do servidor.",
+	verify_dm_banned_desc:
+		"A staff de **${guild}** recusou a tua verificação e baniu-te do servidor.",
 	verify_dm_open: "Abrir o servidor",
 	verify_field_dm: "MP após uma decisão",
-	verify_setup_authrestore_missing: "O AuthRestore ainda não está configurado neste servidor: cria-o com `/authrestore set`. Até lá, os membros verificados não são guardados nele.",
+	verify_setup_authrestore_missing:
+		"O AuthRestore ainda não está configurado neste servidor: cria-o com `/authrestore set`. Até lá, os membros verificados não são guardados nele.",
 	verify_authrestore_on: "Sim: cada membro verificado é guardado",
-	verify_authrestore_not_setup: "Ativado, mas o AuthRestore não está configurado (`/authrestore set`)",
+	verify_authrestore_not_setup:
+		"Ativado, mas o AuthRestore não está configurado (`/authrestore set`)",
 	verify_outcome_no_role: "Verificado, mas não consegui dar o cargo",
-	verify_role_missing: "O cargo de verificado já não existe: escolhe outro com `/verify panel`.",
-	verify_role_permission: "Não tenho a permissão **Gerir cargos**: sem ela não posso dar ${role}.",
-	verify_role_position: "${role} está ao mesmo nível ou acima do meu cargo mais alto: em Definições do servidor › Cargos, põe o meu cargo acima.",
-	verify_role_failed: "O Discord não me deixou dar ${role}. Tenta de novo daqui a pouco.",
-	verify_role_then_approve: "Depois de corrigido, carrega em **Aprovar**: o membro recebe o cargo sem se verificar outra vez.",
-	verify_setup_same_role: "O cargo a dar e o cargo a retirar não podem ser o mesmo.",
+	verify_role_missing:
+		"O cargo de verificado já não existe: escolhe outro com `/verify panel`.",
+	verify_role_permission:
+		"Não tenho a permissão **Gerir cargos**: sem ela não posso dar ${role}.",
+	verify_role_position:
+		"${role} está ao mesmo nível ou acima do meu cargo mais alto: em Definições do servidor › Cargos, põe o meu cargo acima.",
+	verify_role_failed:
+		"O Discord não me deixou dar ${role}. Tenta de novo daqui a pouco.",
+	verify_role_then_approve:
+		"Depois de corrigido, carrega em **Aprovar**: o membro recebe o cargo sem se verificar outra vez.",
+	verify_setup_same_role:
+		"O cargo a dar e o cargo a retirar não podem ser o mesmo.",
 	verify_cfg_role_none: "Ainda não escolhido",
 	verify_cfg_pick_role: "Escolhe um cargo",
 	verify_cfg_pick_channel: "Escolhe um canal",
@@ -4072,17 +4129,28 @@ export default {
 	verify_cfg_need_role: "Escolhe primeiro o cargo de verificado.",
 	verify_cfg_log_title: "Definições da verificação",
 	verify_cfg_log_desc: "${author} alterou: **${setting}**",
-	verify_role_dangerous: "${role} tem permissões de moderação: cada membro verificado ficaria com elas. Escolhe outro cargo ou retira-lhe essas permissões.",
-	verify_cfg_help_role: "Dado aos membros depois de verificados. Tem de estar abaixo do meu cargo e não ter permissões de moderação.",
-	verify_cfg_help_remove_role: "Retirado aos membros depois de verificados, por exemplo um cargo «Não verificado». Opcional: deixa vazio para nenhum.",
-	verify_cfg_help_log: "Cada verificação é publicada aqui, com botões para a equipa nos membros retidos. Deixa vazio para nenhum.",
-	verify_cfg_help_panel: "Canal da mensagem com o botão **Verificar**. Ao escolher um, é publicada lá e a antiga é apagada.",
-	verify_cfg_help_alt: "O que acontece a um membro que partilha a ligação com outra conta do servidor.",
-	verify_cfg_help_evasion: "O que acontece a um membro que partilha a ligação com uma conta banida.",
-	verify_cfg_help_vpn: "O que acontece a um membro que se verifica através de uma VPN, Tor ou um proxy.",
-	verify_cfg_help_retention: "Durante quanto tempo se guardam as impressões de ligação. Depois apagam-se sozinhas.",
-	verify_cfg_help_dm: "Se um membro retido recebe uma MD quando a equipa o aprova, expulsa ou bane.",
-	verify_cfg_help_authrestore: "Cada membro verificado também é guardado para o AuthRestore, para que o servidor o possa trazer de volta. Cria-o primeiro com `/authrestore set`.",
+	verify_role_dangerous:
+		"${role} tem permissões de moderação: cada membro verificado ficaria com elas. Escolhe outro cargo ou retira-lhe essas permissões.",
+	verify_cfg_help_role:
+		"Dado aos membros depois de verificados. Tem de estar abaixo do meu cargo e não ter permissões de moderação.",
+	verify_cfg_help_remove_role:
+		"Retirado aos membros depois de verificados, por exemplo um cargo «Não verificado». Opcional: deixa vazio para nenhum.",
+	verify_cfg_help_log:
+		"Cada verificação é publicada aqui, com botões para a equipa nos membros retidos. Deixa vazio para nenhum.",
+	verify_cfg_help_panel:
+		"Canal da mensagem com o botão **Verificar**. Ao escolher um, é publicada lá e a antiga é apagada.",
+	verify_cfg_help_alt:
+		"O que acontece a um membro que partilha a ligação com outra conta do servidor.",
+	verify_cfg_help_evasion:
+		"O que acontece a um membro que partilha a ligação com uma conta banida.",
+	verify_cfg_help_vpn:
+		"O que acontece a um membro que se verifica através de uma VPN, Tor ou um proxy.",
+	verify_cfg_help_retention:
+		"Durante quanto tempo se guardam as impressões de ligação. Depois apagam-se sozinhas.",
+	verify_cfg_help_dm:
+		"Se um membro retido recebe uma MD quando a equipa o aprova, expulsa ou bane.",
+	verify_cfg_help_authrestore:
+		"Cada membro verificado também é guardado para o AuthRestore, para que o servidor o possa trazer de volta. Cria-o primeiro com `/authrestore set`.",
 
 	// /authrestore função
 
@@ -4490,8 +4558,7 @@ export default {
 		"\n-# ${emoji_VC_OpenChat} Não gostas do meu prefixo? Usa **`/guildconfig bot prefix`** para o alterar!",
 
 	// Mention assistant ("@iHorizon <question>", src/core/modules/mentionAssistant.ts)
-	ai_intro_title:
-		"Perguntem-me tudo sobre o iHorizon",
+	ai_intro_title: "Perguntem-me tudo sobre o iHorizon",
 	ai_intro_text:
 		"Respondo com base na documentação do iHorizon: os seus comandos, os seus módulos e o dashboard. Mencionem-me no início de uma mensagem e respondo aqui mesmo, em inglês ou em francês.",
 	ai_intro_examples:
@@ -5472,6 +5539,8 @@ export default {
 	reactionroles_help_embed_title: "Ajuda de /reactionroles",
 	command_error_title: "**O comando encontrou um problema.**",
 	command_error_report: "**Por favor, reporta este problema com `/report`.**",
+	command_cannot_answer_dm:
+		"${emoji_No} Não consegui responder ao teu comando em ${channel} em **${guildName}**: falta-me ${permissions} nesse canal. Pede a um administrador do servidor para mos dar, ou usa o comando noutro canal.",
 	guild_blacklisted_leave_desc:
 		"Olá <@${ownerId}>, lamento, mas estás na lista negra do iHorizon.\nPor isso, vou sair do teu servidor. Se tiveres dúvidas, contacta os meus programadores.\n\nObrigado pela compreensão.",
 	owner_guild_title: "Donos do servidor",
