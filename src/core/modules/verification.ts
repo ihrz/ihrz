@@ -638,6 +638,15 @@ export async function sendVerifyPanel(
 	return panel;
 }
 
+/**
+ * The gateway saves for AuthRestore once it has this answer: only who was let
+ * in or waits for the staff, never a banned, kicked or refused account.
+ */
+export const savedForAuthRestore = (
+	event: Pick<GatewayLink.VerifySubmittedEvent, "authRestore">,
+	outcome: Outcome
+) => event.authRestore && (outcome === "verified" || outcome === "held");
+
 /** A member verified on the page: judge, act, log (gateway event guild.verify.submitted). */
 export async function handleVerifySubmitted(
 	client: Client,
@@ -703,7 +712,7 @@ export async function handleVerifySubmitted(
 		outcome,
 		matches: judgement.matches,
 		banned: judgement.banned,
-		authRestore: event.authRestore
+		authRestore: savedForAuthRestore(event, outcome)
 	});
 	return { status: outcome, roleGiven };
 }
@@ -741,7 +750,7 @@ async function verifyFromNetwork(
 		outcome,
 		matches: [],
 		banned: [],
-		authRestore: event.authRestore,
+		authRestore: savedForAuthRestore(event, outcome),
 		network
 	});
 	return { status: outcome, roleGiven };

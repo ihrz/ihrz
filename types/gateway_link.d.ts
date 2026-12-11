@@ -167,7 +167,8 @@ export namespace GatewayLink {
 		userId: string;
 		// 64 lowercase hex.
 		print: string;
-		// The gateway saved them for AuthRestore (linked, scope guilds.join granted).
+		// AuthRestore is linked and the scope guilds.join granted: the gateway saves
+		// them after the answer, if it is "verified" or "held".
 		authRestore: boolean;
 		// The address is in a public list of shared networks (HorizonGateway
 		// src/net_lists.rs, kept in memory): Tor, a VPN, iCloud Private Relay, a

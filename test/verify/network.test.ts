@@ -31,7 +31,8 @@ import {
 	handleVerifySubmitted,
 	memberKey,
 	networkOf,
-	printKey
+	printKey,
+	savedForAuthRestore
 } from "../../src/core/modules/verification.ts";
 
 // A verification from a shared network (Tor, VPN, Private Relay, hosting):
@@ -136,5 +137,16 @@ describe("verification from a shared network", () => {
 		expect(networkOf({ network: "satellite" as never })).toBeNull();
 		expect(networkOf({ network: null })).toBeNull();
 		expect(networkOf({})).toBeNull();
+	});
+
+	test("AuthRestore keeps who was let in or waits, never who was refused", () => {
+		const linked = { authRestore: true };
+		for (const outcome of ["verified", "held"] as const)
+			expect(savedForAuthRestore(linked, outcome)).toBe(true);
+		for (const outcome of ["banned", "kicked", "vpn"] as const)
+			expect(savedForAuthRestore(linked, outcome)).toBe(false);
+		expect(savedForAuthRestore({ authRestore: false }, "verified")).toBe(
+			false
+		);
 	});
 });
