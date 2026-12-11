@@ -3952,15 +3952,13 @@ export default {
 	verify_panel_privacy:
 		"O teu endereço IP nunca é guardado: só uma impressão digital segura da tua ligação, ilegível e associada a este servidor, guardada durante ${dayCount} dias para detetar contas alternativas.",
 	verify_panel_button: "Verificar",
-	verify_panel_sent:
-		"${emoji_Yes} O painel de verificação está em ${channel}.",
-	verify_panel_missing: "Não publicado: usa `/verify panel`",
+	verify_panel_sent: "${emoji_Yes} A mensagem com o botão Verificar está em ${channel}.",
+	verify_panel_missing: "Ainda não publicada",
 	verify_error_no_site:
 		"${emoji_No} Este bot não tem página de verificação: define `VERIFY_URL` no seu `.env`.",
 	verify_error_channel:
 		"${emoji_No} Não consigo publicar nesse canal: verifica as minhas permissões lá.",
-	verify_error_not_setup:
-		"${emoji_No} Ativa primeiro a verificação com `/verify setup`.",
+	verify_error_not_setup: "Escolhe primeiro o cargo de verificado e ativa a verificação com `/verify panel`.",
 	verify_setup_title: "Verificação contra contas alternativas",
 	verify_setup_on:
 		"Ativada: os novos membros verificam-se com o botão do painel.",
@@ -3968,8 +3966,6 @@ export default {
 		"Desativada: o botão do painel indica-o e ninguém é verificado.",
 	verify_setup_role_unmanageable:
 		"${emoji_No} Não consigo dar esse cargo: escolhe um cargo abaixo do meu que nenhuma integração gira.",
-	verify_setup_retention_range:
-		"${emoji_No} As impressões digitais são guardadas de 30 a 365 dias.",
 	verify_field_role: "Cargo de verificado",
 	verify_field_remove_role: "Cargo retirado",
 	verify_field_log: "Canal de registos",
@@ -3977,7 +3973,7 @@ export default {
 	verify_field_evasion: "Evasão de banimento",
 	verify_field_retention: "Impressões guardadas",
 	verify_field_authrestore: "Guardado para o AuthRestore",
-	verify_field_panel: "Painel",
+	verify_field_panel: "Mensagem de verificação",
 	verify_retention_value: "${dayCount} dias",
 	verify_action_allow: "Deixado entrar, com registo",
 	verify_action_hold: "Retido para a staff",
@@ -4057,6 +4053,36 @@ export default {
 	verify_setup_authrestore_missing: "O AuthRestore ainda não está configurado neste servidor: cria-o com `/authrestore set`. Até lá, os membros verificados não são guardados nele.",
 	verify_authrestore_on: "Sim: cada membro verificado é guardado",
 	verify_authrestore_not_setup: "Ativado, mas o AuthRestore não está configurado (`/authrestore set`)",
+	verify_outcome_no_role: "Verificado, mas não consegui dar o cargo",
+	verify_role_missing: "O cargo de verificado já não existe: escolhe outro com `/verify panel`.",
+	verify_role_permission: "Não tenho a permissão **Gerir cargos**: sem ela não posso dar ${role}.",
+	verify_role_position: "${role} está ao mesmo nível ou acima do meu cargo mais alto: em Definições do servidor › Cargos, põe o meu cargo acima.",
+	verify_role_failed: "O Discord não me deixou dar ${role}. Tenta de novo daqui a pouco.",
+	verify_role_then_approve: "Depois de corrigido, carrega em **Aprovar**: o membro recebe o cargo sem se verificar outra vez.",
+	verify_setup_same_role: "O cargo a dar e o cargo a retirar não podem ser o mesmo.",
+	verify_cfg_role_none: "Ainda não escolhido",
+	verify_cfg_pick_role: "Escolhe um cargo",
+	verify_cfg_pick_channel: "Escolhe um canal",
+	verify_cfg_expired: "Painel fechado: usa `/verify panel` outra vez",
+	verify_cfg_turn_on: "Ativar",
+	verify_cfg_turn_off: "Desativar",
+	verify_cfg_repost: "Publicar a mensagem de novo",
+	verify_cfg_open_page: "Abrir a página",
+	verify_cfg_saved: "Guardado.",
+	verify_cfg_need_role: "Escolhe primeiro o cargo de verificado.",
+	verify_cfg_log_title: "Definições da verificação",
+	verify_cfg_log_desc: "${author} alterou: **${setting}**",
+	verify_role_dangerous: "${role} tem permissões de moderação: cada membro verificado ficaria com elas. Escolhe outro cargo ou retira-lhe essas permissões.",
+	verify_cfg_help_role: "Dado aos membros depois de verificados. Tem de estar abaixo do meu cargo e não ter permissões de moderação.",
+	verify_cfg_help_remove_role: "Retirado aos membros depois de verificados, por exemplo um cargo «Não verificado». Opcional: deixa vazio para nenhum.",
+	verify_cfg_help_log: "Cada verificação é publicada aqui, com botões para a equipa nos membros retidos. Deixa vazio para nenhum.",
+	verify_cfg_help_panel: "Canal da mensagem com o botão **Verificar**. Ao escolher um, é publicada lá e a antiga é apagada.",
+	verify_cfg_help_alt: "O que acontece a um membro que partilha a ligação com outra conta do servidor.",
+	verify_cfg_help_evasion: "O que acontece a um membro que partilha a ligação com uma conta banida.",
+	verify_cfg_help_vpn: "O que acontece a um membro que se verifica através de uma VPN, Tor ou um proxy.",
+	verify_cfg_help_retention: "Durante quanto tempo se guardam as impressões de ligação. Depois apagam-se sozinhas.",
+	verify_cfg_help_dm: "Se um membro retido recebe uma MD quando a equipa o aprova, expulsa ou bane.",
+	verify_cfg_help_authrestore: "Cada membro verificado também é guardado para o AuthRestore, para que o servidor o possa trazer de volta. Cria-o primeiro com `/authrestore set`.",
 
 	// /authrestore função
 

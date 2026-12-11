@@ -26,7 +26,9 @@ import {
 	approveMember,
 	getVerifyConfig,
 	giveVerifiedRole,
-	notifyDecision
+	notifyDecision,
+	readMember,
+	roleProblemText
 } from "../../../core/modules/verification.js";
 import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
@@ -37,12 +39,7 @@ export const subCommand: SubCommand = {
 		lang: LanguageData
 	) => {
 		const user = interaction.options.getUser("member", true);
-		const approved = await approveMember(
-			interaction.guildId,
-			user.id,
-			interaction.user.id
-		);
-		if (!approved)
+		if (!(await readMember(interaction.guildId, user.id)))
 			return sendCard(
 				client,
 				interaction,
@@ -52,8 +49,23 @@ export const subCommand: SubCommand = {
 		const member = await interaction.guild.members
 			.fetch(user.id)
 			.catch(() => null);
-		if (member && config)
-			await giveVerifiedRole(member, config, lang.verify_reason_approved);
+		if (member && config) {
+			const problem = await giveVerifiedRole(
+				member,
+				config,
+				lang.verify_reason_approved
+			);
+			if (problem)
+				return sendCard(
+					client,
+					interaction,
+					notice(
+						"danger",
+						roleProblemText(lang, problem, config.roleId)
+					)
+				);
+		}
+		await approveMember(interaction.guildId, user.id, interaction.user.id);
 		await notifyDecision(
 			client,
 			interaction.guild,

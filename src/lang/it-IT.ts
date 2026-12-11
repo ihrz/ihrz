@@ -3980,14 +3980,13 @@ export default {
 	verify_panel_privacy:
 		"Il tuo indirizzo IP non viene mai salvato: solo un'impronta sicura della tua connessione, illeggibile e legata a questo server, conservata ${dayCount} giorni per individuare gli account secondari.",
 	verify_panel_button: "Verifica",
-	verify_panel_sent: "${emoji_Yes} Il pannello di verifica è in ${channel}.",
-	verify_panel_missing: "Non pubblicato: usa `/verify panel`",
+	verify_panel_sent: "${emoji_Yes} Il messaggio con il pulsante Verifica è in ${channel}.",
+	verify_panel_missing: "Non ancora pubblicato",
 	verify_error_no_site:
 		"${emoji_No} Questo bot non ha una pagina di verifica: imposta `VERIFY_URL` nel suo `.env`.",
 	verify_error_channel:
 		"${emoji_No} Non posso scrivere in quel canale: controlla i miei permessi lì.",
-	verify_error_not_setup:
-		"${emoji_No} Prima attiva la verifica con `/verify setup`.",
+	verify_error_not_setup: "Scegli prima il ruolo verificato e attiva la verifica con `/verify panel`.",
 	verify_setup_title: "Verifica anti-account secondari",
 	verify_setup_on:
 		"Attivata: i nuovi membri si verificano con il pulsante del pannello.",
@@ -3995,8 +3994,6 @@ export default {
 		"Disattivata: il pulsante del pannello lo indica e nessuno viene verificato.",
 	verify_setup_role_unmanageable:
 		"${emoji_No} Non posso dare quel ruolo: scegline uno sotto il mio che nessuna integrazione gestisce.",
-	verify_setup_retention_range:
-		"${emoji_No} Le impronte si conservano da 30 a 365 giorni.",
 	verify_field_role: "Ruolo dei verificati",
 	verify_field_remove_role: "Ruolo rimosso",
 	verify_field_log: "Canale dei log",
@@ -4004,7 +4001,7 @@ export default {
 	verify_field_evasion: "Elusione del ban",
 	verify_field_retention: "Impronte conservate",
 	verify_field_authrestore: "Salvato per AuthRestore",
-	verify_field_panel: "Pannello",
+	verify_field_panel: "Messaggio di verifica",
 	verify_retention_value: "${dayCount} giorni",
 	verify_action_allow: "Fatto entrare, registrato nei log",
 	verify_action_hold: "Trattenuto per lo staff",
@@ -4081,6 +4078,36 @@ export default {
 	verify_setup_authrestore_missing: "AuthRestore non è ancora configurato su questo server: crealo con `/authrestore set`. Fino ad allora, i membri verificati non vengono salvati.",
 	verify_authrestore_on: "Sì: ogni membro verificato viene salvato",
 	verify_authrestore_not_setup: "Attivo, ma AuthRestore non è configurato (`/authrestore set`)",
+	verify_outcome_no_role: "Verificato, ma non sono riuscito a dare il ruolo",
+	verify_role_missing: "Il ruolo verificato non esiste più: scegline un altro con `/verify panel`.",
+	verify_role_permission: "Non ho il permesso **Gestisci ruoli**: senza, non posso dare ${role}.",
+	verify_role_position: "${role} è allo stesso livello o sopra il mio ruolo più alto: in Impostazioni server › Ruoli, sposta il mio ruolo sopra.",
+	verify_role_failed: "Discord ha rifiutato di farmi dare ${role}. Riprova tra un momento.",
+	verify_role_then_approve: "Una volta risolto, premi **Approva**: il membro riceve il ruolo senza verificarsi di nuovo.",
+	verify_setup_same_role: "Il ruolo da dare e quello da togliere non possono essere lo stesso.",
+	verify_cfg_role_none: "Non ancora scelto",
+	verify_cfg_pick_role: "Scegli un ruolo",
+	verify_cfg_pick_channel: "Scegli un canale",
+	verify_cfg_expired: "Pannello chiuso: esegui di nuovo `/verify panel`",
+	verify_cfg_turn_on: "Attiva",
+	verify_cfg_turn_off: "Disattiva",
+	verify_cfg_repost: "Pubblica di nuovo il messaggio",
+	verify_cfg_open_page: "Apri la pagina",
+	verify_cfg_saved: "Salvato.",
+	verify_cfg_need_role: "Scegli prima il ruolo verificato.",
+	verify_cfg_log_title: "Impostazioni della verifica",
+	verify_cfg_log_desc: "${author} ha modificato: **${setting}**",
+	verify_role_dangerous: "${role} ha permessi di moderazione: ogni membro verificato li riceverebbe. Scegli un altro ruolo o toglili a questo.",
+	verify_cfg_help_role: "Dato ai membri una volta verificati. Deve stare sotto il mio ruolo e non avere permessi di moderazione.",
+	verify_cfg_help_remove_role: "Tolto ai membri una volta verificati, per esempio un ruolo «Non verificato». Facoltativo: lascia vuoto per nessuno.",
+	verify_cfg_help_log: "Ogni verifica viene pubblicata qui, con i pulsanti per lo staff sui membri trattenuti. Lascia vuoto per nessuno.",
+	verify_cfg_help_panel: "Canale del messaggio con il pulsante **Verifica**. Sceglierne uno lo pubblica lì ed elimina il vecchio.",
+	verify_cfg_help_alt: "Cosa succede a un membro che condivide la connessione con un altro account del server.",
+	verify_cfg_help_evasion: "Cosa succede a un membro che condivide la connessione con un account bannato.",
+	verify_cfg_help_vpn: "Cosa succede a un membro che si verifica tramite VPN, Tor o un proxy.",
+	verify_cfg_help_retention: "Per quanto tempo si conservano le impronte di connessione. Poi si cancellano da sole.",
+	verify_cfg_help_dm: "Se un membro trattenuto riceve un MP quando lo staff lo approva, lo espelle o lo banna.",
+	verify_cfg_help_authrestore: "Ogni membro verificato viene salvato anche per AuthRestore, così il server può riportarlo indietro. Crealo prima con `/authrestore set`.",
 
 	// /authrestore role
 

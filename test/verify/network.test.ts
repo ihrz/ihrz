@@ -44,7 +44,11 @@ const PRINT = "c".repeat(64);
 
 function setup(config: Record<string, unknown>) {
 	const added: string[] = [];
-	const role = { id: ROLE, editable: true };
+	const role = {
+		id: ROLE,
+		editable: true,
+		permissions: { any: () => false }
+	};
 	const member = {
 		id: USER,
 		user: { bot: false, username: "alice", createdTimestamp: 0 },

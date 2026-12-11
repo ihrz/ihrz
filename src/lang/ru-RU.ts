@@ -3908,14 +3908,13 @@ export default {
 	verify_panel_privacy:
 		"Ваш IP-адрес никогда не сохраняется: только защищённый отпечаток подключения, нечитаемый и привязанный к этому серверу. Он хранится ${dayCount} дн., чтобы находить твинки.",
 	verify_panel_button: "Пройти верификацию",
-	verify_panel_sent: "${emoji_Yes} Панель верификации в ${channel}.",
-	verify_panel_missing: "Не опубликована: используйте `/verify panel`",
+	verify_panel_sent: "${emoji_Yes} Сообщение с кнопкой верификации находится в ${channel}.",
+	verify_panel_missing: "Ещё не отправлено",
 	verify_error_no_site:
 		"${emoji_No} У этого бота нет страницы верификации: задайте `VERIFY_URL` в его `.env`.",
 	verify_error_channel:
 		"${emoji_No} Я не могу писать в этот канал: проверьте мои права там.",
-	verify_error_not_setup:
-		"${emoji_No} Сначала включите верификацию через `/verify setup`.",
+	verify_error_not_setup: "Сначала выберите роль верифицированного и включите верификацию через `/verify panel`.",
 	verify_setup_title: "Верификация против твинков",
 	verify_setup_on:
 		"Включена: новые участники проходят верификацию кнопкой на панели.",
@@ -3923,8 +3922,6 @@ export default {
 		"Выключена: кнопка на панели сообщает об этом, и никто не проходит верификацию.",
 	verify_setup_role_unmanageable:
 		"${emoji_No} Я не могу выдать эту роль: выберите роль ниже моей, которой не управляет ни одна интеграция.",
-	verify_setup_retention_range:
-		"${emoji_No} Отпечатки хранятся от 30 до 365 дней.",
 	verify_field_role: "Роль верифицированных",
 	verify_field_remove_role: "Снимаемая роль",
 	verify_field_log: "Канал логов",
@@ -3932,7 +3929,7 @@ export default {
 	verify_field_evasion: "Обход бана",
 	verify_field_retention: "Хранение отпечатков",
 	verify_field_authrestore: "Сохранение для AuthRestore",
-	verify_field_panel: "Панель",
+	verify_field_panel: "Сообщение верификации",
 	verify_retention_value: "${dayCount} дн.",
 	verify_action_allow: "Пропускается, с записью в лог",
 	verify_action_hold: "Задерживается до решения стаффа",
@@ -4009,6 +4006,36 @@ export default {
 	verify_setup_authrestore_missing: "AuthRestore на этом сервере ещё не настроен: создайте его командой `/authrestore set`. До этого верифицированные участники в нём не сохраняются.",
 	verify_authrestore_on: "Да: каждый верифицированный участник сохраняется",
 	verify_authrestore_not_setup: "Включено, но AuthRestore не настроен (`/authrestore set`)",
+	verify_outcome_no_role: "Верифицирован, но выдать роль не удалось",
+	verify_role_missing: "Роль верифицированного больше не существует: выберите другую командой `/verify panel`.",
+	verify_role_permission: "У меня нет права **Управлять ролями**: без него я не могу выдать ${role}.",
+	verify_role_position: "${role} находится на уровне моей высшей роли или выше: в Настройках сервера › Роли переместите мою роль выше.",
+	verify_role_failed: "Discord не разрешил выдать ${role}. Попробуйте чуть позже.",
+	verify_role_then_approve: "Когда исправите, нажмите **Одобрить**: участник получит роль без повторной верификации.",
+	verify_setup_same_role: "Выдаваемая и снимаемая роль не могут совпадать.",
+	verify_cfg_role_none: "Ещё не выбрана",
+	verify_cfg_pick_role: "Выберите роль",
+	verify_cfg_pick_channel: "Выберите канал",
+	verify_cfg_expired: "Панель закрыта: снова выполните `/verify panel`",
+	verify_cfg_turn_on: "Включить",
+	verify_cfg_turn_off: "Выключить",
+	verify_cfg_repost: "Отправить сообщение снова",
+	verify_cfg_open_page: "Открыть страницу",
+	verify_cfg_saved: "Сохранено.",
+	verify_cfg_need_role: "Сначала выберите роль верифицированного.",
+	verify_cfg_log_title: "Настройки верификации",
+	verify_cfg_log_desc: "${author} меняет: **${setting}**",
+	verify_role_dangerous: "У ${role} есть права модератора: их получил бы каждый верифицированный участник. Выберите другую роль или уберите у неё эти права.",
+	verify_cfg_help_role: "Выдаётся участникам после верификации. Должна быть ниже моей роли и без прав модератора.",
+	verify_cfg_help_remove_role: "Снимается с участников после верификации, например роль «Не верифицирован». Необязательно: оставьте пустым, если не нужно.",
+	verify_cfg_help_log: "Сюда отправляется каждая верификация, с кнопками для команды у задержанных участников. Оставьте пустым, если не нужно.",
+	verify_cfg_help_panel: "Канал сообщения с кнопкой **Верификация**. При выборе сообщение отправляется туда, а старое удаляется.",
+	verify_cfg_help_alt: "Что происходит с участником, у которого общее подключение с другим аккаунтом сервера.",
+	verify_cfg_help_evasion: "Что происходит с участником, у которого общее подключение с забаненным аккаунтом.",
+	verify_cfg_help_vpn: "Что происходит с участником, который проходит верификацию через VPN, Tor или прокси.",
+	verify_cfg_help_retention: "Сколько хранятся отпечатки подключения. Затем они удаляются сами.",
+	verify_cfg_help_dm: "Получает ли задержанный участник ЛС, когда команда одобряет, кикает или банит его.",
+	verify_cfg_help_authrestore: "Каждый верифицированный участник также сохраняется для AuthRestore, чтобы сервер мог его вернуть. Сначала создайте его командой `/authrestore set`.",
 
 	// /authrestore роль
 

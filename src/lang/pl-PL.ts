@@ -3216,15 +3216,13 @@ export default {
 	verify_panel_privacy:
 		"Twój adres IP nigdy nie jest zapisywany: tylko bezpieczny odcisk twojego połączenia, nieczytelny i powiązany z tym serwerem, przechowywany przez ${dayCount} dni, aby wykrywać multikonta.",
 	verify_panel_button: "Zweryfikuj",
-	verify_panel_sent:
-		"${emoji_Yes} Panel weryfikacji jest na kanale ${channel}.",
-	verify_panel_missing: "Nie opublikowano: użyj `/verify panel`",
+	verify_panel_sent: "${emoji_Yes} Wiadomość z przyciskiem weryfikacji jest na ${channel}.",
+	verify_panel_missing: "Jeszcze nie opublikowano",
 	verify_error_no_site:
 		"${emoji_No} Ten bot nie ma strony weryfikacji: ustaw `VERIFY_URL` w jego `.env`.",
 	verify_error_channel:
 		"${emoji_No} Nie mogę pisać na tym kanale: sprawdź tam moje uprawnienia.",
-	verify_error_not_setup:
-		"${emoji_No} Najpierw włącz weryfikację przez `/verify setup`.",
+	verify_error_not_setup: "Najpierw wybierz rolę zweryfikowanego i włącz weryfikację przez `/verify panel`.",
 	verify_setup_title: "Weryfikacja przeciw multikontom",
 	verify_setup_on:
 		"Włączona: nowi członkowie weryfikują się przyciskiem z panelu.",
@@ -3232,8 +3230,6 @@ export default {
 		"Wyłączona: przycisk panelu o tym informuje i nikt nie jest weryfikowany.",
 	verify_setup_role_unmanageable:
 		"${emoji_No} Nie mogę nadać tej roli: wybierz rolę poniżej mojej, którą nie zarządza żadna integracja.",
-	verify_setup_retention_range:
-		"${emoji_No} Odciski są przechowywane od 30 do 365 dni.",
 	verify_field_role: "Rola zweryfikowanych",
 	verify_field_remove_role: "Odbierana rola",
 	verify_field_log: "Kanał logów",
@@ -3241,7 +3237,7 @@ export default {
 	verify_field_evasion: "Obejście bana",
 	verify_field_retention: "Przechowywanie odcisków",
 	verify_field_authrestore: "Zapis do AuthRestore",
-	verify_field_panel: "Panel",
+	verify_field_panel: "Wiadomość weryfikacyjna",
 	verify_retention_value: "${dayCount} dni",
 	verify_action_allow: "Wpuszczenie, z wpisem w logach",
 	verify_action_hold: "Wstrzymanie do decyzji staffu",
@@ -3319,6 +3315,36 @@ export default {
 	verify_setup_authrestore_missing: "AuthRestore nie jest jeszcze skonfigurowany na tym serwerze: utwórz go przez `/authrestore set`. Do tego czasu zweryfikowani członkowie nie są w nim zapisywani.",
 	verify_authrestore_on: "Tak: każdy zweryfikowany członek jest zapisywany",
 	verify_authrestore_not_setup: "Włączone, ale AuthRestore nie jest skonfigurowany (`/authrestore set`)",
+	verify_outcome_no_role: "Zweryfikowano, ale nie udało mi się nadać roli",
+	verify_role_missing: "Rola zweryfikowanego już nie istnieje: wybierz inną przez `/verify panel`.",
+	verify_role_permission: "Nie mam uprawnienia **Zarządzanie rolami**: bez niego nie mogę nadać ${role}.",
+	verify_role_position: "${role} jest na równi z moją najwyższą rolą lub wyżej: w Ustawieniach serwera › Role przesuń moją rolę wyżej.",
+	verify_role_failed: "Discord nie pozwolił mi nadać ${role}. Spróbuj ponownie za chwilę.",
+	verify_role_then_approve: "Gdy to naprawisz, naciśnij **Zatwierdź**: członek dostanie rolę bez ponownej weryfikacji.",
+	verify_setup_same_role: "Rola nadawana i rola odbierana nie mogą być tą samą rolą.",
+	verify_cfg_role_none: "Jeszcze nie wybrano",
+	verify_cfg_pick_role: "Wybierz rolę",
+	verify_cfg_pick_channel: "Wybierz kanał",
+	verify_cfg_expired: "Panel zamknięty: użyj ponownie `/verify panel`",
+	verify_cfg_turn_on: "Włącz",
+	verify_cfg_turn_off: "Wyłącz",
+	verify_cfg_repost: "Opublikuj wiadomość ponownie",
+	verify_cfg_open_page: "Otwórz stronę",
+	verify_cfg_saved: "Zapisano.",
+	verify_cfg_need_role: "Najpierw wybierz rolę zweryfikowanego.",
+	verify_cfg_log_title: "Ustawienia weryfikacji",
+	verify_cfg_log_desc: "${author} zmienia: **${setting}**",
+	verify_role_dangerous: "${role} ma uprawnienia moderatora: dostałby je każdy zweryfikowany członek. Wybierz inną rolę albo odbierz jej te uprawnienia.",
+	verify_cfg_help_role: "Nadawana członkom po weryfikacji. Musi być niżej niż moja rola i nie mieć uprawnień moderatora.",
+	verify_cfg_help_remove_role: "Odbierana członkom po weryfikacji, na przykład rola „Niezweryfikowany”. Opcjonalnie: zostaw puste, jeśli żadna.",
+	verify_cfg_help_log: "Każda weryfikacja trafia tutaj, z przyciskami dla ekipy przy wstrzymanych członkach. Zostaw puste, jeśli żaden.",
+	verify_cfg_help_panel: "Kanał wiadomości z przyciskiem **Zweryfikuj**. Wybranie kanału publikuje ją tam i usuwa starą.",
+	verify_cfg_help_alt: "Co dzieje się z członkiem, który dzieli połączenie z innym kontem na serwerze.",
+	verify_cfg_help_evasion: "Co dzieje się z członkiem, który dzieli połączenie ze zbanowanym kontem.",
+	verify_cfg_help_vpn: "Co dzieje się z członkiem, który weryfikuje się przez VPN, Tor lub proxy.",
+	verify_cfg_help_retention: "Jak długo przechowywane są odciski połączeń. Potem usuwają się same.",
+	verify_cfg_help_dm: "Czy wstrzymany członek dostaje PW, gdy ekipa go zatwierdzi, wyrzuci lub zbanuje.",
+	verify_cfg_help_authrestore: "Każdy zweryfikowany członek jest też zapisywany w AuthRestore, aby serwer mógł go przywrócić. Najpierw utwórz go przez `/authrestore set`.",
 
 	rc_command_ok_dm: "# Kod AuthRestore dla ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:

@@ -24,6 +24,7 @@ import {
 	ButtonBuilder,
 	ButtonStyle,
 	escapeMarkdown,
+	PermissionFlagsBits,
 	type Client,
 	type Guild,
 	type GuildMember
@@ -34,6 +35,7 @@ import type { GatewayLink } from "../../../types/gateway_link.js";
 import type { LanguageData } from "../../../types/languageData.js";
 import { authRestoreTable, verifyTable } from "../database/tables.js";
 import logger from "../logger.js";
+import { DANGEROUS_FLAGS } from "./dangerousPermissions.js";
 import { type LogCardOptions, type LogKind, sendLogCard } from "./logCard.js";
 import { buildCard, cardPayload } from "./uiCard.js";
 
@@ -421,30 +423,75 @@ export function verifyUrl(client: Client, guildId: string): string | null {
 	return /^https?:\/\//.test(base) ? `${base}/${guildId}` : null;
 }
 
-/** Gives the verified role (and takes the "unverified" one): true when the member holds it now. */
+/** Why the bot can't give a role. */
+export type RoleProblem =
+	| "missing" // deleted, or never chosen
+	| "unmanageable" // @everyone, or managed by an integration
+	| "dangerous" // moderator permissions: every verified member would get them
+	| "permission" // the bot lacks Manage Roles
+	| "position" // at or above the bot's highest role
+	| "failed"; // Discord refused
+
+/**
+ * What stops the bot from giving a role, or null when it can (`given` false:
+ * the role is only taken away, its permissions don't matter).
+ */
+export function roleProblem(
+	guild: Guild,
+	roleId: string | null | undefined,
+	given = true
+): RoleProblem | null {
+	const role = roleId ? guild.roles.cache.get(roleId) : undefined;
+	if (!role) return "missing";
+	if (role.managed || role.id === guild.id) return "unmanageable";
+	if (given && role.permissions.any(DANGEROUS_FLAGS)) return "dangerous";
+	if (role.editable) return null;
+	return guild.members.me?.permissions.has(PermissionFlagsBits.ManageRoles)
+		? "position"
+		: "permission";
+}
+
+/** The problem in words, with how to fix it. */
+export const roleProblemText = (
+	lang: LanguageData,
+	problem: RoleProblem,
+	roleId: string | null | undefined
+) =>
+	(problem === "unmanageable"
+		? lang.verify_setup_role_unmanageable
+		: lang[`verify_role_${problem}`]
+	).replace("${role}", `<@&${roleId}>`);
+
+/**
+ * Gives the verified role (and takes the "unverified" one). Null when the
+ * member holds it now, else why not: never report a role that isn't there.
+ */
 export async function giveVerifiedRole(
 	member: GuildMember,
 	config: VerifyConfig,
 	reason: string
-): Promise<boolean> {
-	const role = config.roleId
-		? member.guild.roles.cache.get(config.roleId)
-		: undefined;
-	if (!role) return false;
-	if (!member.roles.cache.has(role.id)) {
-		if (!role.editable) return false;
-		const ok = await member.roles
-			.add(role, reason)
-			.then(() => true)
-			.catch(() => false);
-		if (!ok) return false;
+): Promise<RoleProblem | null> {
+	const { guild } = member;
+	const roleId = config.roleId ?? "";
+	if (!member.roles.cache.has(roleId)) {
+		const problem = roleProblem(guild, roleId);
+		if (problem) return problem;
+		try {
+			await member.roles.add(guild.roles.cache.get(roleId)!, reason);
+		} catch (err) {
+			logger.warn(
+				`[Verify] role ${roleId} not given on ${guild.id}: ${String(err)}`
+			);
+			return "failed";
+		}
 	}
-	const remove = config.removeRoleId
-		? member.guild.roles.cache.get(config.removeRoleId)
-		: undefined;
+	const remove =
+		config.removeRoleId && config.removeRoleId !== roleId
+			? guild.roles.cache.get(config.removeRoleId)
+			: undefined;
 	if (remove?.editable && member.roles.cache.has(remove.id))
 		await member.roles.remove(remove, reason).catch(() => null);
-	return true;
+	return null;
 }
 
 export type Outcome = GatewayLink.VerifyAck["status"];
@@ -462,6 +509,9 @@ export interface LogDetails {
 	/** Who decided, from the card's buttons. */
 	decidedBy?: string;
 	network?: GatewayLink.VerifyNetwork | null;
+	/** Accepted, but the role could not be given: held until the staff fix it. */
+	roleProblem?: RoleProblem | null;
+	roleId?: string | null;
 }
 
 const KIND: Record<VerifyStatus | "network", LogKind> = {
@@ -472,13 +522,20 @@ const KIND: Record<VerifyStatus | "network", LogKind> = {
 	network: "edit"
 };
 
-/** Buttons the staff decide with, on a held member's card. */
-export function decisionRow(lang: LanguageData, userId: string) {
-	return new ActionRowBuilder<ButtonBuilder>().addComponents(
+/** Buttons the staff decide with, on a held member's card (`approveOnly`: nothing is held against them). */
+export function decisionRow(
+	lang: LanguageData,
+	userId: string,
+	approveOnly = false
+) {
+	const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
 		new ButtonBuilder()
 			.setCustomId(`verify-decide%approve%${userId}`)
 			.setStyle(ButtonStyle.Success)
-			.setLabel(lang.verify_button_approve),
+			.setLabel(lang.verify_button_approve)
+	);
+	if (approveOnly) return row;
+	return row.addComponents(
 		new ButtonBuilder()
 			.setCustomId(`verify-decide%kick%${userId}`)
 			.setStyle(ButtonStyle.Secondary)
@@ -510,8 +567,9 @@ export function verifyLogOptions(
 		? lang.verify_log_decided_by.replace("${author}", `<@${d.decidedBy}>`)
 		: null;
 	return {
-		kind:
-			d.outcome === "approved"
+		kind: d.roleProblem
+			? "danger"
+			: d.outcome === "approved"
 				? "success"
 				: d.outcome === "kicked_by_staff" ||
 					  d.outcome === "banned_by_staff"
@@ -529,7 +587,9 @@ export function verifyLogOptions(
 			},
 			{
 				label: lang.verify_log_outcome,
-				value: lang[`verify_outcome_${d.outcome}`]
+				value: d.roleProblem
+					? lang.verify_outcome_no_role
+					: lang[`verify_outcome_${d.outcome}`]
 			},
 			d.network
 				? {
@@ -543,6 +603,9 @@ export function verifyLogOptions(
 			}
 		],
 		blocks: [
+			d.roleProblem
+				? `${roleProblemText(lang, d.roleProblem, d.roleId)}\n${lang.verify_role_then_approve}`
+				: null,
 			shown.length
 				? `**${lang.verify_log_matches}**\n${shown.join("\n")}`
 				: null,
@@ -550,7 +613,7 @@ export function verifyLogOptions(
 		],
 		rows:
 			d.outcome === "held" && !d.decidedBy
-				? [decisionRow(lang, d.userId)]
+				? [decisionRow(lang, d.userId, !!d.roleProblem)]
 				: undefined
 	};
 }
@@ -684,14 +747,15 @@ export async function handleVerifySubmitted(
 			: lang.verify_reason_alt;
 
 	let outcome: Outcome = "held";
-	let roleGiven = false;
+	let problem: RoleProblem | null = null;
 	if (action === "allow") {
-		roleGiven = await giveVerifiedRole(
+		problem = await giveVerifiedRole(
 			member,
 			config,
 			lang.verify_reason_verified
 		);
-		outcome = "verified";
+		// No role, no access: the page says the staff will look at it.
+		outcome = problem ? "held" : "verified";
 	} else if (action === "kick" && member.kickable) {
 		outcome = await member
 			.kick(reason)
@@ -712,9 +776,11 @@ export async function handleVerifySubmitted(
 		outcome,
 		matches: judgement.matches,
 		banned: judgement.banned,
-		authRestore: savedForAuthRestore(event, outcome)
+		authRestore: savedForAuthRestore(event, outcome),
+		roleProblem: problem,
+		roleId: config.roleId
 	});
-	return { status: outcome, roleGiven };
+	return { status: outcome, roleGiven: outcome === "verified" };
 }
 
 /**
@@ -733,14 +799,15 @@ async function verifyFromNetwork(
 ): Promise<GatewayLink.VerifyAck> {
 	const action = vpnActionOf(config);
 	let outcome: Outcome = action === "refuse" ? "vpn" : "held";
-	let roleGiven = false;
+	let problem: RoleProblem | null = null;
 	if (action === "allow") {
-		roleGiven = await giveVerifiedRole(
+		problem = await giveVerifiedRole(
 			member,
 			config,
 			lang.verify_reason_verified
 		);
-		outcome = "verified";
+		// No role, no access: the page says the staff will look at it.
+		outcome = problem ? "held" : "verified";
 	}
 	await sendVerifyLog(guild, config, lang, {
 		userId: member.id,
@@ -751,9 +818,11 @@ async function verifyFromNetwork(
 		matches: [],
 		banned: [],
 		authRestore: savedForAuthRestore(event, outcome),
+		roleProblem: problem,
+		roleId: config.roleId,
 		network
 	});
-	return { status: outcome, roleGiven };
+	return { status: outcome, roleGiven: outcome === "verified" };
 }
 
 export type Decision = "approved" | "kicked" | "banned";
@@ -810,80 +879,6 @@ export async function authRestoreReady(guildId: string): Promise<boolean> {
 		.get(`${guildId}.config.roleId`)
 		.catch(() => null);
 	return typeof roleId === "string" && roleId.length > 0;
-}
-
-/** The server's verification settings, as /verify setup shows them. */
-export function verifyConfigCard(
-	client: Client,
-	lang: LanguageData,
-	config: VerifyConfig,
-	authRestoreConfigured = true
-) {
-	const emojis = client.iHorizon_Emojis;
-	const action = (a: VerifyAction) => lang[`verify_action_${a}`];
-	const on = !!config.enabled && !!config.roleId;
-	return buildCard({
-		accent: on ? VERIFY_ACCENT : 0x80848e,
-		emoji: emojis.AuthRestore_Shield,
-		title: lang.verify_setup_title,
-		description: on ? lang.verify_setup_on : lang.verify_setup_off,
-		fields: [
-			{
-				label: lang.verify_field_role,
-				value: config.roleId ? `<@&${config.roleId}>` : lang.var_none
-			},
-			config.removeRoleId
-				? {
-						label: lang.verify_field_remove_role,
-						value: `<@&${config.removeRoleId}>`
-					}
-				: null,
-			{
-				label: lang.verify_field_log,
-				value: config.logChannelId
-					? `<#${config.logChannelId}>`
-					: lang.var_none
-			},
-			{
-				label: lang.verify_field_alt,
-				value: action(altActionOf(config))
-			},
-			{
-				label: lang.verify_field_evasion,
-				value: action(evasionActionOf(config))
-			},
-			{
-				label: lang.verify_field_vpn,
-				value: lang[`verify_action_${vpnActionOf(config)}`]
-			},
-			{
-				label: lang.verify_field_retention,
-				value: lang.verify_retention_value.replace(
-					"${dayCount}",
-					String(retentionDays(config))
-				)
-			},
-			{
-				label: lang.verify_field_authrestore,
-				value: !config.authRestore
-					? lang.var_no
-					: authRestoreConfigured
-						? lang.verify_authrestore_on
-						: lang.verify_authrestore_not_setup
-			},
-			{
-				label: lang.verify_field_dm,
-				value:
-					config.notifyMember === false ? lang.var_no : lang.var_yes
-			},
-			{
-				label: lang.verify_field_panel,
-				value: config.panel
-					? `<#${config.panel.channelId}>`
-					: lang.verify_panel_missing
-			}
-		]
-	});
 }
 
 /** Draws the posted panel again (it shows how long prints are kept). */

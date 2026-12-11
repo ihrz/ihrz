@@ -20,15 +20,11 @@
 */
 
 import { isGuildMember } from "../typeGuards.js";
-import {
-	GuildMember,
-	PermissionFlagsBits,
-	Guild,
-	PermissionsBitField
-} from "discord.js";
+import { GuildMember, PermissionFlagsBits, Guild } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { issueWarn } from "../../modules/warnSystem.js";
+import { DANGEROUS_PERMISSIONS } from "../../modules/dangerousPermissions.js";
 
 // A member, or only an id when the member is not cached (e.g. a nuke bot).
 export type PunishTarget = GuildMember | { guild: Guild; id: string };
@@ -149,48 +145,8 @@ export function getDangerousPermissions(lang: LanguageData): {
 	flag: bigint;
 	name: string;
 }[] {
-	const dangerousPermissions = [
-		{
-			flag: PermissionsBitField.Flags.Administrator,
-			name: lang.setjoinroles_var_perm_admin
-		},
-		{
-			flag: PermissionsBitField.Flags.ManageGuild,
-			name: lang.setjoinroles_var_perm_manage_guild
-		},
-		{
-			flag: PermissionsBitField.Flags.ManageRoles,
-			name: lang.setjoinroles_var_perm_manage_role
-		},
-		{
-			flag: PermissionsBitField.Flags.MentionEveryone,
-			name: lang.setjoinroles_var_perm_use_mention
-		},
-		{
-			flag: PermissionsBitField.Flags.BanMembers,
-			name: lang.setjoinroles_var_perm_ban_members
-		},
-		{
-			flag: PermissionsBitField.Flags.KickMembers,
-			name: lang.setjoinroles_var_perm_kick_members
-		},
-		{
-			flag: PermissionsBitField.Flags.ManageWebhooks,
-			name: lang.setjoinroles_var_perm_manage_webhooks
-		},
-		{
-			flag: PermissionsBitField.Flags.ManageChannels,
-			name: lang.setjoinroles_var_perm_manage_channels
-		},
-		{
-			flag: PermissionsBitField.Flags.ManageGuildExpressions,
-			name: lang.setjoinroles_var_perm_manage_expression
-		},
-		{
-			flag: PermissionsBitField.Flags.ViewCreatorMonetizationAnalytics,
-			name: lang.setjoinroles_var_perm_view_monetization_analytics
-		}
-	];
-
-	return dangerousPermissions;
+	return DANGEROUS_PERMISSIONS.map(({ flag, key }) => ({
+		flag,
+		name: lang[key]
+	}));
 }
