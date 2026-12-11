@@ -109,6 +109,7 @@ Le panneau du titre en cours a un cœur **Love** : un clic ajoute le titre à vo
 ## 🖥️ Dashboard — un seul éditeur de message partout, et plus
 
 - Chaque long champ de message (messages de bienvenue, de départ et en MP, messages de boost, passage de niveau, tags, messages épinglés, embeds, notifier, suggestions, messages envoyés dans un salon…) a maintenant les mêmes outils : la barre de mise en forme, les variables, un lien de salon et un **sélecteur d'emojis** à deux onglets, les **emojis du serveur** et **ceux de Discord** (1 898, cherchables par nom)
+- **Les rôles qu'iHorizon ne peut pas donner sont grisés**, avec la raison (au-dessus du sien, géré par une intégration, Gérer les rôles manquante), partout où il en donne un : rôles d'arrivée, vérification, niveaux, boutique, rôles à réaction, menus de rôles, Google Forms, rôle de soutien, rôles temporaires. Un rôle avec des permissions sensibles (Administrateur, Bannir des membres…) est signalé, avec ce que chacun recevrait, et refusé pour la vérification. Les rôles enregistrés avant sont vérifiés aussi
 - Le **mode nuit** a son propre module (groupe Protection)
 - **Notes de version** (owners du bot, auto-hébergement compris) : **Réglages › Notes de version** suit en direct les MP que le bot envoie à chaque propriétaire de serveur après une mise à jour : avancement, temps restant, MP envoyés, fermés ou à réessayer, propriétaires désabonnés, derniers MP et envois précédents
 - **Profil du bot** : changez le nom du bot sur votre serveur depuis la même page que sa bio, sa bannière et son avatar

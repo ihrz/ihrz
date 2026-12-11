@@ -109,6 +109,7 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 ## 🖥️ Dashboard — one message editor everywhere, and more
 
 - Every long message field (welcome, leave and DM messages, boost messages, level-up, tags, sticky messages, embeds, the notifier, suggestions, messages sent in a channel…) now has the same tools: the formatting bar, the variables, a channel link and an **emoji picker** with two tabs, the **server's emojis** and **Discord's own emojis** (1,898, searchable by name)
+- **Roles iHorizon can't give are greyed out**, with the reason (above its own role, managed by an integration, Manage Roles missing), everywhere it gives one: join roles, verification, levels, shop, reaction roles, role menus, Google Forms, supporter role, temporary roles. A role with sensitive permissions (Administrator, Ban Members…) is flagged, with what everyone would get, and refused for the verification. Roles saved before are checked too
 - **Night mode** has its own module (Protection group)
 - **Release notes** (bot owners, self-hosters included): **Settings › Release notes** follows, live, the DMs the bot sends to every server owner after an update: progress, time left, DMs sent, closed or to retry, unsubscribed owners, the latest DMs and the previous runs
 - **Bot profile**: set the bot's name on your server from the same page as its bio, banner and avatar
