@@ -30,6 +30,7 @@ import path from "node:path";
 import logger from "../logger.js";
 import { metasTable } from "../../Events/client/ready.js";
 import { LanguageData } from "../../../types/languageData.js";
+import { DatabaseStructure } from "../../../types/database_structure.js";
 
 const V_FILE = path.join(process.cwd(), "v.txt");
 const V_OLD_FILE = path.join(process.cwd(), "v.old.txt");
@@ -66,6 +67,143 @@ interface NewsletterLock {
 	transient?: number;
 	totalOwners?: number;
 	remainingAtEnd?: number;
+}
+
+type NewsletterStatus = DatabaseStructure.NewsletterStatus;
+
+// The live view of a run for the dashboard (Settings › Release notes).
+const STATUS_KEY = "newsletter_status";
+const STATUS_RECENT = 25;
+const STATUS_HISTORY = 10;
+/** Time between two DMs at the anti-spam pace. */
+const PACE_MS = DM_STAGGER_MS + Math.round(DM_BATCH_DELAY_MS / DM_BATCH_SIZE);
+
+/**
+ * The run's live state (`metas/newsletter_status`, NewsletterStatus). Writes
+ * are chained, so never out of order, and never throw: the DMs matter more
+ * than their view. A process that finds another runner's state still live
+ * leaves it alone and writes nothing.
+ */
+export class StatusBoard {
+	private doc: NewsletterStatus | null = null;
+	private ended = false;
+	private chain: Promise<unknown> = Promise.resolve();
+
+	constructor(private readonly processId: string) {}
+
+	/** Takes the board for this start, the history kept; false if another runner is live. */
+	async open(version: string, previous: string | null): Promise<boolean> {
+		const now = Date.now();
+		const current = (await metasTable
+			.get(STATUS_KEY)
+			.catch(() => null)) as NewsletterStatus | null;
+		if (
+			current &&
+			current.runner !== this.processId &&
+			current.phase !== "finished" &&
+			current.phase !== "aborted" &&
+			now - (current.updatedAt ?? 0) < LOCK_TTL_MS
+		) {
+			return false;
+		}
+		this.doc = {
+			version,
+			previous,
+			runner: this.processId,
+			phase: "collecting",
+			startedAt: now,
+			runStartedAt: now,
+			updatedAt: now,
+			finishedAt: null,
+			guilds: 0,
+			owners: 0,
+			alreadyDone: 0,
+			queue: 0,
+			processed: 0,
+			sent: 0,
+			failed: 0,
+			skipped: 0,
+			transient: 0,
+			unsubscribed: 0,
+			etaAt: null,
+			paceMs: PACE_MS,
+			backoffUntil: null,
+			shardWait: null,
+			pdfs: [],
+			remaining: null,
+			recent: [],
+			history: Array.isArray(current?.history)
+				? current.history.slice(0, STATUS_HISTORY)
+				: []
+		};
+		this.write();
+		return true;
+	}
+
+	get phase() {
+		return this.doc?.phase ?? null;
+	}
+
+	update(
+		patch: Partial<NewsletterStatus>,
+		dm?: DatabaseStructure.NewsletterRecentDm
+	): void {
+		if (!this.doc || this.ended) return;
+		Object.assign(this.doc, patch, { updatedAt: Date.now() });
+		if (dm)
+			this.doc.recent = [dm, ...this.doc.recent].slice(0, STATUS_RECENT);
+		this.write();
+	}
+
+	/** The start is over: kept in the history, unless it had nobody to DM. */
+	end(patch: Partial<NewsletterStatus>): void {
+		if (!this.doc || this.ended) return;
+		const now = Date.now();
+		const d = Object.assign(this.doc, patch, {
+			updatedAt: now,
+			finishedAt: now,
+			etaAt: null,
+			backoffUntil: null,
+			shardWait: null
+		});
+		this.ended = true;
+		if (d.queue > 0) {
+			d.history = [
+				{
+					version: d.version,
+					startedAt: d.runStartedAt,
+					finishedAt: now,
+					owners: d.owners,
+					queue: d.queue,
+					sent: d.sent,
+					failed: d.failed,
+					skipped: d.skipped,
+					transient: d.transient,
+					unsubscribed: d.unsubscribed,
+					remaining: d.remaining ?? 0,
+					aborted: d.phase === "aborted"
+				},
+				...d.history
+			].slice(0, STATUS_HISTORY);
+		}
+		this.write();
+	}
+
+	/** Resolves once every write so far is done. */
+	flush(): Promise<unknown> {
+		return this.chain;
+	}
+
+	private write(): void {
+		const snapshot = structuredClone(this.doc);
+		this.chain = this.chain
+			.then(() => metasTable.set(STATUS_KEY, snapshot))
+			.catch((err) =>
+				logger.warn(
+					"Release notifier: live status not saved: " + String(err)
+				)
+			);
+	}
 }
 
 function sleep(ms: number): Promise<void> {
@@ -250,7 +388,8 @@ async function getOwnerLang(
 }
 
 async function getAllGuildOwnerData(
-	client: Client
+	client: Client,
+	onWait?: (attempt: number, max: number) => void
 ): Promise<GuildOwnerEntry[]> {
 	if (!client.shard) {
 		return [...client.guilds.cache.values()]
@@ -284,6 +423,7 @@ async function getAllGuildOwnerData(
 					Math.round(SHARD_READY_RETRY_MS / 1000) +
 					"s"
 			);
+			onWait?.(attempt, SHARD_READY_MAX_RETRIES);
 			await sleep(SHARD_READY_RETRY_MS);
 		}
 	}
@@ -305,6 +445,21 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 	const processId = `${Date.now()}-${crypto.randomUUID()}`;
 	let heartbeat: ReturnType<typeof setInterval> | null = null;
 	const progress = { sent: 0, failed: 0, skipped: 0, transient: 0 };
+	const board = new StatusBoard(processId);
+	// Owners skipped before the loop (done by an earlier start), and those
+	// skipped because they unsubscribed: the board shows them apart.
+	let alreadyDone = 0;
+	let unsubscribed = 0;
+	let queue = 0;
+	let processed = 0;
+	const counts = () => ({
+		processed,
+		sent: progress.sent,
+		failed: progress.failed,
+		transient: progress.transient,
+		unsubscribed,
+		skipped: progress.skipped - alreadyDone
+	});
 
 	try {
 		const currentVersion = await readVersionFile(V_FILE);
@@ -359,7 +514,15 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 				")"
 		);
 
-		const allGuildData = await getAllGuildOwnerData(client);
+		await board.open(currentVersion, previousVersion);
+		const allGuildData = await getAllGuildOwnerData(
+			client,
+			(attempt, max) =>
+				board.update({
+					phase: "waiting-shards",
+					shardWait: { attempt, max }
+				})
+		);
 
 		const ownerIds = new Set<string>();
 		const guildIdByOwner = new Map<string, string>();
@@ -396,6 +559,16 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 
 		// Deterministic order: stable resume across reboots, easier log reading.
 		ownerArray.sort();
+		alreadyDone = progress.skipped;
+		queue = ownerArray.length;
+		board.update({
+			phase: "collecting",
+			shardWait: null,
+			guilds: allGuildData.length,
+			owners: ownerIds.size,
+			alreadyDone,
+			queue
+		});
 
 		logger.debug(
 			"Release notifier [sorted]: " +
@@ -436,6 +609,11 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 					remainingAtEnd: 0,
 					totalOwners: ownerIds.size
 				});
+				board.end({
+					phase: "finished",
+					startedAt: existing?.startedAt ?? runStartedAt,
+					remaining: 0
+				});
 			} else {
 				logger.log(
 					"Release notifier: another runner is active for " +
@@ -471,7 +649,15 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 			updatedAt: runStartedAt,
 			finished: false
 		});
+		board.update({
+			phase: "sending",
+			startedAt: existingLock?.startedAt ?? runStartedAt,
+			etaAt: Date.now() + estimateRemainingMs(queue)
+		});
 		heartbeat = setInterval(() => {
+			// The dashboard tells a stopped runner by a state that no longer moves.
+			if (board.phase === "sending" || board.phase === "backoff")
+				board.update({});
 			metasTable
 				.get(lockKey)
 				.then(
@@ -505,9 +691,11 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 			}
 		}
 
+		board.update({ pdfs: [...pdfCache.keys()] });
+
 		let consecutiveTransient = 0;
 		let aborted = false;
-		let processed = 0;
+		const eta = () => Date.now() + estimateRemainingMs(queue - processed);
 
 		for (let i = 0; i < ownerArray.length; i += DM_BATCH_SIZE) {
 			const batch = ownerArray.slice(i, i + DM_BATCH_SIZE);
@@ -555,10 +743,12 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 
 				if (await metasTable.has(claimKeyOf(ownerId))) {
 					progress.skipped++;
+					board.update({ ...counts(), etaAt: eta() });
 					continue;
 				}
 				if (await metasTable.has(failKeyOf(ownerId))) {
 					progress.skipped++;
+					board.update({ ...counts(), etaAt: eta() });
 					continue;
 				}
 
@@ -569,6 +759,17 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 				> | null;
 				if (bl?.[ownerId] === true) {
 					progress.skipped++;
+					unsubscribed++;
+					board.update(
+						{ ...counts(), etaAt: eta() },
+						{
+							at: Date.now(),
+							userId: ownerId,
+							outcome: "unsubscribed",
+							code: null,
+							lang: null
+						}
+					);
 					continue;
 				}
 
@@ -598,9 +799,21 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 					pdf
 				);
 
+				const dm = (
+					outcome: DatabaseStructure.NewsletterOutcome
+				): DatabaseStructure.NewsletterRecentDm => ({
+					at: Date.now(),
+					userId: ownerId,
+					outcome,
+					code:
+						result.code === undefined ? null : String(result.code),
+					lang: pdfLang
+				});
+
 				if (result.outcome === "sent") {
 					progress.sent++;
 					consecutiveTransient = 0;
+					board.update({ ...counts(), etaAt: eta() }, dm("sent"));
 					logger.debug(
 						"Release notifier: DM " +
 							ownerId +
@@ -639,6 +852,7 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 						code: result.code ?? "blocked",
 						at: Date.now()
 					});
+					board.update({ ...counts(), etaAt: eta() }, dm("blocked"));
 				} else {
 					// Transient (429, 5xx, network): release the claim so a
 					// later boot retries, back off, abort if Discord struggles.
@@ -654,7 +868,22 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 							String(result.code) +
 							"), backing off"
 					);
-					await sleep(result.retryAfterMs ?? TRANSIENT_BACKOFF_MS);
+					const wait = result.retryAfterMs ?? TRANSIENT_BACKOFF_MS;
+					board.update(
+						{
+							...counts(),
+							phase: "backoff",
+							backoffUntil: Date.now() + wait,
+							etaAt: eta() + wait
+						},
+						dm("transient")
+					);
+					await sleep(wait);
+					board.update({
+						phase: "sending",
+						backoffUntil: null,
+						etaAt: eta()
+					});
 					if (
 						consecutiveTransient >= MAX_CONSECUTIVE_TRANSIENT_ERRORS
 					) {
@@ -679,6 +908,11 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 
 		const remainingAtEnd =
 			ownerArray.length - processed + progress.transient;
+		board.end({
+			...counts(),
+			phase: aborted ? "aborted" : "finished",
+			remaining: remainingAtEnd
+		});
 		const doneLock = (await metasTable.get(
 			lockKey
 		)) as NewsletterLock | null;
@@ -726,8 +960,17 @@ export async function checkAndNotifyRelease(client: Client): Promise<void> {
 				formatEta(estimateRemainingMs(remainingAtEnd)) +
 				(aborted ? " [ABORTED]" : "")
 		);
+	} catch (err) {
+		// Stopped by an error (shards never ready, database down…): a later boot resumes.
+		board.end({
+			...counts(),
+			phase: "aborted",
+			remaining: queue - processed + progress.transient
+		});
+		throw err;
 	} finally {
 		if (heartbeat) clearInterval(heartbeat);
+		await board.flush();
 		isRunning = false;
 	}
 }

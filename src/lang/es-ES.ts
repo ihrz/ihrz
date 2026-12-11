@@ -3984,6 +3984,126 @@ export default {
 	rc_card_ready_text:
 		"Los miembros que pulsen **${verify}** en ${msgLink} e inicien sesión con Discord quedan guardados y reciben ${role}. Con tu clave, `/authrestore force-join` los devuelve a un servidor.",
 	rc_card_key: "**Tu clave**: ||${secretCode}||",
+	rc_img_created: "creado el ${date} por ${author}",
+	rc_img_role: "Rol: ${role}",
+	rc_img_trend: "frente a los 30 días anteriores",
+	rc_img_summary:
+		"${totalCount} en total · máximo de ${peakCount} el ${date}",
+	rc_img_empty: "Ninguna verificación en los últimos 30 días",
+	rc_img_last: "Última ${date}",
+	rc_img_others: "Otros",
+	rc_img_average: "${average} al día de media",
+	rc_img_since: "desde el ${date}",
+
+	// /verify
+	verify_panel_title: "Verificación",
+	verify_panel_desc:
+		"¡Te damos la bienvenida a **${guild}**! Verifica tu cuenta para tener acceso: pulsa el botón e inicia sesión con Discord.",
+	verify_panel_privacy:
+		"Tu dirección IP nunca se guarda: solo una huella segura de tu conexión, ilegible y ligada a este servidor, que se conserva ${dayCount} días para detectar cuentas alternativas.",
+	verify_panel_button: "Verificar",
+	verify_panel_sent:
+		"${emoji_Yes} El panel de verificación está en ${channel}.",
+	verify_panel_missing: "Sin publicar: usa `/verify panel`",
+	verify_error_no_site:
+		"${emoji_No} Este bot no tiene página de verificación: define `VERIFY_URL` en su `.env`.",
+	verify_error_channel:
+		"${emoji_No} No puedo publicar en ese canal: revisa mis permisos allí.",
+	verify_error_not_setup:
+		"${emoji_No} Primero activa la verificación con `/verify setup`.",
+	verify_setup_title: "Verificación anti-multicuentas",
+	verify_setup_on:
+		"Activada: los nuevos miembros se verifican con el botón del panel.",
+	verify_setup_off:
+		"Desactivada: el botón del panel lo indica y nadie queda verificado.",
+	verify_setup_role_unmanageable:
+		"${emoji_No} No puedo dar ese rol: elige un rol por debajo del mío que no gestione ninguna integración.",
+	verify_setup_retention_range:
+		"${emoji_No} Las huellas se conservan de 30 a 365 días.",
+	verify_field_role: "Rol de verificado",
+	verify_field_remove_role: "Rol retirado",
+	verify_field_log: "Canal de registros",
+	verify_field_alt: "Cuenta alternativa",
+	verify_field_evasion: "Evasión de baneo",
+	verify_field_retention: "Huellas conservadas",
+	verify_field_authrestore: "Guardado para AuthRestore",
+	verify_field_panel: "Panel",
+	verify_retention_value: "${dayCount} días",
+	verify_action_allow: "Se le deja entrar, con registro",
+	verify_action_hold: "Retenido para el staff",
+	verify_action_kick: "Expulsado",
+	verify_action_ban: "Baneado",
+	verify_log_title_verified: "Miembro verificado",
+	verify_log_title_alt: "Posible cuenta alternativa",
+	verify_log_title_evasion: "Evasión de baneo",
+	verify_log_title_approved: "Miembro verificado (ya aprobado antes)",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "Cuenta creada",
+	verify_log_outcome: "Resultado",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "Guardado",
+	verify_log_matches: "Misma conexión que",
+	verify_log_banned: "baneado",
+	verify_log_more: "y ${accountCount} más",
+	verify_log_decided_by: "Decidido por ${author}",
+	verify_outcome_verified: "Verificado, rol dado",
+	verify_outcome_held: "Retenido: esperando al staff",
+	verify_outcome_kicked: "Expulsado",
+	verify_outcome_banned: "Baneado",
+	verify_outcome_not_member: "No está en el servidor",
+	verify_outcome_disabled: "Verificación desactivada",
+	verify_outcome_bot: "Un bot",
+	verify_outcome_approved: "Aprobado por el staff",
+	verify_outcome_kicked_by_staff: "Expulsado por el staff",
+	verify_outcome_banned_by_staff: "Baneado por el staff",
+	verify_button_approve: "Aprobar",
+	verify_button_kick: "Expulsar",
+	verify_button_ban: "Banear",
+	verify_decide_forbidden:
+		"${emoji_No} No tienes permiso para eso, o este miembro está por encima de ti.",
+	verify_decide_failed:
+		"${emoji_No} No he podido hacerlo: revisa mis permisos y la posición de mi rol.",
+	verify_reason_verified: "Verificación anti-multicuentas: verificado",
+	verify_reason_approved:
+		"Verificación anti-multicuentas: aprobado por el staff",
+	verify_reason_alt: "Verificación anti-multicuentas: cuenta alternativa",
+	verify_reason_evasion: "Verificación anti-multicuentas: evasión de baneo",
+	verify_approve_done: "${emoji_Yes} ${member} está aprobado y verificado.",
+	verify_approve_unknown:
+		"${emoji_No} Este miembro nunca se ha verificado en este servidor.",
+	verify_forget_done:
+		"${emoji_Yes} Se ha borrado todo lo que la verificación guardaba de ${member}.",
+	verify_forget_none: "No se guarda nada de ${member}.",
+	verify_info_title: "Verificación de ${username}",
+	verify_info_none:
+		"${member} nunca se ha verificado en este servidor (o sus datos se borraron).",
+	verify_info_status: "Estado",
+	verify_info_at: "Última verificación",
+	verify_info_approved_by: "Aprobado por",
+	verify_info_no_match: "Ninguna otra cuenta comparte su conexión.",
+	verify_status_verified: "Verificado",
+	verify_status_alt: "Posible cuenta alternativa",
+	verify_status_evasion: "Evasión de baneo",
+	verify_status_approved: "Aprobado por el staff",
+	verify_log_title_network: "Verificación desde una red compartida",
+	verify_log_network: "Red",
+	verify_network_tor: "Tor",
+	verify_network_vpn: "VPN",
+	verify_network_relay: "iCloud Private Relay",
+	verify_network_hosting: "Empresa de alojamiento (VPN o proxy)",
+	verify_outcome_vpn: "Rechazado: VPN o proxy, se le pidió desactivarlo",
+	verify_field_vpn: "VPN, Tor o proxy",
+	verify_action_refuse: "Rechazado (se le pide desactivarlo)",
+	verify_dm_approved_title: "Estás verificado",
+	verify_dm_approved_desc: "El staff de **${guild}** aprobó tu verificación: ya tienes acceso al servidor.",
+	verify_dm_refused_title: "Verificación rechazada",
+	verify_dm_kicked_desc: "El staff de **${guild}** rechazó tu verificación y te expulsó del servidor.",
+	verify_dm_banned_desc: "El staff de **${guild}** rechazó tu verificación y te baneó del servidor.",
+	verify_dm_open: "Abrir el servidor",
+	verify_field_dm: "MD tras una decisión",
+	verify_setup_authrestore_missing: "AuthRestore aún no está configurado en este servidor: créalo con `/authrestore set`. Hasta entonces, los miembros verificados no se guardan en él.",
+	verify_authrestore_on: "Sí: se guarda a cada miembro verificado",
+	verify_authrestore_not_setup: "Activado, pero AuthRestore no está configurado (`/authrestore set`)",
 
 	// /authrestore role
 
@@ -4463,14 +4583,11 @@ export default {
 		"<@${authorId}> cambió los roles de <@${memberId}> mediante un panel. Añadidos: ${addedRoles} | Retirados: ${removedRoles}",
 
 	// AuthRestore HTML
-	rc_created_by: "Creado por:",
-	rc_created_on: "Creado el:",
-	rc_total_membres: "Total de Miembros",
-	rc_total_verification: "Total de Verificaciones",
-	rc_total_key_used_count: "Número de Uso de la Clave",
-	rc_recent_locales_distribution: "Distribución de Idiomas de Miembros",
-	rc_recent_verifications: "Verificaciones Recientes",
-	rc_registration_over_time: "Registros a lo Largo del Tiempo",
+	rc_total_membres: "Miembros verificados",
+	rc_total_key_used_count: "Usos de la clave",
+	rc_recent_locales_distribution: "Idiomas",
+	rc_recent_verifications: "Últimas verificaciones",
+	rc_registration_over_time: "Verificaciones en 30 días",
 
 	// Módulo SoloImágenes
 	piconly_module_punish_msg:

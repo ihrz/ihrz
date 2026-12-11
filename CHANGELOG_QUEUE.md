@@ -4,6 +4,17 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🛡️ Verification — catch alternate accounts and ban evasion
+
+- **`/verify`**: members press **Verify** on a panel, log in with Discord on iHorizon's verification page (verify.ihorizon.org), and get their role. An account that verifies from the same connection as another account of the server is flagged as a **possible alt**; from the same connection as a **banned** account, as **ban evasion**
+- You choose what happens: let them in and log it, **hold them for the staff** (default for alts: the log card has **Approve**, **Kick** and **Ban** buttons), kick or ban (default for ban evasion). `/verify setup`, `/verify panel`, `/verify approve`, `/verify info`, `/verify forget`, or the **Verification** module of the dashboard
+- **Privacy first**: your IP address is **never stored**. Only an unreadable print of your connection is kept, tied to one server (it can't follow you from server to server), for one year at most, then erased by itself (you can choose less, from 30 days). No browser fingerprinting, no IP sent to any third party. Everything is also erased when iHorizon leaves the server, and the staff can erase a member with `/verify forget`
+- **Linked with AuthRestore** if you want: every member who verifies is also saved for AuthRestore, and the page tells them before they log in. `/verify setup` and the dashboard say when the AuthRestore isn't set up yet, and the dashboard shows how many members are saved
+- **A DM after the staff's decision**: a held member is told by DM when the staff approve, kick or ban them (on by default, `/verify setup dm`)
+- **VPN, Tor and proxies**: a verification through a VPN, Tor, a hosting company or iCloud Private Relay is refused by default (the page asks to turn it off), held for the staff or let in, your choice. Detected with the server lists of 23 VPNs and 1,173 networks of VPNs, hosting companies and company gateways, refreshed every day and checked on iHorizon's own server: the address is never sent to any service. Such connections are shared by many people, so they are never used to flag an alt
+
+---
+
 ## 🤖 Ask iHorizon — mention the bot with your question
 
 Mention iHorizon at the start of a message followed by a question (`@iHorizon how do I set up the welcome message?`) and its AI assistant answers in reply, with up to 3 links to its sources and a note that the answer comes from an AI and can be wrong. It works on servers whose language is English or French, and answers in the language of the question. Each account can ask 200 questions a day (shared with the dashboard) and 10 every 30 minutes at most, one at a time; when a limit is reached, the bot says when you can ask again. The mention still works as the prefix: `@iHorizon help` runs `help` as before, and a mention alone still shows the bot's info. On a server with its own prefix, everything written after the mention is a question. To ask another question, simply reply to one of its answers, without mentioning it again (each question is answered on its own: the assistant does not remember the previous one). When iHorizon joins a server in English or French, it explains how to ask it a question right after its welcome card. Questions and their answers are kept 90 days, readable by the iHorizon team only, to check and improve the assistant (ask on the support server to have yours deleted); the bot's owners browse them in the dashboard (Settings › AI). The note under each answer and the arrival card say so, with a link to the privacy policy.
@@ -98,6 +109,7 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 
 - Every long message field (welcome, leave and DM messages, boost messages, level-up, tags, sticky messages, embeds, the notifier, suggestions, messages sent in a channel…) now has the same tools: the formatting bar, the variables, a channel link and an **emoji picker** with two tabs, the **server's emojis** and **Discord's own emojis** (1,898, searchable by name)
 - **Night mode** has its own module (Protection group)
+- **Release notes** (bot owners, self-hosters included): **Settings › Release notes** follows, live, the DMs the bot sends to every server owner after an update: progress, time left, DMs sent, closed or to retry, unsubscribed owners, the latest DMs and the previous runs
 - **Bot profile**: set the bot's name on your server from the same page as its bio, banner and avatar
 - **Confessions**: the panel's appearance (button text, emoji, colour, embed) is editable with a live preview, and administrators see who wrote each confession
 - **Level-up message**: its variables are shown as chips you can click
@@ -109,7 +121,7 @@ The now-playing panel has a **Love** heart: one click puts the track in your lik
 
 ## 🛡️ AuthRestore — cards instead of embeds
 
-- **`/authrestore get`** is one card with three tabs: **Overview** (role, verified members and how many are on the server, key uses, creation, last verification), **Members** (8 per page, with their language and when they verified) and **Statistics**, an image now in sky blue, dated in the server's language, with the verifications of the last 30 days counted by day (one figure was shown twice)
+- **`/authrestore get`** is one card with three tabs: **Overview** (role, verified members and how many are on the server, key uses, creation, last verification), **Members** (8 per page, with their language and when they verified) and **Statistics**, a new image made for it: four figures with their context (latest verification, trend against the 30 days before, share of the members on the server), the verifications of the last 30 days on a smooth curve that never dips below zero, the languages with their share and the latest verifications, dated in the server's language (one figure was shown twice)
 - **`/authrestore force-join`**, **`/authrestore roles`** and the confirmation of **`/authrestore set`** are cards too, with their own emojis; the key shows as a spoiler
 - **Fixed**: the **Verify** button no longer wipes the message it is put on: a Components V2 card kept only the button, and other buttons were removed. `/authrestore delete` and the dashboard take off or put back the button only
 
@@ -665,3 +677,5 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Dashboard › Permissions**: the page is rebuilt. A rule covers several commands at once, chosen in a window with a search (by name or by what they do) and whole groups; levels show their role, their members and how many commands they open; limits can be set on several commands too. A rule iHorizon ignores (a command that is gone, or a subgroup such as `/guildconfig set`) is pointed out, with a button to fix it
 - **Dashboard**: the language has its own menu, with the flags, and lists can be used with the keyboard
 - **Dashboard › Assistant** (phone): the panel fits the visible part of the screen while the keyboard is open, its header no longer slides away, the page behind stays still, and the keyboard only opens when the field is touched
+- **Dashboard** (phone): a module you can't open (administrators or owner only) no longer scrolls for nothing, and has an arrow back to the server's modules at the top left, like every module; a page opened from far down a list starts at its top
+- **ihorizon.org** (phone): the code page no longer scrolls sideways

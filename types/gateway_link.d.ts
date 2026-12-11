@@ -153,8 +153,51 @@ export namespace GatewayLink {
 		autoRefused?: true;
 	}
 
+	// A member verified on the verification page (`GUILD.VERIFY`): the gateway
+	// logged them in with Discord and turned their address into `print`
+	// (DatabaseStructure.VerifyConfig: keyed hash, never the address). The bot
+	// compares it with the server's other members, gives the role or applies
+	// the server's action (src/core/modules/verification.ts) and answers
+	// VerifyAck. Independent of config events.
+	export interface VerifySubmittedEvent {
+		op: "event";
+		id: string;
+		type: "guild.verify.submitted";
+		guildId: string;
+		userId: string;
+		// 64 lowercase hex.
+		print: string;
+		// AuthRestore is linked and the scope guilds.join granted: the gateway saves
+		// them after the answer, if it is "verified" or "held".
+		authRestore: boolean;
+		// The address is in a public list of shared networks (HorizonGateway
+		// src/net_lists.rs, kept in memory): Tor, a VPN, iCloud Private Relay, a
+		// hosting company. Absent or null: none. The print is then not compared.
+		network?: VerifyNetwork | null;
+	}
+
+	export type VerifyNetwork = "tor" | "vpn" | "relay" | "hosting";
+
+	// `Ack.data` of `guild.verify.submitted`.
+	export interface VerifyAck {
+		status:
+			| "verified" // role given (or no conflict)
+			| "held" // waits for the staff
+			| "kicked"
+			| "banned"
+			| "vpn" // refused: verify again without a VPN or proxy (vpnAction "refuse")
+			| "not_member" // not on the server: join it first
+			| "disabled" // verification off, or no role set
+			| "bot";
+		roleGiven: boolean;
+	}
+
 	export type Event =
-		ConfigUpdatedEvent | ActionEvent | FormSubmittedEvent | FormReviewEvent;
+		| ConfigUpdatedEvent
+		| ActionEvent
+		| FormSubmittedEvent
+		| FormReviewEvent
+		| VerifySubmittedEvent;
 
 	export interface ChangeResult {
 		path: string;

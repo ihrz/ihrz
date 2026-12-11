@@ -30,6 +30,7 @@ import {
 import { applyConfigChanges } from "./gatewayLinkHandlers.js";
 import { runAction } from "./gatewayLinkActions/index.js";
 import { handleFormReview, handleFormSubmitted } from "./googleForms.js";
+import { handleVerifySubmitted } from "./verification.js";
 import {
 	errorMessage,
 	hasErrorName,
@@ -149,7 +150,8 @@ export class GatewayLink {
 				frame.op === "event" &&
 				(frame.type === "guild.action" ||
 					frame.type === "guild.form.submitted" ||
-					frame.type === "guild.form.review")
+					frame.type === "guild.form.review" ||
+					frame.type === "guild.verify.submitted")
 			) {
 				// Independent of config events: never queued behind them.
 				void this.handle(frame);
@@ -204,6 +206,11 @@ export class GatewayLink {
 			// A refusal ("forbidden: …", "already decided"…) is the ack's error.
 			if (event.type === "guild.form.review") {
 				const data = await handleFormReview(this.client, event);
+				this.send({ op: "ack", id: event.id, ok: true, data });
+				return;
+			}
+			if (event.type === "guild.verify.submitted") {
+				const data = await handleVerifySubmitted(this.client, event);
 				this.send({ op: "ack", id: event.id, ok: true, data });
 				return;
 			}

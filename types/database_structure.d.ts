@@ -872,6 +872,7 @@ export namespace DatabaseStructure {
 		ANTISPAM?: AntiSpam.AntiSpamOptions;
 		HONEYPOT?: HoneypotSchema;
 		RESTORECORD?: AuthRestoreSchema;
+		VERIFY?: VerifyConfig;
 		ROLE_SELECT?: RoleReactData;
 		BACKUP: BackupConfig;
 		STARBOARD: StarboardConfigSchema;
@@ -1198,6 +1199,189 @@ export namespace DatabaseStructure {
 
 	/** Shard ids that wrote logs, with their last write (Unix ms). */
 	export type SlashLogShards = Record<string, number>;
+
+	// Anti-alt verification (`GUILD.VERIFY`, src/core/modules/verification.ts).
+	// A member opens the verification page (HorizonGateway, verify.ihorizon.org
+	// in production), logs in with Discord, and the gateway turns their address
+	// into a print: HMAC-SHA256(gateway secret, server id + address, IPv6 /64).
+	// The address itself is never stored nor sent to the bot. A print is tied
+	// to one server and cannot be reversed without the gateway's secret: the
+	// bot compares prints within the server only.
+
+	/** What happens to a member who shares a print with another account. */
+	export type VerifyAction =
+		| "allow" // verified anyway (the log says so)
+		| "hold" // no role: the staff decide from the log card
+		| "kick"
+		| "ban";
+
+	export interface VerifyConfig {
+		enabled?: boolean;
+		/** Given once verified: required to turn the verification on. */
+		roleId?: string | null;
+		/** Taken away once verified (an "unverified" role), optional. */
+		removeRoleId?: string | null;
+		/** Where verifications are logged, with the staff's buttons. */
+		logChannelId?: string | null;
+		/** Another account of the server verified from the same address. Default "hold". */
+		altAction?: VerifyAction;
+		/** An account banned from the server verified from the same address. Default "ban". */
+		evasionAction?: Exclude<VerifyAction, "allow">;
+		/**
+		 * Verified from a shared network (Tor, a VPN, iCloud Private Relay, a
+		 * hosting company: VerifySubmittedEvent.network). Its address is shared
+		 * by many people: the print is never compared nor kept. Default "refuse":
+		 * the page asks to turn the VPN off and verify again.
+		 */
+		vpnAction?: "refuse" | "hold" | "allow";
+		/** DM the member when the staff approve, kick or ban them. Default true. */
+		notifyMember?: boolean;
+		/** Days a print is kept, 30..365 (default 365), then erased by itself. */
+		retentionDays?: number;
+		/** The verification also saves the member for AuthRestore (Discord scope guilds.join). */
+		authRestore?: boolean;
+		/** Where the panel goes (/verify panel, the dashboard). */
+		channelId?: string | null;
+		/** The posted panel: written by the bot only. */
+		panel?: { channelId: string; messageId: string } | null;
+	}
+
+	// Table `verify`, no dot in keys (a dot is a path):
+	//   P_{guildId}_{print}    -> VerifyPrint (accounts verified with this print)
+	//   M_{guildId}_{userId}   -> VerifyMember
+	//   D_{guildId}_{YYYYMMDD} -> string[] (members verified that UTC day)
+	//   I_{guildId}            -> VerifyIndex
+	// Written by the bot only. Older than retentionDays: erased at boot, once a
+	// day and at the server's next verification; everything is erased when the
+	// bot leaves it. Members can't erase it themselves (/verify forget: staff).
+
+	export interface VerifyPrint {
+		/** userId -> when they verified with it, and since when they are banned. */
+		accounts: Record<string, { at: number; banned?: number }>;
+	}
+
+	export type VerifyStatus =
+		| "verified"
+		| "alt" // shares its print with another account
+		| "evasion" // shares it with a banned account
+		| "approved"; // the staff let an alt or an evader in
+
+	export interface VerifyMember {
+		print: string;
+		/** Last verification (ms) and its UTC day (YYYYMMDD). */
+		at: number;
+		day: string;
+		status: VerifyStatus;
+		/** The other accounts it shared its print with, at that time. */
+		matches: string[];
+		/** The staff member who approved it. */
+		approvedBy?: string;
+		/** Other connections they verified from (20 at most, newest first), still compared. */
+		older?: { print: string; at: number }[];
+	}
+
+	export interface VerifyIndex {
+		/** UTC days (YYYYMMDD) with a D_ list, oldest first. */
+		days: string[];
+	}
+
+	// Release DMs to the server owners, table `metas`
+	// (src/core/modules/releaseNotifier.ts). `{v}` = the version, dots turned
+	// into dashes (`2026-12-1`):
+	//   newsletter_lock_{v}         -> one runner per version (NewsletterLock, in releaseNotifier.ts)
+	//   newsletter_claim_{v}.{id}   -> true (claimed before the DM is sent)
+	//   newsletter_fail_{v}.{id}    -> { code, at } (DMs closed: never retried)
+	//   newsletter_bl.{id}          -> true (unsubscribed from these DMs)
+	//   newsletter_status           -> NewsletterStatus (the dashboard's live view)
+
+	export type NewsletterPhase =
+		| "collecting" // reading the servers and their owners
+		| "waiting-shards" // the other shards are still starting
+		| "sending"
+		| "backoff" // a transient error: waiting before the next DM
+		| "finished"
+		| "aborted"; // too many transient errors in a row: a later boot resumes
+
+	export type NewsletterOutcome =
+		| "sent"
+		| "blocked" // DMs closed, bot blocked, unknown user
+		| "transient" // 429, 5xx, network: retried on a later boot
+		| "unsubscribed";
+
+	export interface NewsletterRecentDm {
+		at: number;
+		userId: string;
+		outcome: NewsletterOutcome;
+		/** Discord error code or HTTP status of a failed DM. */
+		code: string | null;
+		/** Language of the DM and of its PDF. */
+		lang: "en" | "fr" | null;
+	}
+
+	/** One start of the notifier, kept once it ends. */
+	export interface NewsletterRun {
+		version: string;
+		startedAt: number;
+		finishedAt: number;
+		owners: number;
+		queue: number;
+		sent: number;
+		failed: number;
+		skipped: number;
+		transient: number;
+		unsubscribed: number;
+		/** Owners still to DM by a later boot (transient errors included). */
+		remaining: number;
+		aborted: boolean;
+	}
+
+	/**
+	 * The live state of the release DMs, written by the runner only (the
+	 * process holding `newsletter_lock_{v}`), after each DM and each change of
+	 * phase, and every minute while it runs. Read by the gateway for the
+	 * dashboard (Settings › Release notes, bot owners).
+	 */
+	export interface NewsletterStatus {
+		version: string;
+		previous: string | null;
+		/** Process id of the runner: another process never writes over a live one. */
+		runner: string;
+		phase: NewsletterPhase;
+		/** First start of this version (kept across restarts). */
+		startedAt: number;
+		/** This start. */
+		runStartedAt: number;
+		updatedAt: number;
+		finishedAt: number | null;
+		guilds: number;
+		/** Unique server owners. */
+		owners: number;
+		/** Owners already handled by an earlier start of this version. */
+		alreadyDone: number;
+		/** Owners this start goes through, and how many it went through. */
+		queue: number;
+		processed: number;
+		sent: number;
+		failed: number;
+		/** Already handled meanwhile, or unsubscribed. */
+		skipped: number;
+		transient: number;
+		unsubscribed: number;
+		/** Estimated end of this start, at the notifier's pace. */
+		etaAt: number | null;
+		/** Time between two DMs (anti-spam pace). */
+		paceMs: number;
+		backoffUntil: number | null;
+		shardWait: { attempt: number; max: number } | null;
+		/** Languages whose changelog PDF is attached ("en", "fr"). */
+		pdfs: string[];
+		/** At the end: owners left for a later boot. */
+		remaining: number | null;
+		/** Newest first, 25 at most. */
+		recent: NewsletterRecentDm[];
+		/** Ended starts, newest first, 10 at most. */
+		history: NewsletterRun[];
+	}
 
 	// Music library of each user, table `music_library`
 	// (src/core/modules/musicLibrary.ts). Keys never hold a dot (a dot is a

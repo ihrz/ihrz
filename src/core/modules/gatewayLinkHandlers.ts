@@ -71,6 +71,7 @@ import { authRestoreTable } from "../../Events/client/ready.js";
 import { applyApoFilter, checkApo } from "./musicApo.js";
 import { activeConfig, migrate } from "./musicApoState.js";
 import { musicInUse } from "./audioNode.js";
+import { refreshVerifyPanel, sendVerifyPanel } from "./verification.js";
 
 type Schema = DatabaseStructure.DbGuildObject;
 
@@ -811,6 +812,39 @@ const handlers: Record<string, ChangeHandler> = {
 			label: lang.rc_verify,
 			emoji: client.iHorizon_Emojis.AuthRestore_Verified
 		});
+	},
+
+	// Anti-alt verification (verification.ts): once it is on with a role, the
+	// panel goes to the chosen channel (the old one is deleted); a new
+	// retention draws the posted panel again (it says how long prints stay).
+	"GUILD.VERIFY": async (client, guild, change) => {
+		type Config = {
+			enabled?: boolean;
+			roleId?: string | null;
+			channelId?: string | null;
+			retentionDays?: number;
+			panel?: { channelId: string; messageId: string } | null;
+		};
+		const prev = (change.old ?? {}) as Config;
+		const next = (change.new ?? {}) as Config;
+		const lang = await client.func.getLanguageData(guild.id);
+		if (
+			next.enabled &&
+			next.roleId &&
+			next.channelId &&
+			next.panel?.channelId !== next.channelId
+		) {
+			await sendVerifyPanel(client, guild, next.channelId, lang).catch(
+				(error) => {
+					throw error === "verify_error_no_site"
+						? "this bot has no verification site (VERIFY_URL)"
+						: "the bot cannot post in that channel";
+				}
+			);
+			return;
+		}
+		if (next.panel && prev.retentionDays !== next.retentionDays)
+			await refreshVerifyPanel(client, guild, lang);
 	},
 
 	// /music apo panel: the gateway already applied the panel's rules (limits,

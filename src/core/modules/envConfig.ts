@@ -231,7 +231,8 @@ export function configFromEnv(env: Env): ConfigData {
 			HorizonGateway: text(env, "HORIZON_GATEWAY_URL") || DEFAULT_GATEWAY,
 			HorizonGatewayLocal: optionalText(env, "HORIZON_GATEWAY_LOCAL_URL"),
 			apiToken: text(env, "HORIZON_API_TOKEN"),
-			ticketTranscriptUrl: optionalText(env, "TICKET_TRANSCRIPT_URL")
+			ticketTranscriptUrl: optionalText(env, "TICKET_TRANSCRIPT_URL"),
+			verifyUrl: optionalText(env, "VERIFY_URL")
 		},
 		lastfm:
 			lastfmApiKey && lastfmSharedSecret
@@ -312,6 +313,7 @@ export function configToEnv(config: ConfigData): Record<string, string> {
 		HORIZON_GATEWAY_LOCAL_URL: config.api.HorizonGatewayLocal ?? "",
 		HORIZON_API_TOKEN: config.api.apiToken ?? "",
 		TICKET_TRANSCRIPT_URL: config.api.ticketTranscriptUrl ?? "",
+		VERIFY_URL: config.api.verifyUrl ?? "",
 		LASTFM_API_KEY: config.lastfm?.apiKey ?? "",
 		LASTFM_SHARED_SECRET: config.lastfm?.sharedSecret ?? "",
 		HOSTER_NAME: config.hoster?.name ?? "",

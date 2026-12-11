@@ -4027,6 +4027,125 @@ export default {
 	rc_card_ready_text:
 		"Ceux qui cliquent sur **${verify}** dans ${msgLink} et se connectent avec Discord sont enregistrés et chopent ${role}. Avec ta clé, `/authrestore force-join` les ramène sur un serveur.",
 	rc_card_key: "**Ta clé** : ||${secretCode}||",
+	rc_img_created: "créé le ${date} par ${author}",
+	rc_img_role: "Rôle : ${role}",
+	rc_img_trend: "vs les 30 jours d'avant",
+	rc_img_summary: "${totalCount} en tout · pic de ${peakCount} le ${date}",
+	rc_img_empty: "Que dalle ces 30 derniers jours",
+	rc_img_last: "Dernière ${date}",
+	rc_img_others: "Le reste",
+	rc_img_average: "${average} par jour en moyenne",
+	rc_img_since: "depuis le ${date}",
+
+	// /verify
+	verify_panel_title: "Vérif",
+	verify_panel_desc:
+		"Wesh, bienvenue sur **${guild}** ! Vérifie ton compte pour avoir accès au serv : appuie sur le bouton et connecte-toi avec Discord.",
+	verify_panel_privacy:
+		"Ton adresse IP, on la garde jamais : juste une empreinte sécurisée de ta connexion, illisible et liée à ce serveur, gardée ${dayCount} jours pour griller les doubles comptes.",
+	verify_panel_button: "Vérifier",
+	verify_panel_sent:
+		"${emoji_Yes} Le panneau de vérif est balancé dans ${channel}.",
+	verify_panel_missing: "Toujours pas posté : fais `/verify panel`",
+	verify_error_no_site:
+		"${emoji_No} Ce bot a pas de page de vérif, frérot : mets `VERIFY_URL` dans son `.env`.",
+	verify_error_channel:
+		"${emoji_No} Je peux pas poster dans ce salon : check mes permissions dedans.",
+	verify_error_not_setup:
+		"${emoji_No} Active d'abord la vérif avec `/verify setup`, gros.",
+	verify_setup_title: "Vérif anti-doubles comptes",
+	verify_setup_on:
+		"Activée : les nouveaux se vérifient avec le bouton du panneau.",
+	verify_setup_off:
+		"Coupée : le bouton du panneau le dit et personne se fait vérifier.",
+	verify_setup_role_unmanageable:
+		"${emoji_No} Je peux pas filer ce rôle : prends-en un sous le mien qu'aucune intégration gère.",
+	verify_setup_retention_range:
+		"${emoji_No} Les empreintes, c'est gardé de 30 à 365 jours, pas plus pas moins.",
+	verify_field_role: "Rôle des vérifiés",
+	verify_field_remove_role: "Rôle viré",
+	verify_field_log: "Salon de logs",
+	verify_field_alt: "Double compte",
+	verify_field_evasion: "Esquive de ban",
+	verify_field_retention: "Empreintes gardées",
+	verify_field_authrestore: "Enregistré pour AuthRestore",
+	verify_field_panel: "Panneau",
+	verify_retention_value: "${dayCount} jours",
+	verify_action_allow: "On le laisse rentrer, noté dans les logs",
+	verify_action_hold: "Bloqué, le staff tranche",
+	verify_action_kick: "Kické",
+	verify_action_ban: "Banni",
+	verify_log_title_verified: "Membre vérifié",
+	verify_log_title_alt: "Ça sent le double compte",
+	verify_log_title_evasion: "Esquive de ban",
+	verify_log_title_approved: "Membre vérifié (déjà validé avant)",
+	verify_log_member: "${member} (`${username}`, `${memberId}`)",
+	verify_log_created: "Compte créé",
+	verify_log_outcome: "Résultat",
+	verify_log_authrestore: "AuthRestore",
+	verify_log_authrestore_saved: "Enregistré",
+	verify_log_matches: "Même connexion que",
+	verify_log_banned: "banni",
+	verify_log_more: "et ${accountCount} autres en rab",
+	verify_log_decided_by: "Tranché par ${author}",
+	verify_outcome_verified: "Vérifié, rôle filé",
+	verify_outcome_held: "Bloqué : ça attend le staff",
+	verify_outcome_kicked: "Kické",
+	verify_outcome_banned: "Banni",
+	verify_outcome_not_member: "Il est pas sur le serv",
+	verify_outcome_disabled: "Vérif coupée",
+	verify_outcome_bot: "Un bot",
+	verify_outcome_approved: "Validé par le staff",
+	verify_outcome_kicked_by_staff: "Kické par le staff",
+	verify_outcome_banned_by_staff: "Banni par le staff",
+	verify_button_approve: "Valider",
+	verify_button_kick: "Kick",
+	verify_button_ban: "Ban",
+	verify_decide_forbidden:
+		"${emoji_No} T'as pas la permission pour ça, ou ce membre est au-dessus de toi, gros.",
+	verify_decide_failed:
+		"${emoji_No} J'ai pas pu le faire, putain : check mes permissions et la place de mon rôle.",
+	verify_reason_verified: "Vérif anti-doubles comptes : vérifié",
+	verify_reason_approved: "Vérif anti-doubles comptes : validé par le staff",
+	verify_reason_alt: "Vérif anti-doubles comptes : double compte",
+	verify_reason_evasion: "Vérif anti-doubles comptes : esquive de ban",
+	verify_approve_done:
+		"${emoji_Yes} ${member} est validé et vérifié, c'est réglé.",
+	verify_approve_unknown:
+		"${emoji_No} Ce gus s'est jamais vérifié sur ce serv.",
+	verify_forget_done:
+		"${emoji_Yes} Tout ce que la vérif gardait sur ${member} a dégagé.",
+	verify_forget_none: "Y a que dalle de gardé sur ${member}.",
+	verify_info_title: "Vérif de ${username}",
+	verify_info_none:
+		"${member} s'est jamais vérifié sur ce serv (ou ses données ont dégagé).",
+	verify_info_status: "Statut",
+	verify_info_at: "Dernière vérif",
+	verify_info_approved_by: "Validé par",
+	verify_info_no_match: "Aucun autre compte a la même connexion.",
+	verify_status_verified: "Vérifié",
+	verify_status_alt: "Ça sent le double compte",
+	verify_status_evasion: "Esquive de ban",
+	verify_status_approved: "Validé par le staff",
+	verify_log_title_network: "Vérif via un réseau partagé",
+	verify_log_network: "Réseau",
+	verify_network_tor: "Tor",
+	verify_network_vpn: "VPN",
+	verify_network_relay: "iCloud Private Relay",
+	verify_network_hosting: "Hébergeur (VPN ou proxy, tu connais)",
+	verify_outcome_vpn: "Recalé : VPN ou proxy, on lui a dit de couper ça",
+	verify_field_vpn: "VPN, Tor ou proxy",
+	verify_action_refuse: "Recalé (faut couper le VPN)",
+	verify_dm_approved_title: "T'es vérifié",
+	verify_dm_approved_desc: "Le staff de **${guild}** a validé ta vérif : t'as accès au serv maintenant.",
+	verify_dm_refused_title: "Vérif refusée",
+	verify_dm_kicked_desc: "Le staff de **${guild}** a refusé ta vérif et t'a dégagé du serv.",
+	verify_dm_banned_desc: "Le staff de **${guild}** a refusé ta vérif et t'a ban du serv.",
+	verify_dm_open: "Ouvrir le serv",
+	verify_field_dm: "MP après une décision",
+	verify_setup_authrestore_missing: "L'AuthRestore est pas encore en place sur ce serv : crée-la avec `/authrestore set`. En attendant, les membres vérifiés sont pas enregistrés dedans.",
+	verify_authrestore_on: "Ouais : chaque membre vérifié est enregistré",
+	verify_authrestore_not_setup: "Activé, mais l'AuthRestore est pas en place (`/authrestore set`)",
 
 	// /authrestore role
 
@@ -4518,14 +4637,11 @@ export default {
 		"<@${authorId}> a modifié les rôles de <@${memberId}> via un panel. Ajoutés: ${addedRoles} | Retirés: ${removedRoles}",
 
 	// AuthRestore HTML
-	rc_created_by: "Créé par :",
-	rc_created_on: "Créé le :",
-	rc_total_membres: "Nombre Total de Membres",
-	rc_total_verification: "Nombre Total de Vérifications",
-	rc_total_key_used_count: "Nombre d'Utilisations de la Clé",
-	rc_recent_locales_distribution: "Répartition des Locales des Membres",
-	rc_recent_verifications: "Vérifications Récentes",
-	rc_registration_over_time: "Inscriptions au Fil du Temps",
+	rc_total_membres: "Membres vérifiés",
+	rc_total_key_used_count: "Utilisations de la clé",
+	rc_recent_locales_distribution: "Langues",
+	rc_recent_verifications: "Dernières vérifs",
+	rc_registration_over_time: "Vérifs sur 30 jours",
 
 	// PicOnly Module
 	piconly_module_punish_msg:
