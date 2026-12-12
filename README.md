@@ -167,7 +167,7 @@ Click a category to see what it includes.
 <details>
 <summary><b>🔐 Security & Verification</b></summary>
 
-- **Anti-Alt Verification**: Members log in with Discord on `verify.ihorizon.org`, and iHorizon spots alternate accounts and banned people coming back: held for your staff, refused, kicked or banned, your choice. Set up on one card with `/verify panel`
+- **Anti-Alt Verification**: Members pass an hCaptcha and log in with Discord on `verify.ihorizon.org`, and iHorizon spots alternate accounts and banned people coming back: held for your staff, refused, kicked or banned, your choice. Set up on one card with `/verify panel`
 - **Private by Design**: IP addresses are never stored: only an unreadable print of the connection, tied to one server and erased after a year at most
 - **VPN Detection**: VPNs, Tor and proxies recognised with public data, checked on our own server
 - **Captcha System**: Custom captcha verification for new members
