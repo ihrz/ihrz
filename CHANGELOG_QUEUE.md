@@ -44,6 +44,12 @@ The [documentation](https://www.ihorizon.org/docs/) now has the design of iHoriz
 
 ---
 
+## 🫶 Donate — support iHorizon
+
+iHorizon is free, with no paid tier, and run by volunteers. A new page, [www.ihorizon.org/donate](https://www.ihorizon.org/donate), lets you help pay for its servers and domains with **PayPal**, **Revolut** or **crypto** (USDC on Solana, Ethereum, Solana, Litecoin): each coin has its QR code to scan and a copy button. A donation unlocks nothing: everything stays free for everyone. The page is in the website's menu and footer, and lists the other ways to help: voting on Top.gg or Botillon, the community, bug reports, the code.
+
+---
+
 ## 🎉 Giveaways — choose their look, send your image
 
 With **`/gw config`** (administrators) or the dashboard (**Community › Look of the giveaways**, with a live preview), choose how the giveaways of your server are shown: **iHorizon's embed** (as before, the default), **your own embeds**, one while the giveaway runs and one once it is over, with variables (`{prize}`, `{winners}`, `{entryCount}`, `{endsIn}`, `{hostMention}`…), or the new **iHorizon card**, with the image in large and the buttons inside. A change applies to the giveaways started after it.
