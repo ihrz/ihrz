@@ -232,6 +232,21 @@ describe("/verify panel", () => {
 		expect("removeRoleId" in panel.config).toBe(false);
 	});
 
+	test("on without a log channel, or one the bot can't post in: said on the card", async () => {
+		const on = { enabled: true, roleId: ROLES.member };
+		const none = await open(enUS, on);
+		expect(none.text()).toContain("held members wait in `/verify pending`");
+		const broken = await open(enUS, {
+			...on,
+			logChannelId: "400000000000000009"
+		});
+		expect(broken.text()).toContain("<#400000000000000009>");
+		expect(broken.text()).toContain("embed links");
+		// Off: nobody is held, nothing to warn about.
+		const off = await open(enUS, { roleId: ROLES.member });
+		expect(off.text()).not.toContain("`/verify pending`");
+	});
+
 	test("a role that became dangerous can't be turned on", async () => {
 		const panel = await open(enUS, { roleId: ROLES.mods });
 		await panel.click("toggle");

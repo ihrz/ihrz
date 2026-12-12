@@ -4063,6 +4063,43 @@ const enUS = {
 		"Whether a held member gets a DM when the staff approve, kick or ban them.",
 	verify_cfg_help_authrestore:
 		"Every verified member is also saved for AuthRestore, so the server can bring them back. Create it first with `/authrestore set`.",
+	verify_pending_title: "Members waiting for a decision",
+	verify_pending_count:
+		"Members held for the staff: ${memberCount}, newest first.",
+	verify_pending_empty: "${emoji_Yes} Nobody is waiting for a decision.",
+	verify_pending_since: "held ${time}",
+	verify_pending_matches: "accounts on the same connection: ${accountCount}",
+	verify_pending_left: "left the server",
+	verify_pending_pick: "Choose a member to decide on",
+	verify_pending_back: "Back to the list",
+	verify_pending_expired: "List closed: run `/verify pending` again",
+	verify_hold_alt: "Possible alternate account",
+	verify_hold_evasion: "Ban evasion",
+	verify_hold_role: "The role couldn't be given",
+	verify_hold_network: "Shared network (VPN, Tor, proxy)",
+	verify_hold_action_failed: "The automatic kick or ban failed",
+	verify_info_held: "Waiting for a decision",
+	verify_info_held_value: "${reason}, since ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} is at or above your highest role: you can't give it.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} is at or above your highest role: you can't take it away.",
+	verify_decide_left:
+		"${emoji_No} This member left the server: there's nothing to decide anymore.",
+	verify_decide_not_held:
+		"${emoji_No} This member isn't waiting for a decision.",
+	verify_decide_already: "This member was already decided on.",
+	verify_decide_busy:
+		"${emoji_No} Someone is deciding on this member right now. Try again in a moment.",
+	verify_decide_log_title: "Verification decision",
+	verify_decide_log_desc: "${author} decided on ${member}: **${decision}**",
+	verify_reason_network:
+		"Anti-alt verification: shared network (VPN, Tor, proxy)",
+	verify_reason_refused: "Anti-alt verification: refused by the staff",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} No log channel: held members wait in `/verify pending` and on the dashboard, but nobody is alerted.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} I can't post in ${channel}: it was deleted, or I can't view it, send messages or embed links there. Held members still wait in `/verify pending`.",
 
 	// /authrestore role
 

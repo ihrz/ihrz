@@ -175,8 +175,12 @@ describe("anti-alt verification", () => {
 		expect(await forgetMember(G, A)).toBe(true);
 		expect(await verifyTable.get(memberKey(G, A))).toBeNull();
 		expect(await verifyTable.get(printKey(G, HOME))).toBeNull();
-		expect(await verifyTable.get(dayKey(G, "20261209"))).toEqual([]);
+		// A list left empty goes, and its day leaves the index.
+		expect(await verifyTable.get(dayKey(G, "20261209"))).toBeNull();
 		expect(await verifyTable.get(dayKey(G, "20261210"))).toEqual([B]);
+		expect(await verifyTable.get(indexKey(G))).toEqual({
+			days: ["20261210"]
+		});
 		expect(await verifyTable.get(memberKey(G, B))).not.toBeNull();
 		expect(await forgetMember(G, A)).toBe(false);
 	});

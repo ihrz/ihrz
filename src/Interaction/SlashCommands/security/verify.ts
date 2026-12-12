@@ -150,6 +150,41 @@ export const command: Command = {
 			permission: PermissionFlagsBits.ManageRoles
 		},
 		{
+			name: "pending",
+			name_localizations: {
+				fr: "pending",
+				ja: "pending",
+				ru: "pending",
+				"es-ES": "pending",
+				ko: "pending",
+				uk: "pending",
+				de: "pending",
+				it: "pending",
+				"pt-BR": "pending",
+				pl: "pending"
+			},
+			prefixName: "verify-pending",
+			description:
+				"See the members held for the staff and decide: approve, kick or ban",
+			description_localizations: {
+				fr: "Voir les membres retenus pour le staff et décider : approuver, expulser ou bannir",
+				ja: "スタッフ待ちで保留中のメンバーを見て、承認・キック・BANを決める",
+				ru: "Посмотреть задержанных участников и решить: одобрить, выгнать или забанить",
+				"es-ES":
+					"Ver los miembros retenidos para el staff y decidir: aprobar, expulsar o banear",
+				ko: "스태프를 기다리는 보류 멤버를 보고 승인, 추방, 차단을 결정해요",
+				uk: "Переглянути затриманих учасників і вирішити: схвалити, вигнати чи забанити",
+				de: "Zeigt die für das Team zurückgehaltenen Mitglieder: freigeben, kicken oder bannen",
+				it: "Mostra i membri trattenuti per lo staff e decidi: approvare, espellere o bannare",
+				"pt-BR":
+					"Mostra os membros retidos para a equipe e decide: aprovar, expulsar ou banir",
+				pl: "Pokazuje członków wstrzymanych dla ekipy: zatwierdź, wyrzuć lub zbanuj"
+			},
+			type: ApplicationCommandOptionType.Subcommand,
+			ephemeral: true,
+			permission: PermissionFlagsBits.ManageRoles
+		},
+		{
 			name: "forget",
 			name_localizations: {
 				fr: "forget",

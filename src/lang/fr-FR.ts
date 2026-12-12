@@ -4215,6 +4215,44 @@ export default {
 		"Si un membre retenu reçoit un MP quand le staff l'approuve, l'expulse ou le bannit.",
 	verify_cfg_help_authrestore:
 		"Chaque membre vérifié est aussi enregistré pour l'AuthRestore, pour que le serveur puisse le faire revenir. Créez-la d'abord avec `/authrestore set`.",
+	verify_pending_title: "Membres en attente de décision",
+	verify_pending_count:
+		"Membres retenus pour le staff : ${memberCount}, du plus récent au plus ancien.",
+	verify_pending_empty: "${emoji_Yes} Personne n'attend de décision.",
+	verify_pending_since: "retenu ${time}",
+	verify_pending_matches: "comptes sur la même connexion : ${accountCount}",
+	verify_pending_left: "a quitté le serveur",
+	verify_pending_pick: "Choisissez un membre pour décider",
+	verify_pending_back: "Retour à la liste",
+	verify_pending_expired: "Liste fermée : relancez `/verify pending`",
+	verify_hold_alt: "Double compte possible",
+	verify_hold_evasion: "Contournement de ban",
+	verify_hold_role: "Le rôle n'a pas pu être donné",
+	verify_hold_network: "Réseau partagé (VPN, Tor, proxy)",
+	verify_hold_action_failed: "L'expulsion ou le ban automatique a échoué",
+	verify_info_held: "En attente de décision",
+	verify_info_held_value: "${reason}, depuis ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} est au même niveau ou au-dessus de votre rôle le plus haut : vous ne pouvez pas le donner.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} est au même niveau ou au-dessus de votre rôle le plus haut : vous ne pouvez pas le retirer.",
+	verify_decide_left:
+		"${emoji_No} Ce membre a quitté le serveur : il n'y a plus rien à décider.",
+	verify_decide_not_held: "${emoji_No} Ce membre n'attend pas de décision.",
+	verify_decide_already: "Une décision a déjà été prise pour ce membre.",
+	verify_decide_busy:
+		"${emoji_No} Quelqu'un décide déjà pour ce membre. Réessayez dans un instant.",
+	verify_decide_log_title: "Décision de vérification",
+	verify_decide_log_desc:
+		"${author} a décidé pour ${member} : **${decision}**",
+	verify_reason_network:
+		"Vérification anti-doubles comptes : réseau partagé (VPN, Tor, proxy)",
+	verify_reason_refused:
+		"Vérification anti-doubles comptes : refusé par le staff",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} Aucun salon de logs : les membres retenus attendent dans `/verify pending` et sur le dashboard, mais personne n'est prévenu.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} Je ne peux pas publier dans ${channel} : il a été supprimé, ou je ne peux pas le voir, y envoyer des messages ou y intégrer des liens. Les membres retenus attendent toujours dans `/verify pending`.",
 
 	// /authrestore role
 

@@ -4101,6 +4101,43 @@ export default {
 		"Получает ли задержанный участник ЛС, когда команда одобряет, кикает или банит его.",
 	verify_cfg_help_authrestore:
 		"Каждый верифицированный участник также сохраняется для AuthRestore, чтобы сервер мог его вернуть. Сначала создайте его командой `/authrestore set`.",
+	verify_pending_title: "Участники, ждущие решения",
+	verify_pending_count:
+		"Задержано для стаффа: ${memberCount}, сначала новые.",
+	verify_pending_empty: "${emoji_Yes} Никто не ждёт решения.",
+	verify_pending_since: "задержан ${time}",
+	verify_pending_matches: "аккаунтов с тем же подключением: ${accountCount}",
+	verify_pending_left: "покинул сервер",
+	verify_pending_pick: "Выберите участника для решения",
+	verify_pending_back: "Назад к списку",
+	verify_pending_expired: "Список закрыт: снова запустите `/verify pending`",
+	verify_hold_alt: "Возможный твинк",
+	verify_hold_evasion: "Обход бана",
+	verify_hold_role: "Не удалось выдать роль",
+	verify_hold_network: "Общая сеть (VPN, Tor, прокси)",
+	verify_hold_action_failed: "Автоматический кик или бан не удался",
+	verify_info_held: "Ждёт решения",
+	verify_info_held_value: "${reason}, с ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} находится на уровне вашей высшей роли или выше: вы не можете её выдать.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} находится на уровне вашей высшей роли или выше: вы не можете её снять.",
+	verify_decide_left:
+		"${emoji_No} Этот участник покинул сервер: решать больше нечего.",
+	verify_decide_not_held: "${emoji_No} Этот участник не ждёт решения.",
+	verify_decide_already: "По этому участнику уже принято решение.",
+	verify_decide_busy:
+		"${emoji_No} Кто-то уже принимает решение по этому участнику. Попробуйте чуть позже.",
+	verify_decide_log_title: "Решение по верификации",
+	verify_decide_log_desc:
+		"${author} принял решение по ${member}: **${decision}**",
+	verify_reason_network:
+		"Верификация против твинков: общая сеть (VPN, Tor, прокси)",
+	verify_reason_refused: "Верификация против твинков: отклонён стаффом",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} Нет канала логов: задержанные участники ждут в `/verify pending` и на панели управления, но никто не получает уведомлений.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} Я не могу писать в ${channel}: канал удалён, или я не могу его видеть, отправлять туда сообщения или встраивать ссылки. Задержанные участники по-прежнему ждут в `/verify pending`.",
 
 	// /authrestore роль
 

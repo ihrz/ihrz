@@ -37,6 +37,7 @@ import { musicLibraryActions } from "./musicLibrary.js";
 import { serverActions } from "./server.js";
 import { ticketsActions } from "./tickets.js";
 import { utilitiesActions } from "./utilities.js";
+import { verificationActions } from "./verification.js";
 
 // Every action the dashboard can ask for. The gateway relays only the names
 // of its own table (HorizonGateway `src/dash_actions.rs`): keep both in sync.
@@ -49,7 +50,8 @@ export const actions: ActionGroup = {
 	...musicLibraryActions,
 	...serverActions,
 	...ticketsActions,
-	...utilitiesActions
+	...utilitiesActions,
+	...verificationActions
 };
 
 // Two groups defining the same name would silently shadow one another.
@@ -64,7 +66,8 @@ export const actions: ActionGroup = {
 		musicLibraryActions,
 		serverActions,
 		ticketsActions,
-		utilitiesActions
+		utilitiesActions,
+		verificationActions
 	]) {
 		for (const name of Object.keys(group)) {
 			if (seen.has(name))

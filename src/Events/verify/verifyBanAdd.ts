@@ -21,13 +21,15 @@
 
 import { Client, GuildBan } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { markBanned } from "../../core/modules/verification.js";
+import { dropHold, markBanned } from "../../core/modules/verification.js";
 
 // A ban marks the member's verification print: another account that verifies
-// with it is a ban evasion (src/core/modules/verification.ts).
+// with it is a ban evasion (src/core/modules/verification.ts). A held member
+// who is banned no longer waits for the staff.
 export const event: BotEvent = {
 	name: "guildBanAdd",
 	run: async (client: Client, ban: GuildBan) => {
 		await markBanned(ban.guild.id, ban.user.id, true).catch(() => null);
+		await dropHold(ban.guild.id, ban.user.id).catch(() => null);
 	}
 };

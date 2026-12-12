@@ -1249,11 +1249,15 @@ export namespace DatabaseStructure {
 	// Table `verify`, no dot in keys (a dot is a path):
 	//   P_{guildId}_{print}    -> VerifyPrint (accounts verified with this print)
 	//   M_{guildId}_{userId}   -> VerifyMember
-	//   D_{guildId}_{YYYYMMDD} -> string[] (members verified that UTC day)
+	//   D_{guildId}_{YYYYMMDD} -> string[] (members verified that UTC day, never empty)
 	//   I_{guildId}            -> VerifyIndex
+	//   H_{guildId}            -> VerifyHeldIndex (members waiting for the staff)
+	//   S_{guildId}            -> VerifyStats (daily counts, no id)
 	// Written by the bot only. Older than retentionDays: erased at boot, once a
 	// day and at the server's next verification; everything is erased when the
 	// bot leaves it. Members can't erase it themselves (/verify forget: staff).
+	// Every H_ / S_ write of a server goes through the same in-process queue as
+	// the rest of the server's verification data (a server lives on one shard).
 
 	export interface VerifyPrint {
 		/** userId -> when they verified with it, and since when they are banned. */
@@ -1283,6 +1287,74 @@ export namespace DatabaseStructure {
 	export interface VerifyIndex {
 		/** UTC days (YYYYMMDD) with a D_ list, oldest first. */
 		days: string[];
+	}
+
+	/** Why a member waits for the staff. */
+	export type VerifyHoldReason =
+		| "alt" // altAction "hold"
+		| "evasion" // evasionAction "hold"
+		| "role" // let in, but the verified role could not be given
+		| "network" // vpnAction "hold"
+		| "action_failed"; // altAction / evasionAction kick or ban the bot could not do
+
+	/**
+	 * A member held for the staff (/verify pending, the dashboard, the log
+	 * card's buttons). Removed when decided (approve, kick, ban, any path), when
+	 * the member leaves or is banned, is forgotten, verifies again with an
+	 * outcome that lets them in or out (verified, kicked, banned: a VPN refusal
+	 * keeps it), is older than retentionDays, or when the bot leaves the server.
+	 */
+	export interface VerifyHold {
+		/** When it was held (ms), the latest verification that held it. */
+		at: number;
+		reason: VerifyHoldReason;
+		/** The shared network it came from (reason "network", or "role" through one). */
+		network?: "tor" | "vpn" | "relay" | "hosting";
+		/** The other accounts sharing the print, 10 at most. */
+		matches: string[];
+		/** reason "role": why the role was not given (verification.ts RoleProblem). */
+		roleProblem?:
+			| "missing"
+			| "unmanageable"
+			| "dangerous"
+			| "permission"
+			| "position"
+			| "failed";
+		/** Log cards with the staff's buttons, 5 at most, newest last. */
+		cards: { channelId: string; messageId: string }[];
+		// Kept to draw the log cards again once decided (bot only, never sent to the dashboard):
+		/** The card's title: the member's status then, or "network". */
+		status?: VerifyStatus | "network";
+		/** Those of `matches` that were banned then. */
+		banned?: string[];
+		/** The gateway saves the member for AuthRestore (a held member is, when it is linked). */
+		authRestore?: boolean;
+	}
+
+	export interface VerifyHeldIndex {
+		/** userId -> hold, 500 at most per server (the oldest go first). */
+		members: Record<string, VerifyHold>;
+	}
+
+	/** What happened on one UTC day: counts only, never an id. */
+	export interface VerifyStatsDay {
+		/** Verifications let in (role given). */
+		verified: number;
+		/** Verifications held for the staff. */
+		held: number;
+		/** Kicked, automatically or by the staff. */
+		kicked: number;
+		/** Banned, automatically or by the staff. */
+		banned: number;
+		/** Refused for a shared network (vpnAction "refuse"). */
+		vpn: number;
+		/** Held members the staff let in. */
+		approved: number;
+	}
+
+	export interface VerifyStats {
+		/** YYYYMMDD (UTC) -> counts, the last 90 days. */
+		days: Record<string, VerifyStatsDay>;
 	}
 
 	// Release DMs to the server owners, table `metas`

@@ -52,6 +52,7 @@ import {
 	authRestoreReady,
 	evasionActionOf,
 	getVerifyConfig,
+	logChannelState,
 	refreshVerifyPanel,
 	retentionDays,
 	roleProblem,
@@ -278,6 +279,21 @@ export const subCommand: SubCommand = {
 					}))
 				)
 			);
+			// Held members wait in /verify pending either way, but nobody is
+			// alerted without a log channel the bot can post in.
+			const log = on ? await logChannelState(guild, config) : undefined;
+			if (log === null) {
+				line();
+				say(lang.verify_setup_no_log);
+			} else if (log && !log.ok) {
+				line();
+				say(
+					lang.verify_setup_log_broken.replace(
+						"${channel}",
+						`<#${log.id}>`
+					)
+				);
+			}
 			if (ended) {
 				say(`-# ${lang.verify_cfg_expired} · ${signature}`);
 				return container;

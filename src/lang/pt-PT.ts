@@ -4151,6 +4151,45 @@ export default {
 		"Se um membro retido recebe uma MD quando a equipa o aprova, expulsa ou bane.",
 	verify_cfg_help_authrestore:
 		"Cada membro verificado também é guardado para o AuthRestore, para que o servidor o possa trazer de volta. Cria-o primeiro com `/authrestore set`.",
+	verify_pending_title: "Membros à espera de uma decisão",
+	verify_pending_count:
+		"Membros retidos para a staff: ${memberCount}, os mais recentes primeiro.",
+	verify_pending_empty: "${emoji_Yes} Ninguém está à espera de uma decisão.",
+	verify_pending_since: "retido ${time}",
+	verify_pending_matches: "contas na mesma ligação: ${accountCount}",
+	verify_pending_left: "saiu do servidor",
+	verify_pending_pick: "Escolhe um membro para decidir",
+	verify_pending_back: "Voltar à lista",
+	verify_pending_expired: "Lista fechada: usa `/verify pending` outra vez",
+	verify_hold_alt: "Possível conta alternativa",
+	verify_hold_evasion: "Evasão de banimento",
+	verify_hold_role: "Não foi possível atribuir o cargo",
+	verify_hold_network: "Rede partilhada (VPN, Tor, proxy)",
+	verify_hold_action_failed: "A expulsão ou o banimento automático falhou",
+	verify_info_held: "À espera de uma decisão",
+	verify_info_held_value: "${reason}, desde ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} está ao nível do teu cargo mais alto ou acima: não o podes atribuir.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} está ao nível do teu cargo mais alto ou acima: não o podes retirar.",
+	verify_decide_left:
+		"${emoji_No} Este membro saiu do servidor: já não há nada para decidir.",
+	verify_decide_not_held:
+		"${emoji_No} Este membro não está à espera de uma decisão.",
+	verify_decide_already: "Já foi tomada uma decisão sobre este membro.",
+	verify_decide_busy:
+		"${emoji_No} Alguém já está a decidir sobre este membro. Tenta outra vez daqui a pouco.",
+	verify_decide_log_title: "Decisão de verificação",
+	verify_decide_log_desc:
+		"${author} decidiu sobre ${member}: **${decision}**",
+	verify_reason_network:
+		"Verificação contra contas alternativas: rede partilhada (VPN, Tor, proxy)",
+	verify_reason_refused:
+		"Verificação contra contas alternativas: recusado pela staff",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} Nenhum canal de registos: os membros retidos esperam em `/verify pending` e no dashboard, mas ninguém é avisado.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} Não consigo publicar em ${channel}: foi apagado, ou não o consigo ver, enviar mensagens ou incorporar links lá. Os membros retidos continuam à espera em `/verify pending`.",
 
 	// /authrestore função
 

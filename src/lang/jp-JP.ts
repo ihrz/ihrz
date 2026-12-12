@@ -4097,6 +4097,45 @@ export default {
 		"スタッフが承認・キック・BANしたとき、保留中のメンバーにDMを送るかどうかです。",
 	verify_cfg_help_authrestore:
 		"認証したメンバーはAuthRestoreにも登録され、サーバーが復帰させられます。先に `/authrestore set` で作成してください。",
+	verify_pending_title: "判断待ちのメンバー",
+	verify_pending_count:
+		"スタッフ待ちで保留中のメンバー：${memberCount}人（新しい順）",
+	verify_pending_empty: "${emoji_Yes} 判断待ちのメンバーはいません。",
+	verify_pending_since: "${time}に保留",
+	verify_pending_matches: "同じ接続のアカウント：${accountCount}",
+	verify_pending_left: "サーバーを退出済み",
+	verify_pending_pick: "判断するメンバーを選んでください",
+	verify_pending_back: "一覧に戻る",
+	verify_pending_expired:
+		"一覧を閉じました：もう一度 `/verify pending` を実行してください",
+	verify_hold_alt: "サブアカウントの可能性",
+	verify_hold_evasion: "BAN 回避",
+	verify_hold_role: "ロールを付与できませんでした",
+	verify_hold_network: "共有ネットワーク（VPN、Tor、プロキシ）",
+	verify_hold_action_failed: "自動キックまたは BAN に失敗しました",
+	verify_info_held: "判断待ち",
+	verify_info_held_value: "${reason}（${time}から）",
+	verify_decide_role_above:
+		"${emoji_No} ${role} があなたの最上位ロールと同じか、それより上にあるため、付与できません。",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} があなたの最上位ロールと同じか、それより上にあるため、外せません。",
+	verify_decide_left:
+		"${emoji_No} このメンバーはサーバーを退出しました。判断することはもうありません。",
+	verify_decide_not_held:
+		"${emoji_No} このメンバーは判断待ちではありません。",
+	verify_decide_already: "このメンバーはすでに判断済みです。",
+	verify_decide_busy:
+		"${emoji_No} 他の人がこのメンバーについて判断中です。少し待ってからもう一度お試しください。",
+	verify_decide_log_title: "認証の判断",
+	verify_decide_log_desc:
+		"${author} が ${member} について判断しました：**${decision}**",
+	verify_reason_network:
+		"サブアカウント対策認証：共有ネットワーク（VPN、Tor、プロキシ）",
+	verify_reason_refused: "サブアカウント対策認証：スタッフが拒否",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} ログチャンネルがありません。保留中のメンバーは `/verify pending` とダッシュボードで待っていますが、誰にも通知されません。",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} ${channel} に投稿できません。チャンネルが削除されたか、閲覧・メッセージ送信・埋め込みリンクの権限がありません。保留中のメンバーは引き続き `/verify pending` で待っています。",
 
 	// /authrestore ロール
 

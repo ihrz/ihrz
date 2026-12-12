@@ -22,16 +22,15 @@
 import { ChatInputCommandInteraction, Client } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
+import { getVerifyConfig } from "../../../core/modules/verification.js";
 import {
-	approveMember,
-	getVerifyConfig,
-	giveVerifiedRole,
-	notifyDecision,
-	readMember,
-	roleProblemText
-} from "../../../core/modules/verification.js";
+	decideHeld,
+	decideRefusalText
+} from "../../../core/modules/verificationDecisions.js";
 import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
+// /verify approve: a held member (shared networks included) or a stored
+// alternate account, through the same decision as the cards' buttons.
 export const subCommand: SubCommand = {
 	run: async (
 		client: Client,
@@ -39,47 +38,34 @@ export const subCommand: SubCommand = {
 		lang: LanguageData
 	) => {
 		const user = interaction.options.getUser("member", true);
-		if (!(await readMember(interaction.guildId, user.id)))
+		const result = await decideHeld(
+			interaction.guild,
+			interaction.member,
+			user.id,
+			"approve",
+			"command"
+		);
+		if (result.ok)
 			return sendCard(
 				client,
 				interaction,
-				notice("danger", lang.verify_approve_unknown)
+				notice(
+					"success",
+					lang.verify_approve_done.replace(
+						"${member}",
+						user.toString()
+					)
+				)
 			);
 		const config = await getVerifyConfig(client, interaction.guildId);
-		const member = await interaction.guild.members
-			.fetch(user.id)
-			.catch(() => null);
-		if (member && config) {
-			const problem = await giveVerifiedRole(
-				member,
-				config,
-				lang.verify_reason_approved
-			);
-			if (problem)
-				return sendCard(
-					client,
-					interaction,
-					notice(
-						"danger",
-						roleProblemText(lang, problem, config.roleId)
-					)
-				);
-		}
-		await approveMember(interaction.guildId, user.id, interaction.user.id);
-		await notifyDecision(
-			client,
-			interaction.guild,
-			config,
-			lang,
-			user.id,
-			"approved"
-		);
 		return sendCard(
 			client,
 			interaction,
 			notice(
-				"success",
-				lang.verify_approve_done.replace("${member}", user.toString())
+				"danger",
+				result.code === "not_held"
+					? lang.verify_approve_unknown
+					: decideRefusalText(lang, result, config?.roleId)
 			)
 		);
 	}

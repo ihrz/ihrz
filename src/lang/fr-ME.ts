@@ -4237,6 +4237,44 @@ export default {
 		"Si un membre retenu prend un MP quand le staff le valide, l'expulse ou le bannit.",
 	verify_cfg_help_authrestore:
 		"Chaque membre vérifié est aussi enregistré pour l'AuthRestore, pour que le serv puisse le faire revenir. Crée-la d'abord avec `/authrestore set`.",
+	verify_pending_title: "Les gus qui attendent une décision",
+	verify_pending_count:
+		"Membres bloqués pour le staff : ${memberCount}, du plus récent au plus vieux.",
+	verify_pending_empty:
+		"${emoji_Yes} Personne attend de décision, tranquille.",
+	verify_pending_since: "bloqué ${time}",
+	verify_pending_matches: "comptes sur la même connexion : ${accountCount}",
+	verify_pending_left: "s'est barré du serv",
+	verify_pending_pick: "Choisis un gus pour trancher",
+	verify_pending_back: "Retour à la liste",
+	verify_pending_expired: "Liste fermée : relance `/verify pending`",
+	verify_hold_alt: "Ça sent le double compte",
+	verify_hold_evasion: "Esquive de ban",
+	verify_hold_role: "Le rôle a pas pu être filé",
+	verify_hold_network: "Réseau partagé (VPN, Tor, proxy)",
+	verify_hold_action_failed: "Le kick ou le ban auto a foiré",
+	verify_info_held: "Attend une décision",
+	verify_info_held_value: "${reason}, depuis ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} est au même niveau ou au-dessus de ton rôle le plus haut : tu peux pas le filer.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} est au même niveau ou au-dessus de ton rôle le plus haut : tu peux pas le virer.",
+	verify_decide_left:
+		"${emoji_No} Ce gus s'est barré du serv : y a plus rien à trancher.",
+	verify_decide_not_held: "${emoji_No} Ce gus attend aucune décision.",
+	verify_decide_already: "C'est déjà tranché pour ce gus.",
+	verify_decide_busy:
+		"${emoji_No} Quelqu'un est déjà en train de trancher pour ce gus. Réessaie dans deux secondes.",
+	verify_decide_log_title: "Décision de vérif",
+	verify_decide_log_desc:
+		"${author} a tranché pour ${member} : **${decision}**",
+	verify_reason_network:
+		"Vérif anti-doubles comptes : réseau partagé (VPN, Tor, proxy)",
+	verify_reason_refused: "Vérif anti-doubles comptes : recalé par le staff",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} Pas de salon de logs : les membres bloqués attendent dans `/verify pending` et sur le dashboard, mais personne est prévenu.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} Je peux pas poster dans ${channel} : il a dégagé, ou je peux pas le voir, y envoyer des messages ou y mettre des liens intégrés. Les membres bloqués attendent quand même dans `/verify pending`.",
 
 	// /authrestore role
 
