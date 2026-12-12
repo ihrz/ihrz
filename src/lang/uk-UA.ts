@@ -3409,6 +3409,44 @@ export default {
 		"Чи отримує затриманий учасник ПП, коли команда схвалює, виганяє або банить його.",
 	verify_cfg_help_authrestore:
 		"Кожен верифікований учасник також зберігається для AuthRestore, щоб сервер міг його повернути. Спершу створіть його командою `/authrestore set`.",
+	verify_pending_title: "Учасники, які чекають рішення",
+	verify_pending_count:
+		"Затримано для персоналу: ${memberCount}, спершу нові.",
+	verify_pending_empty: "${emoji_Yes} Ніхто не чекає рішення.",
+	verify_pending_since: "затримано ${time}",
+	verify_pending_matches:
+		"акаунтів із тим самим підключенням: ${accountCount}",
+	verify_pending_left: "покинув сервер",
+	verify_pending_pick: "Оберіть учасника для рішення",
+	verify_pending_back: "Назад до списку",
+	verify_pending_expired: "Список закрито: знову запустіть `/verify pending`",
+	verify_hold_alt: "Можливий твінк",
+	verify_hold_evasion: "Обхід бану",
+	verify_hold_role: "Не вдалося видати роль",
+	verify_hold_network: "Спільна мережа (VPN, Tor, проксі)",
+	verify_hold_action_failed: "Автоматичне вигнання або бан не вдалися",
+	verify_info_held: "Чекає рішення",
+	verify_info_held_value: "${reason}, з ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} на рівні вашої найвищої ролі або вище: ви не можете її видати.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} на рівні вашої найвищої ролі або вище: ви не можете її зняти.",
+	verify_decide_left:
+		"${emoji_No} Цей учасник покинув сервер: вирішувати більше нічого.",
+	verify_decide_not_held: "${emoji_No} Цей учасник не чекає рішення.",
+	verify_decide_already: "Щодо цього учасника вже ухвалено рішення.",
+	verify_decide_busy:
+		"${emoji_No} Хтось уже ухвалює рішення щодо цього учасника. Спробуйте трохи згодом.",
+	verify_decide_log_title: "Рішення щодо верифікації",
+	verify_decide_log_desc:
+		"${author} ухвалив рішення щодо ${member}: **${decision}**",
+	verify_reason_network:
+		"Верифікація проти твінків: спільна мережа (VPN, Tor, проксі)",
+	verify_reason_refused: "Верифікація проти твінків: відхилено персоналом",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} Немає каналу логів: затримані учасники чекають у `/verify pending` і на панелі керування, але ніхто не отримує сповіщень.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} Я не можу писати в ${channel}: канал видалено, або я не можу його бачити, надсилати туди повідомлення чи вбудовувати посилання. Затримані учасники й далі чекають у `/verify pending`.",
 
 	rc_command_ok_dm: "# Код AuthRestore для ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:

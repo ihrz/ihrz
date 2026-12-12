@@ -73,6 +73,7 @@ import { activeConfig, migrate } from "./musicApoState.js";
 import { musicInUse } from "./audioNode.js";
 import {
 	refreshVerifyPanel,
+	ROLE_PROBLEM_WHY,
 	roleProblem,
 	sendVerifyPanel
 } from "./verification.js";
@@ -821,7 +822,7 @@ const handlers: Record<string, ChangeHandler> = {
 	// Anti-alt verification (verification.ts): once it is on with a role, the
 	// panel goes to the chosen channel (the old one is deleted); a new
 	// retention draws the posted panel again (it says how long prints stay).
-	"GUILD.VERIFY": async (client, guild, change) => {
+	"GUILD.VERIFY": async (client, guild, change, actorId) => {
 		type Config = {
 			enabled?: boolean;
 			roleId?: string | null;
@@ -839,6 +840,15 @@ const handlers: Record<string, ChangeHandler> = {
 			next.channelId &&
 			next.panel?.channelId !== next.channelId
 		) {
+			// Like /verify panel: the panel goes where the author can write.
+			const channel = guild.channels.cache.get(next.channelId);
+			if (!channel || !("permissionOverwrites" in channel))
+				throw "panel channel not found";
+			await assertActorCanSend(
+				guild,
+				channel as BaseGuildTextChannel,
+				actorId
+			);
 			await sendVerifyPanel(client, guild, next.channelId, lang).catch(
 				(error) => {
 					throw error === "verify_error_no_site"
@@ -851,20 +861,13 @@ const handlers: Record<string, ChangeHandler> = {
 		// Last: the settings are kept and the panel is posted, but nobody would
 		// get the role until this is fixed on Discord.
 		if (!next.enabled) return;
-		const why = {
-			missing: "that role no longer exists",
-			unmanageable: "that role is managed by an integration",
-			dangerous:
-				"it has moderator permissions, every verified member would get them",
-			permission: "the bot lacks the Manage Roles permission",
-			position: "move the bot's role above it in Server Settings > Roles",
-			failed: "Discord refused"
-		};
 		const given = roleProblem(guild, next.roleId);
-		if (given) throw `the bot cannot give the verified role: ${why[given]}`;
+		if (given)
+			throw `the bot cannot give the verified role: ${ROLE_PROBLEM_WHY[given]}`;
 		const taken =
 			next.removeRoleId && roleProblem(guild, next.removeRoleId, false);
-		if (taken) throw `the bot cannot remove the old role: ${why[taken]}`;
+		if (taken)
+			throw `the bot cannot remove the old role: ${ROLE_PROBLEM_WHY[taken]}`;
 	},
 
 	// /music apo panel: the gateway already applied the panel's rules (limits,

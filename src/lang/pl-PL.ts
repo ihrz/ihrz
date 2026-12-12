@@ -3412,6 +3412,44 @@ export default {
 		"Czy wstrzymany członek dostaje PW, gdy ekipa go zatwierdzi, wyrzuci lub zbanuje.",
 	verify_cfg_help_authrestore:
 		"Każdy zweryfikowany członek jest też zapisywany w AuthRestore, aby serwer mógł go przywrócić. Najpierw utwórz go przez `/authrestore set`.",
+	verify_pending_title: "Członkowie czekający na decyzję",
+	verify_pending_count:
+		"Członkowie wstrzymani dla staffu: ${memberCount}, od najnowszych.",
+	verify_pending_empty: "${emoji_Yes} Nikt nie czeka na decyzję.",
+	verify_pending_since: "wstrzymany ${time}",
+	verify_pending_matches: "konta z tym samym połączeniem: ${accountCount}",
+	verify_pending_left: "opuścił serwer",
+	verify_pending_pick: "Wybierz członka, o którym chcesz zdecydować",
+	verify_pending_back: "Wróć do listy",
+	verify_pending_expired: "Lista zamknięta: użyj ponownie `/verify pending`",
+	verify_hold_alt: "Możliwe multikonto",
+	verify_hold_evasion: "Obejście bana",
+	verify_hold_role: "Nie udało się nadać roli",
+	verify_hold_network: "Wspólna sieć (VPN, Tor, proxy)",
+	verify_hold_action_failed: "Automatyczne wyrzucenie lub ban się nie udały",
+	verify_info_held: "Czeka na decyzję",
+	verify_info_held_value: "${reason}, od ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} jest na równi z twoją najwyższą rolą lub wyżej: nie możesz jej nadać.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} jest na równi z twoją najwyższą rolą lub wyżej: nie możesz jej odebrać.",
+	verify_decide_left:
+		"${emoji_No} Ten członek opuścił serwer: nie ma już o czym decydować.",
+	verify_decide_not_held: "${emoji_No} Ten członek nie czeka na decyzję.",
+	verify_decide_already: "W sprawie tego członka zapadła już decyzja.",
+	verify_decide_busy:
+		"${emoji_No} Ktoś właśnie decyduje o tym członku. Spróbuj ponownie za chwilę.",
+	verify_decide_log_title: "Decyzja weryfikacji",
+	verify_decide_log_desc:
+		"${author} zdecydował w sprawie ${member}: **${decision}**",
+	verify_reason_network:
+		"Weryfikacja przeciw multikontom: wspólna sieć (VPN, Tor, proxy)",
+	verify_reason_refused:
+		"Weryfikacja przeciw multikontom: odrzucony przez staff",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} Brak kanału logów: wstrzymani członkowie czekają w `/verify pending` i na panelu, ale nikt nie dostaje powiadomień.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} Nie mogę pisać na ${channel}: kanał został usunięty albo nie mogę go widzieć, wysyłać tam wiadomości lub osadzać linków. Wstrzymani członkowie nadal czekają w `/verify pending`.",
 
 	rc_command_ok_dm: "# Kod AuthRestore dla ${guildName}\n```${secretCode}```",
 	rc_command_dm_failed:

@@ -4177,6 +4177,45 @@ export default {
 		"Se un membro trattenuto riceve un MP quando lo staff lo approva, lo espelle o lo banna.",
 	verify_cfg_help_authrestore:
 		"Ogni membro verificato viene salvato anche per AuthRestore, così il server può riportarlo indietro. Crealo prima con `/authrestore set`.",
+	verify_pending_title: "Membri in attesa di una decisione",
+	verify_pending_count:
+		"Membri trattenuti per lo staff: ${memberCount}, dai più recenti.",
+	verify_pending_empty: "${emoji_Yes} Nessuno è in attesa di una decisione.",
+	verify_pending_since: "trattenuto ${time}",
+	verify_pending_matches: "account sulla stessa connessione: ${accountCount}",
+	verify_pending_left: "ha lasciato il server",
+	verify_pending_pick: "Scegli un membro su cui decidere",
+	verify_pending_back: "Torna alla lista",
+	verify_pending_expired: "Lista chiusa: usa di nuovo `/verify pending`",
+	verify_hold_alt: "Possibile account secondario",
+	verify_hold_evasion: "Elusione del ban",
+	verify_hold_role: "Non è stato possibile assegnare il ruolo",
+	verify_hold_network: "Rete condivisa (VPN, Tor, proxy)",
+	verify_hold_action_failed:
+		"L'espulsione o il ban automatico non è riuscito",
+	verify_info_held: "In attesa di una decisione",
+	verify_info_held_value: "${reason}, da ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} è allo stesso livello o sopra il tuo ruolo più alto: non puoi assegnarlo.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} è allo stesso livello o sopra il tuo ruolo più alto: non puoi toglierlo.",
+	verify_decide_left:
+		"${emoji_No} Questo membro ha lasciato il server: non c'è più niente da decidere.",
+	verify_decide_not_held:
+		"${emoji_No} Questo membro non è in attesa di una decisione.",
+	verify_decide_already: "Su questo membro è già stata presa una decisione.",
+	verify_decide_busy:
+		"${emoji_No} Qualcuno sta già decidendo su questo membro. Riprova tra un attimo.",
+	verify_decide_log_title: "Decisione di verifica",
+	verify_decide_log_desc: "${author} ha deciso su ${member}: **${decision}**",
+	verify_reason_network:
+		"Verifica anti-account secondari: rete condivisa (VPN, Tor, proxy)",
+	verify_reason_refused:
+		"Verifica anti-account secondari: rifiutato dallo staff",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} Nessun canale dei log: i membri trattenuti aspettano in `/verify pending` e nella dashboard, ma nessuno viene avvisato.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} Non posso pubblicare in ${channel}: è stato eliminato, oppure non posso vederlo, inviarci messaggi o incorporare link. I membri trattenuti aspettano comunque in `/verify pending`.",
 
 	// /authrestore role
 

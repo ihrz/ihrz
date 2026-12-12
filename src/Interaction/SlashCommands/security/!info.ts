@@ -23,9 +23,11 @@ import { ChatInputCommandInteraction, Client } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 import {
+	readHold,
 	readMember,
 	VERIFY_ACCENT
 } from "../../../core/modules/verification.js";
+import { holdReasonText } from "../../../core/modules/verificationDecisions.js";
 import { buildCard, notice, sendCard } from "../../../core/modules/uiCard.js";
 
 const SHOWN = 20;
@@ -38,7 +40,9 @@ export const subCommand: SubCommand = {
 	) => {
 		const user = interaction.options.getUser("member", true);
 		const member = await readMember(interaction.guildId, user.id);
-		if (!member)
+		// A shared network keeps no record, only the hold.
+		const hold = await readHold(interaction.guildId, user.id);
+		if (!member && !hold)
 			return sendCard(
 				client,
 				interaction,
@@ -47,14 +51,13 @@ export const subCommand: SubCommand = {
 					lang.verify_info_none.replace("${member}", user.toString())
 				)
 			);
-		const matches = member.matches
-			.slice(0, SHOWN)
-			.map((id) => `<@${id}> \`${id}\``);
-		if (member.matches.length > SHOWN)
+		const ids = member?.matches ?? hold?.matches ?? [];
+		const matches = ids.slice(0, SHOWN).map((id) => `<@${id}> \`${id}\``);
+		if (ids.length > SHOWN)
 			matches.push(
 				lang.verify_log_more.replace(
 					"${accountCount}",
-					String(member.matches.length - SHOWN)
+					String(ids.length - SHOWN)
 				)
 			);
 		return sendCard(
@@ -68,18 +71,33 @@ export const subCommand: SubCommand = {
 					user.username
 				),
 				fields: [
-					{
+					member && {
 						label: lang.verify_info_status,
 						value: lang[`verify_status_${member.status}`]
 					},
-					{
+					member && {
 						label: lang.verify_info_at,
 						value: `<t:${Math.floor(member.at / 1000)}:R>`
 					},
-					member.approvedBy
+					member?.approvedBy
 						? {
 								label: lang.verify_info_approved_by,
 								value: `<@${member.approvedBy}>`
+							}
+						: null,
+					hold && {
+						label: lang.verify_info_held,
+						value: lang.verify_info_held_value
+							.replace("${reason}", holdReasonText(lang, hold))
+							.replace(
+								"${time}",
+								`<t:${Math.floor(hold.at / 1000)}:R>`
+							)
+					},
+					hold?.network
+						? {
+								label: lang.verify_log_network,
+								value: lang[`verify_network_${hold.network}`]
 							}
 						: null
 				],

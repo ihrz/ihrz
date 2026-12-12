@@ -4196,6 +4196,45 @@ export default {
 		"Si un miembro retenido recibe un MD cuando el staff lo aprueba, expulsa o banea.",
 	verify_cfg_help_authrestore:
 		"Cada miembro verificado también se guarda para AuthRestore, para que el servidor pueda traerlo de vuelta. Créalo antes con `/authrestore set`.",
+	verify_pending_title: "Miembros esperando una decisión",
+	verify_pending_count:
+		"Miembros retenidos para el staff: ${memberCount}, los más recientes primero.",
+	verify_pending_empty: "${emoji_Yes} Nadie espera una decisión.",
+	verify_pending_since: "retenido ${time}",
+	verify_pending_matches: "cuentas con la misma conexión: ${accountCount}",
+	verify_pending_left: "se fue del servidor",
+	verify_pending_pick: "Elige un miembro para decidir",
+	verify_pending_back: "Volver a la lista",
+	verify_pending_expired: "Lista cerrada: vuelve a usar `/verify pending`",
+	verify_hold_alt: "Posible cuenta alternativa",
+	verify_hold_evasion: "Evasión de baneo",
+	verify_hold_role: "No se pudo dar el rol",
+	verify_hold_network: "Red compartida (VPN, Tor, proxy)",
+	verify_hold_action_failed: "La expulsión o el baneo automático falló",
+	verify_info_held: "Esperando una decisión",
+	verify_info_held_value: "${reason}, desde ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} está al nivel de tu rol más alto o por encima: no puedes darlo.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} está al nivel de tu rol más alto o por encima: no puedes quitarlo.",
+	verify_decide_left:
+		"${emoji_No} Este miembro se fue del servidor: ya no hay nada que decidir.",
+	verify_decide_not_held:
+		"${emoji_No} Este miembro no está esperando ninguna decisión.",
+	verify_decide_already: "Ya se tomó una decisión sobre este miembro.",
+	verify_decide_busy:
+		"${emoji_No} Alguien está decidiendo sobre este miembro ahora mismo. Inténtalo de nuevo en un momento.",
+	verify_decide_log_title: "Decisión de verificación",
+	verify_decide_log_desc:
+		"${author} decidió sobre ${member}: **${decision}**",
+	verify_reason_network:
+		"Verificación anti-multicuentas: red compartida (VPN, Tor, proxy)",
+	verify_reason_refused:
+		"Verificación anti-multicuentas: rechazado por el staff",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} No hay canal de registros: los miembros retenidos esperan en `/verify pending` y en el dashboard, pero nadie recibe aviso.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} No puedo publicar en ${channel}: se eliminó, o no puedo verlo, enviar mensajes ni insertar enlaces ahí. Los miembros retenidos siguen esperando en `/verify pending`.",
 
 	// /authrestore role
 

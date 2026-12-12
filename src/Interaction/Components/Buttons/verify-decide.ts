@@ -19,122 +19,89 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import {
-	ButtonInteraction,
-	MessageFlags,
-	PermissionFlagsBits,
-	SnowflakeUtil
-} from "discord.js";
+import { ButtonInteraction, MessageFlags } from "discord.js";
+import { LanguageData } from "../../../../types/languageData.js";
+import logger from "../../../core/logger.js";
 import { logCardPayload } from "../../../core/modules/logCard.js";
+import { getVerifyConfig } from "../../../core/modules/verification.js";
 import {
-	approveMember,
-	getVerifyConfig,
-	giveVerifiedRole,
-	notifyDecision,
-	readMember,
-	roleProblemText,
-	verifyLogOptions
-} from "../../../core/modules/verification.js";
+	cardWithoutDecisionButtons,
+	type DecideAction,
+	type DecideResult,
+	decideHeld,
+	decideRefusalText
+} from "../../../core/modules/verificationDecisions.js";
 
-// The staff's buttons on a held member's verification log card:
-// `verify-decide%{approve|kick|ban}%{userId}`. Each needs the permission of its
-// command (Manage Roles, Kick Members, Ban Members), and the card is drawn
-// again without its buttons once decided.
-const NEED = {
-	approve: PermissionFlagsBits.ManageRoles,
-	kick: PermissionFlagsBits.KickMembers,
-	ban: PermissionFlagsBits.BanMembers
-} as const;
+// The staff's buttons on a held member's card (the log card, or the one
+// `/verify pending` opens): `verify-decide%{approve|kick|ban}%{userId}`.
+// Everything is checked by `decideHeld` (verificationDecisions.ts); once
+// decided, this card and every other card of the hold are drawn again
+// without their buttons.
+const DECISIONS: DecideAction[] = ["approve", "kick", "ban"];
 
-export default async function (interaction: ButtonInteraction<"cached">) {
+export default async function (
+	interaction: ButtonInteraction<"cached">,
+	lang: LanguageData
+) {
 	const [, decision, userId] = interaction.customId.split("%");
-	const lang = await interaction.client.func.getLanguageData(
-		interaction.guildId
-	);
-	const reply = (content: string) =>
-		interaction.reply({ content, flags: MessageFlags.Ephemeral });
-	if (!(decision in NEED) || !/^\d{17,20}$/.test(userId ?? "")) return;
-	const need = NEED[decision as keyof typeof NEED];
-	if (!interaction.memberPermissions.has(need))
-		return reply(lang.verify_decide_forbidden);
-
-	const guild = interaction.guild;
-	const member = await guild.members.fetch(userId).catch(() => null);
-	const actor = interaction.member;
-	// Like the commands: never on someone at or above your own highest role.
 	if (
-		member &&
-		guild.ownerId !== actor.id &&
-		member.roles.highest.position >= actor.roles.highest.position
+		!DECISIONS.includes(decision as DecideAction) ||
+		!/^\d{17,20}$/.test(userId ?? "")
 	)
-		return reply(lang.verify_decide_forbidden);
-
-	const config = await getVerifyConfig(interaction.client, guild.id);
-	const tell = (d: "approved" | "kicked" | "banned") =>
-		notifyDecision(interaction.client, guild, config, lang, userId, d);
-	const before = await readMember(guild.id, userId);
-	let outcome: "approved" | "kicked_by_staff" | "banned_by_staff";
-	if (decision === "approve") {
-		if (member && config) {
-			const problem = await giveVerifiedRole(
-				member,
-				config,
-				lang.verify_reason_approved
-			);
-			// Nothing is decided without the role: the buttons stay.
-			if (problem)
-				return reply(roleProblemText(lang, problem, config.roleId));
-		}
-		// Nothing was held against a "verified" member: only the role was missing.
-		if (before?.status !== "verified")
-			await approveMember(guild.id, userId, actor.id);
-		await tell("approved");
-		outcome = "approved";
-	} else if (decision === "kick") {
-		if (!member?.kickable) return reply(lang.verify_decide_failed);
-		// Before the kick: afterwards the bot can no longer DM them.
-		await tell("kicked");
-		const ok = await member
-			.kick(lang.verify_reason_alt)
-			.then(() => true)
-			.catch(() => false);
-		if (!ok) return reply(lang.verify_decide_failed);
-		outcome = "kicked_by_staff";
-	} else {
-		await tell("banned");
-		const ok = await guild.members
-			.ban(userId, { reason: lang.verify_reason_alt })
-			.then(() => true)
-			.catch(() => false);
-		if (!ok) return reply(lang.verify_decide_failed);
-		outcome = "banned_by_staff";
+		return;
+	// A decision may take a few seconds (DM, kick, other cards).
+	await interaction.deferUpdate();
+	const guild = interaction.guild;
+	const failed = (what: string) => (err: unknown) =>
+		logger.warn(
+			`[Verify] ${decision} button on ${guild.id} (${userId}): ${what}: ${String(err)}`
+		);
+	let result: DecideResult;
+	try {
+		result = await decideHeld(
+			guild,
+			interaction.member,
+			userId,
+			decision as DecideAction,
+			"button",
+			{ skipMessageId: interaction.message.id }
+		);
+	} catch (err) {
+		// Before anything was done (reading the hold, the record, the config).
+		logger.err(`[Verify] decision on ${userId} (${guild.id}) failed:`, err);
+		result = { ok: false, code: "failed" };
 	}
-
-	const user =
-		member?.user ??
-		(await interaction.client.users.fetch(userId).catch(() => null));
-	const footer = await interaction.client.func.displayBotName
-		.footerBuilder(guild.id)
-		.catch(() => null);
-	await interaction.update(
-		logCardPayload(
-			verifyLogOptions(lang, {
-				userId,
-				username: user?.username ?? userId,
-				createdAt: SnowflakeUtil.timestampFrom(userId),
-				// Nothing is stored for a shared network (VPN, Tor…).
-				status: !before
-					? "network"
-					: before.status === "approved"
-						? "alt"
-						: before.status,
-				outcome,
-				matches: before?.matches ?? [],
-				banned: [],
-				authRestore: false,
-				decidedBy: actor.id
-			}),
-			footer?.text ?? null
-		) as never
+	if (result.ok) {
+		const footer = await interaction.client.func.displayBotName
+			.footerBuilder(guild.id)
+			.catch(() => null);
+		// logCardPayload carries the Components V2 flag.
+		await interaction
+			.editReply(
+				logCardPayload(
+					{
+						...result.card,
+						timestamp: interaction.message.createdTimestamp
+					},
+					footer?.text ?? null
+				) as never
+			)
+			.catch(failed("card not drawn again"));
+		return;
+	}
+	// Decided elsewhere (another card, the dashboard), or the member left:
+	// nothing is left to decide, this card loses its buttons too.
+	if (result.code === "already_decided" || result.code === "left")
+		await interaction
+			.editReply(cardWithoutDecisionButtons(interaction.message) as never)
+			.catch(failed("buttons not taken off"));
+	const config = await getVerifyConfig(interaction.client, guild.id).catch(
+		() => null
 	);
+	await interaction
+		.followUp({
+			content: decideRefusalText(lang, result, config?.roleId),
+			flags: MessageFlags.Ephemeral
+		})
+		.catch(failed("refusal not told"));
 }

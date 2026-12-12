@@ -3893,6 +3893,43 @@ export default {
 		"هل يتلقى العضو المعلّق رسالة خاصة عندما يوافق عليه الفريق أو يطرده أو يحظره.",
 	verify_cfg_help_authrestore:
 		"يُحفظ كل عضو تم التحقق منه أيضاً في AuthRestore ليتمكن السيرفر من إعادته. أنشئه أولاً باستخدام `/authrestore set`.",
+	verify_pending_title: "أعضاء بانتظار قرار",
+	verify_pending_count:
+		"أعضاء معلّقون بانتظار الطاقم: ${memberCount}، الأحدث أولاً.",
+	verify_pending_empty: "${emoji_Yes} لا أحد بانتظار قرار.",
+	verify_pending_since: "معلّق ${time}",
+	verify_pending_matches: "حسابات على نفس الاتصال: ${accountCount}",
+	verify_pending_left: "غادر السيرفر",
+	verify_pending_pick: "اختر عضوًا لاتخاذ القرار",
+	verify_pending_back: "العودة إلى القائمة",
+	verify_pending_expired: "أُغلقت القائمة: شغّل `/verify pending` من جديد",
+	verify_hold_alt: "حساب بديل محتمل",
+	verify_hold_evasion: "تهرب من الحظر",
+	verify_hold_role: "تعذّر منح الدور",
+	verify_hold_network: "شبكة مشتركة (VPN أو Tor أو بروكسي)",
+	verify_hold_action_failed: "فشل الطرد أو الحظر التلقائي",
+	verify_info_held: "بانتظار قرار",
+	verify_info_held_value: "${reason}، منذ ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} في نفس مستوى أعلى رتبة لديك أو فوقها: لا يمكنك منحها.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} في نفس مستوى أعلى رتبة لديك أو فوقها: لا يمكنك نزعها.",
+	verify_decide_left:
+		"${emoji_No} غادر هذا العضو السيرفر: لم يعد هناك ما يُقرَّر.",
+	verify_decide_not_held: "${emoji_No} هذا العضو ليس بانتظار قرار.",
+	verify_decide_already: "سبق اتخاذ قرار بشأن هذا العضو.",
+	verify_decide_busy:
+		"${emoji_No} شخص آخر يتخذ قرارًا بشأن هذا العضو الآن. حاول مرة أخرى بعد قليل.",
+	verify_decide_log_title: "قرار التحقق",
+	verify_decide_log_desc:
+		"اتخذ ${author} قرارًا بشأن ${member}: **${decision}**",
+	verify_reason_network:
+		"التحقق ضد الحسابات البديلة: شبكة مشتركة (VPN أو Tor أو بروكسي)",
+	verify_reason_refused: "التحقق ضد الحسابات البديلة: رفضه الطاقم",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} لا توجد قناة سجلات: ينتظر الأعضاء المعلّقون في `/verify pending` وفي لوحة التحكم، لكن لا أحد يتلقى تنبيهًا.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} لا أستطيع النشر في ${channel}: تم حذفها، أو لا أستطيع رؤيتها أو إرسال الرسائل فيها أو تضمين الروابط. ما زال الأعضاء المعلّقون ينتظرون في `/verify pending`.",
 
 	// /authrestore دور
 

@@ -3948,6 +3948,44 @@ export default {
 		"스태프가 승인, 추방, 차단할 때 보류된 멤버에게 DM을 보낼지 정합니다.",
 	verify_cfg_help_authrestore:
 		"인증한 모든 멤버가 AuthRestore에도 저장되어 서버가 다시 데려올 수 있습니다. 먼저 `/authrestore set`으로 만드세요.",
+	verify_pending_title: "결정을 기다리는 멤버",
+	verify_pending_count:
+		"스태프를 기다리며 보류된 멤버: ${memberCount}명, 최신순.",
+	verify_pending_empty: "${emoji_Yes} 결정을 기다리는 멤버가 없어요.",
+	verify_pending_since: "${time} 보류됨",
+	verify_pending_matches: "같은 접속을 쓰는 계정: ${accountCount}",
+	verify_pending_left: "서버를 나감",
+	verify_pending_pick: "결정할 멤버를 고르세요",
+	verify_pending_back: "목록으로 돌아가기",
+	verify_pending_expired:
+		"목록이 닫혔어요: `/verify pending`을 다시 실행하세요",
+	verify_hold_alt: "부계정 의심",
+	verify_hold_evasion: "차단 우회",
+	verify_hold_role: "역할을 줄 수 없었음",
+	verify_hold_network: "공유 네트워크 (VPN, Tor, 프록시)",
+	verify_hold_action_failed: "자동 추방 또는 차단에 실패함",
+	verify_info_held: "결정 대기 중",
+	verify_info_held_value: "${reason}, ${time}부터",
+	verify_decide_role_above:
+		"${emoji_No} ${role} 역할이 자신의 최상위 역할과 같거나 더 위에 있어서 줄 수 없어요.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} 역할이 자신의 최상위 역할과 같거나 더 위에 있어서 뺄 수 없어요.",
+	verify_decide_left:
+		"${emoji_No} 이 멤버는 서버를 나갔어요. 더 이상 결정할 게 없어요.",
+	verify_decide_not_held:
+		"${emoji_No} 이 멤버는 결정을 기다리고 있지 않아요.",
+	verify_decide_already: "이 멤버는 이미 결정되었어요.",
+	verify_decide_busy:
+		"${emoji_No} 다른 사람이 지금 이 멤버를 결정하고 있어요. 잠시 후 다시 시도하세요.",
+	verify_decide_log_title: "인증 결정",
+	verify_decide_log_desc:
+		"${author} 님이 ${member} 님을 결정했어요: **${decision}**",
+	verify_reason_network: "부계정 방지 인증: 공유 네트워크 (VPN, Tor, 프록시)",
+	verify_reason_refused: "부계정 방지 인증: 스태프가 거부함",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} 로그 채널이 없어요. 보류된 멤버는 `/verify pending`과 대시보드에서 기다리지만, 아무도 알림을 받지 못해요.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} ${channel}에 글을 올릴 수 없어요. 채널이 삭제되었거나, 제가 채널 보기, 메시지 보내기, 링크 첨부 권한이 없어요. 보류된 멤버는 계속 `/verify pending`에서 기다려요.",
 
 	// /authrestore role
 

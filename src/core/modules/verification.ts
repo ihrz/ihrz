@@ -24,7 +24,9 @@ import {
 	ButtonBuilder,
 	ButtonStyle,
 	escapeMarkdown,
+	type Message,
 	PermissionFlagsBits,
+	SnowflakeUtil,
 	type Client,
 	type Guild,
 	type GuildMember
@@ -45,6 +47,11 @@ type VerifyMember = DatabaseStructure.VerifyMember;
 type VerifyIndex = DatabaseStructure.VerifyIndex;
 type VerifyStatus = DatabaseStructure.VerifyStatus;
 type VerifyAction = DatabaseStructure.VerifyAction;
+type VerifyHold = DatabaseStructure.VerifyHold;
+type VerifyHoldReason = DatabaseStructure.VerifyHoldReason;
+type VerifyHeldIndex = DatabaseStructure.VerifyHeldIndex;
+type VerifyStats = DatabaseStructure.VerifyStats;
+type VerifyStatsDay = DatabaseStructure.VerifyStatsDay;
 
 const DAY = 86_400_000;
 export const RETENTION_MIN = 30;
@@ -53,8 +60,14 @@ export const RETENTION_DEFAULT = 365;
 export const PRINT_RE = /^[a-f0-9]{64}$/;
 /** Connections kept per member besides the last one. */
 const OLDER_MAX = 20;
-/** The log card lists this many matching accounts at most. */
+/** The log card lists this many matching accounts at most (a hold keeps as many). */
 const MATCHES_SHOWN = 10;
+/** Members waiting for the staff per server: past it, the oldest holds go. */
+export const HOLDS_MAX = 500;
+/** Log cards with buttons kept per hold (one per verification that held it). */
+export const HOLD_CARDS_MAX = 5;
+/** Days of counts kept in S_. */
+export const STATS_DAYS = 90;
 export const VERIFY_ACCENT = 0x38bdf8;
 const OFFICIAL_VERIFY_URL = "https://verify.ihorizon.org";
 
@@ -64,6 +77,8 @@ export const memberKey = (guildId: string, userId: string) =>
 	`M_${guildId}_${userId}`;
 export const dayKey = (guildId: string, day: string) => `D_${guildId}_${day}`;
 export const indexKey = (guildId: string) => `I_${guildId}`;
+export const heldKey = (guildId: string) => `H_${guildId}`;
+export const statsKey = (guildId: string) => `S_${guildId}`;
 
 /** UTC day of a moment, YYYYMMDD. */
 export const dayOf = (ms: number) =>
@@ -154,13 +169,22 @@ export function statusOf(
 	return judgement.verdict === "alt" ? "alt" : "verified";
 }
 
-async function dropFromPrint(guildId: string, print: string, userId: string) {
+/** Takes a member off a print. Returns the other accounts of that print. */
+async function dropFromPrint(
+	guildId: string,
+	print: string,
+	userId: string
+): Promise<string[]> {
 	const key = printKey(guildId, print);
 	const doc = (await verifyTable.get(key)) as VerifyPrint | null;
-	if (!doc?.accounts?.[userId]) return;
+	const others = Object.keys(doc?.accounts ?? {}).filter(
+		(id) => id !== userId
+	);
+	if (!doc?.accounts?.[userId]) return others;
 	delete doc.accounts[userId];
-	if (Object.keys(doc.accounts).length) await verifyTable.set(key, doc);
+	if (others.length) await verifyTable.set(key, doc);
 	else await verifyTable.delete(key);
+	return others;
 }
 
 /** Every print kept about a member: the last one, then the older ones. */
@@ -169,8 +193,259 @@ const printsOf = (member: VerifyMember) => [
 	...(member.older ?? []).map((o) => o.print)
 ];
 
-/** Erases the days older than the retention (their members, unless they verified again since). */
+/* ------------------------- held members (H_) -------------------------- */
+
+// Read and written inside `inGuild` only (the *Now helpers), so a decision, a
+// verification and a leave never overwrite each other's change.
+
+// Whether a server has holds, as this process last read or wrote H_: a leave
+// or a ban on a server with none reads nothing. Every H_ write of a server
+// goes through this shard, so it stays right; the TTL only covers another
+// process writing (a restart overlapping the old one). Never derived from
+// GUILD.VERIFY: holds stay when the verification is turned off.
+const HELD_KNOWN_MS = 60 * 60 * 1000;
+const heldKnown = new Map<string, { any: boolean; at: number }>();
+
+/**
+ * Notes what H_ holds. `queued`: read or written inside `inGuild`, so in
+ * order with every write. A read outside the queue may be older than a
+ * write finishing meanwhile: it only ever says "has holds" (a wrong yes
+ * costs a read, a wrong no would skip a leave for an hour).
+ */
+function noteHeld(
+	guildId: string,
+	doc: VerifyHeldIndex | null,
+	queued: boolean
+) {
+	const any = !!doc?.members && Object.keys(doc.members).length > 0;
+	if (queued || any) heldKnown.set(guildId, { any, at: Date.now() });
+}
+
+/** False only when the server is known to have no hold (read or written within the hour). */
+async function mayHaveHolds(guildId: string): Promise<boolean> {
+	const known = heldKnown.get(guildId);
+	if (known && Date.now() - known.at < HELD_KNOWN_MS) return known.any;
+	const held = await inGuild(guildId, () => readHeldNow(guildId));
+	return Object.keys(held.members).length > 0;
+}
+
+async function readHeldNow(guildId: string): Promise<VerifyHeldIndex> {
+	const doc = (await verifyTable.get(
+		heldKey(guildId)
+	)) as VerifyHeldIndex | null;
+	noteHeld(guildId, doc, true);
+	return {
+		members:
+			doc?.members && typeof doc.members === "object"
+				? { ...doc.members }
+				: {}
+	};
+}
+
+async function writeHeldNow(guildId: string, held: VerifyHeldIndex) {
+	if (Object.keys(held.members).length)
+		await verifyTable.set(heldKey(guildId), held);
+	else await verifyTable.delete(heldKey(guildId));
+	noteHeld(guildId, held, true);
+}
+
+async function dropHoldNow(
+	guildId: string,
+	userId: string
+): Promise<VerifyHold | null> {
+	const held = await readHeldNow(guildId);
+	const hold = held.members[userId];
+	if (!hold) return null;
+	delete held.members[userId];
+	await writeHeldNow(guildId, held);
+	return hold;
+}
+
+/** What a verification holds, before its log card is known. */
+export type NewHold = Omit<VerifyHold, "cards">;
+
+async function holdNow(
+	guildId: string,
+	userId: string,
+	hold: NewHold,
+	card: VerifyHold["cards"][number] | null
+) {
+	const held = await readHeldNow(guildId);
+	const cards = [
+		...(held.members[userId]?.cards ?? []),
+		...(card ? [card] : [])
+	].slice(-HOLD_CARDS_MAX);
+	delete held.members[userId];
+	held.members[userId] = { ...hold, cards };
+	const ids = Object.keys(held.members);
+	if (ids.length > HOLDS_MAX) {
+		const oldest = ids
+			.filter((id) => id !== userId)
+			.sort((a, b) => held.members[a].at - held.members[b].at)
+			.slice(0, ids.length - HOLDS_MAX);
+		for (const id of oldest) delete held.members[id];
+		logger.warn(
+			`[Verify] ${oldest.length} oldest hold(s) dropped on ${guildId}: more than ${HOLDS_MAX} members wait for the staff`
+		);
+	}
+	await writeHeldNow(guildId, held);
+}
+
+/** Holds older than `since` go (the member stays without the role). */
+async function purgeHoldsNow(guildId: string, since: number) {
+	const held = await readHeldNow(guildId);
+	const old = Object.keys(held.members).filter(
+		(id) => !(held.members[id].at >= since)
+	);
+	if (!old.length) return;
+	for (const id of old) delete held.members[id];
+	await writeHeldNow(guildId, held);
+}
+
+/** One member's hold (no queue: a read). */
+export async function readHold(
+	guildId: string,
+	userId: string
+): Promise<VerifyHold | null> {
+	const doc = (await verifyTable.get(
+		heldKey(guildId)
+	)) as VerifyHeldIndex | null;
+	noteHeld(guildId, doc, false);
+	return doc?.members?.[userId] ?? null;
+}
+
+/** Every member waiting for the staff, newest first. */
+export async function listHolds(
+	guildId: string
+): Promise<[string, VerifyHold][]> {
+	const doc = (await verifyTable.get(
+		heldKey(guildId)
+	)) as VerifyHeldIndex | null;
+	noteHeld(guildId, doc, false);
+	return Object.entries(doc?.members ?? {}).sort(
+		([, a], [, b]) => b.at - a.at
+	);
+}
+
+/** Drops a member's hold (they left, were banned…). Returns it, or null. */
+export async function dropHold(
+	guildId: string,
+	userId: string
+): Promise<VerifyHold | null> {
+	// Most leaves happen on servers where nobody is held: no read for them.
+	if (!(await mayHaveHolds(guildId))) return null;
+	return inGuild(guildId, () => dropHoldNow(guildId, userId));
+}
+
+/* ---------------------------- counts (S_) ----------------------------- */
+
+export type VerifyStatKey = keyof VerifyStatsDay;
+export const STAT_KEYS: VerifyStatKey[] = [
+	"verified",
+	"held",
+	"kicked",
+	"banned",
+	"vpn",
+	"approved"
+];
+
+export const emptyStatsDay = (): VerifyStatsDay => ({
+	verified: 0,
+	held: 0,
+	kicked: 0,
+	banned: 0,
+	vpn: 0,
+	approved: 0
+});
+
+/** A stored day, whatever was written: every key, numbers only. */
+export function statsDayOf(raw: unknown): VerifyStatsDay {
+	const day = emptyStatsDay();
+	const doc = (raw ?? {}) as Record<string, unknown>;
+	for (const key of STAT_KEYS) {
+		const n = Number(doc[key]);
+		if (Number.isFinite(n) && n > 0) day[key] = Math.floor(n);
+	}
+	return day;
+}
+
+async function countNow(guildId: string, key: VerifyStatKey, now: number) {
+	const doc = (await verifyTable.get(
+		statsKey(guildId)
+	)) as VerifyStats | null;
+	const days: VerifyStats["days"] =
+		doc?.days && typeof doc.days === "object" ? { ...doc.days } : {};
+	const today = dayOf(now);
+	const day = statsDayOf(days[today]);
+	day[key]++;
+	days[today] = day;
+	const first = dayOf(now - (STATS_DAYS - 1) * DAY);
+	for (const d of Object.keys(days)) if (d < first) delete days[d];
+	await verifyTable.set(statsKey(guildId), { days });
+}
+
+export async function readStats(guildId: string): Promise<VerifyStats> {
+	const doc = (await verifyTable.get(
+		statsKey(guildId)
+	)) as VerifyStats | null;
+	return { days: doc?.days && typeof doc.days === "object" ? doc.days : {} };
+}
+
+/** What a verification's outcome counts as. */
+const OUTCOME_STAT: Partial<
+	Record<GatewayLink.VerifyAck["status"], VerifyStatKey>
+> = {
+	verified: "verified",
+	held: "held",
+	kicked: "kicked",
+	banned: "banned",
+	vpn: "vpn"
+};
+
+/**
+ * After a verification: its count, then its hold. Held: the hold is kept
+ * (replaced, its earlier cards kept). Let in or out (verified, kicked,
+ * banned): the hold goes. A VPN refusal keeps it: nothing was decided.
+ */
+export function settleSubmission(
+	guildId: string,
+	userId: string,
+	outcome: GatewayLink.VerifyAck["status"],
+	hold: NewHold | null,
+	card: VerifyHold["cards"][number] | null,
+	now = Date.now()
+): Promise<void> {
+	return inGuild(guildId, async () => {
+		const stat = OUTCOME_STAT[outcome];
+		if (stat) await countNow(guildId, stat, now);
+		if (outcome === "held" && hold)
+			await holdNow(guildId, userId, hold, card);
+		else if (
+			outcome === "verified" ||
+			outcome === "kicked" ||
+			outcome === "banned"
+		)
+			await dropHoldNow(guildId, userId);
+	});
+}
+
+/** After a staff decision: the hold goes, the decision is counted. */
+export function settleDecision(
+	guildId: string,
+	userId: string,
+	stat: "approved" | "kicked" | "banned",
+	now = Date.now()
+): Promise<VerifyHold | null> {
+	return inGuild(guildId, async () => {
+		const hold = await dropHoldNow(guildId, userId);
+		await countNow(guildId, stat, now);
+		return hold;
+	});
+}
+
+/** Erases the days older than the retention (their members, unless they verified again since), and the holds as old. */
 async function purgeExpired(guildId: string, now: number, retention: number) {
+	await purgeHoldsNow(guildId, now - retention * DAY);
 	const index = (await verifyTable.get(
 		indexKey(guildId)
 	)) as VerifyIndex | null;
@@ -342,21 +617,70 @@ export function forgetMember(
 	userId: string
 ): Promise<boolean> {
 	return inGuild(guildId, async () => {
+		// Their hold, and their id in the others' holds (matches, banned marks).
+		const held = await readHeldNow(guildId);
+		let erased = false;
+		for (const [id, hold] of Object.entries(held.members)) {
+			if (id === userId) {
+				delete held.members[id];
+				erased = true;
+				continue;
+			}
+			if (
+				!hold.matches?.includes(userId) &&
+				!hold.banned?.includes(userId)
+			)
+				continue;
+			const next: VerifyHold = {
+				...hold,
+				matches: (hold.matches ?? []).filter((m) => m !== userId)
+			};
+			const banned = hold.banned?.filter((b) => b !== userId) ?? [];
+			if (banned.length) next.banned = banned;
+			else delete next.banned;
+			held.members[id] = next;
+			erased = true;
+		}
+		if (erased) await writeHeldNow(guildId, held);
+
 		const member = await readMember(guildId, userId);
-		if (!member) return false;
+		if (!member) return erased;
+		// The accounts sharing their prints list them in their matches. An
+		// account that matched them through a print they no longer have (expired
+		// or past the 20 kept) can't be found without reading every record: its
+		// matches keep the id until its own record expires.
+		const sharing = new Set<string>();
 		for (const print of printsOf(member))
-			await dropFromPrint(guildId, print, userId);
+			for (const id of await dropFromPrint(guildId, print, userId))
+				sharing.add(id);
+		for (const id of sharing) {
+			const other = await readMember(guildId, id);
+			if (!other?.matches?.includes(userId)) continue;
+			await verifyTable.set(memberKey(guildId, id), {
+				...other,
+				matches: other.matches.filter((m) => m !== userId)
+			});
+		}
 		const index = (await verifyTable.get(
 			indexKey(guildId)
 		)) as VerifyIndex | null;
+		const emptied: string[] = [];
 		for (const day of index?.days ?? []) {
 			const ids = ((await verifyTable.get(dayKey(guildId, day))) ??
 				[]) as string[];
-			if (ids.includes(userId))
-				await verifyTable.set(
-					dayKey(guildId, day),
-					ids.filter((id) => id !== userId)
-				);
+			if (!ids.includes(userId)) continue;
+			const rest = ids.filter((id) => id !== userId);
+			if (rest.length) await verifyTable.set(dayKey(guildId, day), rest);
+			else {
+				// An empty list would stay in the index until the retention ends.
+				await verifyTable.delete(dayKey(guildId, day));
+				emptied.push(day);
+			}
+		}
+		if (index && emptied.length) {
+			const days = index.days.filter((d) => !emptied.includes(d));
+			if (days.length) await verifyTable.set(indexKey(guildId), { days });
+			else await verifyTable.delete(indexKey(guildId));
 		}
 		await verifyTable.delete(memberKey(guildId, userId));
 		return true;
@@ -374,7 +698,12 @@ export async function sweepExpired(
 	let erased = 0;
 	for (const guildId of [...client.guilds.cache.keys()]) {
 		try {
-			if (!(await verifyTable.get(indexKey(guildId)))) continue;
+			// A server where only shared networks were held has no index.
+			if (
+				!(await verifyTable.get(indexKey(guildId))) &&
+				!(await mayHaveHolds(guildId))
+			)
+				continue;
 			const retention = retentionDays(
 				await getVerifyConfig(client, guildId)
 			);
@@ -408,6 +737,9 @@ export function deleteGuildVerify(guildId: string): Promise<void> {
 			await verifyTable.delete(dayKey(guildId, day));
 		}
 		await verifyTable.delete(indexKey(guildId));
+		await verifyTable.delete(heldKey(guildId));
+		heldKnown.delete(guildId);
+		await verifyTable.delete(statsKey(guildId));
 	});
 }
 
@@ -462,6 +794,17 @@ export const roleProblemText = (
 		: lang[`verify_role_${problem}`]
 	).replace("${role}", `<@&${roleId}>`);
 
+/** The same, for the dashboard (its errors are English, never translated). */
+export const ROLE_PROBLEM_WHY: Record<RoleProblem, string> = {
+	missing: "that role no longer exists",
+	unmanageable: "that role is managed by an integration",
+	dangerous:
+		"it has moderator permissions, every verified member would get them",
+	permission: "the bot lacks the Manage Roles permission",
+	position: "move the bot's role above it in Server Settings > Roles",
+	failed: "Discord refused"
+};
+
 /**
  * Gives the verified role (and takes the "unverified" one). Null when the
  * member holds it now, else why not: never report a role that isn't there.
@@ -512,6 +855,86 @@ export interface LogDetails {
 	/** Accepted, but the role could not be given: held until the staff fix it. */
 	roleProblem?: RoleProblem | null;
 	roleId?: string | null;
+}
+
+/** The card's title of a hold stored without it (written by an earlier version, or rebuilt from M_). */
+function holdStatus(hold: NewHold): VerifyStatus | "network" {
+	if (hold.status) return hold.status;
+	if (hold.reason === "network" || hold.network) return "network";
+	if (hold.reason === "evasion" || hold.banned?.length) return "evasion";
+	return hold.reason === "role" ? "verified" : "alt";
+}
+
+/** What a held member's log card shows (the staff's buttons included). */
+export function holdLogDetails(
+	userId: string,
+	username: string,
+	hold: NewHold,
+	roleId?: string | null
+): LogDetails {
+	return {
+		userId,
+		username,
+		createdAt: SnowflakeUtil.timestampFrom(userId),
+		status: holdStatus(hold),
+		outcome: "held",
+		matches: hold.matches ?? [],
+		banned: hold.banned ?? [],
+		authRestore: !!hold.authRestore,
+		network: hold.network ?? null,
+		roleProblem:
+			hold.reason === "role" ? (hold.roleProblem ?? "failed") : null,
+		roleId
+	};
+}
+
+/** The audit log reason of a kick or a ban: the hold's own (evasion, alt, network). */
+export function holdActionReason(lang: LanguageData, hold: NewHold): string {
+	switch (hold.reason) {
+		case "evasion":
+			return lang.verify_reason_evasion;
+		case "alt":
+			return lang.verify_reason_alt;
+		case "network":
+			return lang.verify_reason_network;
+		case "role":
+			return lang.verify_reason_refused;
+		default:
+			return holdStatus(hold) === "evasion"
+				? lang.verify_reason_evasion
+				: lang.verify_reason_alt;
+	}
+}
+
+/** A hold for a member stored before holds were (or a cap-dropped one): rebuilt from M_. */
+export function holdFromRecord(record: VerifyMember | null): NewHold {
+	const status = record?.status;
+	const reason: VerifyHoldReason =
+		status === "evasion"
+			? "evasion"
+			: status === "alt"
+				? "alt"
+				: record
+					? "role"
+					: "network";
+	return {
+		at: record?.at ?? Date.now(),
+		reason,
+		matches: (record?.matches ?? []).slice(0, MATCHES_SHOWN),
+		status: status ?? "network"
+	};
+}
+
+/** The matches a hold keeps: banned accounts first, 10 at most. */
+function heldMatches(judgement: Judgement) {
+	const matches = [
+		...judgement.banned,
+		...judgement.matches.filter((id) => !judgement.banned.includes(id))
+	].slice(0, MATCHES_SHOWN);
+	return {
+		matches,
+		banned: judgement.banned.filter((id) => matches.includes(id))
+	};
 }
 
 const KIND: Record<VerifyStatus | "network", LogKind> = {
@@ -626,14 +1049,41 @@ async function logChannelOf(guild: Guild, config: VerifyConfig) {
 	);
 }
 
+/** The log card posted, or null (no log channel, or the bot can't post there). */
 export async function sendVerifyLog(
 	guild: Guild,
 	config: VerifyConfig,
 	lang: LanguageData,
 	d: LogDetails
-) {
+): Promise<Message | null> {
 	const channel = await logChannelOf(guild, config);
-	if (channel) await sendLogCard(channel, verifyLogOptions(lang, d));
+	return channel ? sendLogCard(channel, verifyLogOptions(lang, d)) : null;
+}
+
+/**
+ * The log channel and whether the bot can post its cards there (view, send,
+ * embed links). Null when none is set: held members then alert nobody.
+ */
+export async function logChannelState(
+	guild: Guild,
+	config: VerifyConfig | null
+): Promise<{ id: string; ok: boolean } | null> {
+	if (!config?.logChannelId) return null;
+	const channel = await logChannelOf(guild, config).catch(() => null);
+	const me = guild.members.me;
+	const perms =
+		channel && me && "permissionsFor" in channel
+			? channel.permissionsFor(me)
+			: null;
+	return {
+		id: config.logChannelId,
+		ok:
+			!!perms?.has([
+				PermissionFlagsBits.ViewChannel,
+				PermissionFlagsBits.SendMessages,
+				PermissionFlagsBits.EmbedLinks
+			]) && !!channel?.isSendable()
+	};
 }
 
 /** The verification panel: what it does, what is kept, and the button to the page. */
@@ -728,11 +1178,12 @@ export async function handleVerifySubmitted(
 	const network = networkOf(event);
 	if (network)
 		return verifyFromNetwork(guild, config, lang, member, network, event);
+	const now = Date.now();
 	const { judgement, status } = await recordVerification(
 		guild.id,
 		member.id,
 		event.print,
-		Date.now(),
+		now,
 		retentionDays(config)
 	);
 	const action: VerifyAction =
@@ -748,6 +1199,7 @@ export async function handleVerifySubmitted(
 
 	let outcome: Outcome = "held";
 	let problem: RoleProblem | null = null;
+	let why: VerifyHoldReason = status === "evasion" ? "evasion" : "alt";
 	if (action === "allow") {
 		problem = await giveVerifiedRole(
 			member,
@@ -756,19 +1208,24 @@ export async function handleVerifySubmitted(
 		);
 		// No role, no access: the page says the staff will look at it.
 		outcome = problem ? "held" : "verified";
-	} else if (action === "kick" && member.kickable) {
-		outcome = await member
-			.kick(reason)
-			.then(() => "kicked" as const)
-			.catch(() => "held" as const);
-	} else if (action === "ban" && member.bannable) {
-		outcome = await guild.members
-			.ban(member, { reason })
-			.then(() => "banned" as const)
-			.catch(() => "held" as const);
+		why = "role";
+	} else if (action === "kick" || action === "ban") {
+		// The bot can't (role above it, permission missing): held instead.
+		why = "action_failed";
+		if (action === "kick" && member.kickable)
+			outcome = await member
+				.kick(reason)
+				.then(() => "kicked" as const)
+				.catch(() => "held" as const);
+		else if (action === "ban" && member.bannable)
+			outcome = await guild.members
+				.ban(member, { reason })
+				.then(() => "banned" as const)
+				.catch(() => "held" as const);
 	}
 
-	await sendVerifyLog(guild, config, lang, {
+	const authRestore = savedForAuthRestore(event, outcome);
+	const card = await sendVerifyLog(guild, config, lang, {
 		userId: member.id,
 		username: member.user.username,
 		createdAt: member.user.createdTimestamp,
@@ -776,11 +1233,66 @@ export async function handleVerifySubmitted(
 		outcome,
 		matches: judgement.matches,
 		banned: judgement.banned,
-		authRestore: savedForAuthRestore(event, outcome),
+		authRestore,
 		roleProblem: problem,
 		roleId: config.roleId
 	});
+	await settleQuietly(
+		guild.id,
+		member.id,
+		outcome,
+		outcome === "held"
+			? newHold(now, why, {
+					...heldMatches(judgement),
+					status,
+					authRestore,
+					roleProblem: problem
+				})
+			: null,
+		card ? { channelId: card.channelId, messageId: card.id } : null,
+		now
+	);
 	return { status: outcome, roleGiven: outcome === "verified" };
+}
+
+/**
+ * After the action (role, kick, ban): its hold and its count. A failed write
+ * is logged and the gateway still gets its answer, which tells the page what
+ * already happened.
+ */
+async function settleQuietly(...args: Parameters<typeof settleSubmission>) {
+	await settleSubmission(...args).catch((err) =>
+		logger.err(
+			`[Verify] verification of ${args[1]} on ${args[0]} not recorded:`,
+			err
+		)
+	);
+}
+
+/** A hold without the keys it doesn't use (the database keeps no undefined). */
+function newHold(
+	at: number,
+	reason: VerifyHoldReason,
+	o: {
+		matches?: string[];
+		banned?: string[];
+		status: VerifyStatus | "network";
+		authRestore: boolean;
+		roleProblem: RoleProblem | null;
+		network?: GatewayLink.VerifyNetwork | null;
+	}
+): NewHold {
+	const hold: NewHold = {
+		at,
+		reason,
+		matches: o.matches ?? [],
+		status: o.status
+	};
+	if (o.network) hold.network = o.network;
+	if (reason === "role" && o.roleProblem) hold.roleProblem = o.roleProblem;
+	if (o.banned?.length) hold.banned = o.banned;
+	if (o.authRestore) hold.authRestore = true;
+	return hold;
 }
 
 /**
@@ -797,6 +1309,7 @@ async function verifyFromNetwork(
 	network: GatewayLink.VerifyNetwork,
 	event: GatewayLink.VerifySubmittedEvent
 ): Promise<GatewayLink.VerifyAck> {
+	const now = Date.now();
 	const action = vpnActionOf(config);
 	let outcome: Outcome = action === "refuse" ? "vpn" : "held";
 	let problem: RoleProblem | null = null;
@@ -809,7 +1322,8 @@ async function verifyFromNetwork(
 		// No role, no access: the page says the staff will look at it.
 		outcome = problem ? "held" : "verified";
 	}
-	await sendVerifyLog(guild, config, lang, {
+	const authRestore = savedForAuthRestore(event, outcome);
+	const card = await sendVerifyLog(guild, config, lang, {
 		userId: member.id,
 		username: member.user.username,
 		createdAt: member.user.createdTimestamp,
@@ -817,11 +1331,26 @@ async function verifyFromNetwork(
 		outcome,
 		matches: [],
 		banned: [],
-		authRestore: savedForAuthRestore(event, outcome),
+		authRestore,
 		roleProblem: problem,
 		roleId: config.roleId,
 		network
 	});
+	await settleQuietly(
+		guild.id,
+		member.id,
+		outcome,
+		outcome === "held"
+			? newHold(now, problem ? "role" : "network", {
+					status: "network",
+					authRestore,
+					roleProblem: problem,
+					network
+				})
+			: null,
+		card ? { channelId: card.channelId, messageId: card.id } : null,
+		now
+	);
 	return { status: outcome, roleGiven: outcome === "verified" };
 }
 

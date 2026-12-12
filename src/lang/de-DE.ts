@@ -4220,6 +4220,46 @@ export default {
 		"Ob ein zurückgehaltenes Mitglied eine DM bekommt, wenn das Team es freigibt, kickt oder bannt.",
 	verify_cfg_help_authrestore:
 		"Jedes verifizierte Mitglied wird auch für AuthRestore gespeichert, damit der Server es zurückholen kann. Erstelle es zuerst mit `/authrestore set`.",
+	verify_pending_title: "Mitglieder, die auf eine Entscheidung warten",
+	verify_pending_count:
+		"Für das Team zurückgehaltene Mitglieder: ${memberCount}, die neuesten zuerst.",
+	verify_pending_empty: "${emoji_Yes} Niemand wartet auf eine Entscheidung.",
+	verify_pending_since: "zurückgehalten ${time}",
+	verify_pending_matches: "Konten mit derselben Verbindung: ${accountCount}",
+	verify_pending_left: "hat den Server verlassen",
+	verify_pending_pick: "Wähle ein Mitglied für die Entscheidung",
+	verify_pending_back: "Zurück zur Liste",
+	verify_pending_expired:
+		"Liste geschlossen: Führe `/verify pending` erneut aus",
+	verify_hold_alt: "Möglicher Zweitaccount",
+	verify_hold_evasion: "Bann-Umgehung",
+	verify_hold_role: "Die Rolle konnte nicht vergeben werden",
+	verify_hold_network: "Geteiltes Netzwerk (VPN, Tor, Proxy)",
+	verify_hold_action_failed:
+		"Der automatische Kick oder Bann ist fehlgeschlagen",
+	verify_info_held: "Wartet auf eine Entscheidung",
+	verify_info_held_value: "${reason}, seit ${time}",
+	verify_decide_role_above:
+		"${emoji_No} ${role} steht auf gleicher Höhe oder über deiner höchsten Rolle: Du kannst sie nicht vergeben.",
+	verify_decide_remove_role_above:
+		"${emoji_No} ${role} steht auf gleicher Höhe oder über deiner höchsten Rolle: Du kannst sie nicht entfernen.",
+	verify_decide_left:
+		"${emoji_No} Dieses Mitglied hat den Server verlassen: Es gibt nichts mehr zu entscheiden.",
+	verify_decide_not_held:
+		"${emoji_No} Dieses Mitglied wartet auf keine Entscheidung.",
+	verify_decide_already: "Über dieses Mitglied wurde bereits entschieden.",
+	verify_decide_busy:
+		"${emoji_No} Jemand entscheidet gerade über dieses Mitglied. Versuche es gleich noch einmal.",
+	verify_decide_log_title: "Verifizierungsentscheidung",
+	verify_decide_log_desc:
+		"${author} hat über ${member} entschieden: **${decision}**",
+	verify_reason_network:
+		"Anti-Alt-Verifizierung: geteiltes Netzwerk (VPN, Tor, Proxy)",
+	verify_reason_refused: "Anti-Alt-Verifizierung: vom Team abgelehnt",
+	verify_setup_no_log:
+		"${emoji_Warning_Icon} Kein Log-Kanal: Zurückgehaltene Mitglieder warten in `/verify pending` und im Dashboard, aber niemand wird benachrichtigt.",
+	verify_setup_log_broken:
+		"${emoji_Warning_Icon} Ich kann in ${channel} nicht posten: Der Kanal wurde gelöscht, oder ich kann ihn nicht sehen, dort keine Nachrichten senden oder keine Links einbetten. Zurückgehaltene Mitglieder warten weiter in `/verify pending`.",
 
 	// /authrestore role
 
