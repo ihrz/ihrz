@@ -457,6 +457,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Playlists Apple Music** : chaque titre est maintenant cherché avec son propre artiste (« Inside Out Eve 6 ») ; tous les titres recevaient pour artiste le créateur de la playlist (« Inside Out Apple Music Classic Rock »), et iHorizon pouvait jouer un autre morceau
 - **Giveaways** : quand iHorizon ne peut pas lire le message d'un giveaway (pas de Voir les anciens messages dans son salon), le giveaway est conservé et `/gw reroll` dit quelle permission donner ; il était supprimé avec toutes ses participations, et le reroll répondait quand même « Giveaway relancé ! »
 - **Musique** : `/music play` et les playlists refusent de démarrer quand iHorizon ne peut pas voir votre salon vocal, s'y connecter ou y parler, et nomment la permission manquante ; le titre était ajouté sans que rien ne s'entende
 - **`/mod lock` et `/mod unlock`** disent quelle permission manque à iHorizon quand le salon ne peut pas être modifié (lock publiait quand même « salon verrouillé » dans les logs, unlock plantait) ; **`/mod lock-all` et `/mod unlock-all`** indiquent combien de salons n'ont pas pu être modifiés au lieu d'annoncer toujours un succès

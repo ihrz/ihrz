@@ -155,7 +155,95 @@ function getRawAlbum(blocks: JsonLdNode[]): RawAlbum {
 	};
 }
 
-function getRawPlaylist(blocks: JsonLdNode[]): RawPlaylist {
+/** The page's `serialized-server-data` block (what Apple's own web app renders from), or null. */
+async function extractServerData(html: string): Promise<unknown> {
+	let text = "";
+
+	await new HTMLRewriter()
+		.on("script#serialized-server-data", {
+			text(textChunk) {
+				text += textChunk.text;
+			}
+		})
+		.transform(new Response(html))
+		.text();
+
+	try {
+		return text ? (JSON.parse(text) as unknown) : null;
+	} catch {
+		return null;
+	}
+}
+
+/** The artist page linked under a track (`subtitleLinks[0]`), or "". */
+function artistLink(links: unknown): string {
+	const first = Array.isArray(links) ? (links[0] as unknown) : undefined;
+	const url = (
+		first as
+			| {
+					segue?: {
+						destination?: { contentDescriptor?: { url?: unknown } };
+					};
+			  }
+			| undefined
+	)?.segue?.destination?.contentDescriptor?.url;
+	return typeof url === "string" ? url : "";
+}
+
+/**
+ * The artist of each track of a playlist page, by song id. The JSON-LD lists a playlist's tracks without
+ * their artists: every track got the playlist's curator ("Apple Music Classic Rock"), and the search that
+ * finds the audio elsewhere looked for the wrong song. The page's own data has them: track lockups
+ * (`id` "track-lockup - <playlist> - <song id>") with `artistName` and a link to the artist. The whole tree
+ * is walked, so a section Apple moves is still found.
+ */
+export function playlistArtists(serverData: unknown): Map<string, Artist> {
+	const artists = new Map<string, Artist>();
+
+	const walk = (node: unknown): void => {
+		if (Array.isArray(node)) {
+			node.forEach(walk);
+			return;
+		}
+		if (!node || typeof node !== "object") return;
+
+		const item = node as Record<string, unknown>;
+		const songId =
+			typeof item.id === "string"
+				? /^track-lockup\b.* - (\d+)$/.exec(item.id)?.[1]
+				: undefined;
+		if (
+			songId &&
+			typeof item.artistName === "string" &&
+			item.artistName &&
+			!artists.has(songId)
+		) {
+			artists.set(songId, {
+				name: item.artistName,
+				url: artistLink(item.subtitleLinks)
+			});
+		}
+
+		Object.values(item).forEach(walk);
+	};
+
+	walk(serverData);
+	return artists;
+}
+
+/** A playlist page: its JSON-LD, with each track's artist from the page's data. */
+export async function playlistFromHtml(html: string): Promise<RawPlaylist> {
+	const [blocks, serverData] = await Promise.all([
+		extractJsonLdBlocks(html),
+		extractServerData(html)
+	]);
+	return getRawPlaylist(blocks, playlistArtists(serverData));
+}
+
+function getRawPlaylist(
+	blocks: JsonLdNode[],
+	artists: Map<string, Artist> = new Map()
+): RawPlaylist {
 	const data = blocks.find(
 		(block) => block && block["@type"] === "MusicPlaylist"
 	);
@@ -178,16 +266,23 @@ function getRawPlaylist(blocks: JsonLdNode[]): RawPlaylist {
 			(track: JsonLdNode) =>
 				track["@type"] === "MusicRecording" && track.audio
 		)
-		.map((track: JsonLdNode) => ({
-			artist: {
-				name: track.byArtist?.[0]?.name ?? creator.name,
-				url: track.byArtist?.[0]?.url ?? creator.url
-			},
-			title: track.name ?? "",
-			duration: isoDurationToSeconds(track.duration ?? "PT0S"),
-			url: track.url ?? "",
-			type: "song" as const
-		}));
+		.map((track: JsonLdNode) => {
+			// The JSON-LD's own artist first, then the page's data, the curator only for a track found nowhere.
+			const known = artists.get(songUrlId(track.url ?? "") ?? "");
+			return {
+				artist: {
+					name:
+						track.byArtist?.[0]?.name ??
+						known?.name ??
+						creator.name,
+					url: track.byArtist?.[0]?.url ?? known?.url ?? creator.url
+				},
+				title: track.name ?? "",
+				duration: isoDurationToSeconds(track.duration ?? "PT0S"),
+				url: track.url ?? "",
+				type: "song" as const
+			};
+		});
 
 	return {
 		title: data.name ?? "",
@@ -322,7 +417,7 @@ async function search(url: string): Promise<AppleMusicResult | null> {
 	}
 
 	if (urlType === "playlist") {
-		return getRawPlaylist(await extractJsonLdBlocks(page));
+		return playlistFromHtml(page);
 	}
 
 	if (urlType === "song" && isDirectSongUrl(url)) {

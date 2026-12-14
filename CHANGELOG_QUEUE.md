@@ -457,6 +457,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Apple Music playlists**: each track is now searched with its own artist ("Inside Out Eve 6"); every track used to get the playlist's curator as its artist ("Inside Out Apple Music Classic Rock"), so iHorizon could play the wrong song
 - **Giveaways**: when iHorizon can't read a giveaway's message (no Read Message History in its channel), the giveaway is kept and `/gw reroll` says which permission to give; it used to be deleted with all its entries, and the reroll still answered "Giveaway relaunched!"
 - **Music**: `/music play` and the playlists refuse to start when iHorizon can't see, join or speak in your voice channel, and name the missing permission; the track used to be queued with nothing heard
 - **`/mod lock` and `/mod unlock`** say which permission iHorizon lacks when the channel can't be changed (lock posted "channel locked" in the logs anyway, unlock crashed); **`/mod lock-all` and `/mod unlock-all`** show how many channels couldn't be changed instead of always reporting success
