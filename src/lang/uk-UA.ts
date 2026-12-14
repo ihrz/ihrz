@@ -4432,6 +4432,7 @@ export default {
 	unlock_card_title: "Канал розблоковано",
 	lockall_card_title: "Сервер заблоковано",
 	unlockall_card_title: "Сервер розблоковано",
+	lockall_failed_label: "Не змінено",
 	rolepanel_card_done_title: "Ролі оновлено",
 	rolepanel_label_added: "Додано",
 	rolepanel_label_removed: "Знято",

@@ -4443,6 +4443,7 @@ export default {
 	unlock_card_title: "Kanał odblokowany",
 	lockall_card_title: "Serwer zablokowany",
 	unlockall_card_title: "Serwer odblokowany",
+	lockall_failed_label: "Nie zmieniono",
 	rolepanel_card_done_title: "Role zaktualizowane",
 	rolepanel_label_added: "Dodane",
 	rolepanel_label_removed: "Usunięte",

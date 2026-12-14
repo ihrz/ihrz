@@ -5440,6 +5440,7 @@ export default {
 	unlock_card_title: "Salon déverrouillé",
 	lockall_card_title: "Serveur verrouillé",
 	unlockall_card_title: "Serveur déverrouillé",
+	lockall_failed_label: "Non modifiés",
 	rolepanel_card_done_title: "Rôles mis à jour",
 	rolepanel_label_added: "Ajoutés",
 	rolepanel_label_removed: "Retirés",

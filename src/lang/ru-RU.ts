@@ -5297,6 +5297,7 @@ export default {
 	unlock_card_title: "Канал открыт",
 	lockall_card_title: "Сервер закрыт",
 	unlockall_card_title: "Сервер открыт",
+	lockall_failed_label: "Не изменены",
 	rolepanel_card_done_title: "Роли обновлены",
 	rolepanel_label_added: "Добавлены",
 	rolepanel_label_removed: "Сняты",

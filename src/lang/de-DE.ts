@@ -5453,6 +5453,7 @@ export default {
 	unlock_card_title: "Kanal entsperrt",
 	lockall_card_title: "Server gesperrt",
 	unlockall_card_title: "Server entsperrt",
+	lockall_failed_label: "Nicht geändert",
 	rolepanel_card_done_title: "Rollen aktualisiert",
 	rolepanel_label_added: "Hinzugefügt",
 	rolepanel_label_removed: "Entfernt",

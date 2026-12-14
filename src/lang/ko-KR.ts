@@ -5124,6 +5124,7 @@ export default {
 	unlock_card_title: "채널 잠금을 해제했습니다",
 	lockall_card_title: "서버를 잠갔습니다",
 	unlockall_card_title: "서버 잠금을 해제했습니다",
+	lockall_failed_label: "변경되지 않음",
 	rolepanel_card_done_title: "역할 업데이트 완료",
 	rolepanel_label_added: "추가됨",
 	rolepanel_label_removed: "제거됨",

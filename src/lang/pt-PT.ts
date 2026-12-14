@@ -5356,6 +5356,7 @@ export default {
 	unlock_card_title: "Canal desbloqueado",
 	lockall_card_title: "Servidor bloqueado",
 	unlockall_card_title: "Servidor desbloqueado",
+	lockall_failed_label: "Não alterados",
 	rolepanel_card_done_title: "Cargos atualizados",
 	rolepanel_label_added: "Adicionados",
 	rolepanel_label_removed: "Removidos",

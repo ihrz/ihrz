@@ -5264,6 +5264,7 @@ const enUS = {
 	unlock_card_title: "Channel unlocked",
 	lockall_card_title: "Server locked",
 	unlockall_card_title: "Server unlocked",
+	lockall_failed_label: "Not changed",
 	rolepanel_card_done_title: "Roles updated",
 	rolepanel_label_added: "Added",
 	rolepanel_label_removed: "Removed",

@@ -5045,6 +5045,7 @@ export default {
 	unlock_card_title: "القناة اتفتحت",
 	lockall_card_title: "السيرفر اتقفل",
 	unlockall_card_title: "السيرفر اتفتح",
+	lockall_failed_label: "متغيرتش",
 	rolepanel_card_done_title: "تم تحديث الرتب",
 	rolepanel_label_added: "أضيفت",
 	rolepanel_label_removed: "أزيلت",

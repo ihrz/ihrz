@@ -5301,6 +5301,7 @@ export default {
 	unlock_card_title: "チャンネルのロックを解除しました",
 	lockall_card_title: "サーバーをロックしました",
 	unlockall_card_title: "サーバーのロックを解除しました",
+	lockall_failed_label: "変更できなかったチャンネル",
 	rolepanel_card_done_title: "ロールを更新しました",
 	rolepanel_label_added: "追加",
 	rolepanel_label_removed: "削除",
