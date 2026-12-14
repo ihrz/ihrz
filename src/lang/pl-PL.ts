@@ -3745,10 +3745,10 @@ export default {
 	antispam_base_warn_message:
 		"Uwaga ${mentionedMembers}, spamujesz i możesz zostać ukarany.",
 	antispam_more_ban_msg:
-		"Jeśli będziesz kontynuować, zostaniesz zbanowany na serwerze.",
-	antispam_more_mute_msg: "Jeśli będziesz kontynuować, zostaniesz wyciszony.",
+		" Jeśli będziesz kontynuować, zostaniesz zbanowany na serwerze.",
+	antispam_more_mute_msg: " Jeśli będziesz kontynuować, zostaniesz wyciszony.",
 	antispam_more_kick_msg:
-		"Jeśli będziesz kontynuować, zostaniesz wyrzucony z serwera.",
+		" Jeśli będziesz kontynuować, zostaniesz wyrzucony z serwera.",
 	antispam_log_embed_title: "[AntiSpam] Nowa akcja: ${actionType}",
 	antispam_log_embed_desc:
 		"${bot} wykonał akcję **${actionType}** wobec ${user}",

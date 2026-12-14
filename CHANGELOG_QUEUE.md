@@ -40,7 +40,7 @@ The same assistant is in the **dashboard** (when it is in English or French): a 
 
 ## 📚 Documentation — rebuilt, with a search made for commands
 
-The [documentation](https://www.ihorizon.org/docs/) now has the design of iHorizon's website, on a computer and on a phone, light or dark. Each command reads like in Discord: its name, then its options in the order you type them, filled when they are required, dashed when they are optional. The search (the `/` key or `Ctrl+K`) finds a command by its name, its prefix form or an alias (`/ban`, `+gstart`…), and the EN/FR button keeps you on the same page. A documentation link pasted in Discord shows an image with the page's title and commands. The addresses of the pages have not changed, and about twenty dead links were repaired.
+The [documentation](https://www.ihorizon.org/docs/) now has the design of iHorizon's website, on a computer and on a phone, light or dark. Each command reads like in Discord: its name, then its options in the order you type them, filled when they are required, dashed when they are optional. The search (the `/` key or `Ctrl+K`) finds a command by its name, its prefix form or an alias (`/ban`, `+gstart`…), and the EN/FR button keeps you on the same page. A documentation link pasted in Discord shows an image with the page's title and commands. The addresses of the pages have not changed, and about twenty dead links were repaired. The examples of the bot's replies, in the documentation and on the home page, look exactly like what iHorizon sends today: cards instead of old embeds, the music panel with its Love button, `/help`, `/perm list`, backups, logs…
 
 ---
 
@@ -457,6 +457,8 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Anti-spam**: the warning no longer glues its two sentences together in English, Arabic, Korean and Polish ("…may be punished.If you continue…")
+- **Website**: the [Botillon page](https://www.ihorizon.org/botillon) and the questions on the home page show the latest reviews of iHorizon on Botillon, and the footer says the bot is listed there
 - **Apple Music playlists**: each track is now searched with its own artist ("Inside Out Eve 6"); every track used to get the playlist's curator as its artist ("Inside Out Apple Music Classic Rock"), so iHorizon could play the wrong song
 - **Giveaways**: when iHorizon can't read a giveaway's message (no Read Message History in its channel), the giveaway is kept and `/gw reroll` says which permission to give; it used to be deleted with all its entries, and the reroll still answered "Giveaway relaunched!"
 - **Music**: `/music play` and the playlists refuse to start when iHorizon can't see, join or speak in your voice channel, and name the missing permission; the track used to be queued with nothing heard
