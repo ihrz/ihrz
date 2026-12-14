@@ -78,6 +78,8 @@ export default {
 	var_aliases: "Aliasy",
 	var_dont_have_perm:
 		"Nie możesz tego zrobić, brakuje Ci uprawnienia {perm}!",
+	var_bot_missing_perm:
+		"Nie mogę tego tutaj zrobić: brakuje mi uprawnienia {perm}. Nadaj je mojej roli i spróbuj ponownie.",
 	var_price: "Cena",
 	var_boost: "Boost",
 	var_uses: "Użycia",
@@ -2029,6 +2031,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> ponownie wylosował(a) zwycięzców konkursów o tym ID: ${messageId}",
 	reroll_command_error: "Błąd!",
+	reroll_message_unreadable:
+		"Nie mogę odczytać wiadomości tego giveawayu: nadaj mi uprawnienie ${permission} na jego kanale i spróbuj ponownie. Giveaway zostaje zachowany.",
 	reroll_giveaway_not_over: "Ten konkurs jeszcze się nie zakończył!",
 	gw_getall_embed_title: "Lista konkursów na ${guildName}",
 	gw_getall_embed_fields:
@@ -4439,6 +4443,7 @@ export default {
 	unlock_card_title: "Kanał odblokowany",
 	lockall_card_title: "Serwer zablokowany",
 	unlockall_card_title: "Serwer odblokowany",
+	lockall_failed_label: "Nie zmieniono",
 	rolepanel_card_done_title: "Role zaktualizowane",
 	rolepanel_label_added: "Dodane",
 	rolepanel_label_removed: "Usunięte",

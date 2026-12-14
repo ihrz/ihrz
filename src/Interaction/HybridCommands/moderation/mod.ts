@@ -111,7 +111,8 @@ export const command: Command = {
 			],
 
 			aliases: ["addban", "createban"],
-			permission: PermissionFlagsBits.BanMembers
+			permission: PermissionFlagsBits.BanMembers,
+			botPermission: PermissionFlagsBits.BanMembers
 		},
 		{
 			name: "baninfo",
@@ -156,7 +157,8 @@ export const command: Command = {
 				}
 			],
 
-			permission: PermissionFlagsBits.BanMembers
+			permission: PermissionFlagsBits.BanMembers,
+			botPermission: PermissionFlagsBits.BanMembers
 		},
 		{
 			name: "banlist",
@@ -179,7 +181,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageGuild
+			permission: PermissionFlagsBits.ManageGuild,
+			botPermission: PermissionFlagsBits.BanMembers
 		},
 		{
 			name: "clear",
@@ -249,7 +252,11 @@ export const command: Command = {
 
 			aliases: ["cls"],
 
-			permission: PermissionFlagsBits.ManageMessages
+			permission: PermissionFlagsBits.ManageMessages,
+			botPermission: [
+				PermissionFlagsBits.ManageMessages,
+				PermissionFlagsBits.ReadMessageHistory
+			]
 		},
 		{
 			name: "mutelist",
@@ -339,7 +346,8 @@ export const command: Command = {
 				}
 			],
 
-			permission: PermissionFlagsBits.KickMembers
+			permission: PermissionFlagsBits.KickMembers,
+			botPermission: PermissionFlagsBits.KickMembers
 		},
 		{
 			name: "lock",
@@ -387,6 +395,10 @@ export const command: Command = {
 			],
 
 			permission: PermissionFlagsBits.Administrator,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			],
 			type: ApplicationCommandOptionType.Subcommand
 		},
 		{
@@ -437,7 +449,11 @@ export const command: Command = {
 			aliases: ["lockall"],
 
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			]
 		},
 		{
 			name: "unlock-all",
@@ -486,7 +502,11 @@ export const command: Command = {
 			aliases: ["unlockall"],
 
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			]
 		},
 		{
 			name: "tempmute",
@@ -577,7 +597,8 @@ export const command: Command = {
 				}
 			],
 
-			permission: PermissionFlagsBits.ModerateMembers
+			permission: PermissionFlagsBits.ModerateMembers,
+			botPermission: PermissionFlagsBits.ModerateMembers
 		},
 		{
 			name: "unban",
@@ -646,7 +667,8 @@ export const command: Command = {
 
 			aliases: ["delban", "removeban", "deban", "pardon"],
 
-			permission: PermissionFlagsBits.BanMembers
+			permission: PermissionFlagsBits.BanMembers,
+			botPermission: PermissionFlagsBits.BanMembers
 		},
 		{
 			name: "unlock",
@@ -694,7 +716,11 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			]
 		},
 		{
 			name: "unmute",
@@ -741,7 +767,8 @@ export const command: Command = {
 				}
 			],
 
-			permission: PermissionFlagsBits.ModerateMembers
+			permission: PermissionFlagsBits.ModerateMembers,
+			botPermission: PermissionFlagsBits.ModerateMembers
 		},
 		{
 			name: "unmuteall",
@@ -768,7 +795,8 @@ export const command: Command = {
 			],
 
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.ModerateMembers
+			permission: PermissionFlagsBits.ModerateMembers,
+			botPermission: PermissionFlagsBits.ModerateMembers
 		},
 		{
 			name: "warn",
@@ -1365,7 +1393,8 @@ export const command: Command = {
 			type: ApplicationCommandOptionType.Subcommand,
 
 			aliases: ["addtemprole", "temporaryrole", "temproles"],
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.ManageRoles
 		},
 		{
 			name: "rolepanel",
@@ -1405,7 +1434,8 @@ export const command: Command = {
 				}
 			],
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.ManageRoles
+			permission: PermissionFlagsBits.ManageRoles,
+			botPermission: PermissionFlagsBits.ManageRoles
 		},
 		{
 			name: "tempban",
@@ -1484,7 +1514,8 @@ export const command: Command = {
 			],
 			type: ApplicationCommandOptionType.Subcommand,
 			aliases: ["tban", "temporaryban"],
-			permission: PermissionFlagsBits.BanMembers
+			permission: PermissionFlagsBits.BanMembers,
+			botPermission: PermissionFlagsBits.BanMembers
 		}
 	],
 	thinking: true,

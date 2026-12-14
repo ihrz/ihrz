@@ -79,6 +79,8 @@ export default {
 	var_usage: "사용법",
 	var_aliases: "별칭",
 	var_dont_have_perm: "이 작업을 할 수 없어요. {perm} 권한이 없어요!",
+	var_bot_missing_perm:
+		"여기서는 이 작업을 할 수 없어요. {perm} 권한이 없어요. 제 역할에 권한을 준 뒤 다시 시도해 주세요.",
 	var_price: "가격",
 	var_boost: "부스트",
 	var_uses: "사용 횟수",
@@ -2383,6 +2385,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> 님이 다음 ID의 경품 추첨 당첨자를 다시 뽑았어요: ${messageId}",
 	reroll_command_error: "오류!",
+	reroll_message_unreadable:
+		"이 경품 이벤트의 메시지를 읽을 수 없어요. 해당 채널에서 제게 ${permission} 권한을 준 뒤 다시 시도해 주세요. 경품 이벤트는 그대로 유지돼요.",
 	reroll_giveaway_not_over: "이 경품 추첨은 아직 끝나지 않았어요!",
 
 	// /get-all
@@ -5120,6 +5124,7 @@ export default {
 	unlock_card_title: "채널 잠금을 해제했습니다",
 	lockall_card_title: "서버를 잠갔습니다",
 	unlockall_card_title: "서버 잠금을 해제했습니다",
+	lockall_failed_label: "변경되지 않음",
 	rolepanel_card_done_title: "역할 업데이트 완료",
 	rolepanel_label_added: "추가됨",
 	rolepanel_label_removed: "제거됨",

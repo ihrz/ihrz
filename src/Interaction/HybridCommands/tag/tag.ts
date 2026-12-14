@@ -172,7 +172,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 			ephemeral: true,
-			permission: null
+			permission: null,
+			botPermission: PermissionFlagsBits.SendMessages
 		},
 		{
 			name: "create",

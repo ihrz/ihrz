@@ -333,6 +333,7 @@ export const command: Command = {
 	thinking: false,
 	category: "guildconfig",
 	permission: PermissionsBitField.Flags.Administrator,
+	botPermission: PermissionsBitField.Flags.ManageRoles,
 	type: ApplicationCommandType.ChatInput,
 	run: async (
 		client: Client,

@@ -299,6 +299,9 @@ That's it! The script handles everything for you: dependencies (Bun), configurat
 | 🖥️ **Dashboard**                  | [dash.ihorizon.org](https://dash.ihorizon.org)                                  |
 | 📖 **Full Documentation**         | [www.ihorizon.org/docs](https://www.ihorizon.org/docs)                          |
 | 🔍 **Command Search**             | [www.ihorizon.org/search](https://www.ihorizon.org/search)                      |
+| 🫶 **Donate**                     | [www.ihorizon.org/donate](https://www.ihorizon.org/donate)                      |
+| 📣 **All our socials**            | [www.ihorizon.org/socials](https://www.ihorizon.org/socials)                    |
+| 🎵 **TikTok**                     | [@iHorizonBot](https://www.tiktok.com/@ihorizonbot)                             |
 | 💬 **Main Discord Server**        | [discord.ihorizon.org](http://discord.ihorizon.org/)                            |
 | 🔗 **Backup Discord Server Link** | [discord.gg/ZpBPGNsAsu](https://discord.gg/ZpBPGNsAsu)                          |
 | 🤖 **Invite iHorizon**            | [Click Here](https://discord.com/oauth2/authorize?client_id=945202900907470899) |

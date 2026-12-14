@@ -80,6 +80,8 @@ export default {
 	var_aliases: "Alias",
 	var_dont_have_perm:
 		"Aya mec, ta pa la perm dsl. Vas becter ailleurs, te faut la perm `{perm}`.",
+	var_bot_missing_perm:
+		"Wesh j'peux pas faire ça ici, il m'manque la perm `{perm}`. File-la à mon rôle et r'essaie.",
 	var_price: "Prix",
 	var_boost: "Boost",
 	var_uses: "Utilisations",
@@ -2559,6 +2561,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> a relancé le giveaway avec cet ID : ${messageId}",
 	reroll_command_error: "Erreur !",
+	reroll_message_unreadable:
+		"J'arrive pas à lire le message du giveaway, file-moi la perm `${permission}` dans son salon et r'essaie. T'inquiète, le giveaway est gardé.",
 	reroll_giveaway_not_over: "Ce Giveaways n'est pas terminé ptn t con!",
 
 	// /get-all
@@ -5465,6 +5469,7 @@ export default {
 	unlock_card_title: "Salon rouvert",
 	lockall_card_title: "Serveur fermé à clé",
 	unlockall_card_title: "Serveur rouvert",
+	lockall_failed_label: "Pas touchés",
 	rolepanel_card_done_title: "Rôles mis à jour",
 	rolepanel_label_added: "Ajoutés",
 	rolepanel_label_removed: "Retirés",

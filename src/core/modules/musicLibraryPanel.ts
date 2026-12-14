@@ -473,7 +473,8 @@ export async function openLibraryPanel(
 								: musicPlayRefusalPayload(
 										client,
 										lang,
-										result.reason
+										result.reason,
+										result.missing
 									)),
 						allowedMentions: { parse: [] }
 					});

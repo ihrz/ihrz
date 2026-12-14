@@ -250,7 +250,9 @@ export const PLAY_ERRORS: Record<MusicPlayRefusal, string> = {
 	music_cannot: "forbidden: the bot is playing in another voice channel",
 	not_allowed: "this link is not allowed",
 	no_result: "no track found",
-	audio_unavailable: AUDIO_UNAVAILABLE
+	audio_unavailable: AUDIO_UNAVAILABLE,
+	voice_permissions:
+		"forbidden: the bot can't join or speak in your voice channel (View Channel, Connect, Speak)"
 };
 
 // `audio`: the music server can take a request; else since when it is away

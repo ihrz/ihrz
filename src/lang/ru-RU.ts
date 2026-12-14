@@ -80,6 +80,8 @@ export default {
 	var_aliases: "Псевдонимы",
 	var_dont_have_perm:
 		"У вас нет необходимых разрешений для этого. (Требуется разрешение {perm})",
+	var_bot_missing_perm:
+		"Я не могу сделать это здесь: у меня нет разрешения {perm}. Выдайте его моей роли и попробуйте снова.",
 	var_price: "Цена",
 	var_boost: "Ускорение",
 	var_uses: "Использования",
@@ -2477,6 +2479,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> перезапустил раздачу с этим идентификатором: ${messageId}",
 	reroll_command_error: "Error !",
+	reroll_message_unreadable:
+		"Я не могу прочитать сообщение этого розыгрыша: выдайте мне разрешение ${permission} в его канале и попробуйте снова. Розыгрыш сохранён.",
 	reroll_giveaway_not_over: "Этая раздача еще не завершена!",
 
 	// /get-all
@@ -5293,6 +5297,7 @@ export default {
 	unlock_card_title: "Канал открыт",
 	lockall_card_title: "Сервер закрыт",
 	unlockall_card_title: "Сервер открыт",
+	lockall_failed_label: "Не изменены",
 	rolepanel_card_done_title: "Роли обновлены",
 	rolepanel_label_added: "Добавлены",
 	rolepanel_label_removed: "Сняты",

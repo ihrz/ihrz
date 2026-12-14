@@ -36,6 +36,7 @@ import { DatabaseStructure } from "../../../types/database_structure.js";
 import { recoverActiveSessions } from "../stats/onVoiceUpdate.js";
 import { writeFileSync } from "node:fs";
 import {
+	readableBotPermissionField,
 	readablePermissionField,
 	sortedOptions,
 	withReadablePermissions
@@ -555,6 +556,7 @@ export const event: BotEvent = {
 
 								category: x.category,
 								...readablePermissionField(x.permission),
+								...readableBotPermissionField(x.botPermission),
 								options: sortedOptions(
 									withReadablePermissions(x.options)
 								),

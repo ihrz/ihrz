@@ -78,6 +78,8 @@ export default {
 	var_aliases: "Псевдоніми",
 	var_dont_have_perm:
 		"Ви не можете цього зробити, вам бракує дозволу {perm}!",
+	var_bot_missing_perm:
+		"Я не можу зробити це тут: мені бракує дозволу {perm}. Надайте його моїй ролі та спробуйте ще раз.",
 	var_price: "Ціна",
 	var_boost: "Буст",
 	var_uses: "Використання",
@@ -2023,6 +2025,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> перезапустив розіграш з ідентифікатором: ${messageId}",
 	reroll_command_error: "Помилка!",
+	reroll_message_unreadable:
+		"Я не можу прочитати повідомлення цього розіграшу: надайте мені дозвіл ${permission} у його каналі та спробуйте ще раз. Розіграш збережено.",
 	reroll_giveaway_not_over: "Цей розіграш ще не завершено!",
 	gw_getall_embed_title: "Список розіграшів для ${guildName}",
 	gw_getall_embed_fields:
@@ -4428,6 +4432,7 @@ export default {
 	unlock_card_title: "Канал розблоковано",
 	lockall_card_title: "Сервер заблоковано",
 	unlockall_card_title: "Сервер розблоковано",
+	lockall_failed_label: "Не змінено",
 	rolepanel_card_done_title: "Ролі оновлено",
 	rolepanel_label_added: "Додано",
 	rolepanel_label_removed: "Знято",

@@ -185,7 +185,8 @@ export const command: Command = {
 			type: ApplicationCommandOptionType.Subcommand,
 
 			// Checked by the subcommand: the ticket's staff only (ticketsManager.hasTicketRight).
-			permission: null
+			permission: null,
+			botPermission: PermissionFlagsBits.ReadMessageHistory
 		},
 		{
 			name: "delete",
@@ -526,7 +527,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: null
+			permission: null,
+			botPermission: PermissionFlagsBits.ReadMessageHistory
 		},
 		{
 			name: "unlink",

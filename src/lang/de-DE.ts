@@ -80,6 +80,8 @@ export default {
 	var_aliases: "Aliase",
 	var_dont_have_perm:
 		"Sie haben nicht die erforderlichen Berechtigungen. (Benötigt {perm} Berechtigung)",
+	var_bot_missing_perm:
+		"Das kann ich hier nicht tun: Mir fehlt die Berechtigung {perm}. Gib sie meiner Rolle und versuche es erneut.",
 	var_price: "Preis",
 	var_boost: "Boost",
 	var_uses: "Verwendungen",
@@ -2540,6 +2542,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> hat Giveaways mit dieser ID erneut ausgelost: ${messageId}",
 	reroll_command_error: "Fehler!",
+	reroll_message_unreadable:
+		"Ich kann die Nachricht dieses Gewinnspiels nicht lesen: Gib mir die Berechtigung ${permission} in seinem Kanal und versuche es erneut. Das Gewinnspiel bleibt erhalten.",
 	reroll_giveaway_not_over: "Dieses Gewinnspiel ist noch nicht beendet!",
 
 	// /get-all
@@ -5449,6 +5453,7 @@ export default {
 	unlock_card_title: "Kanal entsperrt",
 	lockall_card_title: "Server gesperrt",
 	unlockall_card_title: "Server entsperrt",
+	lockall_failed_label: "Nicht geändert",
 	rolepanel_card_done_title: "Rollen aktualisiert",
 	rolepanel_label_added: "Hinzugefügt",
 	rolepanel_label_removed: "Entfernt",

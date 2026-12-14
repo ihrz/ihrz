@@ -156,3 +156,37 @@ describe("threadPermission", () => {
 		expect(exported[0].permissions).toEqual(["ManageChannels"]);
 	});
 });
+
+describe("botPermission", () => {
+	// What the bot itself needs (checked by the executor): never sent to Discord, exported readable.
+	const withBot = () => [
+		{
+			name: "banlist",
+			type: 1,
+			permission: PermissionFlagsBits.BanMembers,
+			botPermission: [
+				PermissionFlagsBits.BanMembers,
+				PermissionFlagsBits.ViewAuditLog
+			]
+		}
+	];
+
+	test("is stripped for the Discord sync and exported as botPermissions", () => {
+		const synced = removePermissionProperties(withBot()) as Record<
+			string,
+			unknown
+		>[];
+		const exported = withReadablePermissions(withBot()) as Record<
+			string,
+			unknown
+		>[];
+		expect("botPermission" in synced[0]).toBe(false);
+		expect("botPermissions" in synced[0]).toBe(false);
+		expect("botPermission" in exported[0]).toBe(false);
+		expect(exported[0].botPermissions).toEqual([
+			"BanMembers",
+			"ViewAuditLog"
+		]);
+		expect(() => JSON.stringify([synced, exported])).not.toThrow();
+	});
+});

@@ -170,7 +170,8 @@ export const command: Command = {
 				}
 			],
 
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.Administrator
 		},
 		{
 			name: "delete",

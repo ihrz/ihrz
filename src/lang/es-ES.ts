@@ -80,6 +80,8 @@ export default {
 	var_aliases: "Alias",
 	var_dont_have_perm:
 		"No tienes los permisos necesarios para hacer esto. (Requiere permiso {perm})",
+	var_bot_missing_perm:
+		"No puedo hacer esto aquí: me falta el permiso {perm}. Dáselo a mi rol y vuelve a intentarlo.",
 	var_price: "Precio",
 	var_boost: "Impulso",
 	var_uses: "Usos",
@@ -2524,6 +2526,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> reroll giveaways with this id: ${messageId}",
 	reroll_command_error: "Error !",
+	reroll_message_unreadable:
+		"No puedo leer el mensaje de este sorteo: dame el permiso ${permission} en su canal y vuelve a intentarlo. El sorteo se conserva.",
 	reroll_giveaway_not_over: "¡Este sorteo no ha terminado!",
 
 	// /get-all
@@ -5405,6 +5409,7 @@ export default {
 	unlock_card_title: "Canal desbloqueado",
 	lockall_card_title: "Servidor bloqueado",
 	unlockall_card_title: "Servidor desbloqueado",
+	lockall_failed_label: "Sin cambios",
 	rolepanel_card_done_title: "Roles actualizados",
 	rolepanel_label_added: "Añadidos",
 	rolepanel_label_removed: "Quitados",

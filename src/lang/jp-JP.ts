@@ -79,6 +79,8 @@ export default {
 	var_usage: "使用法",
 	var_aliases: "エイリアス",
 	var_dont_have_perm: "必要な権限がありません。({perm}権限が必要です)",
+	var_bot_missing_perm:
+		"ここではこの操作を実行できません。{perm}権限がありません。私のロールに付与してから、もう一度お試しください。",
 	var_price: "価格",
 	var_boost: "ブースト",
 	var_uses: "使用回数",
@@ -2463,6 +2465,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> がこのIDのギブアウェイを再開しました：${messageId}",
 	reroll_command_error: "エラー！",
+	reroll_message_unreadable:
+		"このギブアウェイのメッセージを読み取れません。そのチャンネルで私に${permission}権限を付与してから、もう一度お試しください。ギブアウェイは保持されています。",
 	reroll_giveaway_not_over: "このプレゼントは終了していません！",
 
 	// /get-all
@@ -5297,6 +5301,7 @@ export default {
 	unlock_card_title: "チャンネルのロックを解除しました",
 	lockall_card_title: "サーバーをロックしました",
 	unlockall_card_title: "サーバーのロックを解除しました",
+	lockall_failed_label: "変更できなかったチャンネル",
 	rolepanel_card_done_title: "ロールを更新しました",
 	rolepanel_label_added: "追加",
 	rolepanel_label_removed: "削除",

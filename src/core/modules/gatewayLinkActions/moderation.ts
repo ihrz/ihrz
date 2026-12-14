@@ -767,14 +767,14 @@ async function lockOne(ctx: ActionContext, mode: "lock" | "unlock") {
 
 async function lockAll(ctx: ActionContext, mode: "lock" | "unlock") {
 	const targetId = overwriteTarget(ctx);
-	const channels = await applyAllChannelsLock(
+	const { channels, failed } = await applyAllChannelsLock(
 		ctx.guild,
 		ctx.lang,
 		targetId,
 		mode,
 		ctx.actor.id
 	);
-	return { channels };
+	return { channels, failed };
 }
 
 async function hideOne(ctx: ActionContext, hidden: boolean) {

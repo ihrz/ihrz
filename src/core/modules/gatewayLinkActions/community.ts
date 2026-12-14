@@ -645,11 +645,15 @@ export const communityActions: ActionGroup = {
 			if (!(await client.giveawaysManager.isEnded(id))) {
 				fail("this giveaway is not over yet");
 			}
-			const ok = await client.giveawaysManager.reroll(client, id).then(
-				() => true,
-				() => false
-			);
-			if (!ok) fail("this giveaway can't be rerolled");
+			const status = await client.giveawaysManager
+				.reroll(client, id)
+				.catch(() => "error" as const);
+			if (status === "gone") fail("giveaway message not found");
+			if (status === "unreadable")
+				fail(
+					"the bot can't read the giveaway's message (Read Message History in its channel)"
+				);
+			if (status !== "rerolled") fail("this giveaway can't be rerolled");
 
 			await logs(ctx, {
 				title: lang.reroll_logs_embed_title,

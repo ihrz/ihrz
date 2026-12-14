@@ -26,7 +26,6 @@ import {
 	ActionRowBuilder,
 	Client,
 	BaseGuildTextChannel,
-	GuildTextBasedChannel,
 	ChatInputCommandInteraction,
 	Message,
 	ButtonInteraction,
@@ -35,7 +34,9 @@ import {
 	Guild,
 	GuildMember,
 	MessageCreateOptions,
-	MessageEditOptions
+	MessageEditOptions,
+	DiscordAPIError,
+	RESTJSONErrorCodes
 } from "discord.js";
 import { isInteraction, isSlash } from "../functions/method/source.js";
 import { isComponentBuilder } from "../functions/typeGuards.js";
@@ -62,6 +63,29 @@ import {
 export enum GiveawayEndedStatus {
 	ENDED = 1,
 	NOT_ENDED = 2
+}
+
+/**
+ * A giveaway's message, or why there is none. "gone" only when Discord says the channel or the message no longer
+ * exists; anything else (no Read Message History, no access, a network error) is "unreadable": deleting the
+ * giveaway then lost every entry while its message was still there.
+ */
+export async function giveawayMessage(
+	guild: Guild,
+	channelId: string,
+	giveawayId: string
+): Promise<Message | "gone" | "unreadable"> {
+	try {
+		const channel = await guild.channels.fetch(channelId);
+		if (!channel?.isTextBased()) return "gone";
+		return await channel.messages.fetch(giveawayId);
+	} catch (error) {
+		const gone =
+			error instanceof DiscordAPIError &&
+			(error.code === RESTJSONErrorCodes.UnknownChannel ||
+				error.code === RESTJSONErrorCodes.UnknownMessage);
+		return gone ? "gone" : "unreadable";
+	}
 }
 
 class GiveawayManager {
@@ -404,17 +428,20 @@ class GiveawayManager {
 			await db.SetEnded(giveawayId, GiveawayEndedStatus.ENDED);
 			await db.SetWinners(giveawayId, winner || "None");
 
-			// Channel or message gone: nowhere left to show the result.
-			const channel = (await guild.channels
-				.fetch(channelId)
-				.catch(() => null)) as GuildTextBasedChannel | null;
-			const message = await channel?.messages
-				.fetch(giveawayId)
-				.catch(() => null);
-			if (!message) {
+			// Channel or message gone: nowhere left to show the result. Unreadable (no Read Message History or
+			// no access): the giveaway and its winners are kept, only the announcement is missed.
+			const found = await giveawayMessage(guild, channelId, giveawayId);
+			if (found === "gone") {
 				await this.delete(giveawayId);
 				return;
 			}
+			if (found === "unreadable") {
+				logger.warn(
+					`Giveaway ${giveawayId}: its message can't be read in ${channelId}, kept without announcement`
+				);
+				return;
+			}
+			const message = found;
 
 			await this.redraw(message, lang, fetch, "ended", winner);
 
@@ -452,22 +479,26 @@ class GiveawayManager {
 		return winners;
 	}
 
-	public async reroll(client: Client, giveawayId: string): Promise<void> {
+	/**
+	 * "gone": the channel or the message no longer exists, the giveaway is deleted. "unreadable": iHorizon can't
+	 * read its message (no Read Message History or no access there), the giveaway is kept as it was.
+	 */
+	public async reroll(
+		client: Client,
+		giveawayId: string
+	): Promise<"rerolled" | "gone" | "unreadable"> {
 		const fetch = (await db.GetGiveawayData(giveawayId))!;
 
 		const guild = await client.guilds.fetch(fetch.guildId);
-		const channel = await guild.channels.fetch(fetch.channelId);
-
 		const lang = await getLanguageData(guild.id);
 
-		// Message gone: the giveaway is deleted and nothing else runs.
-		const message = await (channel as BaseGuildTextChannel).messages
-			.fetch(giveawayId)
-			.catch(() => null);
-		if (!message) {
+		const found = await giveawayMessage(guild, fetch.channelId, giveawayId);
+		if (found === "gone") {
 			await this.delete(giveawayId);
-			return;
+			return "gone";
 		}
+		if (found === "unreadable") return "unreadable";
+		const message = found;
 
 		const winner = this.selectWinners(
 			{ entries: fetch.entries, winners: fetch.winners },
@@ -491,7 +522,7 @@ class GiveawayManager {
 		}
 
 		await db.SetWinners(giveawayId, winner || "None");
-		return;
+		return "rerolled";
 	}
 
 	public async listEntries(

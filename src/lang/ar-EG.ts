@@ -80,6 +80,8 @@ export default {
 	var_aliases: "الأسماء المستعارة",
 	var_dont_have_perm:
 		"ليس لديك الصلاحيات اللازمة للقيام بذلك. (تتطلب صلاحية {perm})",
+	var_bot_missing_perm:
+		"مقدرش أعمل ده هنا: ناقصني صلاحية {perm}. اديها للرتبة بتاعتي وجرب تاني.",
 	var_price: "السعر",
 	var_boost: "تعزيز",
 	var_uses: "الاستخدامات",
@@ -2347,6 +2349,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> أعاد تشغيل المسابقة بهذا المعرف: ${messageId}",
 	reroll_command_error: "حدث خطأ!",
+	reroll_message_unreadable:
+		"مقدرش أقرا رسالة الجيف أواي ده: اديني صلاحية ${permission} في القناة بتاعته وجرب تاني. الجيف أواي لسه محفوظ.",
 	reroll_giveaway_not_over: "لم تنتهِ هذه المسابقة بعد!",
 
 	// /get-all
@@ -5041,6 +5045,7 @@ export default {
 	unlock_card_title: "القناة اتفتحت",
 	lockall_card_title: "السيرفر اتقفل",
 	unlockall_card_title: "السيرفر اتفتح",
+	lockall_failed_label: "متغيرتش",
 	rolepanel_card_done_title: "تم تحديث الرتب",
 	rolepanel_label_added: "أضيفت",
 	rolepanel_label_removed: "أزيلت",

@@ -69,6 +69,13 @@ export interface Command {
 	permission: bigint | 0 | null | bigint[];
 	/** Also enough when run in a thread where the member has it (thread tickets: Manage Threads). */
 	threadPermission?: bigint;
+	/**
+	 * Discord permissions iHorizon itself needs to run it (one flag, or several), checked by the executor right
+	 * after the member's own `permission`: role-level ones (ban, kick, roles…) on the bot's roles, channel ones
+	 * (messages, history, threads…) in the channel it runs in. Missing ones are named to the member instead of a
+	 * crash on Discord's "Missing Permissions". Never sent to Discord; exported as `botPermissions` in commands.json.
+	 */
+	botPermission?: bigint | bigint[];
 	category: string;
 	options?: Option[];
 	thinking: boolean;

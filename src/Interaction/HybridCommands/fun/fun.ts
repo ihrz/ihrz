@@ -1054,7 +1054,11 @@ export const command: Command = {
 						}
 					],
 
-					permission: PermissionFlagsBits.Administrator
+					permission: PermissionFlagsBits.Administrator,
+					botPermission: [
+						PermissionFlagsBits.AddReactions,
+						PermissionFlagsBits.ReadMessageHistory
+					]
 				},
 				{
 					name: "question",

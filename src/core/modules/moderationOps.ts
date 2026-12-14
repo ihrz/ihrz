@@ -240,12 +240,8 @@ export async function tempmuteMember(
 	const guild = author.guild;
 	const me = guild.members.me;
 	if (
-		!me?.permissions.has([
-			PermissionsBitField.Flags.ManageMessages,
-			PermissionsBitField.Flags.MuteMembers,
-			PermissionsBitField.Flags.ViewAuditLog,
-			PermissionsBitField.Flags.ManageGuild
-		])
+		// A timeout only needs Timeout Members (it used to ask for four unrelated permissions and not this one).
+		!me?.permissions.has(PermissionsBitField.Flags.ModerateMembers)
 	)
 		return refuse("bot_missing_permission");
 	if (target.permissions.has(PermissionFlagsBits.Administrator))
@@ -300,9 +296,10 @@ export async function unmuteMember(
 ): Promise<Outcome<UnmuteRefusal>> {
 	const guild = author.guild;
 	if (
-		!guild.members.me?.permissions.has([
-			PermissionsBitField.Flags.ManageRoles
-		])
+		// Lifting a timeout needs Timeout Members, not Manage Roles.
+		!guild.members.me?.permissions.has(
+			PermissionsBitField.Flags.ModerateMembers
+		)
 	)
 		return refuse("bot_missing_permission");
 	if (target.id === author.id) return refuse("self");
@@ -341,9 +338,10 @@ export async function unmuteAll(
 > {
 	const guild = author.guild;
 	if (
-		!guild.members.me?.permissions.has([
-			PermissionsBitField.Flags.ManageRoles
-		])
+		// Lifting a timeout needs Timeout Members, not Manage Roles.
+		!guild.members.me?.permissions.has(
+			PermissionsBitField.Flags.ModerateMembers
+		)
 	)
 		return refuse("bot_missing_permission");
 

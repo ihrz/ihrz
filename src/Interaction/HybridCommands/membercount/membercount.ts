@@ -109,6 +109,7 @@ export const command: Command = {
 	thinking: true,
 	ephemeral: true,
 	permission: PermissionFlagsBits.Administrator,
+	botPermission: PermissionFlagsBits.ManageChannels,
 	category: "membercount",
 	type: ApplicationCommandType.ChatInput,
 	// Every counter on one card: the selector picks a counter, its voice

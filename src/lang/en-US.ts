@@ -80,6 +80,8 @@ const enUS = {
 	var_aliases: "Aliases",
 	var_dont_have_perm:
 		"You aren't allowed to do this, you are missing the {perm} permission!",
+	var_bot_missing_perm:
+		"I can't do this here: I'm missing the {perm} permission. Give it to my role, then try again.",
 	var_price: "Price",
 	var_boost: "Boost",
 	var_uses: "Uses",
@@ -2449,6 +2451,8 @@ const enUS = {
 	reroll_logs_embed_description:
 		"<@${authorId}> rerolled giveaways with this ID: ${messageId}",
 	reroll_command_error: "Error!",
+	reroll_message_unreadable:
+		"I can't read this giveaway's message: give me the ${permission} permission in its channel, then try again. The giveaway is kept.",
 	reroll_giveaway_not_over: "This giveaway is not over!",
 
 	// /get-all
@@ -5260,6 +5264,7 @@ const enUS = {
 	unlock_card_title: "Channel unlocked",
 	lockall_card_title: "Server locked",
 	unlockall_card_title: "Server unlocked",
+	lockall_failed_label: "Not changed",
 	rolepanel_card_done_title: "Roles updated",
 	rolepanel_label_added: "Added",
 	rolepanel_label_removed: "Removed",

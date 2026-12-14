@@ -20,6 +20,7 @@
 */
 
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
+import { DiscordAPIError, RESTJSONErrorCodes } from "discord.js";
 
 import { initTables, resetTables } from "../../src/core/database/tables.ts";
 import { GiveawayManager } from "../../src/core/modules/giveawaysManager.ts";
@@ -68,6 +69,7 @@ const channel = {
 	id: CHANNEL,
 	guildId: GUILD,
 	guild,
+	isTextBased: () => true,
 	messages: { fetch: async () => message },
 	client: {
 		func: {
@@ -222,7 +224,17 @@ describe("a giveaway from its start to its end", () => {
 		await start();
 		const { fetch } = channel.messages;
 		channel.messages.fetch = async () => {
-			throw new Error("Unknown Message");
+			throw new DiscordAPIError(
+				{
+					code: RESTJSONErrorCodes.UnknownMessage,
+					message: "Unknown Message"
+				},
+				RESTJSONErrorCodes.UnknownMessage,
+				404,
+				"GET",
+				"/x",
+				{}
+			);
 		};
 		try {
 			await manager.end(g.client as never, MESSAGE);
@@ -230,6 +242,31 @@ describe("a giveaway from its start to its end", () => {
 			channel.messages.fetch = fetch;
 		}
 		expect(rows.has(MESSAGE)).toBe(false);
+		expect(replies).toHaveLength(0);
+	});
+
+	test("the message can't be read at the end (no Read Message History): the giveaway is kept, nothing is posted", async () => {
+		await start();
+		const { fetch } = channel.messages;
+		channel.messages.fetch = async () => {
+			throw new DiscordAPIError(
+				{
+					code: RESTJSONErrorCodes.MissingAccess,
+					message: "Missing Access"
+				},
+				RESTJSONErrorCodes.MissingAccess,
+				403,
+				"GET",
+				"/x",
+				{}
+			);
+		};
+		try {
+			await manager.end(g.client as never, MESSAGE);
+		} finally {
+			channel.messages.fetch = fetch;
+		}
+		expect(rows.has(MESSAGE)).toBe(true);
 		expect(replies).toHaveLength(0);
 	});
 });

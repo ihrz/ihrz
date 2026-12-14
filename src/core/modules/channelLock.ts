@@ -26,9 +26,11 @@ import {
 	ChatInputCommandInteraction,
 	Client,
 	Guild,
-	Message
+	Message,
+	PermissionFlagsBits
 } from "discord.js";
 import { LanguageData } from "../../../types/languageData.js";
+import { formatPermissionName } from "../commandExecutor.js";
 
 type Interaction = ChatInputCommandInteraction<"cached"> | Message;
 
@@ -87,8 +89,8 @@ export function sendChannelLockLog(
 }
 
 /**
- * /lock-all and /unlock-all: SendMessages on every text channel (edits not
- * awaited), then the log. Returns how many channels were touched.
+ * /lock-all and /unlock-all: SendMessages on every text channel, then the log. Returns how many channels it
+ * tried and how many Discord refused (they used to be counted as done).
  */
 export async function applyAllChannelsLock(
 	guild: Guild,
@@ -96,19 +98,19 @@ export async function applyAllChannelsLock(
 	targetId: string,
 	mode: "lock" | "unlock",
 	authorId: string
-): Promise<number> {
+): Promise<{ channels: number; failed: number }> {
 	const locking = mode === "lock";
-	let count = 0;
-	guild.channels.cache.forEach((c) => {
-		if (c.type === ChannelType.GuildText) {
-			count++;
+	const edits = [...guild.channels.cache.values()]
+		.filter((c) => c.type === ChannelType.GuildText)
+		.map((c) =>
 			// `edit`, not `create`: create replaces the whole overwrite, and a
 			// private channel lost its ViewChannel deny (it became visible).
-			c.permissionOverwrites
-				.edit(targetId, { SendMessages: locking ? false : null })
-				.catch(() => {});
-		}
-	});
+			c.permissionOverwrites.edit(targetId, {
+				SendMessages: locking ? false : null
+			})
+		);
+	const results = await Promise.allSettled(edits);
+	const failed = results.filter((r) => r.status === "rejected").length;
 
 	await guild.client.func.ihorizon_logs(
 		{ guild },
@@ -122,16 +124,13 @@ export async function applyAllChannelsLock(
 			).replaceAll("${authorId}", authorId)
 		}
 	);
-	return count;
+	return { channels: edits.length, failed };
 }
 
 /**
- * Shared body of /lock and /unlock. They differ on purpose:
- * - lock denies SendMessages and Connect, without waiting for Discord: the
- *   confirmation (with the author mention) is sent once the edit succeeded, a
- *   failed edit is ignored, and the log is sent right away;
- * - unlock resets both to the default (null), waits for the edit (a failure
- *   rejects), then logs, then sends the confirmation as is.
+ * Shared body of /lock and /unlock: lock denies SendMessages and Connect, unlock resets both to the default
+ * (null). The edit is awaited: on success the log then the confirmation, on failure the missing permission is
+ * named (lock used to log "locked" anyway, unlock threw).
  */
 /** The confirmation card of a lock / unlock (one channel or the whole server). */
 async function lockCard(
@@ -143,6 +142,8 @@ async function lockCard(
 		title: string;
 		channelId: string | null;
 		targetId: string;
+		/** lock-all / unlock-all: channels Discord refused, out of `channels`. */
+		failed?: { failed: number; channels: number };
 	}
 ) {
 	const e = client.iHorizon_Emojis;
@@ -169,7 +170,14 @@ async function lockCard(
 				emoji: e.Security,
 				label: lang.mod_label_moderator,
 				value: `<@${interaction.member!.user.id}>`
-			}
+			},
+			o.failed && o.failed.failed > 0
+				? {
+						emoji: e.Warn,
+						label: lang.lockall_failed_label,
+						value: `${o.failed.failed} / ${o.failed.channels}`
+					}
+				: null
 		],
 		signature: await botSignature(client, guildId)
 	});
@@ -206,37 +214,29 @@ export async function setChannelLock(
 
 	const targetId = role?.id || interaction.guild.roles.everyone.id;
 
-	if (mode === "lock") {
-		applyChannelLock(channel, targetId, "lock")
-			.then(async () => {
-				await sendCard(
-					client,
-					interaction,
-					await lockCard(client, interaction, lang, {
-						locking: true,
-						title: lang.lock_card_title,
-						channelId: channel.id,
-						targetId
-					})
-				);
-			})
-			.catch(() => {});
-
-		await sendChannelLockLog(
-			interaction.guild,
-			lang,
-			"lock",
-			interaction.member.user.id,
-			interaction.channel.id as string
-		);
+	const locking = mode === "lock";
+	const done = await applyChannelLock(channel, targetId, mode)
+		.then(() => true)
+		.catch(() => false);
+	if (!done) {
+		await client.func.method.interactionSend(interaction, {
+			content: lang.var_bot_missing_perm.replace(
+				"{perm}",
+				[
+					PermissionFlagsBits.ManageChannels,
+					PermissionFlagsBits.ManageRoles
+				]
+					.map((flag) => formatPermissionName(lang, flag))
+					.join(", ")
+			)
+		});
 		return;
 	}
 
-	await applyChannelLock(channel, targetId, "unlock");
 	await sendChannelLockLog(
 		interaction.guild,
 		lang,
-		"unlock",
+		mode,
 		interaction.member.user.id,
 		interaction.channel.id
 	);
@@ -245,8 +245,8 @@ export async function setChannelLock(
 		client,
 		interaction,
 		await lockCard(client, interaction, lang, {
-			locking: false,
-			title: lang.unlock_card_title,
+			locking,
+			title: locking ? lang.lock_card_title : lang.unlock_card_title,
 			channelId: channel.id,
 			targetId
 		})
@@ -277,7 +277,7 @@ export async function setAllChannelsLock(
 	const locking = mode === "lock";
 
 	const targetId = role?.id || interaction.guild.roles.everyone.id;
-	await applyAllChannelsLock(
+	const result = await applyAllChannelsLock(
 		interaction.guild,
 		lang,
 		targetId,
@@ -294,7 +294,8 @@ export async function setAllChannelsLock(
 				? lang.lockall_card_title
 				: lang.unlockall_card_title,
 			channelId: null,
-			targetId
+			targetId,
+			failed: result
 		})
 	);
 }

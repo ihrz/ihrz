@@ -45,11 +45,12 @@ export function removePermissionProperties(obj: unknown): unknown {
 	// Iterate through object properties
 	for (const [key, value] of Object.entries(obj)) {
 		// Skip permission-related properties
-		// threadPermission: a bigint like permission, read by the executor only.
+		// threadPermission, botPermission: bigints like permission, read by the executor only.
 		if (
 			key === "perm" ||
 			key === "permission" ||
-			key === "threadPermission"
+			key === "threadPermission" ||
+			key === "botPermission"
 		) {
 			continue;
 		}
@@ -94,6 +95,14 @@ export function readablePermissionField(permission: unknown): {
 	return names.length > 0 ? { permissions: names } : {};
 }
 
+// Spreadable fragment for what the bot itself needs: { botPermissions } when set, else {}.
+export function readableBotPermissionField(permission: unknown): {
+	botPermissions?: string[];
+} {
+	const names = readablePermissionNames(permission);
+	return names.length > 0 ? { botPermissions: names } : {};
+}
+
 // Same walk as removePermissionProperties, but a "permission" is exported as
 // a readable "permissions" array of PermissionFlagsBits names (never a bigint).
 // Only meant for the commands.json export, never for the Discord sync.
@@ -116,6 +125,12 @@ export function withReadablePermissions(obj: unknown): any {
 
 		if (key === "permission") {
 			Object.assign(cleanedObj, readablePermissionField(value));
+			continue;
+		}
+
+		// What the bot itself needs: its own readable array, `botPermissions`.
+		if (key === "botPermission") {
+			Object.assign(cleanedObj, readableBotPermissionField(value));
 			continue;
 		}
 

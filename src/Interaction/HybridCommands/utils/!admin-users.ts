@@ -214,17 +214,18 @@ export const subCommand: SubCommand = {
 							.keys()
 					);
 
-					try {
-						await member.roles
-							.set(
-								filtered_roles,
-								"[AdminUsers] clearing admin on the server"
-							)
-							.catch(() => false);
-						good++;
-					} catch {
-						bad++;
-					}
+					// A refused change counts as failed (it used to count as unranked).
+					const cleared = await member.roles
+						.set(
+							filtered_roles,
+							"[AdminUsers] clearing admin on the server"
+						)
+						.then(
+							() => true,
+							() => false
+						);
+					if (cleared) good++;
+					else bad++;
 				}
 
 				await message

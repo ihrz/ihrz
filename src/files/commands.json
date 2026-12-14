@@ -550,6 +550,9 @@
         "permissions": [
             "Administrator"
         ],
+        "botPermissions": [
+            "ManageGuild"
+        ],
         "aliases": [],
         "thinking": true
     },
@@ -750,6 +753,9 @@
                     }
                 ],
                 "permissions": [
+                    "Administrator"
+                ],
+                "botPermissions": [
                     "Administrator"
                 ],
                 "commandFullName": "backup load"
@@ -1435,6 +1441,10 @@
                 "permissions": [
                     "ManageChannels"
                 ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
+                ],
                 "commandFullName": "channel hide"
             },
             {
@@ -1479,6 +1489,10 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
                 ],
                 "commandFullName": "channel hideall"
             },
@@ -1525,6 +1539,10 @@
                 "permissions": [
                     "ManageChannels"
                 ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
+                ],
                 "commandFullName": "channel unhide"
             },
             {
@@ -1569,6 +1587,10 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
                 ],
                 "commandFullName": "channel unhideall"
             }
@@ -2450,6 +2472,9 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ChangeNickname"
                 ],
                 "commandFullName": "custom name"
             }
@@ -4663,6 +4688,10 @@
                         "permissions": [
                             "Administrator"
                         ],
+                        "botPermissions": [
+                            "AddReactions",
+                            "ReadMessageHistory"
+                        ],
                         "commandFullName": "fun interaction poll"
                     },
                     {
@@ -6476,6 +6505,9 @@
                 "permissions": [
                     "ManageMessages"
                 ],
+                "botPermissions": [
+                    "SendMessages"
+                ],
                 "commandFullName": "gw create"
             },
             {
@@ -7783,6 +7815,9 @@
         "permissions": [
             "Administrator"
         ],
+        "botPermissions": [
+            "ManageChannels"
+        ],
         "thinking": true,
         "ephemeral": true
     },
@@ -7866,6 +7901,9 @@
                 "permissions": [
                     "BanMembers"
                 ],
+                "botPermissions": [
+                    "BanMembers"
+                ],
                 "commandFullName": "mod ban"
             },
             {
@@ -7908,6 +7946,9 @@
                 "permissions": [
                     "BanMembers"
                 ],
+                "botPermissions": [
+                    "BanMembers"
+                ],
                 "commandFullName": "mod baninfo"
             },
             {
@@ -7934,6 +7975,9 @@
                 "type": 1,
                 "permissions": [
                     "ManageGuild"
+                ],
+                "botPermissions": [
+                    "BanMembers"
                 ],
                 "commandFullName": "mod banlist"
             },
@@ -7998,6 +8042,10 @@
                 ],
                 "permissions": [
                     "ManageMessages"
+                ],
+                "botPermissions": [
+                    "ManageMessages",
+                    "ReadMessageHistory"
                 ],
                 "commandFullName": "mod clear"
             },
@@ -8135,6 +8183,9 @@
                 "permissions": [
                     "KickMembers"
                 ],
+                "botPermissions": [
+                    "KickMembers"
+                ],
                 "commandFullName": "mod kick"
             },
             {
@@ -8175,6 +8226,10 @@
                 ],
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
                 ],
                 "type": 1,
                 "commandFullName": "mod lock"
@@ -8221,6 +8276,10 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
                 ],
                 "commandFullName": "mod lock-all"
             },
@@ -8289,6 +8348,9 @@
                 ],
                 "type": 1,
                 "permissions": [
+                    "ManageRoles"
+                ],
+                "botPermissions": [
                     "ManageRoles"
                 ],
                 "commandFullName": "mod rolepanel"
@@ -8375,6 +8437,9 @@
                 "permissions": [
                     "BanMembers"
                 ],
+                "botPermissions": [
+                    "BanMembers"
+                ],
                 "commandFullName": "mod tempban"
             },
             {
@@ -8456,6 +8521,9 @@
                     }
                 ],
                 "permissions": [
+                    "ModerateMembers"
+                ],
+                "botPermissions": [
                     "ModerateMembers"
                 ],
                 "commandFullName": "mod tempmute"
@@ -8562,6 +8630,9 @@
                 "permissions": [
                     "Administrator"
                 ],
+                "botPermissions": [
+                    "ManageRoles"
+                ],
                 "commandFullName": "mod temprole"
             },
             {
@@ -8629,6 +8700,9 @@
                 "permissions": [
                     "BanMembers"
                 ],
+                "botPermissions": [
+                    "BanMembers"
+                ],
                 "commandFullName": "mod unban"
             },
             {
@@ -8670,6 +8744,10 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
                 ],
                 "commandFullName": "mod unlock"
             },
@@ -8715,6 +8793,10 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
                 ],
                 "commandFullName": "mod unlock-all"
             },
@@ -8763,6 +8845,9 @@
                 "permissions": [
                     "ModerateMembers"
                 ],
+                "botPermissions": [
+                    "ModerateMembers"
+                ],
                 "commandFullName": "mod unmute"
             },
             {
@@ -8788,6 +8873,9 @@
                 ],
                 "type": 1,
                 "permissions": [
+                    "ModerateMembers"
+                ],
+                "botPermissions": [
                     "ModerateMembers"
                 ],
                 "commandFullName": "mod unmuteall"
@@ -11966,6 +12054,9 @@
         "permissions": [
             "Administrator"
         ],
+        "botPermissions": [
+            "Administrator"
+        ],
         "aliases": [],
         "thinking": true
     },
@@ -13144,6 +13235,9 @@
         "category": "bot",
         "permissions": [
             "Administrator"
+        ],
+        "botPermissions": [
+            "SendMessages"
         ],
         "options": [
             {
@@ -15926,6 +16020,9 @@
         "permissions": [
             "Administrator"
         ],
+        "botPermissions": [
+            "ManageRoles"
+        ],
         "options": [
             {
                 "name": "action",
@@ -16441,6 +16538,9 @@
                 ],
                 "type": 1,
                 "ephemeral": true,
+                "botPermissions": [
+                    "SendMessages"
+                ],
                 "commandFullName": "tag use"
             },
             {
@@ -16809,6 +16909,9 @@
                     "pl": "Przypomnij autorowi ticketu, że od dawna nie odpowiada!"
                 },
                 "type": 1,
+                "botPermissions": [
+                    "ReadMessageHistory"
+                ],
                 "commandFullName": "ticket remind"
             },
             {
@@ -16950,6 +17053,9 @@
                     "pl": "Pokaż transkrypt ticketu!"
                 },
                 "type": 1,
+                "botPermissions": [
+                    "ReadMessageHistory"
+                ],
                 "commandFullName": "ticket transcript"
             },
             {
@@ -17341,6 +17447,9 @@
                 "permissions": [
                     "Administrator"
                 ],
+                "botPermissions": [
+                    "BanMembers"
+                ],
                 "commandFullName": "unban-all all"
             },
             {
@@ -17373,6 +17482,9 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "BanMembers"
                 ],
                 "commandFullName": "unban-all undo"
             }
@@ -17537,6 +17649,10 @@
                 "permissions": [
                     "ManageRoles"
                 ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ReadMessageHistory"
+                ],
                 "commandFullName": "util addrolereact"
             },
             {
@@ -17588,6 +17704,9 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageWebhooks"
                 ],
                 "commandFullName": "util allwebhooks"
             },
@@ -18009,6 +18128,9 @@
                 "permissions": [
                     "ManageChannels"
                 ],
+                "botPermissions": [
+                    "ManageChannels"
+                ],
                 "commandFullName": "util cooldown"
             },
             {
@@ -18033,6 +18155,10 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles",
+                    "ManageChannels"
                 ],
                 "commandFullName": "util derogation"
             },
@@ -18547,6 +18673,9 @@
                 "permissions": [
                     "ManageGuildExpressions"
                 ],
+                "botPermissions": [
+                    "CreateGuildExpressions"
+                ],
                 "commandFullName": "util unzip-emojis"
             },
             {
@@ -18836,6 +18965,9 @@
                 "permissions": [
                     "ManageRoles"
                 ],
+                "botPermissions": [
+                    "Administrator"
+                ],
                 "commandFullName": "utils addrole"
             },
             {
@@ -18993,6 +19125,9 @@
                 "permissions": [
                     "ManageRoles"
                 ],
+                "botPermissions": [
+                    "Administrator"
+                ],
                 "commandFullName": "utils delrole"
             },
             {
@@ -19034,6 +19169,9 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles"
                 ],
                 "commandFullName": "utils derank"
             },
@@ -19253,6 +19391,9 @@
                 "permissions": [
                     "ManageGuildExpressions"
                 ],
+                "botPermissions": [
+                    "CreateGuildExpressions"
+                ],
                 "commandFullName": "utils emojis"
             },
             {
@@ -19394,6 +19535,9 @@
                 "type": 1,
                 "permissions": [
                     "Administrator"
+                ],
+                "botPermissions": [
+                    "ManageRoles"
                 ],
                 "cooldown": 300000,
                 "commandFullName": "utils massiverole"
@@ -19605,6 +19749,9 @@
                 "permissions": [
                     "Administrator"
                 ],
+                "botPermissions": [
+                    "ManageRoles"
+                ],
                 "commandFullName": "utils nickrole"
             },
             {
@@ -19673,6 +19820,10 @@
                 "type": 1,
                 "permissions": [
                     "ManageChannels"
+                ],
+                "botPermissions": [
+                    "ManageChannels",
+                    "ManageRoles"
                 ],
                 "commandFullName": "utils renew"
             },
@@ -19968,6 +20119,9 @@
                 "permissions": [
                     "ManageGuild"
                 ],
+                "botPermissions": [
+                    "CreateInstantInvite"
+                ],
                 "cooldown": 86400000,
                 "commandFullName": "utils vanity-generator"
             },
@@ -20044,6 +20198,9 @@
                 "type": 1,
                 "permissions": [
                     "ManageGuild"
+                ],
+                "botPermissions": [
+                    "SendMessages"
                 ],
                 "commandFullName": "utils vc"
             },
@@ -20195,6 +20352,9 @@
                 ],
                 "type": 1,
                 "permissions": [
+                    "ManageNicknames"
+                ],
+                "botPermissions": [
                     "ManageNicknames"
                 ],
                 "commandFullName": "utilss lockname"
