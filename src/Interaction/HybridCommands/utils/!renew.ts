@@ -72,17 +72,20 @@ export const subCommand: SubCommand = {
 				position: channel.rawPosition
 			});
 
+			// Both are side effects of the renew: awaited, and a refusal never fails it (they were unhandled).
 			if (channel.guild.systemChannel?.id === channel.id)
-				channel.guild.setSystemChannel(here.id);
+				await channel.guild.setSystemChannel(here.id).catch(() => null);
 
 			await channel.delete();
 
-			here.send({
-				content: lang.renew_channel_send_success.replaceAll(
-					"${author}",
-					interaction.member.user.toString()
-				)
-			});
+			await here
+				.send({
+					content: lang.renew_channel_send_success.replaceAll(
+						"${author}",
+						interaction.member.user.toString()
+					)
+				})
+				.catch(() => null);
 			return;
 		} catch {
 			await client.func.method.interactionSend(interaction, {

@@ -160,9 +160,13 @@ export const subCommand: SubCommand = {
 
 				let u = 0;
 
+				// Only the webhooks Discord really deleted are counted.
 				for (const webhook of webhookArray) {
-					await webhook.delete().catch(() => false);
-					u++;
+					const deleted = await webhook.delete().then(
+						() => true,
+						() => false
+					);
+					if (deleted) u++;
 				}
 
 				await message

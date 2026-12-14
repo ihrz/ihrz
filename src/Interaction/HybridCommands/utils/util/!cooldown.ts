@@ -29,6 +29,7 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
+import { formatPermissionName } from "../../../../core/commandExecutor.js";
 
 const timeConversion: Record<string, string> = {
 	"0": "0",
@@ -72,22 +73,28 @@ export const subCommand: SubCommand = {
 			lang
 		);
 
-		if (
-			!interaction.guild.members.me?.permissions.has([
-				PermissionFlagsBits.ManageChannels
-			])
-		) {
+		// Manage Channels on the bot's roles is checked before the command runs (botPermission); this channel can
+		// still take it away: the edit is awaited and a refusal says so (it used to answer success anyway).
+		const done = await (channel as BaseGuildTextChannel)
+			.setRateLimitPerUser(
+				Number(timeConversion[duration]),
+				"Slow command executed by " + interaction.member.user.id
+			)
+			.then(
+				() => true,
+				() => false
+			);
+		if (!done) {
 			return await client.func.method.interactionSend(interaction, {
-				content: lang.unban_bot_dont_have_permission.replace(
-					"${emoji_No}",
-					client.iHorizon_Emojis.No
+				content: lang.var_bot_missing_perm.replace(
+					"{perm}",
+					formatPermissionName(
+						lang,
+						PermissionFlagsBits.ManageChannels
+					) ?? "ManageChannels"
 				)
 			});
 		}
-		(channel as BaseGuildTextChannel).setRateLimitPerUser(
-			Number(timeConversion[duration]),
-			"Slow command executed by " + interaction.member.user.id
-		);
 
 		await client.func.method.interactionSend(interaction, {
 			content: lang.util_cooldown_command_ok.replace(

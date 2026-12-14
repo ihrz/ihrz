@@ -183,12 +183,15 @@ export const subCommand: SubCommand = {
 					mutedUntil !== null &&
 					current.communicationDisabledUntilTimestamp === mutedUntil
 				) {
-					await client.func.method.channelSend(interaction, {
-						content: lang.tempmute_unmuted_by_time.replace(
-							"${tomuteId}",
-							tomute?.id as string
-						)
-					});
+					// Long after the command: a channel gone or closed to the bot must not be an unhandled rejection.
+					await client.func.method
+						.channelSend(interaction, {
+							content: lang.tempmute_unmuted_by_time.replace(
+								"${tomuteId}",
+								tomute?.id as string
+							)
+						})
+						.catch(() => null);
 				}
 			}, mutetimeMS);
 		}
