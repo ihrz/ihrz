@@ -2519,6 +2519,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> ha rifatto il giveaway con questo id: ${messageId}",
 	reroll_command_error: "Errore!",
+	reroll_message_unreadable:
+		"Non riesco a leggere il messaggio di questo giveaway: dammi il permesso ${permission} nel suo canale e riprova. Il giveaway viene conservato.",
 	reroll_giveaway_not_over: "Questo giveaway non è ancora terminato!",
 
 	// /get-all

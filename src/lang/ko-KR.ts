@@ -2385,6 +2385,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> 님이 다음 ID의 경품 추첨 당첨자를 다시 뽑았어요: ${messageId}",
 	reroll_command_error: "오류!",
+	reroll_message_unreadable:
+		"이 경품 이벤트의 메시지를 읽을 수 없어요. 해당 채널에서 제게 ${permission} 권한을 준 뒤 다시 시도해 주세요. 경품 이벤트는 그대로 유지돼요.",
 	reroll_giveaway_not_over: "이 경품 추첨은 아직 끝나지 않았어요!",
 
 	// /get-all

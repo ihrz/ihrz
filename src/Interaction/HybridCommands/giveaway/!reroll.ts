@@ -19,12 +19,18 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { ChatInputCommandInteraction, Client, Message } from "discord.js";
+import {
+	ChatInputCommandInteraction,
+	Client,
+	Message,
+	PermissionFlagsBits
+} from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
 import { getGuildGiveaway } from "../../../core/modules/giveawaysManager.js";
+import { formatPermissionName } from "../../../core/commandExecutor.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -68,7 +74,30 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		await client.giveawaysManager.reroll(client, inputData as string);
+		// "gone": its message was deleted, and so is the giveaway now. "unreadable": kept, iHorizon is told why.
+		const status = await client.giveawaysManager
+			.reroll(client, inputData as string)
+			.catch(() => "error" as const);
+		if (status !== "rerolled") {
+			await client.func.method.interactionSend(interaction, {
+				content:
+					status === "gone"
+						? lang.reroll_dont_find_giveaway.replace(
+								"{args}",
+								inputData as string
+							)
+						: status === "unreadable"
+							? lang.reroll_message_unreadable.replace(
+									"${permission}",
+									formatPermissionName(
+										lang,
+										PermissionFlagsBits.ReadMessageHistory
+									) ?? "ReadMessageHistory"
+								)
+							: lang.reroll_command_error
+			});
+			return;
+		}
 
 		await client.func.method.interactionSend(interaction, {
 			content: lang.reroll_command_work

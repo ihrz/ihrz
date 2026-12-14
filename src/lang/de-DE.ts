@@ -2542,6 +2542,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> hat Giveaways mit dieser ID erneut ausgelost: ${messageId}",
 	reroll_command_error: "Fehler!",
+	reroll_message_unreadable:
+		"Ich kann die Nachricht dieses Gewinnspiels nicht lesen: Gib mir die Berechtigung ${permission} in seinem Kanal und versuche es erneut. Das Gewinnspiel bleibt erhalten.",
 	reroll_giveaway_not_over: "Dieses Gewinnspiel ist noch nicht beendet!",
 
 	// /get-all

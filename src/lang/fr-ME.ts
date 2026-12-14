@@ -2561,6 +2561,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> a relancé le giveaway avec cet ID : ${messageId}",
 	reroll_command_error: "Erreur !",
+	reroll_message_unreadable:
+		"J'arrive pas à lire le message du giveaway, file-moi la perm `${permission}` dans son salon et r'essaie. T'inquiète, le giveaway est gardé.",
 	reroll_giveaway_not_over: "Ce Giveaways n'est pas terminé ptn t con!",
 
 	// /get-all

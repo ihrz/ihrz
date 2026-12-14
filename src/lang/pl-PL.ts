@@ -2031,6 +2031,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> ponownie wylosował(a) zwycięzców konkursów o tym ID: ${messageId}",
 	reroll_command_error: "Błąd!",
+	reroll_message_unreadable:
+		"Nie mogę odczytać wiadomości tego giveawayu: nadaj mi uprawnienie ${permission} na jego kanale i spróbuj ponownie. Giveaway zostaje zachowany.",
 	reroll_giveaway_not_over: "Ten konkurs jeszcze się nie zakończył!",
 	gw_getall_embed_title: "Lista konkursów na ${guildName}",
 	gw_getall_embed_fields:

@@ -2025,6 +2025,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> перезапустив розіграш з ідентифікатором: ${messageId}",
 	reroll_command_error: "Помилка!",
+	reroll_message_unreadable:
+		"Я не можу прочитати повідомлення цього розіграшу: надайте мені дозвіл ${permission} у його каналі та спробуйте ще раз. Розіграш збережено.",
 	reroll_giveaway_not_over: "Цей розіграш ще не завершено!",
 	gw_getall_embed_title: "Список розіграшів для ${guildName}",
 	gw_getall_embed_fields:

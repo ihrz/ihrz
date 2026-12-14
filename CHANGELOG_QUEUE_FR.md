@@ -457,6 +457,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Giveaways** : quand iHorizon ne peut pas lire le message d'un giveaway (pas de Voir les anciens messages dans son salon), le giveaway est conservé et `/gw reroll` dit quelle permission donner ; il était supprimé avec toutes ses participations, et le reroll répondait quand même « Giveaway relancé ! »
 - **Musique** : `/music play` et les playlists refusent de démarrer quand iHorizon ne peut pas voir votre salon vocal, s'y connecter ou y parler, et nomment la permission manquante ; le titre était ajouté sans que rien ne s'entende
 - **Permissions manquantes** : quand il manque à iHorizon une permission dont une commande a besoin (Bannir des membres, Expulser des membres, Gérer les rôles, Gérer les salons, Gérer les messages…), il dit laquelle et demande de la donner à son rôle, au lieu d'échouer avec « La commande a rencontré un problème ». `/mod banlist` sans Bannir des membres plantait ainsi ; une cinquantaine de commandes vérifient maintenant avant d'agir
 - **`/music play`** : plus d'erreur quand le salon où la musique a démarré n'existe plus (supprimé, ou un fil archivé) : le titre jouait quand même, seule l'annonce « ajouté à la file » échouait

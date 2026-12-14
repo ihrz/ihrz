@@ -2451,6 +2451,8 @@ const enUS = {
 	reroll_logs_embed_description:
 		"<@${authorId}> rerolled giveaways with this ID: ${messageId}",
 	reroll_command_error: "Error!",
+	reroll_message_unreadable:
+		"I can't read this giveaway's message: give me the ${permission} permission in its channel, then try again. The giveaway is kept.",
 	reroll_giveaway_not_over: "This giveaway is not over!",
 
 	// /get-all

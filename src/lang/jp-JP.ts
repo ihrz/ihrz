@@ -2465,6 +2465,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> がこのIDのギブアウェイを再開しました：${messageId}",
 	reroll_command_error: "エラー！",
+	reroll_message_unreadable:
+		"このギブアウェイのメッセージを読み取れません。そのチャンネルで私に${permission}権限を付与してから、もう一度お試しください。ギブアウェイは保持されています。",
 	reroll_giveaway_not_over: "このプレゼントは終了していません！",
 
 	// /get-all

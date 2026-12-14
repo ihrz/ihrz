@@ -184,6 +184,7 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - The settings are read once, when the giveaway starts, and copied into it (`Giveaway.look`): Discord can't turn a plain message into a Components V2 one, nor back. Never read the server's settings to redraw a giveaway.
 - An image sent in the modal (`file_upload` field of `modalHelper`, `readUploadedImage`) is checked (8 MB, PNG / JPEG / GIF / WebP read from its bytes with `sniffImageType`, never from its name or Discord's type) and downloaded at once (Discord's links expire), posted as `giveaway.<ext>` with the message and stored as `embedImageURL: "attachment://giveaway.<ext>"`. An edit of the message never passes `files` or `attachments`: they would drop that image. Its current link is read from the message (`community.ts::postedImageUrl`).
 - The dashboard writes the same section (HorizonGateway `guild_rules.rs::check_giveaway_config`): a new field must be added there too, or the save is refused.
+- A giveaway's message is looked up by `giveawayMessage` only: "gone" (deleted from the data) ONLY on Discord's Unknown Channel / Unknown Message, "unreadable" on anything else (no Read Message History, no access, network): the giveaway is kept, `finish` logs and skips the announcement, `reroll` returns `"unreadable"` (`reroll_message_unreadable`). A `.catch(() => null)` read as "message gone" used to delete a giveaway with all its entries.
 
 ## AuthRestore (`/authrestore`, `authRestoreHelper.ts`)
 

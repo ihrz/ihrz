@@ -2349,6 +2349,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> أعاد تشغيل المسابقة بهذا المعرف: ${messageId}",
 	reroll_command_error: "حدث خطأ!",
+	reroll_message_unreadable:
+		"مقدرش أقرا رسالة الجيف أواي ده: اديني صلاحية ${permission} في القناة بتاعته وجرب تاني. الجيف أواي لسه محفوظ.",
 	reroll_giveaway_not_over: "لم تنتهِ هذه المسابقة بعد!",
 
 	// /get-all

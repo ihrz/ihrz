@@ -2512,6 +2512,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> reroll giveaways with this id: ${messageId}",
 	reroll_command_error: "Error !",
+	reroll_message_unreadable:
+		"Não consigo ler a mensagem deste sorteio: dá-me a permissão ${permission} no canal dele e tenta novamente. O sorteio é mantido.",
 	reroll_giveaway_not_over: "Este giveaway ainda não terminou!",
 
 	// /get-all

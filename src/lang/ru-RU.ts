@@ -2479,6 +2479,8 @@ export default {
 	reroll_logs_embed_description:
 		"<@${authorId}> перезапустил раздачу с этим идентификатором: ${messageId}",
 	reroll_command_error: "Error !",
+	reroll_message_unreadable:
+		"Я не могу прочитать сообщение этого розыгрыша: выдайте мне разрешение ${permission} в его канале и попробуйте снова. Розыгрыш сохранён.",
 	reroll_giveaway_not_over: "Этая раздача еще не завершена!",
 
 	// /get-all
