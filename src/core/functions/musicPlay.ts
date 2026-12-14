@@ -39,8 +39,8 @@ import {
 	saveSearch
 } from "../modules/musicSearchCache.js";
 import {
-	BaseGuildTextChannel,
 	CacheType,
+	ChannelType,
 	ChatInputCommandInteraction,
 	Client,
 	EmbedBuilder,
@@ -49,6 +49,7 @@ import {
 	Message,
 	MessageContextMenuCommandInteraction,
 	MessageReplyOptions,
+	PermissionFlagsBits,
 	User,
 	escapeMarkdown,
 	time
@@ -57,6 +58,7 @@ import {
 import { LavalinkNode, Player, SearchResult, Track } from "lavalink-client";
 
 import { LanguageData } from "../../../types/languageData.js";
+import { formatPermissionName, rawPermissionName } from "../commandExecutor.js";
 import maskLink from "./maskLink.js";
 import getLanguageDataByCode from "./getLanguageDataByCode.js";
 import { getTTSData, cleanupTTS } from "../modules/ttsManager.js";
@@ -1011,9 +1013,12 @@ export async function announceQueueAdd(
 	sourceChannelId: string | null
 ): Promise<void> {
 	const channel = guild.channels.cache.get(player.textChannelId as string);
+	// The player's channel can be gone (deleted, or a thread archived and dropped from the cache) or closed to
+	// the bot: the notice is a courtesy, never a reason for /music play to fail (it threw on `undefined.send`).
+	if (!channel?.isSendable() || channel.id === sourceChannelId) return;
 
-	if (channel?.id !== sourceChannelId) {
-		await (channel as BaseGuildTextChannel).send({
+	await channel
+		.send({
 			embeds: [
 				new EmbedBuilder()
 					.setColor(QUEUE_ADD_EMBED_COLOR)
@@ -1029,8 +1034,8 @@ export async function announceQueueAdd(
 							)
 					)
 			]
-		});
-	}
+		})
+		.catch(() => null);
 }
 
 // Why a play request was refused, before or while queueing.
@@ -1041,7 +1046,9 @@ export type MusicPlayRefusal =
 	| "no_result"
 	| "not_allowed"
 	// The audio node is restarting (audioNode.ts).
-	| "audio_unavailable";
+	| "audio_unavailable"
+	// iHorizon can't see, join or speak in the member's voice channel (`missing`).
+	| "voice_permissions";
 
 export interface EnqueueMusicOptions {
 	client: Client;
@@ -1066,7 +1073,7 @@ export interface EnqueueMusicOptions {
 
 export type EnqueueMusicResult =
 	| { ok: true; player: Player; firstResult: SearchResult }
-	| { ok: false; reason: MusicPlayRefusal };
+	| { ok: false; reason: MusicPlayRefusal; missing?: bigint[] };
 
 // A library list as a search result (no search: the tracks are encoded).
 function libraryResult(
@@ -1155,6 +1162,23 @@ export async function enqueueMusicQueries({
 		member.voice.channelId !== guild.members.me.voice.channelId
 	) {
 		return { ok: false, reason: "music_cannot" };
+	}
+
+	// Joining a voice channel it can't connect to fails without an error from Discord: the track was queued and
+	// the panel shown, with nothing heard. Checked unless iHorizon is already there.
+	const me = guild.members.me;
+	if (me && me.voice.channelId !== voiceChannel.id) {
+		const here = voiceChannel.permissionsFor(me);
+		const missing = [
+			PermissionFlagsBits.ViewChannel,
+			PermissionFlagsBits.Connect,
+			// On a stage, speaking is granted by the stage, not by this permission.
+			...(voiceChannel.type === ChannelType.GuildStageVoice
+				? []
+				: [PermissionFlagsBits.Speak])
+		].filter((flag) => !here.has(flag));
+		if (missing.length)
+			return { ok: false, reason: "voice_permissions", missing };
 	}
 
 	let normalizedQueries = queries
@@ -1349,7 +1373,8 @@ export async function recordMusicPlay(
 export function musicPlayRefusalPayload(
 	client: Client,
 	lang: LanguageData,
-	reason: MusicPlayRefusal
+	reason: MusicPlayRefusal,
+	missing: bigint[] = []
 ): { content?: string; embeds?: EmbedBuilder[] } {
 	const no = client.iHorizon_Emojis.No;
 	switch (reason) {
@@ -1367,6 +1392,19 @@ export function musicPlayRefusalPayload(
 			return { embeds: [buildNoResultEmbed(lang)] };
 		case "audio_unavailable":
 			return { content: lang.music_audio_unavailable };
+		case "voice_permissions":
+			return {
+				content: lang.var_bot_missing_perm.replace(
+					"{perm}",
+					missing
+						.map(
+							(flag) =>
+								formatPermissionName(lang, flag) ||
+								rawPermissionName(flag)
+						)
+						.join(", ")
+				)
+			};
 	}
 }
 
@@ -1400,7 +1438,9 @@ export async function handleMusicPlay({
 	});
 
 	if (!result.ok) {
-		await respond(musicPlayRefusalPayload(client, lang, result.reason));
+		await respond(
+			musicPlayRefusalPayload(client, lang, result.reason, result.missing)
+		);
 		return;
 	}
 

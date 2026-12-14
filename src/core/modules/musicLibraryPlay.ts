@@ -49,7 +49,7 @@ type LibraryTrack = DatabaseStructure.LibraryTrack;
 
 export type LibraryPlayResult =
 	| { ok: true; queued: number }
-	| { ok: false; reason: MusicPlayRefusal | "empty" };
+	| { ok: false; reason: MusicPlayRefusal | "empty"; missing?: bigint[] };
 
 export async function playLibraryTracks({
 	client,

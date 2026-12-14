@@ -457,7 +457,9 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Music**: `/music play` and the playlists refuse to start when iHorizon can't see, join or speak in your voice channel, and name the missing permission; the track used to be queued with nothing heard
 - **Missing permissions**: when iHorizon lacks a permission a command needs (Ban Members, Kick Members, Manage Roles, Manage Channels, Manage Messages…), it now says which one and asks you to give it to its role, instead of failing with "The command ran into a problem". `/mod banlist` without Ban Members crashed this way; about fifty commands now check first
+- **`/music play`**: no more error when the channel where the music was started is gone (deleted, or an archived thread): the track was playing anyway, only the "added to the queue" notice failed
 - **`/mod tempmute`, `/mod unmute`, `/mod unmuteall`** only need iHorizon to have Timeout Members, the permission a timeout really uses: tempmute used to demand Manage Messages, Mute Members, View Audit Log and Manage Server instead, and unmute Manage Roles
 - **Prefix commands** (`+ban`, `+snipe`…) no longer crash when iHorizon can't reply in the channel: without Read Message History it answers in the channel without quoting your message, and when it can't write there at all it tells you in a private message which permissions it lacks there (once every 10 minutes per channel). The real error is no longer hidden behind a "Components V2" one
 - **`/music play`** with a private or deleted Spotify playlist, or an unavailable episode, says it found nothing instead of crashing

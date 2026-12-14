@@ -457,7 +457,9 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Musique** : `/music play` et les playlists refusent de démarrer quand iHorizon ne peut pas voir votre salon vocal, s'y connecter ou y parler, et nomment la permission manquante ; le titre était ajouté sans que rien ne s'entende
 - **Permissions manquantes** : quand il manque à iHorizon une permission dont une commande a besoin (Bannir des membres, Expulser des membres, Gérer les rôles, Gérer les salons, Gérer les messages…), il dit laquelle et demande de la donner à son rôle, au lieu d'échouer avec « La commande a rencontré un problème ». `/mod banlist` sans Bannir des membres plantait ainsi ; une cinquantaine de commandes vérifient maintenant avant d'agir
+- **`/music play`** : plus d'erreur quand le salon où la musique a démarré n'existe plus (supprimé, ou un fil archivé) : le titre jouait quand même, seule l'annonce « ajouté à la file » échouait
 - **`/mod tempmute`, `/mod unmute`, `/mod unmuteall`** n'ont plus besoin que de la permission Exclure temporairement des membres pour iHorizon, celle qu'utilise vraiment un timeout : tempmute exigeait à la place Gérer les messages, Rendre les membres muets, Voir les logs du serveur et Gérer le serveur, et unmute Gérer les rôles
 - **Commandes préfixe** (`+ban`, `+snipe`…) : elles ne plantent plus quand iHorizon ne peut pas répondre dans le salon. Sans Voir les anciens messages, il répond dans le salon sans citer votre message, et s'il ne peut pas y écrire du tout, il vous dit en message privé quelles permissions lui manquent dans ce salon (une fois toutes les 10 minutes par salon). La vraie erreur n'est plus masquée par une erreur « Components V2 »
 - **`/music play`** avec une playlist Spotify privée ou supprimée, ou un épisode indisponible, dit n'avoir rien trouvé au lieu de planter
