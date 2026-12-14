@@ -46,7 +46,7 @@ The [documentation](https://www.ihorizon.org/docs/) now has the design of iHoriz
 
 ## 🫶 Donate — support iHorizon
 
-iHorizon is free, with no paid tier, and run by volunteers. A new page, [www.ihorizon.org/donate](https://www.ihorizon.org/donate), lets you help pay for its servers and domains with **PayPal**, **Revolut** or **crypto** (USDC on Solana, Ethereum, Solana, Litecoin): each coin has its QR code to scan and a copy button. A donation unlocks nothing: everything stays free for everyone. The page is in the website's menu and footer, and lists the other ways to help: voting on Top.gg or Botillon, the community, bug reports, the code.
+iHorizon is free, with no paid tier, and run by volunteers. A new page, [www.ihorizon.org/donate](https://www.ihorizon.org/donate), lets you help pay for its servers and domains with **PayPal**, **Revolut** or **crypto** (USDC on Solana, Ethereum, Solana, Litecoin): each coin has its QR code to scan and a copy button. A donation unlocks nothing: everything stays free for everyone. The page is in the website's menu and footer, and lists the other ways to help: voting on Top.gg or Botillon, the community, bug reports, the code. iHorizon's assistant knows the page too: ask it how to give money to iHorizon and it sends you there (never to `/economy pay`, which gives coins to a member).
 
 ---
 
