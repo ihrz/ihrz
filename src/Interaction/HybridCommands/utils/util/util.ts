@@ -66,7 +66,8 @@ export const command: Command = {
 			aliases: ["webhooks", "webhook"],
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.ManageWebhooks
 		},
 		{
 			name: "nick-kicker",
@@ -246,7 +247,11 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			]
 		},
 		{
 			name: "autorenew",
@@ -624,7 +629,8 @@ export const command: Command = {
 			],
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageChannels
+			permission: PermissionFlagsBits.ManageChannels,
+			botPermission: PermissionFlagsBits.ManageChannels
 		},
 		{
 			name: "rolelimit",
@@ -811,7 +817,8 @@ export const command: Command = {
 			type: ApplicationCommandOptionType.Subcommand,
 			thinking: true,
 
-			permission: PermissionFlagsBits.ManageGuildExpressions
+			permission: PermissionFlagsBits.ManageGuildExpressions,
+			botPermission: PermissionFlagsBits.CreateGuildExpressions
 		},
 		{
 			name: "sync",
@@ -935,7 +942,11 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageRoles
+			permission: PermissionFlagsBits.ManageRoles,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ReadMessageHistory
+			]
 		},
 		{
 			name: "inviteinfo",

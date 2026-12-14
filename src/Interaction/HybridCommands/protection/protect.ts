@@ -54,6 +54,7 @@ export const command: Command = {
 	type: ApplicationCommandType.ChatInput,
 
 	permission: PermissionFlagsBits.Administrator,
+	botPermission: PermissionFlagsBits.Administrator,
 
 	run: async (
 		client: Client,

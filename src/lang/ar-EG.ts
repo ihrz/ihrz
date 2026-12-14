@@ -80,6 +80,8 @@ export default {
 	var_aliases: "الأسماء المستعارة",
 	var_dont_have_perm:
 		"ليس لديك الصلاحيات اللازمة للقيام بذلك. (تتطلب صلاحية {perm})",
+	var_bot_missing_perm:
+		"مقدرش أعمل ده هنا: ناقصني صلاحية {perm}. اديها للرتبة بتاعتي وجرب تاني.",
 	var_price: "السعر",
 	var_boost: "تعزيز",
 	var_uses: "الاستخدامات",

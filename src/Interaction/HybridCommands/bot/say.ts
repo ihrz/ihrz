@@ -90,6 +90,7 @@ export const command: Command = {
 	type: ApplicationCommandType.ChatInput,
 	thinking: false,
 	permission: PermissionFlagsBits.Administrator,
+	botPermission: PermissionFlagsBits.SendMessages,
 	run: async (
 		client: Client,
 		interaction: ChatInputCommandInteraction<"cached"> | Message,

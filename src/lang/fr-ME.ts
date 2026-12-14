@@ -80,6 +80,8 @@ export default {
 	var_aliases: "Alias",
 	var_dont_have_perm:
 		"Aya mec, ta pa la perm dsl. Vas becter ailleurs, te faut la perm `{perm}`.",
+	var_bot_missing_perm:
+		"Wesh j'peux pas faire ça ici, il m'manque la perm `{perm}`. File-la à mon rôle et r'essaie.",
 	var_price: "Prix",
 	var_boost: "Boost",
 	var_uses: "Utilisations",

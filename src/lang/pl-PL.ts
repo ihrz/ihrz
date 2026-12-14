@@ -78,6 +78,8 @@ export default {
 	var_aliases: "Aliasy",
 	var_dont_have_perm:
 		"Nie możesz tego zrobić, brakuje Ci uprawnienia {perm}!",
+	var_bot_missing_perm:
+		"Nie mogę tego tutaj zrobić: brakuje mi uprawnienia {perm}. Nadaj je mojej roli i spróbuj ponownie.",
 	var_price: "Cena",
 	var_boost: "Boost",
 	var_uses: "Użycia",

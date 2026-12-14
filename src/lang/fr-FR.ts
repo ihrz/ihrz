@@ -80,6 +80,8 @@ export default {
 	var_aliases: "Alias",
 	var_dont_have_perm:
 		"Vous n'avez pas les permissions nécessaires pour faire cela. Cette opération requiert la permission {perm}",
+	var_bot_missing_perm:
+		"Je ne peux pas faire cela ici : il me manque la permission {perm}. Donnez-la à mon rôle, puis réessayez.",
 	var_price: "Prix",
 	var_boost: "Boost",
 	var_uses: "Utilisations",

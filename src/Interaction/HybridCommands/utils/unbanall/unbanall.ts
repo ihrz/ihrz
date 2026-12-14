@@ -79,7 +79,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.BanMembers
 		},
 		{
 			name: "undo",
@@ -112,7 +113,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.BanMembers
 		}
 	],
 

@@ -79,6 +79,8 @@ export default {
 	var_usage: "사용법",
 	var_aliases: "별칭",
 	var_dont_have_perm: "이 작업을 할 수 없어요. {perm} 권한이 없어요!",
+	var_bot_missing_perm:
+		"여기서는 이 작업을 할 수 없어요. {perm} 권한이 없어요. 제 역할에 권한을 준 뒤 다시 시도해 주세요.",
 	var_price: "가격",
 	var_boost: "부스트",
 	var_uses: "사용 횟수",

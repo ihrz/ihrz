@@ -116,7 +116,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageNicknames
+			permission: PermissionFlagsBits.ManageNicknames,
+			botPermission: PermissionFlagsBits.ManageNicknames
 		},
 		{
 			name: "unlockname",

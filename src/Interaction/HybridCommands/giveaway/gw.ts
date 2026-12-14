@@ -319,7 +319,8 @@ export const command: Command = {
 				}
 			],
 
-			permission: PermissionFlagsBits.ManageMessages
+			permission: PermissionFlagsBits.ManageMessages,
+			botPermission: PermissionFlagsBits.SendMessages
 		},
 		{
 			name: "go",

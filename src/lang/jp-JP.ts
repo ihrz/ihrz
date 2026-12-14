@@ -79,6 +79,8 @@ export default {
 	var_usage: "使用法",
 	var_aliases: "エイリアス",
 	var_dont_have_perm: "必要な権限がありません。({perm}権限が必要です)",
+	var_bot_missing_perm:
+		"ここではこの操作を実行できません。{perm}権限がありません。私のロールに付与してから、もう一度お試しください。",
 	var_price: "価格",
 	var_boost: "ブースト",
 	var_uses: "使用回数",

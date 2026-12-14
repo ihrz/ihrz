@@ -80,6 +80,8 @@ const enUS = {
 	var_aliases: "Aliases",
 	var_dont_have_perm:
 		"You aren't allowed to do this, you are missing the {perm} permission!",
+	var_bot_missing_perm:
+		"I can't do this here: I'm missing the {perm} permission. Give it to my role, then try again.",
 	var_price: "Price",
 	var_boost: "Boost",
 	var_uses: "Uses",

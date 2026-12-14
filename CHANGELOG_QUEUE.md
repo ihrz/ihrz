@@ -457,6 +457,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Missing permissions**: when iHorizon lacks a permission a command needs (Ban Members, Kick Members, Manage Roles, Manage Channels, Manage Messages…), it now says which one and asks you to give it to its role, instead of failing with "The command ran into a problem". `/mod banlist` without Ban Members crashed this way; about fifty commands now check first
 - **Prefix commands** (`+ban`, `+snipe`…) no longer crash when iHorizon can't reply in the channel: without Read Message History it answers in the channel without quoting your message, and when it can't write there at all it tells you in a private message which permissions it lacks there (once every 10 minutes per channel). The real error is no longer hidden behind a "Components V2" one
 - **`/music play`** with a private or deleted Spotify playlist, or an unavailable episode, says it found nothing instead of crashing
 - **`/mod rolepanel`**: picking roles while iHorizon can't manage roles, or pressing apply with no role picked, answered with an error instead of the warning; the warning now shows to you only

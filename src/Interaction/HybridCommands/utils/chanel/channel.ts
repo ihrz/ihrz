@@ -99,7 +99,11 @@ export const command: Command = {
 			],
 			aliases: ["masquer"],
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.ManageChannels
+			permission: PermissionFlagsBits.ManageChannels,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			]
 		},
 		{
 			name: "unhide",
@@ -144,7 +148,11 @@ export const command: Command = {
 
 			aliases: ["démasquer"],
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.ManageChannels
+			permission: PermissionFlagsBits.ManageChannels,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			]
 		},
 		{
 			name: "unhideall",
@@ -192,7 +200,11 @@ export const command: Command = {
 
 			aliases: ["démasquer-tout"],
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			]
 		},
 		{
 			name: "hideall",
@@ -239,7 +251,11 @@ export const command: Command = {
 
 			aliases: ["masquer-tout"],
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: [
+				PermissionFlagsBits.ManageRoles,
+				PermissionFlagsBits.ManageChannels
+			]
 		}
 	],
 

@@ -148,7 +148,8 @@ export const command: Command = {
 			],
 
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.ChangeNickname
 		},
 		{
 			name: "avatar",

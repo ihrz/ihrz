@@ -253,6 +253,69 @@ async function checkNativePermission(
 	return false;
 }
 
+// Permissions a channel's overwrites can take away from the bot: checked in the channel the command runs in.
+// The others (bans, kicks, roles, nicknames, timeouts...) only come from the bot's roles.
+const CHANNEL_PERMISSIONS = new Set<bigint>([
+	PermissionFlagsBits.ViewChannel,
+	PermissionFlagsBits.SendMessages,
+	PermissionFlagsBits.SendMessagesInThreads,
+	PermissionFlagsBits.EmbedLinks,
+	PermissionFlagsBits.AttachFiles,
+	PermissionFlagsBits.ReadMessageHistory,
+	PermissionFlagsBits.AddReactions,
+	PermissionFlagsBits.UseExternalEmojis,
+	PermissionFlagsBits.MentionEveryone,
+	PermissionFlagsBits.ManageMessages,
+	PermissionFlagsBits.ManageThreads,
+	PermissionFlagsBits.CreatePublicThreads,
+	PermissionFlagsBits.CreatePrivateThreads
+]);
+
+/**
+ * The `botPermission` of the command (or subcommand): what iHorizon itself needs to run it. Outside a server
+ * (DMs, user-installed app) there is nothing to check. The missing ones are named to the member, translated,
+ * instead of the crash Discord's "Missing Permissions" used to cause.
+ */
+export async function checkBotPermission(
+	ctx: ExecutionContext
+): Promise<boolean> {
+	const required = ctx.target.botPermission;
+	const guild = ctx.source.guild;
+	if (!required || !guild) return true;
+
+	const me =
+		guild.members.me ?? (await guild.members.fetchMe().catch(() => null));
+	if (!me) return true;
+
+	const channel = ctx.source.channel;
+	const here =
+		channel && !channel.isDMBased() ? channel.permissionsFor(me) : null;
+	const missing = new PermissionsBitField(required)
+		.toArray()
+		.map((name) => PermissionFlagsBits[name])
+		.filter(
+			(flag) =>
+				!(
+					CHANNEL_PERMISSIONS.has(flag) && here
+						? here
+						: me.permissions
+				).has(flag)
+		);
+	if (missing.length === 0) return true;
+
+	const names = missing
+		.map(
+			(flag) =>
+				formatPermissionName(ctx.lang, flag) || rawPermissionName(flag)
+		)
+		.join(", ");
+	await replyDenied(
+		ctx,
+		ctx.lang.var_bot_missing_perm.replace("{perm}", names)
+	);
+	return false;
+}
+
 const RATE_LIMIT_DEBOUNCE_MS = 1000;
 
 async function interactionCooldown(interaction: ChatInputCommandInteraction) {
@@ -487,6 +550,8 @@ export async function runCommand(ctx: ExecutionContext): Promise<void> {
 		await deferIfNeeded(ctx);
 
 		if (!(await checkNativePermission(ctx, allowed))) return;
+
+		if (!(await checkBotPermission(ctx))) return;
 
 		if (!(ctx.target as Command)?.run) {
 			return;

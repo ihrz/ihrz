@@ -169,7 +169,8 @@ export const command: Command = {
 				}
 			],
 			type: ApplicationCommandOptionType.Subcommand,
-			permission: PermissionFlagsBits.ManageGuild
+			permission: PermissionFlagsBits.ManageGuild,
+			botPermission: PermissionFlagsBits.SendMessages
 		},
 		{
 			name: "vanity-generator",
@@ -219,6 +220,7 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 			permission: PermissionFlagsBits.ManageGuild,
+			botPermission: PermissionFlagsBits.CreateInstantInvite,
 
 			cooldown: client.timeCalculator.to_ms("24hours")
 		},
@@ -721,7 +723,11 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageChannels
+			permission: PermissionFlagsBits.ManageChannels,
+			botPermission: [
+				PermissionFlagsBits.ManageChannels,
+				PermissionFlagsBits.ManageRoles
+			]
 		},
 		{
 			name: "prevnames",
@@ -899,7 +905,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.ManageRoles
 		},
 		{
 			name: "massmove",
@@ -1083,6 +1090,7 @@ export const command: Command = {
 			type: ApplicationCommandOptionType.Subcommand,
 
 			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.ManageRoles,
 
 			cooldown: client.timeCalculator.to_ms("5m")
 		},
@@ -1155,7 +1163,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageGuildExpressions
+			permission: PermissionFlagsBits.ManageGuildExpressions,
+			botPermission: PermissionFlagsBits.CreateGuildExpressions
 		},
 		{
 			name: "embed",
@@ -1243,7 +1252,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.Administrator
+			permission: PermissionFlagsBits.Administrator,
+			botPermission: PermissionFlagsBits.ManageRoles
 		},
 		{
 			name: "admin-users",
@@ -1362,7 +1372,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageRoles
+			permission: PermissionFlagsBits.ManageRoles,
+			botPermission: PermissionFlagsBits.Administrator
 		},
 		{
 			name: "delrole",
@@ -1432,7 +1443,8 @@ export const command: Command = {
 
 			type: ApplicationCommandOptionType.Subcommand,
 
-			permission: PermissionFlagsBits.ManageRoles
+			permission: PermissionFlagsBits.ManageRoles,
+			botPermission: PermissionFlagsBits.Administrator
 		},
 		{
 			name: "zip-emojis",

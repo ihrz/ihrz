@@ -78,6 +78,8 @@ export default {
 	var_aliases: "Псевдоніми",
 	var_dont_have_perm:
 		"Ви не можете цього зробити, вам бракує дозволу {perm}!",
+	var_bot_missing_perm:
+		"Я не можу зробити це тут: мені бракує дозволу {perm}. Надайте його моїй ролі та спробуйте ще раз.",
 	var_price: "Ціна",
 	var_boost: "Буст",
 	var_uses: "Використання",
