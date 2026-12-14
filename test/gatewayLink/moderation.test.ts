@@ -221,11 +221,8 @@ describe("moderation ops: the commands' guards", () => {
 	});
 
 	test("tempmute: admin target, above the bot, above the author", async () => {
-		const perms =
-			PermissionFlagsBits.ManageMessages |
-			PermissionFlagsBits.MuteMembers |
-			PermissionFlagsBits.ViewAuditLog |
-			PermissionFlagsBits.ManageGuild;
+		// A timeout only needs Timeout Members.
+		const perms = PermissionFlagsBits.ModerateMembers;
 		const admin = member(TARGET, 1, {
 			perms: PermissionFlagsBits.Administrator
 		});
@@ -253,11 +250,28 @@ describe("moderation ops: the commands' guards", () => {
 		expect(TEMPMUTE_ERRORS.already_muted).toContain("already");
 	});
 
+	test("tempmute: the four permissions it used to ask for are not enough without Timeout Members", async () => {
+		const { guild } = guildWith(
+			[],
+			PermissionFlagsBits.ManageMessages |
+				PermissionFlagsBits.MuteMembers |
+				PermissionFlagsBits.ViewAuditLog |
+				PermissionFlagsBits.ManageGuild,
+			50
+		);
+		const mod = member(MOD, 40, { guild });
+		const target = member(TARGET, 1, { guild });
+		expect(
+			await ops.tempmuteMember(mod, target, 1000, "1s", null, lang)
+		).toEqual({ ok: false, code: "bot_missing_permission" });
+	});
+
 	test("unmute and kick refuse members ranked at or above the author", async () => {
 		const target = member(TARGET, 10, { muted: true });
 		const { guild } = guildWith(
 			[target],
-			PermissionFlagsBits.ManageRoles | PermissionFlagsBits.KickMembers
+			PermissionFlagsBits.ModerateMembers |
+				PermissionFlagsBits.KickMembers
 		);
 		const mod = member(MOD, 10, { guild });
 		expect(await ops.unmuteMember(mod, target, lang)).toEqual({
