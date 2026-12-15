@@ -229,17 +229,20 @@ async function restoreChannel(
 			)
 	);
 	if (!created || !isTextLike(stored)) return;
-	// What the channel became decides what goes in it (a forum may have become text).
+	// What the channel became decides what goes in it (a forum may have become
+	// text). Queued: messages are replayed once the whole server is rebuilt.
 	if (
 		created.type === ChannelType.GuildText ||
 		created.type === ChannelType.GuildAnnouncement
 	) {
-		await fillTextChannel(ctx, stored, created);
+		const channel = created;
+		ctx.replays.push(() => fillTextChannel(ctx, stored, channel));
 	} else if (
 		created.type === ChannelType.GuildForum ||
 		created.type === ChannelType.GuildMedia
 	) {
-		await fillForum(ctx, stored, created);
+		const forum = created;
+		ctx.replays.push(() => fillForum(ctx, stored, forum));
 	}
 }
 

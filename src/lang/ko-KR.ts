@@ -2763,7 +2763,7 @@ export default {
 	backup_component_events: "이벤트",
 	backup_component_events_desc: "예약된 서버 이벤트",
 	backup_component_messages: "메시지",
-	backup_component_messages_desc: "각 채널의 최근 메시지 100개",
+	backup_component_messages_desc: "각 채널의 최근 메시지 20개",
 	backup_component_members: "멤버",
 	backup_component_members_desc: "현재 멤버의 별명과 역할",
 	backup_select_placeholder: "포함할 항목을 선택하세요",

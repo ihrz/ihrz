@@ -103,12 +103,15 @@ import * as m77 from "../Events/utils/rankRoleModule.ts";
 import * as m78 from "../Events/utils/rankRoleModule_2.ts";
 import * as m79 from "../Events/utils/roleLimit.ts";
 import * as m80 from "../Events/utils/snipeModule.ts";
-import * as m81 from "../Events/utils/supportModule.ts";
-import * as m82 from "../Events/utils/voiceTalkFreeze.ts";
-import * as m83 from "../Events/verify/verifyBanAdd.ts";
-import * as m84 from "../Events/verify/verifyBanRemove.ts";
-import * as m85 from "../Events/verify/verifyMemberLeave.ts";
-import * as m86 from "../Events/voicedashboard/voiceState.ts";
+import * as m81 from "../Events/utils/supportJoinModule.ts";
+import * as m82 from "../Events/utils/supportMemberModule.ts";
+import * as m83 from "../Events/utils/supportModule.ts";
+import * as m84 from "../Events/utils/supportTagModule.ts";
+import * as m85 from "../Events/utils/voiceTalkFreeze.ts";
+import * as m86 from "../Events/verify/verifyBanAdd.ts";
+import * as m87 from "../Events/verify/verifyBanRemove.ts";
+import * as m88 from "../Events/verify/verifyMemberLeave.ts";
+import * as m89 from "../Events/voicedashboard/voiceState.ts";
 
 const files: Record<string, unknown> = {
 	"antispam/onNewMessage.ts": m0,
@@ -192,12 +195,15 @@ const files: Record<string, unknown> = {
 	"utils/rankRoleModule_2.ts": m78,
 	"utils/roleLimit.ts": m79,
 	"utils/snipeModule.ts": m80,
-	"utils/supportModule.ts": m81,
-	"utils/voiceTalkFreeze.ts": m82,
-	"verify/verifyBanAdd.ts": m83,
-	"verify/verifyBanRemove.ts": m84,
-	"verify/verifyMemberLeave.ts": m85,
-	"voicedashboard/voiceState.ts": m86
+	"utils/supportJoinModule.ts": m81,
+	"utils/supportMemberModule.ts": m82,
+	"utils/supportModule.ts": m83,
+	"utils/supportTagModule.ts": m84,
+	"utils/voiceTalkFreeze.ts": m85,
+	"verify/verifyBanAdd.ts": m86,
+	"verify/verifyBanRemove.ts": m87,
+	"verify/verifyMemberLeave.ts": m88,
+	"voicedashboard/voiceState.ts": m89
 };
 
 export default files;

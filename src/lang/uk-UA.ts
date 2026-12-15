@@ -2366,7 +2366,7 @@ export default {
 	backup_component_events: "Події",
 	backup_component_events_desc: "Заплановані події сервера",
 	backup_component_messages: "Повідомлення",
-	backup_component_messages_desc: "Останні 100 повідомлень кожного каналу",
+	backup_component_messages_desc: "Останні 20 повідомлень кожного каналу",
 	backup_component_members: "Учасники",
 	backup_component_members_desc: "Нікнейми та ролі поточних учасників",
 	backup_select_placeholder: "Виберіть, що включити",

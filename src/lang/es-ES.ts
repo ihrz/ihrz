@@ -2926,7 +2926,7 @@ export default {
 	backup_component_events: "Eventos",
 	backup_component_events_desc: "Eventos programados del servidor",
 	backup_component_messages: "Mensajes",
-	backup_component_messages_desc: "Los últimos 100 mensajes de cada canal",
+	backup_component_messages_desc: "Los últimos 20 mensajes de cada canal",
 	backup_component_members: "Miembros",
 	backup_component_members_desc: "Apodos y roles de los miembros actuales",
 	backup_select_placeholder: "Elige qué incluir",

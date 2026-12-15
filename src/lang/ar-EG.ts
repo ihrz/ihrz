@@ -2720,7 +2720,7 @@ export default {
 	backup_component_events: "الفعاليات",
 	backup_component_events_desc: "فعاليات الخادم المجدولة",
 	backup_component_messages: "الرسائل",
-	backup_component_messages_desc: "آخر 100 رسالة في كل قناة",
+	backup_component_messages_desc: "آخر 20 رسالة في كل قناة",
 	backup_component_members: "الأعضاء",
 	backup_component_members_desc: "ألقاب ورتب الأعضاء الحاليين",
 	backup_select_placeholder: "اختر ما تريد تضمينه",

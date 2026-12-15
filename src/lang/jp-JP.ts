@@ -2871,7 +2871,7 @@ export default {
 	backup_component_events: "イベント",
 	backup_component_events_desc: "サーバーの予定されたイベント",
 	backup_component_messages: "メッセージ",
-	backup_component_messages_desc: "各チャンネルの直近100件のメッセージ",
+	backup_component_messages_desc: "各チャンネルの直近20件のメッセージ",
 	backup_component_members: "メンバー",
 	backup_component_members_desc: "現在のメンバーのニックネームとロール",
 	backup_select_placeholder: "含める項目を選択してください",

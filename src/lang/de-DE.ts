@@ -2953,7 +2953,7 @@ export default {
 	backup_component_events: "Events",
 	backup_component_events_desc: "Geplante Server-Events",
 	backup_component_messages: "Nachrichten",
-	backup_component_messages_desc: "Die letzten 100 Nachrichten jedes Kanals",
+	backup_component_messages_desc: "Die letzten 20 Nachrichten jedes Kanals",
 	backup_component_members: "Mitglieder",
 	backup_component_members_desc:
 		"Spitznamen und Rollen der aktuellen Mitglieder",

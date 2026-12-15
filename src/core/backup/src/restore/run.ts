@@ -29,9 +29,10 @@
 import type { Guild, MessageMentionOptions } from "discord.js";
 
 import {
+	type BackupComponent,
 	componentsOf,
-	normalizeComponents,
-	type BackupComponent
+	MAX_MESSAGES_PER_CHANNEL,
+	normalizeComponents
 } from "../components.js";
 import type { BackupDocument } from "../format.js";
 import { download, type Download } from "../media.js";
@@ -109,7 +110,8 @@ function messageLimit(
 	requested: number | undefined
 ): number {
 	if (!parts.has("messages")) return 0;
-	if (requested === undefined || requested < 0) return Infinity;
+	if (requested === undefined) return MAX_MESSAGES_PER_CHANNEL;
+	if (requested < 0) return Infinity;
 	return Math.floor(requested);
 }
 
@@ -133,12 +135,16 @@ export async function restoreDocument(
 		now: deps.now,
 		messageLimit: messageLimit(parts, options.maxMessagesPerChannel),
 		allowedMentions: options.allowedMentions ?? { parse: [] },
-		memberPresence: new Map()
+		memberPresence: new Map(),
+		replays: []
 	};
 	for (const stage of RESTORE_STAGES) {
 		if (!stage.runs(parts)) continue;
 		ctx.tally.open(stage.part);
 		await stage.run(ctx);
+	}
+	for (const replay of ctx.replays) {
+		await replay();
 	}
 	return ctx.tally.report;
 }

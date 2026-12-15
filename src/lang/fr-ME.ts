@@ -2970,7 +2970,7 @@ export default {
 	backup_component_events_desc: "Les events prévus sur le serv",
 	backup_component_messages: "Les messages",
 	backup_component_messages_desc:
-		"Les 100 derniers messages de chaque salon, ragots inclus",
+		"Les 20 derniers messages de chaque salon, ragots inclus",
 	backup_component_members: "Les membres",
 	backup_component_members_desc: "Pseudos et rôles des membres actuels",
 	backup_select_placeholder: "Choisis ce que tu veux embarquer wesh",

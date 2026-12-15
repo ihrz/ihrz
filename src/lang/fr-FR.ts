@@ -2942,7 +2942,7 @@ export default {
 	backup_component_events: "Événements",
 	backup_component_events_desc: "Événements programmés du serveur",
 	backup_component_messages: "Messages",
-	backup_component_messages_desc: "Les 100 derniers messages de chaque salon",
+	backup_component_messages_desc: "Les 20 derniers messages de chaque salon",
 	backup_component_members: "Membres",
 	backup_component_members_desc: "Pseudos et rôles des membres actuels",
 	backup_select_placeholder: "Choisis ce qu'il faut inclure",

@@ -43,7 +43,7 @@ export const DEFAULT_BACKUP_COMPONENTS: BackupComponent[] =
 
 export const MAX_BACKUPS_PER_USER = 20;
 export const MAX_AUTO_BACKUPS_PER_GUILD = 5;
-export const MAX_MESSAGES_PER_CHANNEL = 100;
+export const MAX_MESSAGES_PER_CHANNEL = 20;
 /** Members whose roles and nickname a load puts back, at most. */
 export const MAX_MEMBERS_RESTORED = 2000;
 

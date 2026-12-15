@@ -2372,7 +2372,7 @@ export default {
 	backup_component_events: "Wydarzenia",
 	backup_component_events_desc: "Zaplanowane wydarzenia serwera",
 	backup_component_messages: "Wiadomości",
-	backup_component_messages_desc: "Ostatnie 100 wiadomości z każdego kanału",
+	backup_component_messages_desc: "Ostatnie 20 wiadomości z każdego kanału",
 	backup_component_members: "Członkowie",
 	backup_component_members_desc: "Pseudonimy i role obecnych członków",
 	backup_select_placeholder: "Wybierz, co uwzględnić",

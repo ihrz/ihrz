@@ -97,4 +97,9 @@ export interface RestoreContext {
 	allowedMentions: MessageMentionOptions;
 	/** Member overwrites: whether each user is on the server (asked once per restore). */
 	memberPresence: Map<string, boolean>;
+	/**
+	 * Message replays queued by the channels stage, run once every stage is
+	 * done: the server is rebuilt first, the slow webhook replay comes last.
+	 */
+	replays: Array<() => Promise<void>>;
 }

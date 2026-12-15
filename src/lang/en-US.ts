@@ -2838,7 +2838,7 @@ const enUS = {
 	backup_component_events: "Events",
 	backup_component_events_desc: "Scheduled server events",
 	backup_component_messages: "Messages",
-	backup_component_messages_desc: "The last 100 messages of each channel",
+	backup_component_messages_desc: "The last 20 messages of each channel",
 	backup_component_members: "Members",
 	backup_component_members_desc: "Nicknames and roles of current members",
 	backup_select_placeholder: "Choose what to include",

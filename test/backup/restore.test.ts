@@ -360,6 +360,59 @@ describe("restoring a format 2 document", () => {
 		]);
 	});
 
+	test("by default, only the newest 20 messages of a channel are reposted", async () => {
+		const { w } = communityServer();
+		const doc = formatTwo() as {
+			channels: {
+				categories: { children: Record<string, unknown>[] }[];
+				others: Record<string, unknown>[];
+			};
+		};
+		const stored = [
+			...doc.channels.categories.flatMap((c) => c.children),
+			...doc.channels.others
+		].find((c) => c.name === "general")!;
+		const sample = (stored.messages as Record<string, unknown>[])[0];
+		// Stored newest first, like a capture.
+		stored.messages = Array.from({ length: 30 }, (_, i) => ({
+			...sample,
+			pinned: false,
+			content: `message ${30 - i}`
+		}));
+		stored.threads = [];
+		await restore(w, doc);
+		const general = [...w.channels.values()].find(
+			(c) => c.name === "general"
+		)!;
+		const sent = general.webhooks[0].sent.map((m) => m.content);
+		expect(sent).toHaveLength(20);
+		expect(sent[0]).toBe("message 11");
+		expect(sent[19]).toBe("message 30");
+	});
+
+	test("messages are reposted last, once the whole server is rebuilt", async () => {
+		const { w } = communityServer();
+		await restore(w, formatTwo());
+		const firstSend = w.first("webhook.send");
+		expect(firstSend).toBeGreaterThan(-1);
+		const lastCreate = w.journal.reduce(
+			(last, entry, index) =>
+				entry.startsWith("channel.create") ? index : last,
+			-1
+		);
+		expect(lastCreate).toBeGreaterThan(-1);
+		expect(firstSend).toBeGreaterThan(lastCreate);
+		for (const stage of [
+			"emoji.create",
+			"ban.create",
+			"automod.create",
+			"event.create",
+			"member.roles"
+		]) {
+			expect(firstSend).toBeGreaterThan(w.first(stage));
+		}
+	});
+
 	test("without messages, channels are rebuilt empty and posts are skipped", async () => {
 		const { w } = communityServer();
 		await restore(w, formatTwo(), { components: ["channels"] });
