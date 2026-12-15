@@ -64,7 +64,7 @@ import { GiveawayManager } from "./modules/giveawaysManager.js";
 import { isNumber } from "./functions/method.js";
 import { writeExports } from "./modules/exportsManifest.js";
 import { extractResources, IS_STANDALONE } from "./modules/resources.js";
-import * as backup from "./backup/src";
+import * as backup from "./backup/src/engine.js";
 import { createTranscripts, discordjs } from "sweety-html-transcripts";
 import { BloggerNotifier } from "./Blogger.js";
 import { TemproleManager } from "./modules/tempRoleManager.js";

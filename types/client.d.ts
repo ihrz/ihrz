@@ -59,7 +59,7 @@ import { InfrastructureMonitoring } from "../src/core/modules/infrastructureMoni
 import { NightModeManager } from "../src/core/modules/nightModeManager.ts";
 import { GithubLinesManager } from "../src/core/modules/githubLinesManager.ts";
 import { UnifiedDatabase } from "../src/core/database/types.ts";
-import * as backup from "../src/core/backup/src/";
+import * as backup from "../src/core/backup/src/engine.ts";
 import type {
 	DiscordJSFile,
 	TranscriptAdapter,

@@ -38,8 +38,9 @@ mock.module("../../src/Events/client/ready.js", () =>
 	})
 );
 
-const { create } = await import("../../src/core/backup/src/index.ts");
-const { clearGuild } = await import("../../src/core/backup/src/util.ts");
+const { create } = await import("../../src/core/backup/src/jobs.ts");
+const { clearBeforeRestore } =
+	await import("../../src/core/backup/src/restore/clear.ts");
 const { surplusRoleNames } =
 	await import("../../src/core/backup/src/components.ts");
 
@@ -113,7 +114,7 @@ test("a restore keeps the roles the backup has", async () => {
 		fetchWebhooks: async () => new Map()
 	});
 
-	await clearGuild(guild, ["roles", "channels"], {
+	await clearBeforeRestore(guild, ["roles", "channels"], {
 		roles: [{ name: "Mod", isEveryone: false }] as never
 	});
 
@@ -124,7 +125,7 @@ test("a restore keeps the roles the backup has", async () => {
 
 test("roles are left alone when channels are not rebuilt", async () => {
 	const extra = fakeRole("3", "Extra", 1);
-	await clearGuild(
+	await clearBeforeRestore(
 		fakeGuild({ roles: { cache: roleCache([extra]) } }),
 		["roles"],
 		{ roles: [] }
@@ -133,8 +134,8 @@ test("roles are left alone when channels are not rebuilt", async () => {
 });
 
 test("two roles sharing a name keep distinct overwrites", async () => {
-	const { buildOverwrites } =
-		await import("../../src/core/backup/src/util.ts");
+	const { resolveOverwrites } =
+		await import("../../src/core/backup/src/restore/lookup.ts");
 	const guild = fakeGuild({
 		roles: {
 			cache: roleCache([
@@ -143,7 +144,7 @@ test("two roles sharing a name keep distinct overwrites", async () => {
 			])
 		}
 	});
-	const overwrites = await buildOverwrites(
+	const overwrites = await resolveOverwrites(
 		[
 			{ roleName: "Team", allow: "1", deny: "0" },
 			{ roleName: "Team", allow: "0", deny: "1" }

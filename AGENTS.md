@@ -147,6 +147,15 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - The welcome side waits for the arrival's invite lookup: never one Discord request per member. Invites (`fetchInvitesOnce`) and the vanity link (`fetchVanityOnce`) are fetched once per guild for the arrivals of `LOOKUP_REUSE_MS`, and awaited at most `INVITE_RESOLVE_TIMEOUT_MS` (a vanity fetch per member used to stall every welcome of a burst behind its rate-limited route).
 - Each shared lookup turns the counts that went up since the snapshot into credits (one per new use, kept `CREDIT_TTL_MS`); each arrival takes one (`takeCredit`), so a burst credits every member, not only the first. Tests: `test/memberArrival/inviteBurst.test.ts`.
 
+## Backups (`src/core/backup/src`, `client.backup`)
+
+- Original implementation (2026-12): written from the behaviour and the stored format only, it shares no code with discord-backup / discord-rebackup; keep it that way (never copy from those projects). `client.backup` = the namespace of `engine.ts`; commands, `backupPanels.ts`, `gatewayLinkActions/server.ts` and schedules use it.
+- Layout: `format.ts` (stored types, `normalizeDocument` for every era, pure), `capture/` (one module per part, `captureGuild`), `restore/` (`clear.ts`, then the stages of `run.ts::RESTORE_STAGES`, report in `context.ts`), `store.ts` (`backups` table + `metas/BACKUPS.{userId}.{backupId}`, decimal ids only), `jobs.ts` (`create`, `createForUser`, `load`: locks, limits), `media.ts` (every download: public hosts, 30 s, size cap), `components.ts` (parts, limits, schedules, rotation, pure), `schedule.ts`.
+- Format 2 since 2026-11-09. Older documents (no `version`) are read, never rewritten: missing lists filled, `version` / `components` / optional keys left absent, bare image hashes skipped, member role ids ignored (members stage = format 2 only). A new field = its type in `format.ts`, its capture, its restore, its reading in `normalizeDocument`, a fixture in `test/backup/fixtures.ts`.
+- Errors by `name`: `BackupBusyError`, `BackupLimitError`, `BackupNotFoundError`, `BackupEmptyError`. Limits: 20 per user, 5 automatic per server (rotation never removes a manual one), 100 messages per channel and thread, 2000 members restored.
+- A restore never aborts: one counted step per Discord call (`{ok, failed}` per part). Images and files reach discord.js as bytes or `data:` URIs, never a URL (no timeout there) nor a path. Replay webhooks (`MessagesBackup`) are deleted once their channel is done.
+- Tests: `test/backup/` (fake server `world.ts`, one fixture per era).
+
 ## Global blacklist (`owner/blacklist.ts`, `owner/unblacklist.ts`)
 
 - One rule for every listing: no exception by reason, user or wording in the code. A listing is lifted with `/unblacklist` after an appeal (website Terms of Service, section 3: an answer within 7 days); never block that path in code.

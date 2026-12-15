@@ -30,13 +30,9 @@ import {
 	MAX_BACKUPS_PER_USER,
 	planAutoBackup
 } from "./components";
-import {
-	createForUser,
-	getUserBackups,
-	isGuildBusy,
-	isUserCreating,
-	removeForUser
-} from "./index";
+import { createForUser } from "./jobs.js";
+import { isGuildBusy, isUserCreating } from "./locks.js";
+import { getUserBackups, removeForUser } from "./store.js";
 
 type Schedule = DatabaseStructure.BackupSchedule;
 

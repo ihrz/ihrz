@@ -37,8 +37,8 @@ mock.module("../../src/Events/client/ready.js", () =>
 	})
 );
 
-// The real module loads every backup table; these tests only need its errors.
-mock.module("../../src/core/backup/src/index.js", () => ({
+// The real engine loads every backup table; these tests only need its errors.
+mock.module("../../src/core/backup/src/engine.js", () => ({
 	BackupBusyError: class BackupBusyError extends Error {},
 	BackupLimitError: class BackupLimitError extends Error {}
 }));

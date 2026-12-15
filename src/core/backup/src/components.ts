@@ -19,7 +19,7 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import type { BackupData } from "./types/BackupData";
+import type { BackupDocument } from "./format.js";
 
 export const BACKUP_COMPONENTS = [
 	"settings",
@@ -44,6 +44,8 @@ export const DEFAULT_BACKUP_COMPONENTS: BackupComponent[] =
 export const MAX_BACKUPS_PER_USER = 20;
 export const MAX_AUTO_BACKUPS_PER_GUILD = 5;
 export const MAX_MESSAGES_PER_CHANNEL = 100;
+/** Members whose roles and nickname a load puts back, at most. */
+export const MAX_MEMBERS_RESTORED = 2000;
 
 export type BackupScheduleUnit = "day" | "week" | "month";
 
@@ -89,7 +91,7 @@ export function normalizeComponents(values: readonly string[]) {
 /** What a stored backup holds; backups made before the selector have no list. */
 export function componentsOf(
 	backup: Pick<
-		BackupData,
+		BackupDocument,
 		"roles" | "channels" | "emojis" | "bans" | "members"
 	> & { components?: BackupComponent[] }
 ): BackupComponent[] {
