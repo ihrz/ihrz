@@ -2871,7 +2871,7 @@ export default {
 	backup_component_events: "イベント",
 	backup_component_events_desc: "サーバーの予定されたイベント",
 	backup_component_messages: "メッセージ",
-	backup_component_messages_desc: "各チャンネルの直近100件のメッセージ",
+	backup_component_messages_desc: "各チャンネルの直近20件のメッセージ",
 	backup_component_members: "メンバー",
 	backup_component_members_desc: "現在のメンバーのニックネームとロール",
 	backup_select_placeholder: "含める項目を選択してください",
@@ -3068,6 +3068,10 @@ export default {
 		"キーワードもカスタム招待もありません：ステータスの条件を満たせる人はいません。キーワード付きでコマンドを実行し直してください。",
 	support_card_footer:
 		"すでに条件を満たすオンラインのメンバーには今付与され、その後はステータスが変わるたびに反映されます。",
+	support_card_footer_tag:
+		"すでにタグを付けているメンバーには、オンラインかどうかに関係なく今付与され、その後は誰かがタグを付けたり、外したり、非表示にしたりするたびに反映されます。",
+	support_card_footer_mixed:
+		"すでに条件を満たすメンバーには今付与され、その後はステータスやタグが変わるたびに反映されます。ステータスはメンバーがオンラインのときしか読み取れません。",
 	support_card_off_title: "サポーターロールを無効化しました",
 	support_card_off_desc:
 		"今後ロールは付与されません。持っている人はそのままです。",

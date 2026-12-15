@@ -70,4 +70,22 @@ describe("/support card", () => {
 		expect(card).not.toContain(en.support_card_keyword);
 		expect(card).not.toContain(en.support_card_no_keyword);
 	});
+
+	test("the footer says when the role is given, by condition", () => {
+		const footer = (type: "bio" | "tag" | "both" | "either") =>
+			json(
+				supportCard(
+					en,
+					guild(null),
+					{ type, input: "owls", rolesId: "1" },
+					"42"
+				)
+			);
+		// The tag is read offline too: never "members online" for it.
+		expect(footer("tag")).toContain(en.support_card_footer_tag);
+		expect(footer("tag")).not.toContain(en.support_card_footer);
+		expect(footer("both")).toContain(en.support_card_footer_mixed);
+		expect(footer("either")).toContain(en.support_card_footer_mixed);
+		expect(footer("bio")).toContain(en.support_card_footer);
+	});
 });

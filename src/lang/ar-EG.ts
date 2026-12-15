@@ -2720,7 +2720,7 @@ export default {
 	backup_component_events: "الفعاليات",
 	backup_component_events_desc: "فعاليات الخادم المجدولة",
 	backup_component_messages: "الرسائل",
-	backup_component_messages_desc: "آخر 100 رسالة في كل قناة",
+	backup_component_messages_desc: "آخر 20 رسالة في كل قناة",
 	backup_component_members: "الأعضاء",
 	backup_component_members_desc: "ألقاب ورتب الأعضاء الحاليين",
 	backup_select_placeholder: "اختر ما تريد تضمينه",
@@ -2910,6 +2910,10 @@ export default {
 		"لا توجد كلمة مفتاحية ولا دعوة مخصصة في هذا الخادم: لا يمكن لأحد استيفاء شرط الحالة. أعد تشغيل الأمر مع كلمة مفتاحية.",
 	support_card_footer:
 		"الأعضاء المتصلون الذين يستوفون الشرط بالفعل يحصلون عليه الآن، ثم يتبع كل تغيير في الحالة.",
+	support_card_footer_tag:
+		"الأعضاء الذين يضعون الوسم بالفعل يحصلون عليه الآن، سواء كانوا متصلين أم لا، ثم يتبع كل مرة يضع فيها عضو الوسم أو يزيله أو يخفيه.",
+	support_card_footer_mixed:
+		"الأعضاء الذين يستوفون الشرط بالفعل يحصلون عليه الآن، ثم يتبع كل تغيير في الحالة أو الوسم. لا يمكن قراءة الحالة إلا عندما يكون العضو متصلاً.",
 	support_card_off_title: "تم تعطيل دور الداعم",
 	support_card_off_desc: "لن يحصل أحد على الدور بعد الآن. من يملكه يحتفظ به.",
 	support_command_not_role: ":x: | لم تقم بتحديد الدور!",

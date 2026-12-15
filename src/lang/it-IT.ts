@@ -2915,7 +2915,7 @@ export default {
 	backup_component_events: "Eventi",
 	backup_component_events_desc: "Eventi programmati del server",
 	backup_component_messages: "Messaggi",
-	backup_component_messages_desc: "Gli ultimi 100 messaggi di ogni canale",
+	backup_component_messages_desc: "Gli ultimi 20 messaggi di ogni canale",
 	backup_component_members: "Membri",
 	backup_component_members_desc: "Nickname e ruoli dei membri attuali",
 	backup_select_placeholder: "Scegli cosa includere",
@@ -3119,6 +3119,10 @@ export default {
 		"Nessuna parola chiave e nessun invito personalizzato su questo server: nessuno può soddisfare la condizione dello stato. Riesegui il comando con una parola chiave.",
 	support_card_footer:
 		"I membri online che soddisfano già la condizione lo ricevono ora, poi segue ogni cambio di stato.",
+	support_card_footer_tag:
+		"I membri che indossano già il tag lo ricevono ora, online o no, poi segue ogni volta che qualcuno mette, toglie o nasconde il tag.",
+	support_card_footer_mixed:
+		"I membri che soddisfano già la condizione lo ricevono ora, poi segue ogni cambio di stato e di tag. Uno stato si può leggere solo quando il membro è online.",
 	support_card_off_title: "Ruolo sostenitore disattivato",
 	support_card_off_desc:
 		"Nessuno riceverà più il ruolo. Chi lo ha lo mantiene.",

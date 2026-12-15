@@ -19,19 +19,17 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-export interface RoleData {
-	colors?: {
-		primaryColor: number;
-		secondaryColor: number | null;
-		tertiaryColor: number | null;
-	};
-	iconBase64?: string;
-	unicodeEmoji?: string | null;
-	name: string;
-	color: `#${string}`;
-	hoist: boolean;
-	permissions: string;
-	mentionable: boolean;
-	position: number;
-	isEveryone: boolean;
-}
+import { Client, PartialUser, User } from "discord.js";
+
+import { BotEvent } from "../../../types/event.js";
+import { onSupportTagChange } from "../../core/modules/supportRole.js";
+
+// A member puts the server tag on, takes it off or hides it: Discord sends a
+// member update, which discord.js turns into `userUpdate` for a user it knew
+// (never into a presence update).
+export const event: BotEvent = {
+	name: "userUpdate",
+	run: async (client: Client, oldUser: User | PartialUser, newUser: User) => {
+		await onSupportTagChange(client, oldUser, newUser);
+	}
+};

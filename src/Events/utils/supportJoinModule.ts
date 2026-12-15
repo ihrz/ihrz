@@ -19,7 +19,16 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-export interface WidgetData {
-	enabled: boolean;
-	channel?: string | null;
-}
+import { Client, GuildMember } from "discord.js";
+
+import { BotEvent } from "../../../types/event.js";
+import { checkSupportMember } from "../../core/modules/supportRole.js";
+
+// A member who arrives already wearing the server tag. Their status comes with
+// their first presence (supportModule.ts).
+export const event: BotEvent = {
+	name: "guildMemberAdd",
+	run: async (client: Client, member: GuildMember) => {
+		await checkSupportMember(member.guild, member, { tagOnly: true });
+	}
+};

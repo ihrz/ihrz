@@ -2372,7 +2372,7 @@ export default {
 	backup_component_events: "Wydarzenia",
 	backup_component_events_desc: "Zaplanowane wydarzenia serwera",
 	backup_component_messages: "Wiadomości",
-	backup_component_messages_desc: "Ostatnie 100 wiadomości z każdego kanału",
+	backup_component_messages_desc: "Ostatnie 20 wiadomości z każdego kanału",
 	backup_component_members: "Członkowie",
 	backup_component_members_desc: "Pseudonimy i role obecnych członków",
 	backup_select_placeholder: "Wybierz, co uwzględnić",
@@ -2552,6 +2552,10 @@ export default {
 		"Brak słowa kluczowego i własnego zaproszenia na tym serwerze: nikt nie spełni warunku statusu. Użyj komendy ponownie ze słowem kluczowym.",
 	support_card_footer:
 		"Członkowie online, którzy już spełniają warunek, dostają ją teraz, potem przy każdej zmianie statusu.",
+	support_card_footer_tag:
+		"Członkowie, którzy już noszą tag, dostają ją teraz, online czy nie, potem za każdym razem, gdy ktoś założy, zdejmie lub ukryje tag.",
+	support_card_footer_mixed:
+		"Członkowie, którzy już spełniają warunek, dostają ją teraz, potem przy każdej zmianie statusu i tagu. Status można odczytać tylko wtedy, gdy członek jest online.",
 	support_card_off_title: "Rola wspierającego wyłączona",
 	support_card_off_desc:
 		"Nikt nie dostanie już roli. Ci, którzy ją mają, zachowają ją.",

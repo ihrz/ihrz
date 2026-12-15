@@ -25,7 +25,7 @@ import { initializeDatabase } from "../src/core/database/index.js";
 import { loadConfig } from "../src/core/modules/envConfig.js";
 
 const config = await loadConfig();
-import type { BackupData } from "../src/core/backup/src/types/index.js";
+import type { BackupDocument } from "../src/core/backup/src/format.js";
 
 const sourceDir = path.join(process.cwd(), "src", "files", "backups");
 
@@ -41,7 +41,7 @@ const run = async () => {
 	for (const file of jsonFiles) {
 		const backupId = file.replace(/\.json$/, "");
 		const raw = await readFile(path.join(sourceDir, file), "utf-8");
-		const data = JSON.parse(raw) as BackupData;
+		const data = JSON.parse(raw) as BackupDocument;
 
 		await backupsTable.set(backupId, data);
 		migrated++;

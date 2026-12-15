@@ -19,13 +19,25 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-export interface MemberData {
-	nickname?: string | null;
-	userId: string;
-	username: string;
-	discriminator: string;
-	avatarUrl: string | null;
-	joinedTimestamp: number | null;
-	roles: string[];
-	bot: boolean;
-}
+import { Client, GuildMember, PartialGuildMember } from "discord.js";
+
+import { BotEvent } from "../../../types/event.js";
+import { checkSupportMember } from "../../core/modules/supportRole.js";
+
+// The same tag change for a user discord.js did not know yet: no `userUpdate`
+// then, only this event with a partial old member. A known member's tag
+// change comes through `userUpdate` (supportTagModule.ts): their other
+// updates (roles, nickname) say nothing about the tag.
+export const event: BotEvent = {
+	name: "guildMemberUpdate",
+	run: async (
+		client: Client,
+		oldMember: GuildMember | PartialGuildMember,
+		newMember: GuildMember
+	) => {
+		if (!oldMember.partial) return;
+		await checkSupportMember(newMember.guild, newMember, {
+			tagOnly: true
+		});
+	}
+};

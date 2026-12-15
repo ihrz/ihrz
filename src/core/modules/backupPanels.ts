@@ -41,8 +41,8 @@ import {
 	type BackupFrequency,
 	frequencyKey
 } from "../backup/src/components.js";
-import type { BackupReport } from "../backup/src/load.js";
-import type { BackupData, BackupInfos } from "../backup/src/types/index.js";
+import type { BackupDocument, FetchedBackup } from "../backup/src/format.js";
+import type { RestoreReport } from "../backup/src/restore/context.js";
 import { componentsOf } from "../backup/src/components.js";
 import { hasErrorName } from "../functions/typeGuards.js";
 import { ACCENT, buildCard, cardPayload, notice } from "./uiCard.js";
@@ -164,7 +164,7 @@ export function frequencyLabel(
 export function reportLines(
 	client: Client,
 	lang: LanguageData,
-	report: BackupReport
+	report: RestoreReport
 ): string {
 	return BACKUP_COMPONENTS.flatMap((c) => {
 		const entry = report[c];
@@ -252,7 +252,7 @@ export async function prepareBackupLoad(
 	authorId: string,
 	backupID: string | null | undefined
 ): Promise<
-	| { ok: true; backup: BackupInfos; available: BackupComponent[] }
+	| { ok: true; backup: FetchedBackup; available: BackupComponent[] }
 	| { ok: false; reason: BackupLoadRefusal }
 > {
 	if (!(await canUseBackups(client, guild, authorId))) {
@@ -294,7 +294,7 @@ export async function runBackupLoad(
 	client: Client,
 	lang: LanguageData,
 	guild: Guild,
-	backup: BackupData,
+	backup: BackupDocument,
 	backupID: string,
 	selected: readonly BackupComponent[],
 	signature: string

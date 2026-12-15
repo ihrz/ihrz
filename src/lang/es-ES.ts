@@ -2926,7 +2926,7 @@ export default {
 	backup_component_events: "Eventos",
 	backup_component_events_desc: "Eventos programados del servidor",
 	backup_component_messages: "Mensajes",
-	backup_component_messages_desc: "Los últimos 100 mensajes de cada canal",
+	backup_component_messages_desc: "Los últimos 20 mensajes de cada canal",
 	backup_component_members: "Miembros",
 	backup_component_members_desc: "Apodos y roles de los miembros actuales",
 	backup_select_placeholder: "Elige qué incluir",
@@ -3130,6 +3130,10 @@ export default {
 		"Sin palabra clave ni invitación personalizada en este servidor: nadie puede cumplir la condición del estado. Vuelve a usar el comando con una palabra clave.",
 	support_card_footer:
 		"Los miembros conectados que ya cumplen la condición lo reciben ahora; después sigue cada cambio de estado.",
+	support_card_footer_tag:
+		"Los miembros que ya llevan la etiqueta lo reciben ahora, conectados o no; después sigue cada vez que alguien se pone la etiqueta, se la quita o la oculta.",
+	support_card_footer_mixed:
+		"Los miembros que ya cumplen la condición lo reciben ahora; después sigue cada cambio de estado y de etiqueta. Un estado solo se puede leer mientras el miembro está conectado.",
 	support_card_off_title: "Rol de apoyo desactivado",
 	support_card_off_desc:
 		"Nadie recibirá el rol. Quienes lo tienen lo conservan.",

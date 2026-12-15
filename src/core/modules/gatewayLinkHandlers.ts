@@ -49,7 +49,7 @@ import {
 	queueStickyChannelRefresh
 } from "./stickyMessageManager.js";
 import { sendTrapEmbed } from "./honeypotManager.js";
-import { refreshSupportRoles } from "./supportRole.js";
+import { refreshSupportRoles, supportRoleProblem } from "./supportRole.js";
 import {
 	getTTSData,
 	startTTSSession,
@@ -522,12 +522,17 @@ const handlers: Record<string, ChangeHandler> = {
 		if (failed.length) throw failed.join(", ");
 	},
 
-	// /support: members whose status already matches get the role now
-	// (the presence event only sees the next change).
+	// /support: members who already match get the role now (with the tag:
+	// every member, online or not). Kept even when the bot can't give the
+	// role, like /verify: the dashboard is told why.
 	"GUILD.SUPPORT": async (client, guild) => {
 		const config = (await client.db.get(
 			`${guild.id}.GUILD.SUPPORT`
 		)) as DatabaseStructure.SupportSchema | null;
+		if (!config?.rolesId) return;
+		const problem = supportRoleProblem(guild, config.rolesId);
+		if (problem)
+			throw `the bot cannot give the supporter role: ${ROLE_PROBLEM_WHY[problem]}`;
 		void refreshSupportRoles(guild, config);
 	},
 

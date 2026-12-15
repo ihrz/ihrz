@@ -2942,7 +2942,7 @@ export default {
 	backup_component_events: "Événements",
 	backup_component_events_desc: "Événements programmés du serveur",
 	backup_component_messages: "Messages",
-	backup_component_messages_desc: "Les 100 derniers messages de chaque salon",
+	backup_component_messages_desc: "Les 20 derniers messages de chaque salon",
 	backup_component_members: "Membres",
 	backup_component_members_desc: "Pseudos et rôles des membres actuels",
 	backup_select_placeholder: "Choisis ce qu'il faut inclure",
@@ -3145,6 +3145,10 @@ export default {
 		"Aucun mot-clé et pas d'invitation personnalisée sur ce serveur : personne ne peut remplir la condition du statut. Relancez la commande avec un mot-clé.",
 	support_card_footer:
 		"Les membres en ligne qui remplissent déjà la condition le reçoivent maintenant, ensuite il suit chaque changement de statut.",
+	support_card_footer_tag:
+		"Les membres qui portent déjà le tag le reçoivent maintenant, en ligne ou non, ensuite il suit chaque fois qu'un membre met le tag, l'enlève ou le masque.",
+	support_card_footer_mixed:
+		"Les membres qui remplissent déjà la condition le reçoivent maintenant, ensuite il suit chaque changement de statut et de tag. Un statut ne se lit que quand le membre est en ligne.",
 	support_card_off_title: "Rôle de soutien désactivé",
 	support_card_off_desc:
 		"Plus personne ne recevra le rôle. Ceux qui l'ont le gardent.",

@@ -2838,7 +2838,7 @@ const enUS = {
 	backup_component_events: "Events",
 	backup_component_events_desc: "Scheduled server events",
 	backup_component_messages: "Messages",
-	backup_component_messages_desc: "The last 100 messages of each channel",
+	backup_component_messages_desc: "The last 20 messages of each channel",
 	backup_component_members: "Members",
 	backup_component_members_desc: "Nicknames and roles of current members",
 	backup_select_placeholder: "Choose what to include",
@@ -3032,6 +3032,10 @@ const enUS = {
 		"No keyword and no vanity invite on this server: nobody can match the status. Run the command again with a keyword.",
 	support_card_footer:
 		"Members online who already match get it now, then it follows every status change.",
+	support_card_footer_tag:
+		"Members who already wear the tag get it now, online or not, then it follows each time a member puts the tag on, takes it off or hides it.",
+	support_card_footer_mixed:
+		"Members who already match get it now, then it follows every status and tag change. A status can only be read while the member is online.",
 	support_card_off_title: "Supporter role disabled",
 	support_card_off_desc:
 		"Nobody will get the role any more. Members who have it keep it.",

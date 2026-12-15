@@ -147,11 +147,29 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - The welcome side waits for the arrival's invite lookup: never one Discord request per member. Invites (`fetchInvitesOnce`) and the vanity link (`fetchVanityOnce`) are fetched once per guild for the arrivals of `LOOKUP_REUSE_MS`, and awaited at most `INVITE_RESOLVE_TIMEOUT_MS` (a vanity fetch per member used to stall every welcome of a burst behind its rate-limited route).
 - Each shared lookup turns the counts that went up since the snapshot into credits (one per new use, kept `CREDIT_TTL_MS`); each arrival takes one (`takeCredit`), so a burst credits every member, not only the first. Tests: `test/memberArrival/inviteBurst.test.ts`.
 
+## Backups (`src/core/backup/src`, `client.backup`)
+
+- Original implementation (2026-12): written from the behaviour and the stored format only, it shares no code with discord-backup / discord-rebackup; keep it that way (never copy from those projects). `client.backup` = the namespace of `engine.ts`; commands, `backupPanels.ts`, `gatewayLinkActions/server.ts` and schedules use it.
+- Layout: `format.ts` (stored types, `normalizeDocument` for every era, pure), `capture/` (one module per part, `captureGuild`), `restore/` (`clear.ts`, then the stages of `run.ts::RESTORE_STAGES`, report in `context.ts`), `store.ts` (`backups` table + `metas/BACKUPS.{userId}.{backupId}`, decimal ids only), `jobs.ts` (`create`, `createForUser`, `load`: locks, limits), `media.ts` (every download: public hosts, 30 s, size cap), `components.ts` (parts, limits, schedules, rotation, pure), `schedule.ts`.
+- Format 2 since 2026-11-09. Older documents (no `version`) are read, never rewritten: missing lists filled, `version` / `components` / optional keys left absent, bare image hashes skipped, member role ids ignored (members stage = format 2 only). A new field = its type in `format.ts`, its capture, its restore, its reading in `normalizeDocument`, a fixture in `test/backup/fixtures.ts`.
+- Errors by `name`: `BackupBusyError`, `BackupLimitError`, `BackupNotFoundError`, `BackupEmptyError`. Limits: 20 per user, 5 automatic per server (rotation never removes a manual one), 20 messages per channel and thread (captured; at restore the newest 20 of an older backup), 2000 members restored.
+- A restore never aborts: one counted step per Discord call (`{ok, failed}` per part). Images and files reach discord.js as bytes or `data:` URIs, never a URL (no timeout there) nor a path. Messages are replayed LAST (`ctx.replays`, queued by the channels stage, run after every stage): the server is rebuilt first. Replay webhooks (`MessagesBackup`) are deleted once their channel is done.
+- Tests: `test/backup/` (fake server `world.ts`, one fixture per era).
+
 ## Global blacklist (`owner/blacklist.ts`, `owner/unblacklist.ts`)
 
 - One rule for every listing: no exception by reason, user or wording in the code. A listing is lifted with `/unblacklist` after an appeal (website Terms of Service, section 3: an answer within 7 days); never block that path in code.
 - `/unblacklist` lifts the bans the global blacklist placed (`isGlobalBlacklistBan`; the inline copy inside its `broadcastEval` must match it) on every server where the bot has Ban Members, whatever its size: the blacklist also bans on arrival in bigger servers (`Events/client/blacklistFetcher.ts`). A ban the server placed for another reason stays. The website's Terms of Service describe this: change both together.
 - The privacy policy (`ihorizon.org/src/pages/Policy.tsx`) lists what a listing keeps (ID, date, reason, deciding owner) and for how long (while active): a new field or effect goes there too.
+
+## Supporter role (`/support`, `src/core/modules/supportRole.ts`)
+
+- `GUILD.SUPPORT` (`rolesId`, `type` `bio|tag|both|either`, `input`). Wearing the tag = `wearsServerTag`: `primaryGuild.identityEnabled === true` and `identityGuildId === guild.id` (Discord keeps the id when the tag is hidden). A status is read only while the member is online (`statusMatches` is null otherwise); `supportQualifies` then returns null and the role is left as is unless the tag alone decides.
+- A tag change never comes as a presence update: Discord sends GUILD_MEMBER_UPDATE, which discord.js turns into `userUpdate` for a known user (`Events/utils/supportTagModule.ts`, servers from `tagChangedGuilds`), else `guildMemberUpdate` with a partial old member (`supportMemberModule.ts`). Also `presenceUpdate` (`supportModule.ts`) and arrivals (`supportJoinModule.ts`). Every check goes through `applySupportRole`: one at a time per member, what the bot just did trusted for 60 s.
+- Whole server: `refreshSupportRoles` (setup, `GUILD.SUPPORT` handler, sweep) reads every member (`guild.members.fetch()`) when the tag counts, only online members in status-only mode. `sweepSupportRoles` runs 10 min after start, then daily, only on servers whose condition reads the tag.
+- Never remove the role on the tag from cached data: fetch the member from Discord first (`force: true`).
+- Role the bot can't give: `supportRoleProblem` (= `roleProblem(..., false)`; permissions not judged, the dashboard only warns). `/support on` refuses with `roleProblemText`; the gateway handler throws `the bot cannot give the supporter role: ...` and keeps the setting. Problems and Discord refusals are logged `[Support] guild ...` once per server every 30 min.
+- Tests: `test/events/supportTag.test.ts` (real discord.js client, `supportWorld.ts`), `supportHandler.test.ts`, `supportCard.test.ts`.
 
 ## Modules a server can turn off (fun, economy, tickets)
 

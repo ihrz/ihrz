@@ -2904,7 +2904,7 @@ export default {
 	backup_component_events: "Eventos",
 	backup_component_events_desc: "Eventos agendados do servidor",
 	backup_component_messages: "Mensagens",
-	backup_component_messages_desc: "As últimas 100 mensagens de cada canal",
+	backup_component_messages_desc: "As últimas 20 mensagens de cada canal",
 	backup_component_members: "Membros",
 	backup_component_members_desc: "Alcunhas e cargos dos membros atuais",
 	backup_select_placeholder: "Escolhe o que incluir",
@@ -3102,6 +3102,10 @@ export default {
 		"Sem palavra-chave nem convite personalizado neste servidor: ninguém pode cumprir a condição do estado. Volta a usar o comando com uma palavra-chave.",
 	support_card_footer:
 		"Os membros online que já cumprem a condição recebem-no agora; depois segue cada mudança de estado.",
+	support_card_footer_tag:
+		"Os membros que já usam a tag recebem-no agora, online ou não; depois segue cada vez que alguém põe, tira ou esconde a tag.",
+	support_card_footer_mixed:
+		"Os membros que já cumprem a condição recebem-no agora; depois segue cada mudança de estado e de tag. Um estado só pode ser lido enquanto o membro está online.",
 	support_card_off_title: "Cargo de apoiante desativado",
 	support_card_off_desc: "Ninguém vai receber o cargo. Quem o tem mantém-no.",
 	support_command_not_role: ":x: | Você não especificou a função!",
