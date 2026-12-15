@@ -465,6 +465,7 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ## 🛠️ Corrections & améliorations
 - **Anti-spam** : l'avertissement ne colle plus ses deux phrases en anglais, en arabe, en coréen et en polonais (« …may be punished.If you continue… »)
 - **Site** : la [page Botillon](https://www.ihorizon.org/botillon) et les questions de l'accueil montrent les derniers avis sur iHorizon laissés sur Botillon, et le pied de page indique que le bot y est référencé
+- **Site** : un lien cliqué en bas d'une page (ceux du pied de page) ouvre la page suivante en haut ; dans Firefox et Zen, elle pouvait s'ouvrir à mi-hauteur et grisée. Un lien vers la page déjà ouverte ramène en haut
 - **Confidentialité** : la [politique de confidentialité](https://www.ihorizon.org/policy) nomme maintenant Discord parmi les destinataires, donne les garanties des transferts hors de l'UE (Data Privacy Framework, clauses contractuelles types), explique qui fait quoi entre iHorizon et l'équipe d'un serveur, et indique l'âge minimum ; la FAQ de l'accueil n'affirme plus qu'aucun message n'est stocké, et dit quels modules peuvent être coupés
 - **Blacklist globale** : quand une inscription est levée, ses bannissements sont levés sur tous les serveurs où iHorizon peut bannir, et plus seulement sur ceux de 500 membres ou moins (un bannissement posé par un serveur pour une autre raison reste)
 - **Statistiques** : les statistiques de messages et de vocal de plus de 30 jours sont maintenant supprimées chaque jour, et plus seulement au redémarrage du bot
