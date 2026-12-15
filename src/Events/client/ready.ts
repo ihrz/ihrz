@@ -496,6 +496,22 @@ export const event: BotEvent = {
 			});
 		setInterval(sweepVerifications, 86_400_000);
 
+		// Statistics older than 30 days: trimmed at boot and then every day, so
+		// a long uptime never keeps them longer than the privacy policy says.
+		let statsTrimRunning = false;
+		const trimStats = async () => {
+			if (statsTrimRunning) return;
+			statsTrimRunning = true;
+			try {
+				await statsRefresher();
+			} catch (err) {
+				logger.err("Stats retention trim failed:", err);
+			} finally {
+				statsTrimRunning = false;
+			}
+		};
+		setInterval(trimStats, 86_400_000);
+
 		if (client.isMainShard()) {
 			logger.log(
 				`refreshBotData interval scheduled (shard #${client.shard?.ids[0] ?? 0})`
@@ -510,7 +526,7 @@ export const event: BotEvent = {
 		void refreshDatabaseModel();
 		void quotesPresence();
 		void refreshSchedule();
-		void statsRefresher();
+		void trimStats();
 		void sweepVerifications();
 
 		// BOT push is main-shard only: every shard overwriting the key at

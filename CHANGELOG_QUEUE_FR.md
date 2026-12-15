@@ -40,7 +40,7 @@ Le même assistant est dans le **dashboard** (quand il est en anglais ou en fran
 
 ## 📚 Documentation — refaite, avec une recherche faite pour les commandes
 
-La [documentation](https://www.ihorizon.org/docs/fr/) a maintenant le design du site d'iHorizon, sur ordinateur comme sur téléphone, en clair ou en sombre. Chaque commande s'affiche comme dans Discord : son nom, puis ses options dans l'ordre où on les tape, pleines si elles sont obligatoires, en pointillé si elles sont facultatives. La recherche (touche `/` ou `Ctrl+K`) trouve une commande par son nom, sa forme préfixe ou un alias (`/ban`, `+gstart`…), et le bouton EN/FR vous laisse sur la même page. Un lien de la documentation collé dans Discord montre une image avec le titre de la page et ses commandes. Les adresses des pages n'ont pas changé, et une vingtaine de liens morts ont été réparés.
+La [documentation](https://www.ihorizon.org/docs/fr/) a maintenant le design du site d'iHorizon, sur ordinateur comme sur téléphone, en clair ou en sombre. Chaque commande s'affiche comme dans Discord : son nom, puis ses options dans l'ordre où on les tape, pleines si elles sont obligatoires, en pointillé si elles sont facultatives. La recherche (touche `/` ou `Ctrl+K`) trouve une commande par son nom, sa forme préfixe ou un alias (`/ban`, `+gstart`…), et le bouton EN/FR vous laisse sur la même page. Un lien de la documentation collé dans Discord montre une image avec le titre de la page et ses commandes. Les adresses des pages n'ont pas changé, et une vingtaine de liens morts ont été réparés. Les exemples de réponses du bot, dans la documentation et sur l'accueil, sont exactement ce qu'iHorizon envoie aujourd'hui : des cartes au lieu des anciens embeds, le panneau de musique avec son bouton J'aime, `/help`, `/perm list`, les sauvegardes, les logs…
 
 ---
 
@@ -457,6 +457,11 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ---
 
 ## 🛠️ Corrections & améliorations
+- **Anti-spam** : l'avertissement ne colle plus ses deux phrases en anglais, en arabe, en coréen et en polonais (« …may be punished.If you continue… »)
+- **Site** : la [page Botillon](https://www.ihorizon.org/botillon) et les questions de l'accueil montrent les derniers avis sur iHorizon laissés sur Botillon, et le pied de page indique que le bot y est référencé
+- **Confidentialité** : la [politique de confidentialité](https://www.ihorizon.org/policy) nomme maintenant Discord parmi les destinataires, donne les garanties des transferts hors de l'UE (Data Privacy Framework, clauses contractuelles types), explique qui fait quoi entre iHorizon et l'équipe d'un serveur, et indique l'âge minimum ; la FAQ de l'accueil n'affirme plus qu'aucun message n'est stocké, et dit quels modules peuvent être coupés
+- **Blacklist globale** : quand une inscription est levée, ses bannissements sont levés sur tous les serveurs où iHorizon peut bannir, et plus seulement sur ceux de 500 membres ou moins (un bannissement posé par un serveur pour une autre raison reste)
+- **Statistiques** : les statistiques de messages et de vocal de plus de 30 jours sont maintenant supprimées chaque jour, et plus seulement au redémarrage du bot
 - **Playlists Apple Music** : chaque titre est maintenant cherché avec son propre artiste (« Inside Out Eve 6 ») ; tous les titres recevaient pour artiste le créateur de la playlist (« Inside Out Apple Music Classic Rock »), et iHorizon pouvait jouer un autre morceau
 - **Giveaways** : quand iHorizon ne peut pas lire le message d'un giveaway (pas de Voir les anciens messages dans son salon), le giveaway est conservé et `/gw reroll` dit quelle permission donner ; il était supprimé avec toutes ses participations, et le reroll répondait quand même « Giveaway relancé ! »
 - **Musique** : `/music play` et les playlists refusent de démarrer quand iHorizon ne peut pas voir votre salon vocal, s'y connecter ou y parler, et nomment la permission manquante ; le titre était ajouté sans que rien ne s'entende

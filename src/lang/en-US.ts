@@ -4483,10 +4483,10 @@ const enUS = {
 
 	// Additional warning messages based on punishment type
 	antispam_more_ban_msg:
-		"If you continue, you will be banned from the server.",
-	antispam_more_mute_msg: "If you continue, you will be muted.",
+		" If you continue, you will be banned from the server.",
+	antispam_more_mute_msg: " If you continue, you will be muted.",
 	antispam_more_kick_msg:
-		"If you continue, you will be kicked from the server.",
+		" If you continue, you will be kicked from the server.",
 
 	// Embed Logs of AntiSpam
 	antispam_log_embed_title: "[AntiSpam] New ${actionType}",

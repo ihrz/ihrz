@@ -4357,9 +4357,9 @@ export default {
 		"${mentionedMembers}님, 경고예요. 스팸을 보내고 있어서 처벌받을 수 있어요.",
 
 	// Additional warning messages based on punishment type
-	antispam_more_ban_msg: "계속하면 서버에서 차단돼요.",
-	antispam_more_mute_msg: "계속하면 타임아웃돼요.",
-	antispam_more_kick_msg: "계속하면 서버에서 추방돼요.",
+	antispam_more_ban_msg: " 계속하면 서버에서 차단돼요.",
+	antispam_more_mute_msg: " 계속하면 타임아웃돼요.",
+	antispam_more_kick_msg: " 계속하면 서버에서 추방돼요.",
 
 	// Embed Logs of AntiSpam
 	antispam_log_embed_title: "[스팸 방지] 새 ${actionType}",

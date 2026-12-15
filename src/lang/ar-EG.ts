@@ -4290,9 +4290,9 @@ export default {
 		"تحذير ${mentionedMembers}, أنت تقوم بالرسائل المزعجة وقد تتعرض للعقوبة.",
 
 	// رسائل التحذير الإضافية بناءً على نوع العقوبة
-	antispam_more_ban_msg: "إذا استمررت، سيتم حظرك من الخادم.",
-	antispam_more_mute_msg: "إذا استمررت، سيتم كتمك.",
-	antispam_more_kick_msg: "إذا استمررت، سيتم طردك من الخادم.",
+	antispam_more_ban_msg: " إذا استمررت، سيتم حظرك من الخادم.",
+	antispam_more_mute_msg: " إذا استمررت، سيتم كتمك.",
+	antispam_more_kick_msg: " إذا استمررت، سيتم طردك من الخادم.",
 
 	// سجلات مضاد الرسائل المزعجة
 	antispam_log_embed_title: "[مضاد الرسائل المزعجة] جديد ${actionType}",
