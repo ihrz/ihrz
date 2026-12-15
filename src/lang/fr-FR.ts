@@ -3145,6 +3145,10 @@ export default {
 		"Aucun mot-clé et pas d'invitation personnalisée sur ce serveur : personne ne peut remplir la condition du statut. Relancez la commande avec un mot-clé.",
 	support_card_footer:
 		"Les membres en ligne qui remplissent déjà la condition le reçoivent maintenant, ensuite il suit chaque changement de statut.",
+	support_card_footer_tag:
+		"Les membres qui portent déjà le tag le reçoivent maintenant, en ligne ou non, ensuite il suit chaque fois qu'un membre met le tag, l'enlève ou le masque.",
+	support_card_footer_mixed:
+		"Les membres qui remplissent déjà la condition le reçoivent maintenant, ensuite il suit chaque changement de statut et de tag. Un statut ne se lit que quand le membre est en ligne.",
 	support_card_off_title: "Rôle de soutien désactivé",
 	support_card_off_desc:
 		"Plus personne ne recevra le rôle. Ceux qui l'ont le gardent.",

@@ -3157,6 +3157,10 @@ export default {
 		"Kein Stichwort und keine Vanity-Einladung auf diesem Server: niemand kann die Status-Bedingung erfüllen. Führe den Befehl erneut mit einem Stichwort aus.",
 	support_card_footer:
 		"Online-Mitglieder, die die Bedingung schon erfüllen, erhalten sie jetzt, danach bei jeder Statusänderung.",
+	support_card_footer_tag:
+		"Mitglieder, die den Tag schon tragen, erhalten sie jetzt, ob online oder nicht, danach jedes Mal, wenn jemand den Tag anlegt, entfernt oder ausblendet.",
+	support_card_footer_mixed:
+		"Mitglieder, die die Bedingung schon erfüllen, erhalten sie jetzt, danach bei jeder Status- und Tag-Änderung. Ein Status ist nur lesbar, solange das Mitglied online ist.",
 	support_card_off_title: "Unterstützerrolle deaktiviert",
 	support_card_off_desc:
 		"Niemand erhält die Rolle mehr. Wer sie hat, behält sie.",

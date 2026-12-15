@@ -162,6 +162,15 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - `/unblacklist` lifts the bans the global blacklist placed (`isGlobalBlacklistBan`; the inline copy inside its `broadcastEval` must match it) on every server where the bot has Ban Members, whatever its size: the blacklist also bans on arrival in bigger servers (`Events/client/blacklistFetcher.ts`). A ban the server placed for another reason stays. The website's Terms of Service describe this: change both together.
 - The privacy policy (`ihorizon.org/src/pages/Policy.tsx`) lists what a listing keeps (ID, date, reason, deciding owner) and for how long (while active): a new field or effect goes there too.
 
+## Supporter role (`/support`, `src/core/modules/supportRole.ts`)
+
+- `GUILD.SUPPORT` (`rolesId`, `type` `bio|tag|both|either`, `input`). Wearing the tag = `wearsServerTag`: `primaryGuild.identityEnabled === true` and `identityGuildId === guild.id` (Discord keeps the id when the tag is hidden). A status is read only while the member is online (`statusMatches` is null otherwise); `supportQualifies` then returns null and the role is left as is unless the tag alone decides.
+- A tag change never comes as a presence update: Discord sends GUILD_MEMBER_UPDATE, which discord.js turns into `userUpdate` for a known user (`Events/utils/supportTagModule.ts`, servers from `tagChangedGuilds`), else `guildMemberUpdate` with a partial old member (`supportMemberModule.ts`). Also `presenceUpdate` (`supportModule.ts`) and arrivals (`supportJoinModule.ts`). Every check goes through `applySupportRole`: one at a time per member, what the bot just did trusted for 60 s.
+- Whole server: `refreshSupportRoles` (setup, `GUILD.SUPPORT` handler, sweep) reads every member (`guild.members.fetch()`) when the tag counts, only online members in status-only mode. `sweepSupportRoles` runs 10 min after start, then daily, only on servers whose condition reads the tag.
+- Never remove the role on the tag from cached data: fetch the member from Discord first (`force: true`).
+- Role the bot can't give: `supportRoleProblem` (= `roleProblem(..., false)`; permissions not judged, the dashboard only warns). `/support on` refuses with `roleProblemText`; the gateway handler throws `the bot cannot give the supporter role: ...` and keeps the setting. Problems and Discord refusals are logged `[Support] guild ...` once per server every 30 min.
+- Tests: `test/events/supportTag.test.ts` (real discord.js client, `supportWorld.ts`), `supportHandler.test.ts`, `supportCard.test.ts`.
+
 ## Modules a server can turn off (fun, economy, tickets)
 
 - Whether a module is off is read in ONE place: `src/core/functions/moduleToggle.ts` (`SWITCHES`: the stored key and the value that means off; `isModuleDisabled`, `replyIfModuleDisabled`).

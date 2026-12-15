@@ -3119,6 +3119,10 @@ export default {
 		"Nessuna parola chiave e nessun invito personalizzato su questo server: nessuno può soddisfare la condizione dello stato. Riesegui il comando con una parola chiave.",
 	support_card_footer:
 		"I membri online che soddisfano già la condizione lo ricevono ora, poi segue ogni cambio di stato.",
+	support_card_footer_tag:
+		"I membri che indossano già il tag lo ricevono ora, online o no, poi segue ogni volta che qualcuno mette, toglie o nasconde il tag.",
+	support_card_footer_mixed:
+		"I membri che soddisfano già la condizione lo ricevono ora, poi segue ogni cambio di stato e di tag. Uno stato si può leggere solo quando il membro è online.",
 	support_card_off_title: "Ruolo sostenitore disattivato",
 	support_card_off_desc:
 		"Nessuno riceverà più il ruolo. Chi lo ha lo mantiene.",

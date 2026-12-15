@@ -53,6 +53,11 @@ import {
 } from "../../core/modules/ttsManager.js";
 import { checkAndNotifyRelease } from "../../core/modules/releaseNotifier.js";
 import { sweepExpired } from "../../core/modules/verification.js";
+import {
+	SUPPORT_SWEEP_DELAY_MS,
+	SUPPORT_SWEEP_INTERVAL_MS,
+	sweepSupportRoles
+} from "../../core/modules/supportRole.js";
 import { commandLogs } from "../logs/slashCommandLogger.js";
 import {
 	recoverH247Sessions,
@@ -495,6 +500,25 @@ export const event: BotEvent = {
 				logger.err("Verification retention sweep failed:", err);
 			});
 		setInterval(sweepVerifications, 86_400_000);
+
+		// Supporter roles that follow the server tag: a tag put on or taken off
+		// while the bot was away. After the boot's own work, then once a day.
+		let supportSweepRunning = false;
+		const sweepSupporters = async () => {
+			if (supportSweepRunning) return;
+			supportSweepRunning = true;
+			try {
+				await sweepSupportRoles(client);
+			} catch (err) {
+				logger.err("Supporter role sweep failed:", err);
+			} finally {
+				supportSweepRunning = false;
+			}
+		};
+		setTimeout(() => {
+			void sweepSupporters();
+			setInterval(sweepSupporters, SUPPORT_SWEEP_INTERVAL_MS);
+		}, SUPPORT_SWEEP_DELAY_MS);
 
 		// Statistics older than 30 days: trimmed at boot and then every day, so
 		// a long uptime never keeps them longer than the privacy policy says.

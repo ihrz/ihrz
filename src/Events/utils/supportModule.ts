@@ -31,6 +31,7 @@ export {
 	supportQualifies
 } from "../../core/modules/supportRole.js";
 
+// A status change. A tag change never comes this way (see supportTagModule.ts).
 export const event: BotEvent = {
 	name: "presenceUpdate",
 	run: async (

@@ -3170,6 +3170,10 @@ export default {
 		"Pas de mot-clé et pas d'invit perso sur ce serv : personne peut matcher le statut, frérot. Relance la commande avec un mot-clé.",
 	support_card_footer:
 		"Ceux en ligne qui matchent déjà le chopent direct, après ça suit chaque changement de statut.",
+	support_card_footer_tag:
+		"Ceux qui portent déjà le tag le chopent direct, co ou pas, après ça suit à chaque fois que quelqu'un met le tag, l'enlève ou le cache.",
+	support_card_footer_mixed:
+		"Ceux qui matchent déjà le chopent direct, après ça suit chaque changement de statut et de tag. Un statut se lit que quand la personne est co.",
 	support_card_off_title: "Rôle de soutien désactivé",
 	support_card_off_desc:
 		"Plus personne chope le rôle. Ceux qui l'ont le gardent.",

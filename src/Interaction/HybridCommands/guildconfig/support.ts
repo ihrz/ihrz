@@ -34,11 +34,16 @@ import {
 import { Command } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import { refreshSupportRoles } from "../../../core/modules/supportRole.js";
+import {
+	refreshSupportRoles,
+	supportRoleProblem
+} from "../../../core/modules/supportRole.js";
+import { roleProblemText } from "../../../core/modules/verification.js";
 import {
 	ACCENT,
 	botSignature,
 	buildCard,
+	notice,
 	sendCard
 } from "../../../core/modules/uiCard.js";
 
@@ -101,7 +106,14 @@ export function supportCard(
 				!keyword &&
 				`${emojis.Warning_Icon} ${lang.support_card_no_keyword}`
 		],
-		footer: lang.support_card_footer,
+		// When it is given: the tag is read for every member, a status only
+		// while the member is online.
+		footer: {
+			bio: lang.support_card_footer,
+			tag: lang.support_card_footer_tag,
+			both: lang.support_card_footer_mixed,
+			either: lang.support_card_footer_mixed
+		}[type],
 		signature: o.signature ?? null
 	});
 }
@@ -385,6 +397,18 @@ export const command: Command = {
 
 			if (type === "tag") input = null;
 
+			// A role above the bot's or managed by an integration would be
+			// saved and never given (like /verify panel, refused first).
+			const problem = supportRoleProblem(interaction.guild, roles.id);
+			if (problem) {
+				await sendCard(
+					client,
+					interaction,
+					notice("danger", roleProblemText(lang, problem, roles.id))
+				);
+				return;
+			}
+
 			const config: DatabaseStructure.SupportSchema = {
 				rolesId: roles.id,
 				state: action,
@@ -393,8 +417,8 @@ export const command: Command = {
 			};
 
 			await client.db.set(`${interaction.guildId}.GUILD.SUPPORT`, config);
-			// Members whose status already matches get the role now, not at
-			// their next status change.
+			// Members who already match get it now, not at their next change
+			// (with the tag: every member, online or not).
 			void refreshSupportRoles(interaction.guild, config);
 
 			await sendCard(
