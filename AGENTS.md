@@ -147,6 +147,12 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - The welcome side waits for the arrival's invite lookup: never one Discord request per member. Invites (`fetchInvitesOnce`) and the vanity link (`fetchVanityOnce`) are fetched once per guild for the arrivals of `LOOKUP_REUSE_MS`, and awaited at most `INVITE_RESOLVE_TIMEOUT_MS` (a vanity fetch per member used to stall every welcome of a burst behind its rate-limited route).
 - Each shared lookup turns the counts that went up since the snapshot into credits (one per new use, kept `CREDIT_TTL_MS`); each arrival takes one (`takeCredit`), so a burst credits every member, not only the first. Tests: `test/memberArrival/inviteBurst.test.ts`.
 
+## Global blacklist (`owner/blacklist.ts`, `owner/unblacklist.ts`)
+
+- One rule for every listing: no exception by reason, user or wording in the code. A listing is lifted with `/unblacklist` after an appeal (website Terms of Service, section 3: an answer within 7 days); never block that path in code.
+- `/unblacklist` lifts the bans the global blacklist placed (`isGlobalBlacklistBan`; the inline copy inside its `broadcastEval` must match it) on every server where the bot has Ban Members, whatever its size: the blacklist also bans on arrival in bigger servers (`Events/client/blacklistFetcher.ts`). A ban the server placed for another reason stays. The website's Terms of Service describe this: change both together.
+- The privacy policy (`ihorizon.org/src/pages/Policy.tsx`) lists what a listing keeps (ID, date, reason, deciding owner) and for how long (while active): a new field or effect goes there too.
+
 ## Modules a server can turn off (fun, economy, tickets)
 
 - Whether a module is off is read in ONE place: `src/core/functions/moduleToggle.ts` (`SWITCHES`: the stored key and the value that means off; `isModuleDisabled`, `replyIfModuleDisabled`).

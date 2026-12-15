@@ -152,20 +152,13 @@ export async function run_for_bot_owner(
 		return;
 	}
 
-	if (String(fetched.reason).toLowerCase().includes("transphobia")) {
-		await client.func.method.interactionSend(
-			interaction,
-			client.iHorizon_Emojis.No +
-				" | **Transphobia is a dangerous behavior, and in this case, it was even directed towards project staff. I will not remove him from the blacklist.**"
-		);
-		return;
-	}
-
 	const storedReason = String(fetched.reason ?? "");
 
 	// Function to broadcast unban across all shards.
 	// Only lifts bans the global blacklist placed: a ban the server applied
-	// for another reason stays.
+	// for another reason stays. Every server where the bot can ban is checked,
+	// whatever its size: the blacklist also bans on arrival in bigger servers
+	// (blacklistFetcher.ts).
 	async function broadcastUnbanAcrossShards(
 		userId: string,
 		username: string
@@ -173,9 +166,7 @@ export async function run_for_bot_owner(
 		const results = await client.shard?.broadcastEval(
 			async (c, { userId, storedReason }) => {
 				const guilds = c.guilds.cache.filter(
-					(g) =>
-						g.members.me?.permissions.has("BanMembers") &&
-						g.memberCount <= 500
+					(g) => !!g.members.me?.permissions.has("BanMembers")
 				);
 				let successCount = 0;
 				const totalGuilds = guilds.size;
