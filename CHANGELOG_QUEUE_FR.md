@@ -54,6 +54,12 @@ iHorizon est gratuit, sans palier payant, et tenu par des bénévoles. Une nouve
 
 iHorizon est sur **TikTok** : suivez [@iHorizonBot](https://www.tiktok.com/@ihorizonbot). Une nouvelle page, [www.ihorizon.org/socials](https://www.ihorizon.org/socials), réunit tous les comptes officiels : TikTok, YouTube et X, le serveur Discord support et celui de secours, le code sur GitLab et GitHub (avec leurs étoiles en direct), et les listes où voter pour le bot (Top.gg, Botillon, le répertoire d'applications de Discord). Elle est dans le pied de page du site et dans le menu *Plus* sur téléphone.
 
+## 📥 Mes données — téléchargez tout ce qu'iHorizon garde sur vous
+
+La nouvelle page **Paramètres › Mes données** du dashboard donne un seul fichier (JSON) avec tout ce qu'iHorizon garde sur votre compte Discord : profil, anciens pseudos, carte publique, XP, économie, invitations, avertissements et statistiques sur chacun de vos serveurs, vérification, AuthRestore, playlists, rappels, liste des sauvegardes, vos commandes des 90 derniers jours, vos questions à l'assistant IA et vos signalements de bugs. Elle dit aussi ce qui n'y est pas et comment corriger ou effacer. Vos jetons Discord et les données des autres n'y sont jamais. La page reste ouverte à tous, quel que soit le mode d'accès du dashboard. Les owners du bot peuvent exporter n'importe quel compte pour répondre à une demande envoyée à appeal@ihorizon.org.
+
+---
+
 ## 🎉 Giveaways — choisissez leur apparence, envoyez votre image
 
 Avec **`/gw config`** (administrateurs) ou le dashboard (**Communauté › Apparence des giveaways**, avec un aperçu en direct), choisissez comment s'affichent les giveaways de votre serveur : l'**embed d'iHorizon** (comme avant, par défaut), **vos propres embeds**, un pendant le giveaway et un une fois terminé, avec des variables (`{prize}`, `{winners}`, `{entryCount}`, `{endsIn}`, `{hostMention}`…), ou la nouvelle **carte d'iHorizon**, avec l'image en grand et les boutons à l'intérieur. Un changement s'applique aux giveaways lancés ensuite.

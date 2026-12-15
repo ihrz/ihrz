@@ -54,6 +54,12 @@ iHorizon is free, with no paid tier, and run by volunteers. A new page, [www.iho
 
 iHorizon is on **TikTok**: follow [@iHorizonBot](https://www.tiktok.com/@ihorizonbot). A new page, [www.ihorizon.org/socials](https://www.ihorizon.org/socials), gathers every official account: TikTok, YouTube and X, the support and backup Discord servers, the code on GitLab and GitHub (with their live star counts), and the lists to vote for the bot on (Top.gg, Botillon, Discord's App Directory). It is in the website's footer and in the *More* menu on a phone.
 
+## 📥 My data — download everything iHorizon keeps about you
+
+The dashboard's new **Settings › My data** page gives you one file (JSON) with everything iHorizon keeps about your Discord account: profile, name history, public card, XP, economy, invites, warnings and statistics on each of your servers, verification, AuthRestore, playlists, reminders, backups list, your commands of the last 90 days, your questions to the AI assistant and your bug reports. It also says what is not in it and how to correct or erase things. Your Discord tokens and other people's data are never in it. The page stays open to everyone, whatever the dashboard's access mode. Bot owners can export any account to answer a request sent to appeal@ihorizon.org.
+
+---
+
 ## 🎉 Giveaways — choose their look, send your image
 
 With **`/gw config`** (administrators) or the dashboard (**Community › Look of the giveaways**, with a live preview), choose how the giveaways of your server are shown: **iHorizon's embed** (as before, the default), **your own embeds**, one while the giveaway runs and one once it is over, with variables (`{prize}`, `{winners}`, `{entryCount}`, `{endsIn}`, `{hostMention}`…), or the new **iHorizon card**, with the image in large and the buttons inside. A change applies to the giveaways started after it.
