@@ -56,7 +56,7 @@ iHorizon is on **TikTok**: follow [@iHorizonBot](https://www.tiktok.com/@ihorizo
 
 ## 📥 My data — download everything iHorizon keeps about you
 
-The dashboard's new **Settings › My data** page gives you one file (JSON) with everything iHorizon keeps about your Discord account: profile, name history, public card, XP, economy, invites, warnings and statistics on each of your servers, verification, AuthRestore, playlists, reminders, backups list, your commands of the last 90 days, your questions to the AI assistant and your bug reports. It also says what is not in it and how to correct or erase things. Your Discord tokens and other people's data are never in it. The page stays open to everyone, whatever the dashboard's access mode. Bot owners can export any account to answer a request sent to appeal@ihorizon.org.
+The dashboard's new **Settings › My data** page gives you, once every 30 days, one file (JSON) with everything iHorizon keeps about your Discord account: profile, name history, public card, XP, economy, invites, warnings and statistics on each of your servers, verification, AuthRestore, playlists, reminders, backups list, your commands of the last 90 days, your questions to the AI assistant and your bug reports. It also says what is not in it and how to correct or erase things. Your Discord tokens and other people's data are never in it. The page stays open to everyone, whatever the dashboard's access mode. Bot owners can export any account to answer a request sent to appeal@ihorizon.org.
 
 ---
 
@@ -466,6 +466,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Anti-spam**: the warning no longer glues its two sentences together in English, Arabic, Korean and Polish ("…may be punished.If you continue…")
 - **Website**: the [Botillon page](https://www.ihorizon.org/botillon) and the questions on the home page show the latest reviews of iHorizon on Botillon, and the footer says the bot is listed there
 - **Website**: a link clicked at the bottom of a page (the footer's links) opens the next page at its top; in Firefox and Zen it could open halfway down and grey. A link to the page you're already on brings you back to its top
+- **Dashboard**: the statistics pages (command logs, verification, server statistics) no longer let the page scroll into an empty space under the charts, which grew with the period (90 days)
 - **Privacy**: the [privacy policy](https://www.ihorizon.org/policy) now names Discord among the recipients, gives the safeguards of the transfers outside the EU (Data Privacy Framework, standard contractual clauses), explains who does what between iHorizon and a server's staff, and says the minimum age; the home page FAQ no longer claims that no message is stored, and says which modules can be turned off
 - **Global blacklist**: when a listing is lifted, its bans are lifted on every server where iHorizon can ban, not only on servers of 500 members or fewer (bans a server placed for another reason stay)
 - **Statistics**: message and voice statistics older than 30 days are now deleted every day, not only when the bot restarts
