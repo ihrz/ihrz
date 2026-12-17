@@ -184,6 +184,16 @@ export async function createAwesomeEmbed(
 	return embed;
 }
 
+/**
+ * The reply iHorizon already sent for a given prefix-command message. It lets
+ * interactionSend edit that first answer on later calls, exactly as the
+ * interaction branch edits its first reply: a slash command stays one message,
+ * so a prefix command must too (a loading card followed by its result was
+ * posting two messages). Keyed on the command message, so it is dropped when
+ * that message is garbage-collected.
+ */
+const prefixReplies = new WeakMap<Message, Message>();
+
 export async function interactionSend(
 	interaction:
 		| ChatInputCommandInteraction<"cached">
@@ -233,6 +243,31 @@ export async function interactionSend(
 			return await interaction.fetchReply();
 		}
 	} else {
+		// Already answered this prefix command once: edit that first reply
+		// instead of posting a second message, mirroring the interaction branch
+		// above (replied/deferred -> editReply).
+		const previous = prefixReplies.get(interaction);
+		if (previous) {
+			try {
+				const editOptions: MessageEditOptions =
+					typeof options === "string"
+						? { content: options }
+						: {
+								...(options as MessageEditOptions),
+								allowedMentions: {
+									repliedUser: false,
+									roles: [],
+									users: []
+								}
+							};
+				return await previous.edit(editOptions);
+			} catch {
+				// The first reply is gone or can't be edited (deleted, or a
+				// plain reply turned into a Components V2 card): answer afresh.
+				prefixReplies.delete(interaction);
+			}
+		}
+
 		let replyOptions: MessageReplyOptions;
 		if (typeof options === "string") {
 			replyOptions = {
@@ -249,7 +284,9 @@ export async function interactionSend(
 			};
 		}
 
-		return await answerPrefixCommand(interaction, replyOptions);
+		const sent = await answerPrefixCommand(interaction, replyOptions);
+		prefixReplies.set(interaction, sent);
+		return sent;
 	}
 }
 

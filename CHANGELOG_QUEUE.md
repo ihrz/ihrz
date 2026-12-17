@@ -733,3 +733,4 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Dashboard › Assistant** (phone): the panel fits the visible part of the screen while the keyboard is open, its header no longer slides away, the page behind stays still, and the keyboard only opens when the field is touched
 - **Dashboard** (phone): a module you can't open (administrators or owner only) no longer scrolls for nothing, and has an arrow back to the server's modules at the top left, like every module; a page opened from far down a list starts at its top
 - **ihorizon.org** (phone): the code page no longer scrolls sideways
+- **Prefix commands** no longer answer twice: a command that shows a loading message and then its result — like `=derank` — now edits that first message instead of posting a second one (slash commands already did)

@@ -733,3 +733,4 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **Dashboard › Assistant** (téléphone) : le panneau tient dans la partie visible de l'écran quand le clavier est ouvert, son en-tête ne disparaît plus, la page derrière ne défile plus et le clavier ne s'ouvre qu'en touchant le champ
 - **Dashboard** (téléphone) : un module qu'on ne peut pas ouvrir (réservé aux administrateurs ou au propriétaire) ne défile plus pour rien, et a une flèche pour revenir aux modules du serveur en haut à gauche, comme chaque module ; une page ouverte depuis le bas d'une liste s'ouvre en haut
 - **ihorizon.org** (téléphone) : la page du code ne défile plus sur le côté
+- **Les commandes en préfixe** ne répondent plus deux fois : une commande qui affiche un message de chargement puis son résultat — comme `=derank` — modifie désormais ce premier message au lieu d'en poster un second (les commandes slash le faisaient déjà)
