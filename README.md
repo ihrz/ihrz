@@ -270,7 +270,7 @@ Slash command descriptions and choices are also translated in Discord's `/` menu
 | Metric                   | Value                   |
 | ------------------------ | ----------------------- |
 | 👥 **Users**             | 500,000+                |
-| 🏢 **Servers**           | 3,300+                  |
+| 🏢 **Servers**           | 3,400+                  |
 | 🧩 **Shards**            | 6                       |
 | ⌨️ **Commands**          | 715 in 36 categories    |
 | 🌍 **Languages**         | 13                      |
