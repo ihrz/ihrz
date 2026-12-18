@@ -330,46 +330,46 @@ import * as m304 from "../Interaction/HybridCommands/utils/!vanity-generator.ts"
 import * as m305 from "../Interaction/HybridCommands/utils/!vc.ts";
 import * as m306 from "../Interaction/HybridCommands/utils/!wlroles.ts";
 import * as m307 from "../Interaction/HybridCommands/utils/!zip-emojis.ts";
-import * as m308 from "../Interaction/HybridCommands/utils/autopublish.ts";
-import * as m309 from "../Interaction/HybridCommands/utils/banner/!server.ts";
-import * as m310 from "../Interaction/HybridCommands/utils/banner/!user.ts";
-import * as m311 from "../Interaction/HybridCommands/utils/banner/banner.ts";
-import * as m312 from "../Interaction/HybridCommands/utils/chanel/!hide.ts";
-import * as m313 from "../Interaction/HybridCommands/utils/chanel/!hideall.ts";
-import * as m314 from "../Interaction/HybridCommands/utils/chanel/!unhide.ts";
-import * as m315 from "../Interaction/HybridCommands/utils/chanel/!unhideall.ts";
-import * as m316 from "../Interaction/HybridCommands/utils/chanel/channel.ts";
-import * as m317 from "../Interaction/HybridCommands/utils/init.json" with { type: "json" };
-import * as m318 from "../Interaction/HybridCommands/utils/unbanall/!all.ts";
-import * as m319 from "../Interaction/HybridCommands/utils/unbanall/!undo.ts";
-import * as m320 from "../Interaction/HybridCommands/utils/unbanall/unbanall.ts";
-import * as m321 from "../Interaction/HybridCommands/utils/util/!addrolereact.ts";
-import * as m322 from "../Interaction/HybridCommands/utils/util/!admin-roles.ts";
-import * as m323 from "../Interaction/HybridCommands/utils/util/!allwebhooks.ts";
-import * as m324 from "../Interaction/HybridCommands/utils/util/!autorenew.ts";
-import * as m325 from "../Interaction/HybridCommands/utils/util/!bringall.ts";
-import * as m326 from "../Interaction/HybridCommands/utils/util/!cooldown.ts";
-import * as m327 from "../Interaction/HybridCommands/utils/util/!derogation.ts";
-import * as m328 from "../Interaction/HybridCommands/utils/util/!freeze.ts";
-import * as m329 from "../Interaction/HybridCommands/utils/util/!inviteinfo.ts";
-import * as m330 from "../Interaction/HybridCommands/utils/util/!move.ts";
-import * as m331 from "../Interaction/HybridCommands/utils/util/!nick-kicker.ts";
-import * as m332 from "../Interaction/HybridCommands/utils/util/!role-members.ts";
-import * as m333 from "../Interaction/HybridCommands/utils/util/!rolelimit.ts";
-import * as m334 from "../Interaction/HybridCommands/utils/util/!serverpic.ts";
-import * as m335 from "../Interaction/HybridCommands/utils/util/!sync.ts";
-import * as m336 from "../Interaction/HybridCommands/utils/util/!talk.ts";
-import * as m337 from "../Interaction/HybridCommands/utils/util/!unfreeze.ts";
-import * as m338 from "../Interaction/HybridCommands/utils/util/!untalk.ts";
-import * as m339 from "../Interaction/HybridCommands/utils/util/!unwlvc.ts";
-import * as m340 from "../Interaction/HybridCommands/utils/util/!unzip-emojis.ts";
-import * as m341 from "../Interaction/HybridCommands/utils/util/!vkick.ts";
-import * as m342 from "../Interaction/HybridCommands/utils/util/!wakeup.ts";
-import * as m343 from "../Interaction/HybridCommands/utils/util/!where.ts";
-import * as m344 from "../Interaction/HybridCommands/utils/util/!wlvc.ts";
-import * as m345 from "../Interaction/HybridCommands/utils/util/!zip-stickers.ts";
-import * as m346 from "../Interaction/HybridCommands/utils/util/util.ts";
-import * as m347 from "../Interaction/HybridCommands/utils/utils.ts";
+import * as m308 from "../Interaction/HybridCommands/utils/banner/!server.ts";
+import * as m309 from "../Interaction/HybridCommands/utils/banner/!user.ts";
+import * as m310 from "../Interaction/HybridCommands/utils/banner/banner.ts";
+import * as m311 from "../Interaction/HybridCommands/utils/chanel/!hide.ts";
+import * as m312 from "../Interaction/HybridCommands/utils/chanel/!hideall.ts";
+import * as m313 from "../Interaction/HybridCommands/utils/chanel/!unhide.ts";
+import * as m314 from "../Interaction/HybridCommands/utils/chanel/!unhideall.ts";
+import * as m315 from "../Interaction/HybridCommands/utils/chanel/channel.ts";
+import * as m316 from "../Interaction/HybridCommands/utils/init.json" with { type: "json" };
+import * as m317 from "../Interaction/HybridCommands/utils/unbanall/!all.ts";
+import * as m318 from "../Interaction/HybridCommands/utils/unbanall/!undo.ts";
+import * as m319 from "../Interaction/HybridCommands/utils/unbanall/unbanall.ts";
+import * as m320 from "../Interaction/HybridCommands/utils/util/!addrolereact.ts";
+import * as m321 from "../Interaction/HybridCommands/utils/util/!admin-roles.ts";
+import * as m322 from "../Interaction/HybridCommands/utils/util/!allwebhooks.ts";
+import * as m323 from "../Interaction/HybridCommands/utils/util/!autorenew.ts";
+import * as m324 from "../Interaction/HybridCommands/utils/util/!bringall.ts";
+import * as m325 from "../Interaction/HybridCommands/utils/util/!cooldown.ts";
+import * as m326 from "../Interaction/HybridCommands/utils/util/!derogation.ts";
+import * as m327 from "../Interaction/HybridCommands/utils/util/!freeze.ts";
+import * as m328 from "../Interaction/HybridCommands/utils/util/!inviteinfo.ts";
+import * as m329 from "../Interaction/HybridCommands/utils/util/!move.ts";
+import * as m330 from "../Interaction/HybridCommands/utils/util/!nick-kicker.ts";
+import * as m331 from "../Interaction/HybridCommands/utils/util/!role-members.ts";
+import * as m332 from "../Interaction/HybridCommands/utils/util/!rolelimit.ts";
+import * as m333 from "../Interaction/HybridCommands/utils/util/!serverpic.ts";
+import * as m334 from "../Interaction/HybridCommands/utils/util/!sync.ts";
+import * as m335 from "../Interaction/HybridCommands/utils/util/!talk.ts";
+import * as m336 from "../Interaction/HybridCommands/utils/util/!unfreeze.ts";
+import * as m337 from "../Interaction/HybridCommands/utils/util/!untalk.ts";
+import * as m338 from "../Interaction/HybridCommands/utils/util/!unwlvc.ts";
+import * as m339 from "../Interaction/HybridCommands/utils/util/!unzip-emojis.ts";
+import * as m340 from "../Interaction/HybridCommands/utils/util/!vkick.ts";
+import * as m341 from "../Interaction/HybridCommands/utils/util/!wakeup.ts";
+import * as m342 from "../Interaction/HybridCommands/utils/util/!where.ts";
+import * as m343 from "../Interaction/HybridCommands/utils/util/!wlvc.ts";
+import * as m344 from "../Interaction/HybridCommands/utils/util/!zip-stickers.ts";
+import * as m345 from "../Interaction/HybridCommands/utils/util/util.ts";
+import * as m346 from "../Interaction/HybridCommands/utils/utils.ts";
+import * as m347 from "../Interaction/HybridCommands/utils/utilss/!autopublish.ts";
 import * as m348 from "../Interaction/HybridCommands/utils/utilss/!leashlist.ts";
 import * as m349 from "../Interaction/HybridCommands/utils/utilss/!lockname.ts";
 import * as m350 from "../Interaction/HybridCommands/utils/utilss/!locknamelist.ts";
@@ -686,46 +686,46 @@ const files: Record<string, unknown> = {
 	"utils/!vc.ts": m305,
 	"utils/!wlroles.ts": m306,
 	"utils/!zip-emojis.ts": m307,
-	"utils/autopublish.ts": m308,
-	"utils/banner/!server.ts": m309,
-	"utils/banner/!user.ts": m310,
-	"utils/banner/banner.ts": m311,
-	"utils/chanel/!hide.ts": m312,
-	"utils/chanel/!hideall.ts": m313,
-	"utils/chanel/!unhide.ts": m314,
-	"utils/chanel/!unhideall.ts": m315,
-	"utils/chanel/channel.ts": m316,
-	"utils/init.json": m317,
-	"utils/unbanall/!all.ts": m318,
-	"utils/unbanall/!undo.ts": m319,
-	"utils/unbanall/unbanall.ts": m320,
-	"utils/util/!addrolereact.ts": m321,
-	"utils/util/!admin-roles.ts": m322,
-	"utils/util/!allwebhooks.ts": m323,
-	"utils/util/!autorenew.ts": m324,
-	"utils/util/!bringall.ts": m325,
-	"utils/util/!cooldown.ts": m326,
-	"utils/util/!derogation.ts": m327,
-	"utils/util/!freeze.ts": m328,
-	"utils/util/!inviteinfo.ts": m329,
-	"utils/util/!move.ts": m330,
-	"utils/util/!nick-kicker.ts": m331,
-	"utils/util/!role-members.ts": m332,
-	"utils/util/!rolelimit.ts": m333,
-	"utils/util/!serverpic.ts": m334,
-	"utils/util/!sync.ts": m335,
-	"utils/util/!talk.ts": m336,
-	"utils/util/!unfreeze.ts": m337,
-	"utils/util/!untalk.ts": m338,
-	"utils/util/!unwlvc.ts": m339,
-	"utils/util/!unzip-emojis.ts": m340,
-	"utils/util/!vkick.ts": m341,
-	"utils/util/!wakeup.ts": m342,
-	"utils/util/!where.ts": m343,
-	"utils/util/!wlvc.ts": m344,
-	"utils/util/!zip-stickers.ts": m345,
-	"utils/util/util.ts": m346,
-	"utils/utils.ts": m347,
+	"utils/banner/!server.ts": m308,
+	"utils/banner/!user.ts": m309,
+	"utils/banner/banner.ts": m310,
+	"utils/chanel/!hide.ts": m311,
+	"utils/chanel/!hideall.ts": m312,
+	"utils/chanel/!unhide.ts": m313,
+	"utils/chanel/!unhideall.ts": m314,
+	"utils/chanel/channel.ts": m315,
+	"utils/init.json": m316,
+	"utils/unbanall/!all.ts": m317,
+	"utils/unbanall/!undo.ts": m318,
+	"utils/unbanall/unbanall.ts": m319,
+	"utils/util/!addrolereact.ts": m320,
+	"utils/util/!admin-roles.ts": m321,
+	"utils/util/!allwebhooks.ts": m322,
+	"utils/util/!autorenew.ts": m323,
+	"utils/util/!bringall.ts": m324,
+	"utils/util/!cooldown.ts": m325,
+	"utils/util/!derogation.ts": m326,
+	"utils/util/!freeze.ts": m327,
+	"utils/util/!inviteinfo.ts": m328,
+	"utils/util/!move.ts": m329,
+	"utils/util/!nick-kicker.ts": m330,
+	"utils/util/!role-members.ts": m331,
+	"utils/util/!rolelimit.ts": m332,
+	"utils/util/!serverpic.ts": m333,
+	"utils/util/!sync.ts": m334,
+	"utils/util/!talk.ts": m335,
+	"utils/util/!unfreeze.ts": m336,
+	"utils/util/!untalk.ts": m337,
+	"utils/util/!unwlvc.ts": m338,
+	"utils/util/!unzip-emojis.ts": m339,
+	"utils/util/!vkick.ts": m340,
+	"utils/util/!wakeup.ts": m341,
+	"utils/util/!where.ts": m342,
+	"utils/util/!wlvc.ts": m343,
+	"utils/util/!zip-stickers.ts": m344,
+	"utils/util/util.ts": m345,
+	"utils/utils.ts": m346,
+	"utils/utilss/!autopublish.ts": m347,
 	"utils/utilss/!leashlist.ts": m348,
 	"utils/utilss/!lockname.ts": m349,
 	"utils/utilss/!locknamelist.ts": m350,
