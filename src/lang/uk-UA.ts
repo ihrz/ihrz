@@ -4210,6 +4210,15 @@ export default {
 	sync_card_title: "Дозволи синхронізовано",
 	sync_card_desc: "Ці канали тепер мають дозволи ${category}:",
 	media_only_card_title: "Канали лише для медіа",
+	// /utils autopublish
+	autopublish_card_title: "Автопублікація",
+	autopublish_card_desc:
+		"Нові повідомлення в обраних каналах оголошень автоматично публікуються на серверах, які на них підписані.",
+	autopublish_field_status: "Статус",
+	autopublish_field_channels: "Канали оголошень",
+	autopublish_toggle_enable: "Увімкнути",
+	autopublish_toggle_disable: "Вимкнути",
+	autopublish_var_perm_issue: "У мене немає дозволу керувати повідомленнями.",
 	utils_label_save: "Зберегти",
 	nick_kicker_card_title: "Вигнання за нікнеймом",
 	nick_kicker_label_status: "Статус",
@@ -4328,6 +4337,14 @@ export default {
 	leaderboard_card_not_ranked: "Ви ще не в рейтингу.",
 	leaderboard_card_empty: "На цьому сервері ще ні в кого немає запрошень.",
 	leaderboard_card_generated: "Згенеровано за ${elapsed} мс",
+
+	// /invites inviter
+	invites_inviter_card_title: "Зв'язки запрошень",
+	invites_inviter_invited_by_unknown:
+		"Невідомо — приєднався до відстеження або за персональним посиланням.",
+	invites_inviter_invited_title: "Запрошено (${count})",
+	invites_inviter_none: "${target} ще нікого не запросив.",
+	invites_inviter_more: "і ще ${count}",
 	caracteres_card_title: "Оберіть стиль тексту",
 	caracteres_card_result_title: "Ваш текст у стилі ${style}",
 	caracteres_label_original: "Оригінал",

@@ -4813,6 +4813,15 @@ export default {
 	sync_card_title: "تمت مزامنة الصلاحيات",
 	sync_card_desc: "هذه القنوات تتبع الآن صلاحيات ${category}:",
 	media_only_card_title: "قنوات الوسائط فقط",
+	// /utils autopublish
+	autopublish_card_title: "النشر التلقائي",
+	autopublish_card_desc:
+		"الرسائل الجديدة المنشورة في قنوات الإعلانات المحددة تُنشر تلقائيًا إلى الخوادم التي تتابعها.",
+	autopublish_field_status: "الحالة",
+	autopublish_field_channels: "قنوات الإعلانات",
+	autopublish_toggle_enable: "تفعيل",
+	autopublish_toggle_disable: "تعطيل",
+	autopublish_var_perm_issue: "ليس لديّ صلاحية إدارة الرسائل.",
 	utils_label_save: "حفظ",
 	nick_kicker_card_title: "الطرد بسبب الاسم المستعار",
 	nick_kicker_label_status: "الحالة",
@@ -4938,6 +4947,14 @@ export default {
 	leaderboard_card_not_ranked: "لست في الترتيب بعد.",
 	leaderboard_card_empty: "لا أحد لديه دعوات في هذا الخادم بعد.",
 	leaderboard_card_generated: "تم الإنشاء في ${elapsed} ms",
+
+	// /invites inviter
+	invites_inviter_card_title: "روابط الدعوات",
+	invites_inviter_invited_by_unknown:
+		"غير معروف — انضم قبل التتبع أو عبر رابط التخصيص.",
+	invites_inviter_invited_title: "تمت دعوتهم (${count})",
+	invites_inviter_none: "${target} لم يدعُ أحدًا بعد.",
+	invites_inviter_more: "و${count} آخرون",
 
 	// Components V2 cards: /fun caracteres, catsay, hack, hug, kiss, slap, love, poll, question, tweet, youtube
 	caracteres_card_title: "اختر نمط النص",

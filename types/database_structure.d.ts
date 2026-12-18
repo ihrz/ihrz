@@ -889,6 +889,7 @@ export namespace DatabaseStructure {
 		BOOST_MESSAGE?: BoostMessageSchema;
 		GIVEAWAY_CONFIG?: GiveawayConfigSchema;
 		APPEAL?: AppealServerSchema;
+		AUTOPUBLISH?: AutoPublishSchema;
 	}
 
 	// ---- Appeal server for bans (`{guildId}.GUILD.APPEAL`, table `json`) ----
@@ -905,6 +906,19 @@ export namespace DatabaseStructure {
 		serverId?: string;
 		/** Invite URL to `serverId` cached by the bot (`discord.gg/<code>`). */
 		invite?: string;
+	}
+
+	// ---- Auto-publish (`{guildId}.GUILD.AUTOPUBLISH`, table `json`) ----
+	// When enabled, every new message posted in one of the listed announcement
+	// channels is automatically crossposted (published to the following
+	// servers) by the bot (src/Events/guildconfig/autoPublish.ts). Set with
+	// `/utils autopublish` (Administrator) and the dashboard module. When
+	// `enabled` is false (the default), nothing is crossposted.
+	export interface AutoPublishSchema {
+		/** Master on/off. */
+		enabled: boolean;
+		/** Announcement-channel ids whose new messages are crossposted. */
+		channels: string[];
 	}
 
 	// ---- Look of the giveaways (`{guildId}.GUILD.GIVEAWAY_CONFIG`, table `json`) ----

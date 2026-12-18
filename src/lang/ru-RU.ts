@@ -5061,6 +5061,15 @@ export default {
 	sync_card_title: "Права синхронизированы",
 	sync_card_desc: "Эти каналы теперь используют права ${category}:",
 	media_only_card_title: "Каналы только для медиа",
+	// /utils autopublish
+	autopublish_card_title: "Автопубликация",
+	autopublish_card_desc:
+		"Новые сообщения в выбранных каналах объявлений автоматически публикуются на серверах, которые на них подписаны.",
+	autopublish_field_status: "Статус",
+	autopublish_field_channels: "Каналы объявлений",
+	autopublish_toggle_enable: "Включить",
+	autopublish_toggle_disable: "Выключить",
+	autopublish_var_perm_issue: "У меня нет разрешения управлять сообщениями.",
 	utils_label_save: "Сохранить",
 	nick_kicker_card_title: "Кик по никнейму",
 	nick_kicker_label_status: "Статус",
@@ -5188,6 +5197,14 @@ export default {
 	leaderboard_card_not_ranked: "Вас пока нет в рейтинге.",
 	leaderboard_card_empty: "На этом сервере пока ни у кого нет приглашений.",
 	leaderboard_card_generated: "Сформировано за ${elapsed} мс",
+
+	// /invites inviter
+	invites_inviter_card_title: "Связи приглашений",
+	invites_inviter_invited_by_unknown:
+		"Неизвестно — присоединился до отслеживания или по персональной ссылке.",
+	invites_inviter_invited_title: "Приглашено (${count})",
+	invites_inviter_none: "${target} ещё никого не пригласил.",
+	invites_inviter_more: "и ещё ${count}",
 
 	// Components V2 cards: /fun caracteres, catsay, hack, hug, kiss, slap, love, poll, question, tweet, youtube
 	caracteres_card_title: "Выбери стиль текста",

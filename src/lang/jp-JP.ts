@@ -5064,6 +5064,15 @@ export default {
 	sync_card_title: "権限を同期しました",
 	sync_card_desc: "これらのチャンネルは ${category} の権限に従います:",
 	media_only_card_title: "メディア専用チャンネル",
+	// /utils autopublish
+	autopublish_card_title: "自動公開",
+	autopublish_card_desc:
+		"選択したアナウンスチャンネルに投稿された新しいメッセージは、フォローしているサーバーに自動的に公開されます。",
+	autopublish_field_status: "ステータス",
+	autopublish_field_channels: "アナウンスチャンネル",
+	autopublish_toggle_enable: "有効化",
+	autopublish_toggle_disable: "無効化",
+	autopublish_var_perm_issue: "メッセージを管理する権限がありません。",
 	utils_label_save: "保存",
 	nick_kicker_card_title: "ニックネームキック",
 	nick_kicker_label_status: "状態",
@@ -5193,6 +5202,14 @@ export default {
 	leaderboard_card_not_ranked: "まだランキングに入っていません。",
 	leaderboard_card_empty: "このサーバーではまだ誰も招待していません。",
 	leaderboard_card_generated: "${elapsed} ms で生成",
+
+	// /invites inviter
+	invites_inviter_card_title: "招待のつながり",
+	invites_inviter_invited_by_unknown:
+		"不明 — 記録開始前、またはバニティリンク経由で参加しました。",
+	invites_inviter_invited_title: "招待した人 (${count})",
+	invites_inviter_none: "${target} はまだ誰も招待していません。",
+	invites_inviter_more: "他 ${count} 人",
 
 	// Components V2 cards: /fun caracteres, catsay, hack, hug, kiss, slap, love, poll, question, tweet, youtube
 	caracteres_card_title: "テキストスタイルを選んでね",

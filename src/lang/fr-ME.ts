@@ -5233,6 +5233,16 @@ export default {
 	sync_card_desc:
 		"Ces salons suivent maintenant les permissions de ${category} :",
 	media_only_card_title: "Salons réservés aux médias",
+	// /utils autopublish
+	autopublish_card_title: "Publication auto",
+	autopublish_card_desc:
+		"Les nouveaux messages postés dans les salons d'annonces que t'as choisis partent tout seuls vers les serveurs qui te suivent.",
+	autopublish_field_status: "État",
+	autopublish_field_channels: "Salons d'annonces",
+	autopublish_toggle_enable: "Activer",
+	autopublish_toggle_disable: "Couper",
+	autopublish_var_perm_issue:
+		"J'ai pas la perm de gérer les messages, frérot.",
 	utils_label_save: "Enregistrer",
 	nick_kicker_card_title: "Expulsion par pseudo",
 	nick_kicker_label_status: "État",
@@ -5361,6 +5371,14 @@ export default {
 	leaderboard_card_not_ranked: "Vous n'êtes pas encore classé.",
 	leaderboard_card_empty: "Personne n'a encore d'invitations sur ce serveur.",
 	leaderboard_card_generated: "Généré en ${elapsed} ms",
+
+	// /invites inviter
+	invites_inviter_card_title: "Les invit's",
+	invites_inviter_invited_by_unknown:
+		"Aucune idée — il s'est pointé avant qu'on compte ou via le lien vanity.",
+	invites_inviter_invited_title: "A fait rentrer (${count})",
+	invites_inviter_none: "${target} a fait rentrer personne pour l'instant.",
+	invites_inviter_more: "et ${count} autres",
 
 	// Components V2 cards: /fun caracteres, catsay, hack, hug, kiss, slap, love, poll, question, tweet, youtube
 	caracteres_card_title: "Choisis un style de texte",

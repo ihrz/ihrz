@@ -4224,6 +4224,16 @@ export default {
 	sync_card_desc:
 		"Te kanały podążają teraz za uprawnieniami kategorii ${category}:",
 	media_only_card_title: "Kanały tylko dla mediów",
+	// /utils autopublish
+	autopublish_card_title: "Automatyczne publikowanie",
+	autopublish_card_desc:
+		"Nowe wiadomości wysłane na wybranych kanałach ogłoszeń są automatycznie publikowane na serwerach, które je obserwują.",
+	autopublish_field_status: "Status",
+	autopublish_field_channels: "Kanały ogłoszeń",
+	autopublish_toggle_enable: "Włącz",
+	autopublish_toggle_disable: "Wyłącz",
+	autopublish_var_perm_issue:
+		"Nie mam uprawnień do zarządzania wiadomościami.",
 	utils_label_save: "Zapisz",
 	nick_kicker_card_title: "Wyrzucanie za pseudonimy",
 	nick_kicker_label_status: "Status",
@@ -4342,6 +4352,14 @@ export default {
 	leaderboard_card_not_ranked: "Nie jesteś jeszcze w rankingu.",
 	leaderboard_card_empty: "Nikt na tym serwerze nie ma jeszcze zaproszeń.",
 	leaderboard_card_generated: "Wygenerowano w ${elapsed} ms",
+
+	// /invites inviter
+	invites_inviter_card_title: "Powiązania zaproszeń",
+	invites_inviter_invited_by_unknown:
+		"Nieznany — dołączył przed śledzeniem lub przez link vanity.",
+	invites_inviter_invited_title: "Zaproszeni (${count})",
+	invites_inviter_none: "${target} nie zaprosił jeszcze nikogo.",
+	invites_inviter_more: "i ${count} więcej",
 	caracteres_card_title: "Wybierz styl tekstu",
 	caracteres_card_result_title: "Twój tekst w stylu ${style}",
 	caracteres_label_original: "Oryginał",

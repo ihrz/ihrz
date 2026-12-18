@@ -4,6 +4,22 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 📣 Publication automatique — publiez vos annonces toutes seules
+
+- Activez la **publication automatique** avec `/utils autopublish` (un menu choisit les salons d'annonces, un bouton l'allume ou l'éteint, et **Enregistrer** garde le réglage) ou le dashboard
+- Dès lors, chaque nouveau message posté dans un des **salons d'annonces** choisis est **publié automatiquement** vers les serveurs qui les suivent — fini d'appuyer sur *Publier* à la main
+- Ne marche que dans les salons d'annonces, ignore ce qui est déjà publié, et reste tranquille quand il manque à iHorizon la permission **Gérer les messages**
+- **Désactivé par défaut** : laissez-le éteint et rien n'est publié
+
+---
+
+## ✨ Petits ajouts
+
+- **`/invites inviter [membre]`** — une carte montrant **qui a invité ce membre** (avec le code d'invitation) et **toutes les personnes qu'il a invitées** (le total et les premiers noms de la liste) ; sans membre, vous vous regardez vous-même
+- **`/custom avatar` et `/custom banner`** refusent désormais une image de plus de **10 Mo** avec un message clair, au lieu de laisser Discord rejeter l'envoi
+
+---
+
 ## 🛡️ Vérification — repérez les comptes secondaires et les contournements de ban
 
 - **`/verify`** : les membres appuient sur **Vérifier** dans un panneau, se connectent avec Discord sur la page de vérification d'iHorizon (verify.ihorizon.org) et reçoivent leur rôle. Un compte qui se vérifie depuis la même connexion qu'un autre compte du serveur est signalé comme **alt probable** ; depuis la même connexion qu'un compte **banni**, comme **contournement de ban**

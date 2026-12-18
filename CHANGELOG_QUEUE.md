@@ -4,6 +4,22 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 📣 Auto-publish — crosspost your announcements automatically
+
+- Turn on **auto-publish** with `/utils autopublish` (a channel menu picks the announcement channels, a button flips it on or off, and **Save** stores it) or the dashboard
+- From then on, every new message posted in one of the chosen **announcement channels** is **published automatically** to the servers that follow them — no more pressing *Publish* by hand
+- Works only in announcement channels, skips anything already published, and stays quiet when iHorizon is missing **Manage Messages** there
+- **Off by default**: leave it off and nothing is crossposted
+
+---
+
+## ✨ Smaller touches
+
+- **`/invites inviter [member]`** — one card showing **who invited that member** (with the invite code) and **everyone they have invited** (the total and the first names on the list); leave the member out to look yourself up
+- **`/custom avatar` and `/custom banner`** now refuse an image over **10 MB** with a clear message, instead of letting Discord reject the upload
+
+---
+
 ## 🛡️ Verification — catch alternate accounts and ban evasion
 
 - **`/verify`**: members press **Verify** on a panel, log in with Discord on iHorizon's verification page (verify.ihorizon.org), and get their role. An account that verifies from the same connection as another account of the server is flagged as a **possible alt**; from the same connection as a **banned** account, as **ban evasion**

@@ -185,6 +185,57 @@ export const command: Command = {
 			permission: null
 		},
 		{
+			name: "inviter",
+
+			description: "Show who invited a member and who they invited!",
+			description_localizations: {
+				fr: "Affiche qui a invité un membre et qui ce membre a invité !",
+				ja: "メンバーを招待した人と、そのメンバーが招待した人を表示！",
+				ru: "Показать, кто пригласил участника и кого пригласил он!",
+				"es-ES":
+					"Muestra quién invitó a un miembro y a quién ha invitado!",
+				ko: "멤버를 초대한 사람과 그 멤버가 초대한 사람을 보여줘요!",
+				uk: "Показати, хто запросив учасника і кого запросив він!",
+				de: "Zeigt, wer ein Mitglied eingeladen hat und wen es eingeladen hat!",
+				it: "Mostra chi ha invitato un membro e chi ha invitato lui!",
+				"pt-BR": "Mostra quem convidou um membro e quem ele convidou!",
+				pl: "Pokazuje, kto zaprosił członka i kogo on zaprosił!"
+			},
+
+			aliases: ["invtree", "invby"],
+
+			type: ApplicationCommandOptionType.Subcommand,
+			options: [
+				{
+					name: "member",
+					type: ApplicationCommandOptionType.User,
+
+					description:
+						"the member whose invite connections you want to see",
+					description_localizations: {
+						fr: "le membre dont vous souhaitez voir les relations d'invitation",
+						ja: "招待関係を表示したいメンバー",
+						ru: "участник, чьи связи приглашений показать",
+						"es-ES":
+							"el miembro cuyas conexiones de invitación quieres ver",
+						ko: "초대 관계를 볼 멤버",
+						uk: "учасник, чиї зв'язки запрошень ви хочете побачити",
+						de: "Das Mitglied, dessen Einladungsverbindungen du sehen willst",
+						it: "Il membro di cui vedere le connessioni di invito",
+						"pt-BR":
+							"O membro cujas conexões de convite você quer ver",
+						pl: "Członek, którego połączenia zaproszeń chcesz zobaczyć"
+					},
+
+					required: false,
+
+					permission: null
+				}
+			],
+
+			permission: null
+		},
+		{
 			name: "reset",
 			prefixName: "invites-reset",
 

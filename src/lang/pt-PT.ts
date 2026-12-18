@@ -5121,6 +5121,15 @@ export default {
 	sync_card_title: "Permissões sincronizadas",
 	sync_card_desc: "Estes canais seguem agora as permissões de ${category}:",
 	media_only_card_title: "Canais só de multimédia",
+	// /utils autopublish
+	autopublish_card_title: "Publicação automática",
+	autopublish_card_desc:
+		"As novas mensagens enviadas nos canais de anúncios selecionados são publicadas automaticamente para os servidores que as seguem.",
+	autopublish_field_status: "Estado",
+	autopublish_field_channels: "Canais de anúncios",
+	autopublish_toggle_enable: "Ativar",
+	autopublish_toggle_disable: "Desativar",
+	autopublish_var_perm_issue: "Não tenho permissão para gerir as mensagens.",
 	utils_label_save: "Guardar",
 	nick_kicker_card_title: "Expulsão por alcunha",
 	nick_kicker_label_status: "Estado",
@@ -5248,6 +5257,14 @@ export default {
 	leaderboard_card_not_ranked: "Ainda não estás classificado.",
 	leaderboard_card_empty: "Ninguém tem convites neste servidor ainda.",
 	leaderboard_card_generated: "Gerado em ${elapsed} ms",
+
+	// /invites inviter
+	invites_inviter_card_title: "Ligações de convite",
+	invites_inviter_invited_by_unknown:
+		"Desconhecido — entrou antes do registo ou através do link personalizado.",
+	invites_inviter_invited_title: "Convidados (${count})",
+	invites_inviter_none: "${target} ainda não convidou ninguém.",
+	invites_inviter_more: "e mais ${count}",
 
 	// Components V2 cards: /fun caracteres, catsay, hack, hug, kiss, slap, love, poll, question, tweet, youtube
 	caracteres_card_title: "Escolhe um estilo de texto",

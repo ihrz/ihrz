@@ -67,7 +67,7 @@ Click a category to see what it includes.
 - **Boost Messages**: Thank the members who boost the server, in a channel, by DM, or both
 - **Suggestion Module**: Structured suggestion system with votes, accept/deny/reply buttons and statuses, from pending to implemented
 - **Role Management**: Role reactions, role buttons, role selection menus, and automated role assignment
-- **Invite Tracking**: Complete invite system with leaderboards, add/remove invites, and detailed analytics
+- **Invite Tracking**: Complete invite system with leaderboards, add/remove invites, detailed analytics, and `/invites inviter` to see who invited a member and everyone they have invited
 - **Member Counter**: Voice channels showing members, online members, bots, members in voice, boosts, roles or channels with your own text, set up from one `/membercount` panel that can create the channel for you
 - **Voice Dashboard**: Join-to-create voice channels with customizable interface and permission management
 
@@ -194,6 +194,7 @@ Click a category to see what it includes.
 <summary><b>📅 Automation & Scheduling</b></summary>
 
 - **Auto-Renew**: Automatically recreate channels at set intervals
+- **Auto-Publish**: Automatically publish (crosspost) every new message posted in chosen announcement channels, set from a `/utils autopublish` panel or the dashboard
 - **Scheduled Tasks**: Time-based command execution and automation
 - **Cooldowns**: Channel-specific slowmode management
 - **Member Counter**: Statistics channels refreshed every 5 minutes
