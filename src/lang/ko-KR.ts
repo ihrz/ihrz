@@ -4891,6 +4891,15 @@ export default {
 	sync_card_title: "권한 동기화 완료",
 	sync_card_desc: "이제 이 채널들은 ${category}의 권한을 따라요:",
 	media_only_card_title: "미디어 전용 채널",
+	// /utils autopublish
+	autopublish_card_title: "자동 게시",
+	autopublish_card_desc:
+		"선택한 공지 채널에 올라온 새 메시지는 이 채널을 팔로우하는 서버에 자동으로 게시됩니다.",
+	autopublish_field_status: "상태",
+	autopublish_field_channels: "공지 채널",
+	autopublish_toggle_enable: "켜기",
+	autopublish_toggle_disable: "끄기",
+	autopublish_var_perm_issue: "메시지를 관리할 권한이 없어요.",
 	utils_label_save: "저장",
 	nick_kicker_card_title: "별명 추방기",
 	nick_kicker_label_status: "상태",
@@ -5016,6 +5025,14 @@ export default {
 	leaderboard_card_not_ranked: "아직 순위에 오르지 않았어요.",
 	leaderboard_card_empty: "아직 이 서버에서 초대한 사람이 없어요.",
 	leaderboard_card_generated: "${elapsed}ms 만에 생성됨",
+
+	// /invites inviter
+	invites_inviter_card_title: "초대 관계",
+	invites_inviter_invited_by_unknown:
+		"알 수 없음 — 추적 시작 전이나 베니티 링크로 참여했어요.",
+	invites_inviter_invited_title: "초대함 (${count})",
+	invites_inviter_none: "${target} 님은 아직 아무도 초대하지 않았어요.",
+	invites_inviter_more: "외 ${count}명",
 
 	// Components V2 cards: /fun caracteres, catsay, hack, hug, kiss, slap, love, poll, question, tweet, youtube
 	caracteres_card_title: "텍스트 스타일 선택",

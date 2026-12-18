@@ -5214,6 +5214,16 @@ export default {
 	sync_card_desc:
 		"Diese Kanäle übernehmen jetzt die Berechtigungen von ${category}:",
 	media_only_card_title: "Nur-Medien-Kanäle",
+	// /utils autopublish
+	autopublish_card_title: "Automatisches Veröffentlichen",
+	autopublish_card_desc:
+		"Neue Nachrichten in den ausgewählten Ankündigungskanälen werden automatisch an die folgenden Server veröffentlicht.",
+	autopublish_field_status: "Status",
+	autopublish_field_channels: "Ankündigungskanäle",
+	autopublish_toggle_enable: "Aktivieren",
+	autopublish_toggle_disable: "Deaktivieren",
+	autopublish_var_perm_issue:
+		"Ich habe keine Berechtigung, Nachrichten zu verwalten.",
 	utils_label_save: "Speichern",
 	nick_kicker_card_title: "Spitznamen-Kicker",
 	nick_kicker_label_status: "Status",
@@ -5344,6 +5354,14 @@ export default {
 	leaderboard_card_not_ranked: "Du bist noch nicht in der Rangliste.",
 	leaderboard_card_empty: "Auf diesem Server hat noch niemand Einladungen.",
 	leaderboard_card_generated: "Erstellt in ${elapsed} ms",
+
+	// /invites inviter
+	invites_inviter_card_title: "Einladungsverbindungen",
+	invites_inviter_invited_by_unknown:
+		"Unbekannt — beigetreten vor der Erfassung oder über den Vanity-Link.",
+	invites_inviter_invited_title: "Eingeladen (${count})",
+	invites_inviter_none: "${target} hat noch niemanden eingeladen.",
+	invites_inviter_more: "und ${count} weitere",
 
 	// Components V2 cards: /fun caracteres, catsay, hack, hug, kiss, slap, love, poll, question, tweet, youtube
 	caracteres_card_title: "Wähle einen Textstil",

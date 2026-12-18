@@ -5027,6 +5027,15 @@ const enUS = {
 	sync_card_title: "Permissions synchronized",
 	sync_card_desc: "These channels now follow the permissions of ${category}:",
 	media_only_card_title: "Media-only channels",
+	// /utils autopublish
+	autopublish_card_title: "Auto-publish",
+	autopublish_card_desc:
+		"New messages posted in the selected announcement channels are published automatically to the servers that follow them.",
+	autopublish_field_status: "Status",
+	autopublish_field_channels: "Announcement channels",
+	autopublish_toggle_enable: "Enable",
+	autopublish_toggle_disable: "Disable",
+	autopublish_var_perm_issue: "I do not have permission to manage messages.",
 	utils_label_save: "Save",
 	nick_kicker_card_title: "Nickname kicker",
 	nick_kicker_label_status: "Status",
@@ -5155,6 +5164,14 @@ const enUS = {
 	leaderboard_card_not_ranked: "You are not ranked yet.",
 	leaderboard_card_empty: "Nobody has invites on this server yet.",
 	leaderboard_card_generated: "Generated in ${elapsed} ms",
+
+	// /invites inviter
+	invites_inviter_card_title: "Invite connections",
+	invites_inviter_invited_by_unknown:
+		"Unknown — joined before tracking or via the vanity link.",
+	invites_inviter_invited_title: "Invited (${count})",
+	invites_inviter_none: "${target} hasn't invited anyone yet.",
+	invites_inviter_more: "and ${count} more",
 
 	// Components V2 cards: /fun caracteres, catsay, hack, hug, kiss, slap, love, poll, question, tweet, youtube
 	caracteres_card_title: "Pick a text style",

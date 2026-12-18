@@ -347,6 +347,13 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 - Servers, channels and members across the shards: `client.func.shard_helper.getShardStats` (also used by `guildCreate`, `removeGuildLog`, `ready`), never a copy of it in a command.
 - `/shards` (`HybridCommands/bot/shards.ts`) replaced the owner-only `+shardinfo` and is public: never a server name or id in it, except in the bot owners' block (`isBotOwner`). First page = the shard card image (`shardInfoCard.ts`) and the totals, then one page per shard (`collectShardProbes`). Pages with an image go through `sendPaginatedCard`'s `pageFiles`: the files are sent again with every page and the previous ones dropped, so a page never points at an attachment another page left.
 
+## README stats and links (`README.md`)
+
+- The stats grid in `README.md` (Users, Servers, Shards, GitHub Stars) is written by hand — refresh it from the live source, never guess:
+  - **Users / Servers / Shards**: the gateway's public bot route `GET https://dash.ihorizon.org/api/ihorizon/v1/bot` — `info.members`, `info.servers`, `info.shards` (the BOT cache, parity with `bot-info.ts` / `getBotInfo()`, refreshed every 15 s; served by HorizonGateway `routes.rs::bot_handler`). Round to the shown style (`500,000+`, `3,400+`).
+  - **GitHub Stars**: `stargazers_count` from `https://api.github.com/repos/ihrz/ihrz` (the GitHub mirror), shown as `N+`.
+- Links to the website MUST use the `www.` subdomain (`https://www.ihorizon.org/...`, e.g. `/invite`, `/discord`): bare `ihorizon.org/x` only redirects to `www.ihorizon.org/x`, so never put the bare domain in a hyperlink.
+
 ## Music links (`src/core/extractors`)
 
 - An extractor turns a platform's link into metadata only (`common/types.ts`: a song, an album, a playlist); its handler in `musicPlay.ts` (`handle<Platform>`, called by `searchQueryOnNode`) finds each track on Deezer through the node. Nothing is ever streamed from the platform itself.

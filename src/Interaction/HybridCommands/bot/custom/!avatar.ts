@@ -67,6 +67,17 @@ export const subCommand: SubCommand = {
 			);
 			return;
 		} else if (avatar && client.func.validImageType(avatar.contentType)) {
+			// Discord refuses an avatar over 10 MiB; stop here with a clear
+			// message instead of letting the API reject the upload.
+			if (avatar.size > 10 * 1024 * 1024) {
+				await client.func.method.interactionSend(interaction, {
+					content: lang.p_attachment_too_large.replace(
+						"${emoji_No}",
+						client.iHorizon_Emojis.No
+					)
+				});
+				return;
+			}
 			const fileBuffer = (
 				await axios.get(avatar.url!, { responseType: "arrayBuffer" })
 			).data;

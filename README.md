@@ -1,16 +1,14 @@
 <div align="center">
 
+<img src="assets/ihorizon-banner.svg" alt="iHorizon" width="540">
+
+<br>
+<br>
+
 # 🌐 iHorizon
 
 ### _The most complete Discord bot on GitLab & GitHub_
 
-<br>
-<br>
-<br>
-
-<img src="https://www.ihorizon.org/assets/img/ihorizon.png" width="15%">
-
-<br>
 <br>
 <br>
 
@@ -21,7 +19,7 @@
 
 **iHorizon** is a powerful and feature-rich Discord bot built with [TypeScript](https://www.typescriptlang.org/) and [discord.js](https://npmjs.com/discord.js). Designed to simplify Discord server management, it combines stability, performance, and a robust modular architecture: **715 commands** in **36 categories**, **13 languages**, a full **web dashboard**, an **AI assistant** that knows the bot inside out, and modern Discord cards (Components V2) everywhere.
 
-[**📚 Documentation (BETA)**](https://www.ihorizon.org/docs) • [**🖥️ Dashboard**](https://dash.ihorizon.org) • [**🔍 Command Search**](https://www.ihorizon.org/search) • [**💬 Support Server**](http://discord.gg/ihorizon) • [**➕ Invite the Bot**](https://discord.com/api/oauth2/authorize?client_id=945202900907470899&permissions=8&scope=bot)
+[**📚 Documentation (BETA)**](https://www.ihorizon.org/docs) • [**🖥️ Dashboard**](https://dash.ihorizon.org) • [**🔍 Command Search**](https://www.ihorizon.org/search) • [**💬 Support Server**](https://www.ihorizon.org/discord) • [**➕ Invite the Bot**](https://www.ihorizon.org/invite)
 
 ---
 
@@ -67,7 +65,7 @@ Click a category to see what it includes.
 - **Boost Messages**: Thank the members who boost the server, in a channel, by DM, or both
 - **Suggestion Module**: Structured suggestion system with votes, accept/deny/reply buttons and statuses, from pending to implemented
 - **Role Management**: Role reactions, role buttons, role selection menus, and automated role assignment
-- **Invite Tracking**: Complete invite system with leaderboards, add/remove invites, and detailed analytics
+- **Invite Tracking**: Complete invite system with leaderboards, add/remove invites, detailed analytics, and `/invites inviter` to see who invited a member and everyone they have invited
 - **Member Counter**: Voice channels showing members, online members, bots, members in voice, boosts, roles or channels with your own text, set up from one `/membercount` panel that can create the channel for you
 - **Voice Dashboard**: Join-to-create voice channels with customizable interface and permission management
 
@@ -194,6 +192,7 @@ Click a category to see what it includes.
 <summary><b>📅 Automation & Scheduling</b></summary>
 
 - **Auto-Renew**: Automatically recreate channels at set intervals
+- **Auto-Publish**: Automatically publish (crosspost) every new message posted in chosen announcement channels, set from a `/utils autopublish` panel or the dashboard
 - **Scheduled Tasks**: Time-based command execution and automation
 - **Cooldowns**: Channel-specific slowmode management
 - **Member Counter**: Statistics channels refreshed every 5 minutes
@@ -269,12 +268,12 @@ Slash command descriptions and choices are also translated in Discord's `/` menu
 | Metric                   | Value                   |
 | ------------------------ | ----------------------- |
 | 👥 **Users**             | 500,000+                |
-| 🏢 **Servers**           | 3,300+                  |
+| 🏢 **Servers**           | 3,400+                  |
 | 🧩 **Shards**            | 6                       |
 | ⌨️ **Commands**          | 715 in 36 categories    |
 | 🌍 **Languages**         | 13                      |
 | ✅ **Discord Certified** | Verified since Jun 2023 |
-| ⭐ **GitHub Stars**      | 80+                     |
+| ⭐ **GitHub Stars**      | 90+                     |
 
 ---
 
@@ -302,9 +301,9 @@ That's it! The script handles everything for you: dependencies (Bun), configurat
 | 🫶 **Donate**                     | [www.ihorizon.org/donate](https://www.ihorizon.org/donate)                      |
 | 📣 **All our socials**            | [www.ihorizon.org/socials](https://www.ihorizon.org/socials)                    |
 | 🎵 **TikTok**                     | [@iHorizonBot](https://www.tiktok.com/@ihorizonbot)                             |
-| 💬 **Main Discord Server**        | [discord.ihorizon.org](http://discord.ihorizon.org/)                            |
+| 💬 **Main Discord Server**        | [www.ihorizon.org/discord](https://www.ihorizon.org/discord)                            |
 | 🔗 **Backup Discord Server Link** | [discord.gg/ZpBPGNsAsu](https://discord.gg/ZpBPGNsAsu)                          |
-| 🤖 **Invite iHorizon**            | [Click Here](https://discord.com/oauth2/authorize?client_id=945202900907470899) |
+| 🤖 **Invite iHorizon**            | [www.ihorizon.org/invite](https://www.ihorizon.org/invite)                              |
 | 🦊 **GitLab (Main)**              | [gitlab.com/ihrz](https://gitlab.com/ihrz/ihrz)                                 |
 | 🐙 **GitHub (Mirror)**            | [github.com/ihrz/ihrz](https://github.com/ihrz/ihrz)                            |
 
@@ -437,7 +436,7 @@ iHorizon is distributed under **[CC BY-NC-SA 4.0](https://creativecommons.org/li
 
 Need help? Several options are available:
 
-**Discord Server**: Join our community at [discord.ihorizon.org](http://discord.ihorizon.org/)  
+**Discord Server**: Join our community at [www.ihorizon.org/discord](https://www.ihorizon.org/discord)  
 **Documentation**: Check [www.ihorizon.org/docs](https://www.ihorizon.org/docs/)  
 **Direct Contact**: Reach out to the owners via Discord
 
