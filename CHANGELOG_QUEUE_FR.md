@@ -6,7 +6,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ## 📣 Publication automatique — publiez vos annonces toutes seules
 
-- Activez la **publication automatique** avec `/utils autopublish` (un menu choisit les salons d'annonces, un bouton l'allume ou l'éteint, et **Enregistrer** garde le réglage) ou le dashboard
+- Activez la **publication automatique** avec `/autopublish` (un menu choisit les salons d'annonces, un bouton l'allume ou l'éteint, et **Enregistrer** garde le réglage) ou le dashboard
 - Dès lors, chaque nouveau message posté dans un des **salons d'annonces** choisis est **publié automatiquement** vers les serveurs qui les suivent — fini d'appuyer sur *Publier* à la main
 - Ne marche que dans les salons d'annonces, ignore ce qui est déjà publié, et reste tranquille quand il manque à iHorizon la permission **Gérer les messages**
 - **Désactivé par défaut** : laissez-le éteint et rien n'est publié
