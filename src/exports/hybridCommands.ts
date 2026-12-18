@@ -308,29 +308,29 @@ import * as m282 from "../Interaction/HybridCommands/tts/tts.ts";
 import * as m283 from "../Interaction/HybridCommands/utils/!addrole.ts";
 import * as m284 from "../Interaction/HybridCommands/utils/!admin-users.ts";
 import * as m285 from "../Interaction/HybridCommands/utils/!allbots.ts";
-import * as m286 from "../Interaction/HybridCommands/utils/!autopublish.ts";
-import * as m287 from "../Interaction/HybridCommands/utils/!avatar.ts";
-import * as m288 from "../Interaction/HybridCommands/utils/!delrole.ts";
-import * as m289 from "../Interaction/HybridCommands/utils/!derank.ts";
-import * as m290 from "../Interaction/HybridCommands/utils/!dm.ts";
-import * as m291 from "../Interaction/HybridCommands/utils/!embed.ts";
-import * as m292 from "../Interaction/HybridCommands/utils/!emojis.ts";
-import * as m293 from "../Interaction/HybridCommands/utils/!leash.ts";
-import * as m294 from "../Interaction/HybridCommands/utils/!massiverole.ts";
-import * as m295 from "../Interaction/HybridCommands/utils/!massmove.ts";
-import * as m296 from "../Interaction/HybridCommands/utils/!media-only.ts";
-import * as m297 from "../Interaction/HybridCommands/utils/!nickrole.ts";
-import * as m298 from "../Interaction/HybridCommands/utils/!prevnames.ts";
-import * as m299 from "../Interaction/HybridCommands/utils/!renew.ts";
-import * as m300 from "../Interaction/HybridCommands/utils/!serverinfo.ts";
-import * as m301 from "../Interaction/HybridCommands/utils/!setmentionrole.ts";
-import * as m302 from "../Interaction/HybridCommands/utils/!snipe.ts";
-import * as m303 from "../Interaction/HybridCommands/utils/!unleash.ts";
-import * as m304 from "../Interaction/HybridCommands/utils/!userinfo.ts";
-import * as m305 from "../Interaction/HybridCommands/utils/!vanity-generator.ts";
-import * as m306 from "../Interaction/HybridCommands/utils/!vc.ts";
-import * as m307 from "../Interaction/HybridCommands/utils/!wlroles.ts";
-import * as m308 from "../Interaction/HybridCommands/utils/!zip-emojis.ts";
+import * as m286 from "../Interaction/HybridCommands/utils/!avatar.ts";
+import * as m287 from "../Interaction/HybridCommands/utils/!delrole.ts";
+import * as m288 from "../Interaction/HybridCommands/utils/!derank.ts";
+import * as m289 from "../Interaction/HybridCommands/utils/!dm.ts";
+import * as m290 from "../Interaction/HybridCommands/utils/!embed.ts";
+import * as m291 from "../Interaction/HybridCommands/utils/!emojis.ts";
+import * as m292 from "../Interaction/HybridCommands/utils/!leash.ts";
+import * as m293 from "../Interaction/HybridCommands/utils/!massiverole.ts";
+import * as m294 from "../Interaction/HybridCommands/utils/!massmove.ts";
+import * as m295 from "../Interaction/HybridCommands/utils/!media-only.ts";
+import * as m296 from "../Interaction/HybridCommands/utils/!nickrole.ts";
+import * as m297 from "../Interaction/HybridCommands/utils/!prevnames.ts";
+import * as m298 from "../Interaction/HybridCommands/utils/!renew.ts";
+import * as m299 from "../Interaction/HybridCommands/utils/!serverinfo.ts";
+import * as m300 from "../Interaction/HybridCommands/utils/!setmentionrole.ts";
+import * as m301 from "../Interaction/HybridCommands/utils/!snipe.ts";
+import * as m302 from "../Interaction/HybridCommands/utils/!unleash.ts";
+import * as m303 from "../Interaction/HybridCommands/utils/!userinfo.ts";
+import * as m304 from "../Interaction/HybridCommands/utils/!vanity-generator.ts";
+import * as m305 from "../Interaction/HybridCommands/utils/!vc.ts";
+import * as m306 from "../Interaction/HybridCommands/utils/!wlroles.ts";
+import * as m307 from "../Interaction/HybridCommands/utils/!zip-emojis.ts";
+import * as m308 from "../Interaction/HybridCommands/utils/autopublish.ts";
 import * as m309 from "../Interaction/HybridCommands/utils/banner/!server.ts";
 import * as m310 from "../Interaction/HybridCommands/utils/banner/!user.ts";
 import * as m311 from "../Interaction/HybridCommands/utils/banner/banner.ts";
@@ -664,29 +664,29 @@ const files: Record<string, unknown> = {
 	"utils/!addrole.ts": m283,
 	"utils/!admin-users.ts": m284,
 	"utils/!allbots.ts": m285,
-	"utils/!autopublish.ts": m286,
-	"utils/!avatar.ts": m287,
-	"utils/!delrole.ts": m288,
-	"utils/!derank.ts": m289,
-	"utils/!dm.ts": m290,
-	"utils/!embed.ts": m291,
-	"utils/!emojis.ts": m292,
-	"utils/!leash.ts": m293,
-	"utils/!massiverole.ts": m294,
-	"utils/!massmove.ts": m295,
-	"utils/!media-only.ts": m296,
-	"utils/!nickrole.ts": m297,
-	"utils/!prevnames.ts": m298,
-	"utils/!renew.ts": m299,
-	"utils/!serverinfo.ts": m300,
-	"utils/!setmentionrole.ts": m301,
-	"utils/!snipe.ts": m302,
-	"utils/!unleash.ts": m303,
-	"utils/!userinfo.ts": m304,
-	"utils/!vanity-generator.ts": m305,
-	"utils/!vc.ts": m306,
-	"utils/!wlroles.ts": m307,
-	"utils/!zip-emojis.ts": m308,
+	"utils/!avatar.ts": m286,
+	"utils/!delrole.ts": m287,
+	"utils/!derank.ts": m288,
+	"utils/!dm.ts": m289,
+	"utils/!embed.ts": m290,
+	"utils/!emojis.ts": m291,
+	"utils/!leash.ts": m292,
+	"utils/!massiverole.ts": m293,
+	"utils/!massmove.ts": m294,
+	"utils/!media-only.ts": m295,
+	"utils/!nickrole.ts": m296,
+	"utils/!prevnames.ts": m297,
+	"utils/!renew.ts": m298,
+	"utils/!serverinfo.ts": m299,
+	"utils/!setmentionrole.ts": m300,
+	"utils/!snipe.ts": m301,
+	"utils/!unleash.ts": m302,
+	"utils/!userinfo.ts": m303,
+	"utils/!vanity-generator.ts": m304,
+	"utils/!vc.ts": m305,
+	"utils/!wlroles.ts": m306,
+	"utils/!zip-emojis.ts": m307,
+	"utils/autopublish.ts": m308,
 	"utils/banner/!server.ts": m309,
 	"utils/banner/!user.ts": m310,
 	"utils/banner/banner.ts": m311,

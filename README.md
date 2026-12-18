@@ -192,7 +192,7 @@ Click a category to see what it includes.
 <summary><b>📅 Automation & Scheduling</b></summary>
 
 - **Auto-Renew**: Automatically recreate channels at set intervals
-- **Auto-Publish**: Automatically publish (crosspost) every new message posted in chosen announcement channels, set from a `/utils autopublish` panel or the dashboard
+- **Auto-Publish**: Automatically publish (crosspost) every new message posted in chosen announcement channels, set from an `/autopublish` panel or the dashboard
 - **Scheduled Tasks**: Time-based command execution and automation
 - **Cooldowns**: Channel-specific slowmode management
 - **Member Counter**: Statistics channels refreshed every 5 minutes

@@ -574,32 +574,6 @@ export const command: Command = {
 			permission: PermissionFlagsBits.Administrator
 		},
 		{
-			name: "autopublish",
-
-			description:
-				"Auto-publish (crosspost) new messages posted in announcement channels",
-			description_localizations: {
-				fr: "Publier automatiquement les nouveaux messages des salons d'annonces",
-				ja: "アナウンスチャンネルの新しいメッセージを自動で公開（クロスポスト）",
-				ru: "Автоматически публиковать новые сообщения в каналах объявлений",
-				"es-ES":
-					"Publicar automáticamente los nuevos mensajes en los canales de anuncios",
-				ko: "공지 채널의 새 메시지를 자동으로 게시(크로스포스트)해요",
-				uk: "Автоматично публікувати нові повідомлення в каналах оголошень",
-				de: "Neue Nachrichten in Ankündigungskanälen automatisch veröffentlichen",
-				it: "Pubblica automaticamente i nuovi messaggi nei canali degli annunci",
-				"pt-BR":
-					"Publica automaticamente as novas mensagens nos canais de anúncios",
-				pl: "Automatycznie publikuj nowe wiadomości na kanałach ogłoszeń"
-			},
-
-			aliases: ["autopub", "crosspost"],
-
-			type: ApplicationCommandOptionType.Subcommand,
-
-			permission: PermissionFlagsBits.Administrator
-		},
-		{
 			name: "setmentionrole",
 
 			description: "Give a specific role to the user who pings me!",
