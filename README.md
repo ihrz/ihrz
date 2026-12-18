@@ -21,7 +21,7 @@
 
 **iHorizon** is a powerful and feature-rich Discord bot built with [TypeScript](https://www.typescriptlang.org/) and [discord.js](https://npmjs.com/discord.js). Designed to simplify Discord server management, it combines stability, performance, and a robust modular architecture: **715 commands** in **36 categories**, **13 languages**, a full **web dashboard**, an **AI assistant** that knows the bot inside out, and modern Discord cards (Components V2) everywhere.
 
-[**📚 Documentation (BETA)**](https://www.ihorizon.org/docs) • [**🖥️ Dashboard**](https://dash.ihorizon.org) • [**🔍 Command Search**](https://www.ihorizon.org/search) • [**💬 Support Server**](https://ihorizon.org/discord) • [**➕ Invite the Bot**](https://ihorizon.org/invite)
+[**📚 Documentation (BETA)**](https://www.ihorizon.org/docs) • [**🖥️ Dashboard**](https://dash.ihorizon.org) • [**🔍 Command Search**](https://www.ihorizon.org/search) • [**💬 Support Server**](https://www.ihorizon.org/discord) • [**➕ Invite the Bot**](https://www.ihorizon.org/invite)
 
 ---
 
@@ -303,9 +303,9 @@ That's it! The script handles everything for you: dependencies (Bun), configurat
 | 🫶 **Donate**                     | [www.ihorizon.org/donate](https://www.ihorizon.org/donate)                      |
 | 📣 **All our socials**            | [www.ihorizon.org/socials](https://www.ihorizon.org/socials)                    |
 | 🎵 **TikTok**                     | [@iHorizonBot](https://www.tiktok.com/@ihorizonbot)                             |
-| 💬 **Main Discord Server**        | [ihorizon.org/discord](https://ihorizon.org/discord)                            |
+| 💬 **Main Discord Server**        | [www.ihorizon.org/discord](https://www.ihorizon.org/discord)                            |
 | 🔗 **Backup Discord Server Link** | [discord.gg/ZpBPGNsAsu](https://discord.gg/ZpBPGNsAsu)                          |
-| 🤖 **Invite iHorizon**            | [ihorizon.org/invite](https://ihorizon.org/invite)                              |
+| 🤖 **Invite iHorizon**            | [www.ihorizon.org/invite](https://www.ihorizon.org/invite)                              |
 | 🦊 **GitLab (Main)**              | [gitlab.com/ihrz](https://gitlab.com/ihrz/ihrz)                                 |
 | 🐙 **GitHub (Mirror)**            | [github.com/ihrz/ihrz](https://github.com/ihrz/ihrz)                            |
 
@@ -438,7 +438,7 @@ iHorizon is distributed under **[CC BY-NC-SA 4.0](https://creativecommons.org/li
 
 Need help? Several options are available:
 
-**Discord Server**: Join our community at [ihorizon.org/discord](https://ihorizon.org/discord)  
+**Discord Server**: Join our community at [www.ihorizon.org/discord](https://www.ihorizon.org/discord)  
 **Documentation**: Check [www.ihorizon.org/docs](https://www.ihorizon.org/docs/)  
 **Direct Contact**: Reach out to the owners via Discord
 
