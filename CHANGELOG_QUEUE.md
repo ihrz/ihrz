@@ -22,6 +22,15 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🚪 Appeal server — give banned members a way back
+
+- Choose an **appeal server** from the dashboard (**Moderation › Appeal server**): turn it on and pick one of your servers where iHorizon is present
+- From then on, every member iHorizon bans first receives a **DM with an invite** to that server, sent just before the ban, so they can appeal instead of being shut out with no way back
+- It covers **every ban iHorizon places on your server** — a `/ban`, a temporary ban, a warning sanction, the anti-spam, the protection, the honeypot, the anti-alt verification, an account that is too new, or a ban from the dashboard
+- **Off by default**: leave it off and nothing changes — no invite is sent
+
+---
+
 ## 📊 Member counters — one panel for every counter
 
 - **`/membercount`** opens a panel instead of taking three options: pick a counter (members, online members, bots, members in voice, boosts, roles, channels), then its voice channel, or press **Create the channel** and iHorizon makes a locked voice channel at the top of the server. **Change the name** keeps your own text around the number, **Turn off** pauses a counter, **Remove** forgets it; every change is saved and shown at once, and the card shows what each channel displays right now
@@ -734,3 +743,4 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Dashboard** (phone): a module you can't open (administrators or owner only) no longer scrolls for nothing, and has an arrow back to the server's modules at the top left, like every module; a page opened from far down a list starts at its top
 - **ihorizon.org** (phone): the code page no longer scrolls sideways
 - **Prefix commands** no longer answer twice: a command that shows a loading message and then its result — like `=derank` — now edits that first message instead of posting a second one (slash commands already did)
+- **Welcomer / goodbye**: when a welcome or leave message uses both the banner image and an embed, the banner now appears inside the embed (as its image) instead of floating as a separate attachment below it — unless the embed already has its own image

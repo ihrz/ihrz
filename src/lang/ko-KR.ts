@@ -2523,6 +2523,20 @@ export default {
 	ban_logs_embed_description:
 		"<@${authorId}> 님이 <@${memberId}> 님을 차단했어요",
 
+	// 이의 제기 서버 (GUILD.APPEAL): 차단 DM에 추가되거나 사일런트 차단 시 전송
+	appeal_server_ban_dm:
+		"이 차단은 이 서버의 이의 제기 서버에서 이의를 제기할 수 있어요: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"**${guildName}** 서버에서 차단되었어요. 여기에서 이 차단에 이의를 제기할 수 있어요: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | 이의 제기 서버가 이제 **${guildName}** (으)로 설정되었어요. 차단된 멤버는 차단 전에 그 서버 초대를 받게 돼요.",
+	appeal_server_disabled:
+		"${emoji_Yes} | 이의 제기 서버가 꺼졌어요. 차단된 멤버는 더 이상 이의 제기 초대를 받지 않아요.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon이 그 서버에 없거나 거기에서 초대를 만들 수 없어요. iHorizon이 있는 서버를 골라 주세요.",
+	appeal_server_missing_arg:
+		"${emoji_No} | 이의 제기 서버의 ID를 입력하거나, 끄려면 `off` 를 입력해 주세요.",
+
 	// /kick
 	kick_not_permission: "${emoji_No} | 멤버를 추방할 권한이 없어요.",
 	kick_dont_have_permission:

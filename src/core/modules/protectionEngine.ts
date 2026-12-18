@@ -58,6 +58,7 @@ import {
 } from "./auditEntry.js";
 
 import { DatabaseStructure } from "../../../types/database_structure.js";
+import { notifyAppeal } from "./appealServer.js";
 
 type ProtectionRuleKey =
 	| "webhook"
@@ -1120,6 +1121,11 @@ async function restore(
 			await guild.bans.remove(targetId, reason);
 			return;
 		case AuditLogEvent.MemberBanRemove:
+			await notifyAppeal(
+				guild,
+				targetId,
+				await guild.client.func.getLanguageData(guild.id)
+			).catch(() => {});
 			await guild.bans.create(targetId, { reason });
 			return;
 		case AuditLogEvent.WebhookCreate:

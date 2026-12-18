@@ -2705,6 +2705,20 @@ export default {
 	ban_logs_embed_description:
 		"<@${memberId}> a été banni par <@${authorId}>.",
 
+	// Serveur de recours (GUILD.APPEAL) : collé au MP de ban, ou envoyé sur un ban silencieux
+	appeal_server_ban_dm:
+		"Tu peux contester ce ban sur le serveur de recours de ce serveur : ${invite}",
+	appeal_server_ban_dm_standalone:
+		"T'as été ban de **${guildName}**. Tu peux contester ce ban ici : ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | Le serveur de recours c'est maintenant **${guildName}**. Les bannis choperont une invit' avant de se faire ban.",
+	appeal_server_disabled:
+		"${emoji_Yes} | Le serveur de recours est coupé. Les bannis n'auront plus d'invit' de recours.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon est pas sur ce serveur, ou peut pas y créer d'invit'. Choisis un serveur où iHorizon est présent.",
+	appeal_server_missing_arg:
+		"${emoji_No} | File l'ID du serveur de recours, ou `off` pour le couper.",
+
 	// /kick
 	kick_not_permission:
 		"${emoji_No} | Tu n'avez pas la permission d'expulser des membres.",

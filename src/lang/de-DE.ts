@@ -2686,6 +2686,20 @@ export default {
 	ban_logs_embed_title: "Ban-Logs",
 	ban_logs_embed_description: "<@${memberId}> gebannt von <@${authorId}>",
 
+	// Einspruchsserver (GUILD.APPEAL): an eine Bann-DM angehängt oder bei einem stillen Bann gesendet
+	appeal_server_ban_dm:
+		"Sie können diesen Bann auf dem Einspruchsserver dieses Servers anfechten: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"Sie wurden von **${guildName}** gebannt. Sie können diesen Bann hier anfechten: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | Der Einspruchsserver ist jetzt **${guildName}**. Gebannte Mitglieder erhalten vor dem Bann eine Einladung dorthin.",
+	appeal_server_disabled:
+		"${emoji_Yes} | Der Einspruchsserver ist deaktiviert. Gebannte Mitglieder erhalten keine Einspruchseinladung mehr.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon ist nicht auf diesem Server oder kann dort keine Einladung erstellen. Wählen Sie einen Server, auf dem iHorizon ist.",
+	appeal_server_missing_arg:
+		"${emoji_No} | Geben Sie die ID des Einspruchsservers an oder `off`, um ihn zu deaktivieren.",
+
 	// /kick
 	kick_not_permission:
 		"${emoji_No} | Sie haben keine Berechtigung, Mitglieder zu kicken.",

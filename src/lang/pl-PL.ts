@@ -2158,6 +2158,21 @@ export default {
 	ban_logs_embed_title: "Logi banów",
 	ban_logs_embed_description:
 		"<@${memberId}> zbanowany(-a) przez <@${authorId}>",
+
+	// Serwer odwołań (GUILD.APPEAL): dołączany do DM o banie lub wysyłany przy cichym banie
+	appeal_server_ban_dm:
+		"Możesz odwołać się od tego bana na serwerze odwołań tego serwera: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"Zostałeś(-aś) zbanowany(-a) na **${guildName}**. Możesz odwołać się od tego bana tutaj: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | Serwer odwołań to teraz **${guildName}**. Zbanowani członkowie otrzymają do niego zaproszenie przed banem.",
+	appeal_server_disabled:
+		"${emoji_Yes} | Serwer odwołań jest wyłączony. Zbanowani członkowie nie będą już otrzymywać zaproszenia do odwołania.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon nie jest na tym serwerze lub nie może tam utworzyć zaproszenia. Wybierz serwer, na którym jest iHorizon.",
+	appeal_server_missing_arg:
+		"${emoji_No} | Podaj ID serwera odwołań lub `off`, aby go wyłączyć.",
+
 	kick_not_permission:
 		"${emoji_No} | Nie masz uprawnień do wyrzucania członków.",
 	kick_dont_have_permission:
@@ -3750,7 +3765,8 @@ export default {
 		"Uwaga ${mentionedMembers}, spamujesz i możesz zostać ukarany.",
 	antispam_more_ban_msg:
 		" Jeśli będziesz kontynuować, zostaniesz zbanowany na serwerze.",
-	antispam_more_mute_msg: " Jeśli będziesz kontynuować, zostaniesz wyciszony.",
+	antispam_more_mute_msg:
+		" Jeśli będziesz kontynuować, zostaniesz wyciszony.",
 	antispam_more_kick_msg:
 		" Jeśli będziesz kontynuować, zostaniesz wyrzucony z serwera.",
 	antispam_log_embed_title: "[AntiSpam] Nowa akcja: ${actionType}",

@@ -32,6 +32,7 @@ import { UnifiedDatabase } from "../../core/database/types.js";
 import { tempTable } from "../client/ready.js";
 import { LanguageData } from "../../../types/languageData.js";
 import { findAntipubRule } from "../../core/modules/automodRules.js";
+import { notifyAppeal } from "../../core/modules/appealServer.js";
 
 // Hosts whose links are allowed (subdomains included).
 const WHITELIST = [
@@ -84,6 +85,9 @@ async function applySanction(
 	try {
 		switch (LOG.punishementType) {
 			case "ban":
+				await notifyAppeal(message.guild!, message.author.id, lang).catch(
+					() => {}
+				);
 				await message.guild!.members.ban(message.author, {
 					reason: "Ban by PUNISHPUB"
 				});

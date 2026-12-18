@@ -2661,6 +2661,20 @@ export default {
 	ban_logs_embed_title: "Log del Ban",
 	ban_logs_embed_description: "<@${memberId}> bannato da <@${authorId}>",
 
+	// Server dei ricorsi (GUILD.APPEAL): aggiunto a un DM di ban, o inviato in caso di ban silenzioso
+	appeal_server_ban_dm:
+		"Puoi fare ricorso contro questo ban sul server dei ricorsi di questo server: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"Sei stato bannato da **${guildName}**. Puoi fare ricorso contro questo ban qui: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | Il server dei ricorsi ora è **${guildName}**. I membri bannati riceveranno un invito ad esso prima del ban.",
+	appeal_server_disabled:
+		"${emoji_Yes} | Il server dei ricorsi è disattivato. I membri bannati non riceveranno più un invito per il ricorso.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon non è in quel server, oppure non può crearvi un invito. Scegli un server in cui è presente iHorizon.",
+	appeal_server_missing_arg:
+		"${emoji_No} | Fornisci l'ID del server dei ricorsi, oppure `off` per disattivarlo.",
+
 	// /kick
 	kick_not_permission:
 		"${emoji_No} | Non hai il permesso di espellere i membri.",

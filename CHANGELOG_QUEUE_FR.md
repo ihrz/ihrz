@@ -22,6 +22,15 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 🚪 Serveur d'appel — laissez les membres bannis faire appel
+
+- Choisissez un **serveur d'appel** depuis le dashboard (**Modération › Serveur d'appel**) : activez-le et choisissez un de vos serveurs où iHorizon est présent
+- Dès lors, chaque membre qu'iHorizon bannit reçoit d'abord un **MP avec une invitation** vers ce serveur, envoyé juste avant le ban, pour qu'il puisse faire appel au lieu d'être exclu sans retour possible
+- Ça marche pour **chaque ban qu'iHorizon pose sur votre serveur** — un `/ban`, un ban temporaire, une sanction d'avertissement, l'anti-spam, la protection, le honeypot, la vérification anti-alt, un compte trop récent, ou un ban depuis le dashboard
+- **Désactivé par défaut** : laissez-le éteint et rien ne change — aucune invitation n'est envoyée
+
+---
+
 ## 📊 Compteurs de membres — un panneau pour tous les compteurs
 
 - **`/membercount`** ouvre un panneau au lieu de demander trois options : choisissez un compteur (membres, membres en ligne, bots, membres en vocal, boosts, rôles, salons), puis son salon vocal, ou appuyez sur **Créer le salon** et iHorizon crée un salon vocal verrouillé en haut du serveur. **Changer le nom** garde votre texte autour du nombre, **Désactiver** met un compteur en pause, **Retirer** l'oublie ; chaque changement est enregistré et affiché tout de suite, et la carte montre ce qu'affiche chaque salon en ce moment
@@ -734,3 +743,4 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **Dashboard** (téléphone) : un module qu'on ne peut pas ouvrir (réservé aux administrateurs ou au propriétaire) ne défile plus pour rien, et a une flèche pour revenir aux modules du serveur en haut à gauche, comme chaque module ; une page ouverte depuis le bas d'une liste s'ouvre en haut
 - **ihorizon.org** (téléphone) : la page du code ne défile plus sur le côté
 - **Les commandes en préfixe** ne répondent plus deux fois : une commande qui affiche un message de chargement puis son résultat — comme `=derank` — modifie désormais ce premier message au lieu d'en poster un second (les commandes slash le faisaient déjà)
+- **Bienvenue / au revoir** : quand un message de bienvenue ou de départ utilise à la fois l'image bannière et un embed, la bannière s'affiche maintenant dans l'embed (comme son image) au lieu de flotter en pièce jointe en dessous — sauf si l'embed a déjà sa propre image

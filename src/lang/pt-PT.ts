@@ -2654,6 +2654,20 @@ export default {
 	ban_logs_embed_title: "Logs de Banimento",
 	ban_logs_embed_description: "<@${memberId}> banido por <@${authorId}>",
 
+	// Servidor de recursos (GUILD.APPEAL): anexado a uma DM de banimento, ou enviado num banimento silencioso
+	appeal_server_ban_dm:
+		"Você pode recorrer deste banimento no servidor de recursos deste servidor: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"Você foi banido de **${guildName}**. Você pode recorrer deste banimento aqui: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | O servidor de recursos agora é **${guildName}**. Os membros banidos receberão um convite para ele antes do banimento.",
+	appeal_server_disabled:
+		"${emoji_Yes} | O servidor de recursos está desativado. Os membros banidos não receberão mais um convite de recurso.",
+	appeal_server_invalid:
+		"${emoji_No} | O iHorizon não está nesse servidor, ou não consegue criar um convite lá. Escolha um servidor em que o iHorizon esteja.",
+	appeal_server_missing_arg:
+		"${emoji_No} | Forneça o ID do servidor de recursos, ou `off` para desativá-lo.",
+
 	// /kick
 	kick_not_permission:
 		"${emoji_No} | Você não tem permissão para expulsar membros.",

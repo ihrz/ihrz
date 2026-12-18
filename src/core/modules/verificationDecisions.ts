@@ -54,6 +54,7 @@ import {
 	type LogCardOptions
 } from "./logCard.js";
 import { buildCard, pageLabel } from "./uiCard.js";
+import { notifyAppeal } from "./appealServer.js";
 import {
 	approveMember,
 	getVerifyConfig,
@@ -292,6 +293,8 @@ async function decide(
 			DM[decision]
 		);
 		const reason = holdActionReason(lang, hold);
+		if (decision === "ban")
+			await notifyAppeal(guild, userId, lang).catch(() => {});
 		const done =
 			decision === "kick"
 				? await member!

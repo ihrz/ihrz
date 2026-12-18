@@ -40,6 +40,7 @@ import logger from "../logger.js";
 import { DANGEROUS_FLAGS } from "./dangerousPermissions.js";
 import { type LogCardOptions, type LogKind, sendLogCard } from "./logCard.js";
 import { buildCard, cardPayload } from "./uiCard.js";
+import { notifyAppeal } from "./appealServer.js";
 
 type VerifyConfig = DatabaseStructure.VerifyConfig;
 type VerifyPrint = DatabaseStructure.VerifyPrint;
@@ -1217,11 +1218,13 @@ export async function handleVerifySubmitted(
 				.kick(reason)
 				.then(() => "kicked" as const)
 				.catch(() => "held" as const);
-		else if (action === "ban" && member.bannable)
+		else if (action === "ban" && member.bannable) {
+			await notifyAppeal(guild, member.id, lang).catch(() => {});
 			outcome = await guild.members
 				.ban(member, { reason })
 				.then(() => "banned" as const)
 				.catch(() => "held" as const);
+		}
 	}
 
 	const authRestore = savedForAuthRestore(event, outcome);

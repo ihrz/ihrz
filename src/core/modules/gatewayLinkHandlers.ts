@@ -77,6 +77,7 @@ import {
 	roleProblem,
 	sendVerifyPanel
 } from "./verification.js";
+import { notifyAppeal } from "./appealServer.js";
 
 type Schema = DatabaseStructure.DbGuildObject;
 
@@ -643,6 +644,8 @@ const handlers: Record<string, ChangeHandler> = {
 				continue;
 			}
 			const reason = next[userId]?.reason || "No reason provided";
+			const lang = await client.func.getLanguageData(guild.id);
+			await notifyAppeal(guild, userId, lang).catch(() => {});
 			const ok = await guild.members
 				.ban(userId, { reason })
 				.then(() => true)
