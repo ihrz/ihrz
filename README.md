@@ -1,16 +1,14 @@
 <div align="center">
 
+<img src="assets/ihorizon-banner.svg" alt="iHorizon" width="540">
+
+<br>
+<br>
+
 # 🌐 iHorizon
 
 ### _The most complete Discord bot on GitLab & GitHub_
 
-<br>
-<br>
-<br>
-
-<img src="https://www.ihorizon.org/assets/img/ihorizon.png" width="15%">
-
-<br>
 <br>
 <br>
 
