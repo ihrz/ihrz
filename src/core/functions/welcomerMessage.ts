@@ -55,6 +55,11 @@ export default async function welcomerMessage(
 
 	if (!useComponents) {
 		const files: AttachmentBuilder[] = [];
+		// With an embed, drop the welcome/leave banner INTO the embed as its
+		// image, so it renders inside the embed instead of floating as a
+		// separate attachment below it. Only when the embed has no image of its
+		// own — a custom image the member set is left untouched.
+		let outEmbed = embed;
 
 		if (hasBanner) {
 			files.push(
@@ -62,13 +67,19 @@ export default async function welcomerMessage(
 					name: bannerName
 				})
 			);
+			if (outEmbed && !outEmbed.image?.url) {
+				outEmbed = {
+					...outEmbed,
+					image: { url: `attachment://${bannerName}` }
+				};
+			}
 		}
 
-		if (!options.message && !embed && !hasBanner) return null;
+		if (!options.message && !outEmbed && !hasBanner) return null;
 
 		return await member.client.func.method.channelSend(channel, {
 			content: options.message || undefined,
-			embeds: embed ? [embed] : undefined,
+			embeds: outEmbed ? [outEmbed] : undefined,
 			files: files.length > 0 ? files : undefined,
 			allowedMentions: { parse: [], repliedUser: false }
 		});

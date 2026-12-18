@@ -2667,6 +2667,20 @@ export default {
 	ban_logs_embed_description:
 		"<@${memberId}> ha sido baneado por <@${authorId}>",
 
+	// Servidor de apelaciones (GUILD.APPEAL): añadido a un MD de baneo, o enviado en un baneo silencioso
+	appeal_server_ban_dm:
+		"Puedes apelar este baneo en el servidor de apelaciones de este servidor: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"Has sido baneado de **${guildName}**. Puedes apelar este baneo aquí: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | El servidor de apelaciones ahora es **${guildName}**. Los miembros baneados recibirán una invitación a él antes del baneo.",
+	appeal_server_disabled:
+		"${emoji_Yes} | El servidor de apelaciones está desactivado. Los miembros baneados ya no recibirán una invitación de apelación.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon no está en ese servidor, o no puede crear una invitación allí. Elige un servidor en el que esté iHorizon.",
+	appeal_server_missing_arg:
+		"${emoji_No} | Indica el ID del servidor de apelaciones, o `off` para desactivarlo.",
+
 	// /kick
 	kick_not_permission:
 		"${emoji_No} | No tienes permiso para expulsar miembros.",

@@ -2591,6 +2591,20 @@ const enUS = {
 	ban_logs_embed_title: "Ban Logs",
 	ban_logs_embed_description: "<@${memberId}> banned by <@${authorId}>",
 
+	// Appeal server (GUILD.APPEAL): appended to a ban DM, or sent on a silent ban
+	appeal_server_ban_dm:
+		"You can appeal this ban on this server's appeal server: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"You have been banned from **${guildName}**. You can appeal this ban here: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | The appeal server is now **${guildName}**. Banned members will get an invite to it before the ban.",
+	appeal_server_disabled:
+		"${emoji_Yes} | The appeal server is off. Banned members will no longer get an appeal invite.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon is not in that server, or can't create an invite there. Pick a server iHorizon is in.",
+	appeal_server_missing_arg:
+		"${emoji_No} | Give the appeal server's ID, or `off` to turn it off.",
+
 	// /kick
 	kick_not_permission:
 		"${emoji_No} | You don't have permission to kick members.",

@@ -888,6 +888,23 @@ export namespace DatabaseStructure {
 		GOOGLE_FORMS?: GoogleFormsConfig;
 		BOOST_MESSAGE?: BoostMessageSchema;
 		GIVEAWAY_CONFIG?: GiveawayConfigSchema;
+		APPEAL?: AppealServerSchema;
+	}
+
+	// ---- Appeal server for bans (`{guildId}.GUILD.APPEAL`, table `json`) ----
+	// When enabled, a member banned by iHorizon on this server is DM'd an invite
+	// to the appeal server (`serverId`, a guild iHorizon is in) right before the
+	// ban. The bot creates and caches the invite itself
+	// (src/core/modules/appealServer.ts); `invite` is that cache. Set with
+	// `/guildconfig set appeal-server` (Administrator) and the dashboard module.
+	// When `enabled` is false (the default), nothing is sent and no ban path is
+	// affected.
+	export interface AppealServerSchema {
+		enabled: boolean;
+		/** The appeal server the admin picked (a guild iHorizon shares). */
+		serverId?: string;
+		/** Invite URL to `serverId` cached by the bot (`discord.gg/<code>`). */
+		invite?: string;
 	}
 
 	// ---- Look of the giveaways (`{guildId}.GUILD.GIVEAWAY_CONFIG`, table `json`) ----

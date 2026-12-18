@@ -47,6 +47,7 @@ import {
 } from "discord.js";
 import { isMap } from "../functions/typeGuards.js";
 import { LanguageData } from "../../../types/languageData.js";
+import { appealDmLine } from "./appealServer.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
 import { processBatch } from "../functions/batchProcessor.js";
 import {
@@ -407,10 +408,12 @@ export async function banUser(
 		if (!member.bannable) return refuse("not_bannable");
 	}
 
+	const appeal = await appealDmLine(guild, lang);
 	user.send({
-		content: lang.ban_message_to_the_banned_member
-			.replace("${guildName}", guild.name)
-			.replace("${reason}", reason)
+		content:
+			lang.ban_message_to_the_banned_member
+				.replace("${guildName}", guild.name)
+				.replace("${reason}", reason) + appeal
 	}).catch(() => false);
 
 	const banned = await guild.bans

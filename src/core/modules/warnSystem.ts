@@ -37,6 +37,7 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../types/languageData.js";
+import { notifyAppeal } from "./appealServer.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
 import { generatePassword } from "../functions/random.js";
 import {
@@ -234,6 +235,7 @@ async function applySanction(
 			await member.kick(reason);
 		} else {
 			if (!member.bannable) return { applied: false };
+			await notifyAppeal(member.guild, member.id, lang).catch(() => {});
 			await member.guild.bans.create(member.id, { reason });
 		}
 		return { applied: true };

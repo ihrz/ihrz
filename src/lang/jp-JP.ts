@@ -2608,6 +2608,20 @@ export default {
 	ban_logs_embed_description:
 		"<@${authorId}> によって <@${memberId}> がBANされました。",
 
+	// 異議申し立てサーバー (GUILD.APPEAL)：BANのDMに追加、またはサイレントBAN時に送信
+	appeal_server_ban_dm:
+		"このBANは、このサーバーの異議申し立てサーバーで申し立てできます：${invite}",
+	appeal_server_ban_dm_standalone:
+		"**${guildName}** からBANされました。こちらでこのBANに異議を申し立てできます：${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | 異議申し立てサーバーを **${guildName}** に設定しました。BANされたメンバーは、BANの前にその招待を受け取ります。",
+	appeal_server_disabled:
+		"${emoji_Yes} | 異議申し立てサーバーを無効にしました。BANされたメンバーに異議申し立ての招待は送られなくなります。",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizonはそのサーバーにいないか、そこで招待を作成できません。iHorizonがいるサーバーを選んでください。",
+	appeal_server_missing_arg:
+		"${emoji_No} | 異議申し立てサーバーのIDを指定するか、無効にするには `off` を指定してください。",
+
 	// /kick
 	kick_not_permission: "${emoji_No} | メンバーをキックする権限がありません。",
 	kick_dont_have_permission:

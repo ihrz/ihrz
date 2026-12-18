@@ -54,6 +54,7 @@ import {
 	iHorizonAssetURL
 } from "../functions/iHorizonAssets.js";
 import wait from "../functions/wait.js";
+import { notifyAppeal } from "./appealServer.js";
 
 const HONEYPOT_WINDOW_MS = 1000 * 60 * 60 * 2;
 export const HONEYPOT_EMBED_COLOR = "#D88A3D";
@@ -315,6 +316,14 @@ async function applyConfiguredAction(
 				return "failed";
 			}
 
+			if (message.guild) {
+				const lang = await message.guild.client.func.getLanguageData(
+					message.guild.id
+				);
+				await notifyAppeal(message.guild, message.author.id, lang).catch(
+					() => {}
+				);
+			}
 			const banResult = await message.guild?.members
 				.ban(message.author.id, {
 					reason: "Honeypot triggered",

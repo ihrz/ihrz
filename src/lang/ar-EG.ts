@@ -2483,6 +2483,20 @@ export default {
 	ban_logs_embed_title: "سجلات الحظر",
 	ban_logs_embed_description: "<@${memberId}> تم حظره بواسطة <@${authorId}>",
 
+	// خادم الاعتراضات (GUILD.APPEAL): يُضاف إلى رسالة الحظر الخاصة، أو يُرسَل عند الحظر الصامت
+	appeal_server_ban_dm:
+		"يمكنك الاعتراض على هذا الحظر على خادم الاعتراضات الخاص بهذا الخادم: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"لقد تم حظرك من **${guildName}**. يمكنك الاعتراض على هذا الحظر هنا: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | أصبح خادم الاعتراضات الآن **${guildName}**. سيحصل الأعضاء المحظورون على دعوة إليه قبل الحظر.",
+	appeal_server_disabled:
+		"${emoji_Yes} | تم إيقاف خادم الاعتراضات. لن يحصل الأعضاء المحظورون بعد الآن على دعوة للاعتراض.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon غير موجود في هذا الخادم، أو لا يمكنه إنشاء دعوة هناك. اختر خادمًا يوجد فيه iHorizon.",
+	appeal_server_missing_arg:
+		"${emoji_No} | قدّم معرّف خادم الاعتراضات، أو `off` لإيقافه.",
+
 	// /kick
 	kick_not_permission: "${emoji_No} | ليس لديك إذن لطرد الأعضاء.",
 	kick_dont_have_permission: "${emoji_No} | ليس لدي إذن لطرد الأعضاء!",

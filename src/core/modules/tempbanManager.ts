@@ -21,6 +21,7 @@
 
 import { Client, Guild, User } from "discord.js";
 import { DatabaseStructure } from "../../../types/database_structure";
+import { notifyAppeal } from "./appealServer.js";
 
 const UNKNOWN_BAN_CODE = 10026;
 
@@ -63,6 +64,8 @@ export class TempbanManager {
 		reason?: string
 	): Promise<boolean> {
 		try {
+			const lang = await this.client.func.getLanguageData(guild.id);
+			await notifyAppeal(guild, user.id, lang).catch(() => {});
 			// Ban the user from the guild
 			await guild.members.ban(user, {
 				reason: reason || "No reason provided"

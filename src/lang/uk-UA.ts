@@ -2153,6 +2153,21 @@ export default {
 	ban_logs_embed_title: "Логи блокувань",
 	ban_logs_embed_description:
 		"<@${memberId}> заблокований користувачем <@${authorId}>",
+
+	// Сервер оскаржень (GUILD.APPEAL): додається до ПП про блокування або надсилається при тихому блокуванні
+	appeal_server_ban_dm:
+		"Ви можете оскаржити це блокування на сервері оскаржень цього сервера: ${invite}",
+	appeal_server_ban_dm_standalone:
+		"Вас заблоковано на **${guildName}**. Ви можете оскаржити це блокування тут: ${invite}",
+	appeal_server_set:
+		"${emoji_Yes} | Сервер оскаржень тепер **${guildName}**. Заблоковані учасники отримають запрошення на нього перед блокуванням.",
+	appeal_server_disabled:
+		"${emoji_Yes} | Сервер оскаржень вимкнено. Заблоковані учасники більше не отримуватимуть запрошення для оскарження.",
+	appeal_server_invalid:
+		"${emoji_No} | iHorizon відсутній на цьому сервері або не може створити там запрошення. Виберіть сервер, на якому є iHorizon.",
+	appeal_server_missing_arg:
+		"${emoji_No} | Вкажіть ID сервера оскаржень або `off`, щоб його вимкнути.",
+
 	kick_not_permission:
 		"${emoji_No} | У вас немає дозволу на вигнання учасників.",
 	kick_dont_have_permission:

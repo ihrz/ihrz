@@ -22,6 +22,15 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 🚪 Serveur d'appel — laissez les membres bannis faire appel
+
+- Choisissez un **serveur d'appel** depuis le dashboard (**Modération › Serveur d'appel**) : activez-le et choisissez un de vos serveurs où iHorizon est présent
+- Dès lors, chaque membre qu'iHorizon bannit reçoit d'abord un **MP avec une invitation** vers ce serveur, envoyé juste avant le ban, pour qu'il puisse faire appel au lieu d'être exclu sans retour possible
+- Ça marche pour **chaque ban qu'iHorizon pose sur votre serveur** — un `/ban`, un ban temporaire, une sanction d'avertissement, l'anti-spam, la protection, le honeypot, la vérification anti-alt, un compte trop récent, ou un ban depuis le dashboard
+- **Désactivé par défaut** : laissez-le éteint et rien ne change — aucune invitation n'est envoyée
+
+---
+
 ## 📊 Compteurs de membres — un panneau pour tous les compteurs
 
 - **`/membercount`** ouvre un panneau au lieu de demander trois options : choisissez un compteur (membres, membres en ligne, bots, membres en vocal, boosts, rôles, salons), puis son salon vocal, ou appuyez sur **Créer le salon** et iHorizon crée un salon vocal verrouillé en haut du serveur. **Changer le nom** garde votre texte autour du nombre, **Désactiver** met un compteur en pause, **Retirer** l'oublie ; chaque changement est enregistré et affiché tout de suite, et la carte montre ce qu'affiche chaque salon en ce moment
@@ -56,7 +65,7 @@ iHorizon est sur **TikTok** : suivez [@iHorizonBot](https://www.tiktok.com/@ihor
 
 ## 📥 Mes données — téléchargez tout ce qu'iHorizon garde sur vous
 
-La nouvelle page **Paramètres › Mes données** du dashboard donne un seul fichier (JSON) avec tout ce qu'iHorizon garde sur votre compte Discord : profil, anciens pseudos, carte publique, XP, économie, invitations, avertissements et statistiques sur chacun de vos serveurs, vérification, AuthRestore, playlists, rappels, liste des sauvegardes, vos commandes des 90 derniers jours, vos questions à l'assistant IA et vos signalements de bugs. Elle dit aussi ce qui n'y est pas et comment corriger ou effacer. Vos jetons Discord et les données des autres n'y sont jamais. La page reste ouverte à tous, quel que soit le mode d'accès du dashboard. Les owners du bot peuvent exporter n'importe quel compte pour répondre à une demande envoyée à appeal@ihorizon.org.
+La nouvelle page **Paramètres › Mes données** du dashboard donne, une fois tous les 30 jours, un seul fichier (JSON) avec tout ce qu'iHorizon garde sur votre compte Discord : profil, anciens pseudos, carte publique, XP, économie, invitations, avertissements et statistiques sur chacun de vos serveurs, vérification, AuthRestore, playlists, rappels, liste des sauvegardes, vos commandes des 90 derniers jours, vos questions à l'assistant IA et vos signalements de bugs. Elle dit aussi ce qui n'y est pas et comment corriger ou effacer. Vos jetons Discord et les données des autres n'y sont jamais. La page reste ouverte à tous, quel que soit le mode d'accès du dashboard. Les owners du bot peuvent exporter n'importe quel compte pour répondre à une demande envoyée à appeal@ihorizon.org.
 
 ---
 
@@ -465,6 +474,8 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 ## 🛠️ Corrections & améliorations
 - **Anti-spam** : l'avertissement ne colle plus ses deux phrases en anglais, en arabe, en coréen et en polonais (« …may be punished.If you continue… »)
 - **Site** : la [page Botillon](https://www.ihorizon.org/botillon) et les questions de l'accueil montrent les derniers avis sur iHorizon laissés sur Botillon, et le pied de page indique que le bot y est référencé
+- **Site** : un lien cliqué en bas d'une page (ceux du pied de page) ouvre la page suivante en haut ; dans Firefox et Zen, elle pouvait s'ouvrir à mi-hauteur et grisée. Un lien vers la page déjà ouverte ramène en haut
+- **Dashboard** : les pages de statistiques (logs des commandes, vérification, statistiques du serveur) ne laissent plus défiler dans un vide sous les graphiques, qui grandissait avec la période (90 jours)
 - **Confidentialité** : la [politique de confidentialité](https://www.ihorizon.org/policy) nomme maintenant Discord parmi les destinataires, donne les garanties des transferts hors de l'UE (Data Privacy Framework, clauses contractuelles types), explique qui fait quoi entre iHorizon et l'équipe d'un serveur, et indique l'âge minimum ; la FAQ de l'accueil n'affirme plus qu'aucun message n'est stocké, et dit quels modules peuvent être coupés
 - **Blacklist globale** : quand une inscription est levée, ses bannissements sont levés sur tous les serveurs où iHorizon peut bannir, et plus seulement sur ceux de 500 membres ou moins (un bannissement posé par un serveur pour une autre raison reste)
 - **Statistiques** : les statistiques de messages et de vocal de plus de 30 jours sont maintenant supprimées chaque jour, et plus seulement au redémarrage du bot
@@ -731,3 +742,5 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **Dashboard › Assistant** (téléphone) : le panneau tient dans la partie visible de l'écran quand le clavier est ouvert, son en-tête ne disparaît plus, la page derrière ne défile plus et le clavier ne s'ouvre qu'en touchant le champ
 - **Dashboard** (téléphone) : un module qu'on ne peut pas ouvrir (réservé aux administrateurs ou au propriétaire) ne défile plus pour rien, et a une flèche pour revenir aux modules du serveur en haut à gauche, comme chaque module ; une page ouverte depuis le bas d'une liste s'ouvre en haut
 - **ihorizon.org** (téléphone) : la page du code ne défile plus sur le côté
+- **Les commandes en préfixe** ne répondent plus deux fois : une commande qui affiche un message de chargement puis son résultat — comme `=derank` — modifie désormais ce premier message au lieu d'en poster un second (les commandes slash le faisaient déjà)
+- **Bienvenue / au revoir** : quand un message de bienvenue ou de départ utilise à la fois l'image bannière et un embed, la bannière s'affiche maintenant dans l'embed (comme son image) au lieu de flotter en pièce jointe en dessous — sauf si l'embed a déjà sa propre image

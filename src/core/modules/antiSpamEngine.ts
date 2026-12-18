@@ -54,6 +54,7 @@ import {
 	cardPayload,
 	notice
 } from "./uiCard.js";
+import { notifyAppeal } from "./appealServer.js";
 
 interface TrackedMessage {
 	id: string;
@@ -323,6 +324,7 @@ async function punish(
 			return true;
 		case "ban":
 			if (!member.bannable) return false;
+			await notifyAppeal(member.guild, member.id, lang).catch(() => {});
 			await member.ban({ reason: "Spamming!" });
 			return true;
 		default:
