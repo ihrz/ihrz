@@ -6,7 +6,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ## 📣 Auto-publish — crosspost your announcements automatically
 
-- Turn on **auto-publish** with `/autopublish` (a channel menu picks the announcement channels, a button flips it on or off, and **Save** stores it) or the dashboard
+- Turn on **auto-publish** with `/utilss autopublish` (a channel menu picks the announcement channels, a button flips it on or off, and **Save** stores it) or the dashboard
 - From then on, every new message posted in one of the chosen **announcement channels** is **published automatically** to the servers that follow them — no more pressing *Publish* by hand
 - Works only in announcement channels, skips anything already published, and stays quiet when iHorizon is missing **Manage Messages** there
 - **Off by default**: leave it off and nothing is crossposted
