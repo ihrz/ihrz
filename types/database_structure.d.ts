@@ -1710,5 +1710,12 @@ export namespace DatabaseStructure {
 		 * in time: bot offline, late or failing). Absent on older records.
 		 */
 		memberStatus?: "found" | "not_found" | "no_question" | "unknown";
+		/**
+		 * The applicant was on a blacklist (the link's own list, the server's,
+		 * or iHorizon's global one). Written by the gateway from the submit
+		 * ack's `autoRefused` (dash_gforms::set_member); read by the dashboard
+		 * to list these responses apart. Absent (never `false`) otherwise.
+		 */
+		blacklisted?: boolean;
 	}
 }
