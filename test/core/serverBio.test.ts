@@ -50,7 +50,7 @@ describe("server bio", () => {
 			expect(bio.split("\n").length, file).toBe(3);
 			expect(bio, file).toContain(emojis.Wink);
 			expect(bio, file).not.toContain("{");
-			expect(bio, file).toContain("https://www.ihorizon.org");
+			expect(bio, file).toContain("https://bot.ihorizon.org");
 		}
 	});
 });

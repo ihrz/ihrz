@@ -3252,7 +3252,7 @@ export default {
 	var_nm_error_occured:
 		"# Ocorreu um problema durante a ${type} do modo nocturno.\n",
 	nightmode_embed_desc:
-		"# ⭐️ Modo Nocturno\n> *O que é o modo nocturno?* O modo nocturno é uma segurança **[feita pelo iHorizon](https://www.ihorizon.org)** que permite desactivar todas as permissões de administrador num servidor Discord durante um período determinado.\n> *Por exemplo, estás num servidor Discord com muitos staff, queres remover todas as permissões de admin durante a noite para evitar um raid, um snipe de vanity Discord, etc*\n> *Estás no lugar certo meu caro. **iHorizon será sempre a solução.***\n\n---\n",
+		"# ⭐️ Modo Nocturno\n> *O que é o modo nocturno?* O modo nocturno é uma segurança **[feita pelo iHorizon](https://bot.ihorizon.org)** que permite desactivar todas as permissões de administrador num servidor Discord durante um período determinado.\n> *Por exemplo, estás num servidor Discord com muitos staff, queres remover todas as permissões de admin durante a noite para evitar um raid, um snipe de vanity Discord, etc*\n> *Estás no lugar certo meu caro. **iHorizon será sempre a solução.***\n\n---\n",
 	nightmode_embed_fields_0_name: "Activar Módulo",
 	nightmode_embed_fields_1_name: "Notificar o dono do servidor",
 	nightmode_embed_fields_2_name: "Rebaixar os bots?",
@@ -4625,9 +4625,9 @@ export default {
 	ai_intro_examples:
 		"**Por exemplo:**\n> ${botMention} como crio um painel de tickets?\n> ${botMention} como protejo o meu servidor de raids?",
 	ai_intro_footer:
-		"As respostas são escritas por uma IA e podem conter erros: a documentação tem a última palavra. As perguntas são guardadas durante 90 dias para melhorar o assistente ([privacidade](https://www.ihorizon.org/policy#assistant)).",
+		"As respostas são escritas por uma IA e podem conter erros: a documentação tem a última palavra. As perguntas são guardadas durante 90 dias para melhorar o assistente ([privacidade](https://bot.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Resposta escrita pelo assistente de IA do iHorizon: pode conter erros. As perguntas são guardadas durante 90 dias para o melhorar ([privacidade](https://www.ihorizon.org/policy#assistant)).",
+		"Resposta escrita pelo assistente de IA do iHorizon: pode conter erros. As perguntas são guardadas durante 90 dias para o melhorar ([privacidade](https://bot.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Fontes: ${sources}",
 	ai_mention_too_long:
 		"A tua pergunta é demasiado longa para o assistente: no máximo ${maxCount} caracteres.",
@@ -4777,7 +4777,7 @@ export default {
 		"O [painel]({url}) configura tudo a partir do teu navegador",
 	welcome_start_support:
 		"Uma dúvida ou um erro? O nosso [servidor de suporte]({url}) está aqui para ajudar",
-	welcome_footer: "Gratuito e open source desde 2020 · ihorizon.org",
+	welcome_footer: "Gratuito e open source desde 2020 · bot.ihorizon.org",
 	welcome_dm_title: "Obrigado por adicionares o iHorizon!",
 	welcome_dm_intro:
 		"O iHorizon acabou de entrar em {guild}. Aqui está tudo o que precisas para começar.",
@@ -4785,7 +4785,7 @@ export default {
 		"> *Um bot gratuito pode fazer melhor do que bots pagos.*\nIsso é o iHorizon: uma comunidade e um projeto mantidos por apaixonados desde 2020. Bem-vindo a bordo!",
 	welcome_btn_dashboard: "Painel",
 	bot_server_bio:
-		"{wink_emoji} **iHorizon Discord Bot** **`+{count} comandos`**\n> *« Feito por pessoas desde 2022, para a sua comunidade. »*\n**https://www.ihorizon.org**",
+		"{wink_emoji} **iHorizon Discord Bot** **`+{count} comandos`**\n> *« Feito por pessoas desde 2022, para a sua comunidade. »*\n**https://bot.ihorizon.org**",
 	guild_leave_data_clear_notice_title: "iHorizon saiu de ${guildName}",
 	guild_leave_data_clear_notice_description:
 		"Buaaa, isto é triste. Expulsaste o bot de `${guildName}`. Os dados do servidor serão apagados ${deleteAt} se o iHorizon não voltar antes.",
@@ -4863,7 +4863,7 @@ export default {
 		"<@${messageAuthorId}> COMETEU UM ERRO!! O próximo número é **1**.",
 
 	global_blacklist_msg_to_send:
-		"Foste automaticamente banido deste servidor porque a tua conta está na Global Blacklist do iHorizon.\n\nMotivo: `${reason}`\n\nDe acordo com a secção 3 dos nossos Termos de Serviço, os servidores que utilizam o iHorizon concordam que o bot pode aplicar automaticamente as sanções relacionadas com esta blacklist global.\n\nSe achas que isto é um erro ou desejas recorrer desta decisão, podes fazê-lo aqui:\nAppeal: <https://www.ihorizon.org/appeal>\n\nTermos de Serviço: <https://www.ihorizon.org/tos>",
+		"Foste automaticamente banido deste servidor porque a tua conta está na Global Blacklist do iHorizon.\n\nMotivo: `${reason}`\n\nDe acordo com a secção 3 dos nossos Termos de Serviço, os servidores que utilizam o iHorizon concordam que o bot pode aplicar automaticamente as sanções relacionadas com esta blacklist global.\n\nSe achas que isto é um erro ou desejas recorrer desta decisão, podes fazê-lo aqui:\nAppeal: <https://bot.ihorizon.org/appeal>\n\nTermos de Serviço: <https://bot.ihorizon.org/tos>",
 	global_blacklist_reason:
 		"Punição do projeto iHorizon - Blacklist | Motivo: ${reason}",
 	server_blacklist_msg_to_send:
@@ -5940,6 +5940,6 @@ export default {
 	boostmsg_default_unboost:
 		"{memberMention} já não impulsiona **{guildName}**. Obrigado pelo teu apoio durante todo este tempo! 💜",
 
-	// Bot banner (help, temporary voice panels): https://www.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
+	// Bot banner (help, temporary voice panels): https://bot.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
 	banner_tagline: "Um só bot. Tudo."
 } satisfies LanguageData;

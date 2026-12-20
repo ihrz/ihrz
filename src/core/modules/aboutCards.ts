@@ -87,7 +87,7 @@ const HOSTS = [
 	{ label: "Cloudflare", host: "cloudflare.com" },
 	{ label: "Google", host: "google.com" }
 ] as const;
-const WEBSITE_HOST = "ihorizon.org";
+const WEBSITE_HOST = "bot.ihorizon.org";
 
 export interface Latency {
 	/** Discord gateway heartbeat, -1 before the first one. */

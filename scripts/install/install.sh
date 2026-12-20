@@ -359,7 +359,7 @@ if [[ "$RUN_SETUP" == "true" ]]; then
 
 	echo
 	info "Answer the questions below. Press Enter to keep the value between brackets."
-	info "Every answer can be changed later in $INSTALL_DIR/.env (see https://www.ihorizon.org/docs/self-hosting/configuration/)."
+	info "Every answer can be changed later in $INSTALL_DIR/.env (see https://bot.ihorizon.org/docs/self-hosting/configuration/)."
 
 	# --- Discord ---
 	echo -e "\n${BOLD}Discord${DEFAULT}"

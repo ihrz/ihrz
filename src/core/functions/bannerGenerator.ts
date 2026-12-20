@@ -21,7 +21,7 @@
 
 import { iHorizonAsset, iHorizonAssetURL } from "./iHorizonAssets.js";
 
-/** The banner of the guild's language (www.ihorizon.org, see iHorizonAssets.ts). */
+/** The banner of the guild's language (bot.ihorizon.org, see iHorizonAssets.ts). */
 export default async function bannerGenerator(
 	guildId: string | null
 ): Promise<string> {

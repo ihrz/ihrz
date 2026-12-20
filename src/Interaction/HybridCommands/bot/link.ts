@@ -71,7 +71,7 @@ export const command: Command = {
 		const websitebutton = new ButtonBuilder()
 			.setLabel(lang.links_website)
 			.setStyle(ButtonStyle.Link)
-			.setURL("https://ihorizon.org");
+			.setURL("https://bot.ihorizon.org");
 
 		const gitlabbutton = new ButtonBuilder()
 			.setLabel(lang.links_gitlab)

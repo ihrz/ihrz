@@ -26,7 +26,7 @@ import { Assets } from "../../../types/assets.js";
 
 export default async function assetsCalc(client: Client): Promise<void> {
 	const assets = await axios.get(
-		`https://www.ihorizon.org/cdn/repositories.json`
+		`https://bot.ihorizon.org/cdn/repositories.json`
 	);
 	const data =
 		typeof assets.data === "string"

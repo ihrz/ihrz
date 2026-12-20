@@ -44,8 +44,8 @@ import { AvailableLanguage } from "../functions/getLanguageData.js";
 
 export const DASHBOARD_URL = "https://dash.ihorizon.org";
 export const SUPPORT_URL = "https://discord.gg/ihorizon";
-export const DOCS_URL = "https://www.ihorizon.org/docs";
-export const WEBSITE_URL = "https://www.ihorizon.org";
+export const DOCS_URL = "https://bot.ihorizon.org/docs";
+export const WEBSITE_URL = "https://bot.ihorizon.org";
 export const REPOSITORY_URL = "https://gitlab.com/ihrz/ihrz";
 const ACCENT = 0x2134ff;
 

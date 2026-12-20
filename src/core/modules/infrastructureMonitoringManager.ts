@@ -122,7 +122,7 @@ class InfrastructureMonitoring {
 	}
 
 	private async iHorizonWebsite(): Promise<ResponseResult> {
-		const iHorizonWebsiteURL = "https://www.ihorizon.org";
+		const iHorizonWebsiteURL = "https://bot.ihorizon.org";
 
 		try {
 			const startTime = Date.now();

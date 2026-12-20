@@ -1047,7 +1047,7 @@ export namespace DatabaseStructure {
 		configs: MusicApoConfig[];
 	}
 
-	// Public community server listed on ihorizon.org (`BOT.community.servers`).
+	// Public community server listed on bot.ihorizon.org (`BOT.community.servers`).
 	export interface CommunityServer {
 		name: string;
 		avatar: string | null;

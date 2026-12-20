@@ -230,7 +230,7 @@ export const event: BotEvent = {
 			// client.user?.setPresence({
 			// 	activities: [
 			// 		{
-			// 			name: `Shards #${client.shard?.ids[0]} | ${(await getShardStats(client)).guilds.toString()} Servers | www.ihorizon.org`,
+			// 			name: `Shards #${client.shard?.ids[0]} | ${(await getShardStats(client)).guilds.toString()} Servers | bot.ihorizon.org`,
 			// 			type: ActivityType.Playing
 			// 		}
 			// 	],

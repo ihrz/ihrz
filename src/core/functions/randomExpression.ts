@@ -21,7 +21,7 @@
 
 import { secureRandomFloat } from "./random.js";
 
-const baseUrl = "https://www.ihorizon.org";
+const baseUrl = "https://bot.ihorizon.org";
 
 export const Expressions = Object.freeze({
 	Blushed: baseUrl + "/assets/img/bot/expression/ihorizon_blushed.png",
