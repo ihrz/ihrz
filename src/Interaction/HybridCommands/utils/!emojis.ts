@@ -48,6 +48,14 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
+		// Cloning each emoji hits the Discord API and the loop sleeps 6s between
+		// them, so a slash interaction must be acknowledged right away (a prefix
+		// message needs none); otherwise the final card replies past the 3s
+		// window and Discord answers 10062 Unknown interaction.
+		if (client.func.method.isSlash(interaction)) {
+			await interaction.deferReply().catch(() => undefined);
+		}
+
 		const str =
 			client.func.method
 				.options(interaction, args)
@@ -106,7 +114,7 @@ export const subCommand: SubCommand = {
 				blocks: [nemj],
 				signature: await botSignature(client, interaction.guildId)
 			})
-		);
+		).catch(() => undefined);
 		return;
 	}
 };
