@@ -20,6 +20,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 - **Google Forms** — les réponses des **membres blacklistés** sont désormais rangées à part (une section repliée sous les dernières réponses sur le dashboard), au lieu d'être mélangées aux autres
 - **`/utils emojis`** ne plante plus en clonant des emojis : la commande accuse désormais réception de l'interaction tout de suite, Discord ne répond plus *Unknown interaction* pendant l'ajout des emojis
 - Le même correctif couvre les autres commandes lentes concernées — **`/utils vc`**, **`/utils nickrole`**, **`/utils vanity-generator`** et **`/utils renew`** accusent réception de l'interaction avant leur travail lent, supprimant le même risque d'erreur *Unknown interaction*
+- **La musique reprend après un redémarrage du bot** — quand iHorizon lui-même redémarre (une mise à jour ou un plantage), il remet désormais la musique tout seul pour **chaque** session active, et plus seulement en 24/7 : le titre en cours à sa position, toute la file, le salon vocal, le volume et le mode de boucle reviennent
 
 ---
 
