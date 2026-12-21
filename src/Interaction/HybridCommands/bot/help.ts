@@ -67,7 +67,7 @@ import {
 // paged), and /help <command> as a card. Only whoever ran it can browse; everything is disabled when the
 // time runs out.
 
-const SEARCH_URL = "https://www.ihorizon.org/search/";
+const SEARCH_URL = "https://bot.ihorizon.org/search/";
 const TIMEOUT_MS = 840_000;
 // One section per command (text + a Details button): Discord allows 40 components in a message.
 const PAGE_SIZE = 6;

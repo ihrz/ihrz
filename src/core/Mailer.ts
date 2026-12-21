@@ -100,7 +100,7 @@ export class Mailer {
 
 	private initSignature() {
 		this.signature = {
-			text: `\r\n\r\n---\r\n${this.config.fromName}\r\niHorizon Discord Bot\r\nhttps://ihorizon.org`,
+			text: `\r\n\r\n---\r\n${this.config.fromName}\r\niHorizon Discord Bot\r\nhttps://bot.ihorizon.org`,
 
 			html: `
                 <br><br>
@@ -112,7 +112,7 @@ export class Mailer {
                         <td>
                             <strong style="color: #5865F2; font-size: 16px;">${this.config.fromName}</strong><br>
                             <span style="color: #666; font-size: 14px;">iHorizon Discord Bot</span><br>
-                            <a href="https://ihorizon.org" style="color: #5865F2; text-decoration: none;">🌐 ihorizon.org</a> | 
+                            <a href="https://bot.ihorizon.org" style="color: #5865F2; text-decoration: none;">🌐 bot.ihorizon.org</a> | 
                             <a href="https://discord.gg/ihorizon" style="color: #5865F2; text-decoration: none;">💬 Discord</a>
                         </td>
                     </tr>

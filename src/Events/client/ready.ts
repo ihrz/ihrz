@@ -63,6 +63,7 @@ import {
 	recoverH247Sessions,
 	watchdogH247Sessions
 } from "../../core/modules/h247Manager.js";
+import { restoreMusicSessions } from "../../core/modules/musicResume.js";
 import path from "node:path";
 import {
 	ownerTable,
@@ -125,7 +126,8 @@ export const event: BotEvent = {
 			"backupsTable",
 			"backupSchedulesTable",
 			"musicLibraryTable",
-			"musicSearchTable"
+			"musicSearchTable",
+			"musicResumeTable"
 		]);
 
 		// The emojis were created before the start (ShardingManager, or core.ts
@@ -230,7 +232,7 @@ export const event: BotEvent = {
 			// client.user?.setPresence({
 			// 	activities: [
 			// 		{
-			// 			name: `Shards #${client.shard?.ids[0]} | ${(await getShardStats(client)).guilds.toString()} Servers | www.ihorizon.org`,
+			// 			name: `Shards #${client.shard?.ids[0]} | ${(await getShardStats(client)).guilds.toString()} Servers | bot.ihorizon.org`,
 			// 			type: ActivityType.Playing
 			// 		}
 			// 	],
@@ -458,7 +460,13 @@ export const event: BotEvent = {
 				id: client.user?.id as string,
 				username: "bot_" + client.user?.id
 			})
-			.then(() => {});
+			.then(() => {
+				// Nodes are connecting now: put every active music session
+				// back after a bot restart (musicResume.ts waits for a node).
+				restoreMusicSessions(client).catch((err) => {
+					logger.err("Music resume failed:", err);
+				});
+			});
 		recoverActiveSessions(client).then(() => {});
 		client.memberCountManager.init().then(() => {});
 		client.gatewayLink.start();

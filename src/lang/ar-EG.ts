@@ -3058,7 +3058,7 @@ export default {
 	var_nm_ping_embed_fields_0_name: "الفترة الزمنية",
 	var_nm_error_occured: "# حدثت مشكلة أثناء ${type} الوضع الليلي.\n",
 	nightmode_embed_desc:
-		"# ⭐️ الوضع الليلي\n> *ما هو الوضع الليلي؟* الوضع الليلي هو حماية **[صنع بواسطة iHorizon](https://www.ihorizon.org)** يسمح بإلغاء جميع صلاحيات المشرف على سيرفر ديسكورد خلال فترة معينة.\n> *مثال، أنت على سيرفر ديسكورد مع الكثير من الطاقم، تريد إزالة جميع صلاحيات المشرف ليلاً لتجنب المداهمة، سرقة vanity ديسكورد، إلخ*\n> *أنت في المكان الصحيح عزيزي. **iHorizon سيكون دائماً الحل.***\n\n---\n",
+		"# ⭐️ الوضع الليلي\n> *ما هو الوضع الليلي؟* الوضع الليلي هو حماية **[صنع بواسطة iHorizon](https://bot.ihorizon.org)** يسمح بإلغاء جميع صلاحيات المشرف على سيرفر ديسكورد خلال فترة معينة.\n> *مثال، أنت على سيرفر ديسكورد مع الكثير من الطاقم، تريد إزالة جميع صلاحيات المشرف ليلاً لتجنب المداهمة، سرقة vanity ديسكورد، إلخ*\n> *أنت في المكان الصحيح عزيزي. **iHorizon سيكون دائماً الحل.***\n\n---\n",
 	nightmode_embed_fields_0_name: "تفعيل الوحدة",
 	nightmode_embed_fields_1_name: "إشعار مالك السيرفر",
 	nightmode_embed_fields_2_name: "خفض رتبة البوتات؟",
@@ -4341,9 +4341,9 @@ export default {
 	ai_intro_examples:
 		"**مثلًا:**\n> ${botMention} كيف أنشئ لوحة تذاكر؟\n> ${botMention} كيف أحمي خادمي من الغارات؟",
 	ai_intro_footer:
-		"الإجابات يكتبها ذكاء اصطناعي وقد تحتوي على أخطاء: التوثيق هو المرجع. الأسئلة بتتحفظ 90 يوم عشان نحسّن المساعد ([الخصوصية](https://www.ihorizon.org/policy#assistant)).",
+		"الإجابات يكتبها ذكاء اصطناعي وقد تحتوي على أخطاء: التوثيق هو المرجع. الأسئلة بتتحفظ 90 يوم عشان نحسّن المساعد ([الخصوصية](https://bot.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"الإجابة دي كتبها مساعد iHorizon بالذكاء الاصطناعي: ممكن يكون فيها غلط. الأسئلة بتتحفظ 90 يوم عشان نحسّنه ([الخصوصية](https://www.ihorizon.org/policy#assistant)).",
+		"الإجابة دي كتبها مساعد iHorizon بالذكاء الاصطناعي: ممكن يكون فيها غلط. الأسئلة بتتحفظ 90 يوم عشان نحسّنه ([الخصوصية](https://bot.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "المصادر: ${sources}",
 	ai_mention_too_long: "سؤالك طويل قوي على المساعد: ${maxCount} حرف بالكتير.",
 	ai_mention_invalid:
@@ -4483,14 +4483,14 @@ export default {
 	welcome_start_dashboard: "من [الداشبورد]({url}) تظبط كل حاجة من المتصفح",
 	welcome_start_support:
 		"عندك سؤال أو مشكلة؟ [سيرفر الدعم]({url}) موجود عشانك",
-	welcome_footer: "ببلاش ومفتوح المصدر من 2020 · ihorizon.org",
+	welcome_footer: "ببلاش ومفتوح المصدر من 2020 · bot.ihorizon.org",
 	welcome_dm_title: "شكرًا إنك ضفت iHorizon!",
 	welcome_dm_intro: "iHorizon لسه داخل {guild}. ده كل اللي محتاجه عشان تبدأ.",
 	welcome_dm_outro:
 		"> *بوت ببلاش ممكن يعمل أحسن من البوتات المدفوعة.*\nده iHorizon: مجتمع ومشروع شايلينه ناس بتحبه من 2020. أهلًا بيك!",
 	welcome_btn_dashboard: "الداشبورد",
 	bot_server_bio:
-		"{wink_emoji} **iHorizon Discord Bot** **`+{count} أمر`**\n> *« صُنع بواسطة أشخاص منذ عام 2022، من أجل مجتمعك. »*\n**https://www.ihorizon.org**",
+		"{wink_emoji} **iHorizon Discord Bot** **`+{count} أمر`**\n> *« صُنع بواسطة أشخاص منذ عام 2022، من أجل مجتمعك. »*\n**https://bot.ihorizon.org**",
 	guild_leave_data_clear_notice_title: "غادر iHorizon ${guildName}",
 	guild_leave_data_clear_notice_description:
 		"واااه، هذا محزن. لقد طردت البوت من `${guildName}`. سيتم حذف بيانات الخادم ${deleteAt} إذا لم يعد iHorizon قبل ذلك.",
@@ -4563,7 +4563,7 @@ export default {
 		"<@${messageAuthorId}> أَخْطَأَ!! الرقم التالي هو **1**. ",
 
 	global_blacklist_msg_to_send:
-		"تم حظرك تلقائيًا من هذا السيرفر لأن حسابك مدرج في القائمة السوداء العالمية الخاصة بـ iHorizon.\n\nالسبب: `${reason}`\n\nوفقًا للبند 3 من شروط الخدمة الخاصة بنا، فإن السيرفرات التي تستخدم iHorizon توافق على أن يقوم البوت بتطبيق العقوبات المرتبطة بهذه القائمة السوداء العالمية تلقائيًا.\n\nإذا كنت تعتقد أن هذا خطأ أو ترغب في الاستئناف على هذا القرار، يمكنك القيام بذلك هنا:\nAppeal: <https://www.ihorizon.org/appeal>\n\nشروط الخدمة: <https://www.ihorizon.org/tos>",
+		"تم حظرك تلقائيًا من هذا السيرفر لأن حسابك مدرج في القائمة السوداء العالمية الخاصة بـ iHorizon.\n\nالسبب: `${reason}`\n\nوفقًا للبند 3 من شروط الخدمة الخاصة بنا، فإن السيرفرات التي تستخدم iHorizon توافق على أن يقوم البوت بتطبيق العقوبات المرتبطة بهذه القائمة السوداء العالمية تلقائيًا.\n\nإذا كنت تعتقد أن هذا خطأ أو ترغب في الاستئناف على هذا القرار، يمكنك القيام بذلك هنا:\nAppeal: <https://bot.ihorizon.org/appeal>\n\nشروط الخدمة: <https://bot.ihorizon.org/tos>",
 	global_blacklist_reason:
 		"عقوبة مشروع iHorizon - القائمة السوداء | السبب: ${reason}",
 	server_blacklist_msg_to_send:
@@ -5605,6 +5605,6 @@ export default {
 	boostmsg_default_unboost:
 		"{memberMention} لم يعد يعزز **{guildName}**. شكرًا على دعمك طوال هذا الوقت! 💜",
 
-	// Bot banner (help, temporary voice panels): https://www.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
+	// Bot banner (help, temporary voice panels): https://bot.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
 	banner_tagline: "بوت واحد. كل شيء."
 } satisfies LanguageData;

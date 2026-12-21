@@ -60,6 +60,13 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
+		// Creating the invite and the external gateway call run before the
+		// result is sent, so acknowledge the slash interaction up front
+		// (interactionSend then edits it) to avoid 10062 Unknown interaction.
+		if (client.func.method.isSlash(interaction)) {
+			await interaction.deferReply().catch(() => undefined);
+		}
+
 		const opts = client.func.method.options(interaction, args);
 		const VanityCode = opts.string("code", 0) as string;
 

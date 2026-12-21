@@ -49,6 +49,13 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
+		// A whole-guild members.fetch() gates the first reply, so acknowledge the
+		// slash interaction up front (sendCard then edits it) to avoid 10062
+		// Unknown interaction on large servers.
+		if (client.func.method.isSlash(interaction)) {
+			await interaction.deferReply().catch(() => undefined);
+		}
+
 		const opts = client.func.method.options(interaction, args);
 		const action_1 = opts.string("action", 0);
 		const part_of_nickname = opts.string("nickname", 1)?.toLowerCase();

@@ -59,6 +59,16 @@ export const subCommand = {
 		)
 			return;
 
+		// The icon download + dominant-colour decode (and a cold members fetch)
+		// run before the only interaction ack, so acknowledge the slash
+		// interaction up front — ephemerally, like the tick below — to avoid
+		// 10062 Unknown interaction.
+		if (client.func.method.isSlash(interaction)) {
+			await interaction
+				.deferReply({ ephemeral: true })
+				.catch(() => undefined);
+		}
+
 		const guild = interaction.guild;
 		if (guild.members.cache.size === 0) await guild.members.fetch();
 
@@ -152,10 +162,11 @@ export const subCommand = {
 		);
 
 		if (client.func.method.isSlash(interaction)) {
-			await interaction.reply({
-				content: `${client.iHorizon_Emojis.GreenTick}`,
-				ephemeral: true
-			});
+			await interaction
+				.editReply({
+					content: `${client.iHorizon_Emojis.GreenTick}`
+				})
+				.catch(() => undefined);
 		}
 	}
 };

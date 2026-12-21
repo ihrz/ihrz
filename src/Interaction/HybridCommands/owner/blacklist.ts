@@ -117,6 +117,12 @@ export const command: Command = {
 		lang: LanguageData,
 		args?: string[]
 	) => {
+		// Slow owner-only lookups/bans run before the first reply; acknowledge
+		// the slash interaction up front so a late reply can't hit 10062.
+		if (client.func.method.isSlash(interaction)) {
+			await interaction.deferReply().catch(() => undefined);
+		}
+
 		if (
 			await client.func.ownerHelper.isBotOwner(
 				interaction.member?.user.id as string
@@ -201,8 +207,7 @@ export async function run_for_bot_owner(
 				content: lang.blacklist_no_one_blacklist.replace(
 					"${emoji_No}",
 					client.iHorizon_Emojis.No
-				),
-				flags: [1 << 6]
+				)
 			});
 			return;
 		}
@@ -562,8 +567,7 @@ export async function run_for_guild_owner(
 				content: lang.blacklist_no_one_blacklist.replace(
 					"${emoji_No}",
 					client.iHorizon_Emojis.No
-				),
-				flags: [1 << 6]
+				)
 			});
 			return;
 		}

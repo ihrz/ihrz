@@ -1047,7 +1047,7 @@ export namespace DatabaseStructure {
 		configs: MusicApoConfig[];
 	}
 
-	// Public community server listed on ihorizon.org (`BOT.community.servers`).
+	// Public community server listed on bot.ihorizon.org (`BOT.community.servers`).
 	export interface CommunityServer {
 		name: string;
 		avatar: string | null;
@@ -1569,6 +1569,43 @@ export namespace DatabaseStructure {
 		pages: string[][];
 	}
 
+	// Music resume, table `music_resume` (src/core/modules/musicResume.ts).
+	// One document per guild, key `{guildId}`, no dot in the key. Written by
+	// the bot while music is playing (throttled) and read once at boot to put
+	// the music back after a bot restart (graceful or crash), for every active
+	// session, not only H24/7. The bot is the only writer and reader; the
+	// gateway and the dashboard never touch it, because `voice.token` is a
+	// runtime secret of the live voice session.
+
+	/** A track kept to resume a session: the same shape as a library track. */
+	export type MusicResumeTrack = LibraryTrack;
+
+	/** The music of one guild, captured to be put back after a restart. */
+	export interface MusicResumeSchema {
+		// Where iHorizon was playing.
+		voiceChannelId: string;
+		// Where the player posts its notices (null: the voice channel is used).
+		textChannelId: string | null;
+		// The live voice session, replayed to re-adopt it while Discord still
+		// holds it (like audioNode.ts `restorePlayer`); null when it is gone.
+		voice: {
+			sessionId: string;
+			token: string;
+			endpoint: string;
+			channelId: string;
+		} | null;
+		// The track playing and its position (ms), caught up with `at` on boot.
+		current: { track: MusicResumeTrack; positionMs: number } | null;
+		// The upcoming tracks, encoded (2000 at most).
+		queue: MusicResumeTrack[];
+		// Lavalink volume, pause and loop mode.
+		volume: number;
+		paused: boolean;
+		repeatMode: "off" | "track" | "queue";
+		// When this checkpoint was taken (Unix ms): staleness and catch-up.
+		at: number;
+	}
+
 	// Remembered text searches, table `music_search`
 	// (src/core/modules/musicSearchCache.ts), shared by every shard. Keys
 	// never hold a dot: `Q_{sha1(q + "|" + source)}` (a record) and
@@ -1710,5 +1747,12 @@ export namespace DatabaseStructure {
 		 * in time: bot offline, late or failing). Absent on older records.
 		 */
 		memberStatus?: "found" | "not_found" | "no_question" | "unknown";
+		/**
+		 * The applicant was on a blacklist (the link's own list, the server's,
+		 * or iHorizon's global one). Written by the gateway from the submit
+		 * ack's `autoRefused` (dash_gforms::set_member); read by the dashboard
+		 * to list these responses apart. Absent (never `false`) otherwise.
+		 */
+		blacklisted?: boolean;
 	}
 }

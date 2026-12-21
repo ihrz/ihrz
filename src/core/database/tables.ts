@@ -39,7 +39,8 @@ const TABLE_NAMES = {
 	ticketTranscriptsTable: "ticket_transcripts",
 	musicSearchTable: "music_search",
 	googleFormsTable: "google_forms",
-	verifyTable: "verify"
+	verifyTable: "verify",
+	musicResumeTable: "music_resume"
 } as const;
 
 type TableKey = keyof typeof TABLE_NAMES;
@@ -90,6 +91,7 @@ export const ticketTranscriptsTable = lazyTable("ticketTranscriptsTable");
 export const musicSearchTable = lazyTable("musicSearchTable");
 export const googleFormsTable = lazyTable("googleFormsTable");
 export const verifyTable = lazyTable("verifyTable");
+export const musicResumeTable = lazyTable("musicResumeTable");
 
 /**
  * Opens the given tables, in the given order, and makes them usable through

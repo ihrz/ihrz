@@ -68,7 +68,7 @@ const ACCENT: Record<MailKind, string> = {
 	info: "#5865f2"
 };
 const LOGO = iHorizonAssetURL(iHorizonAsset.Logo);
-const SITE = "https://ihorizon.org";
+const SITE = "https://bot.ihorizon.org";
 const DISCORD = "https://discord.gg/ihorizon";
 
 export function escapeHtml(value: string): string {
@@ -182,7 +182,7 @@ ${buttonBlock}
 </td></tr>
 <tr><td class="ih-foot" align="center" style="padding:22px 12px 0;font-size:12px;line-height:1.7;color:#8a8fa3;">
 Automatic message from ${e(o.botName)} · ${e(date)}<br>
-<a href="${SITE}" style="color:#8a8fa3;text-decoration:underline;">ihorizon.org</a> · <a href="${DISCORD}" style="color:#8a8fa3;text-decoration:underline;">Discord</a>
+<a href="${SITE}" style="color:#8a8fa3;text-decoration:underline;">bot.ihorizon.org</a> · <a href="${DISCORD}" style="color:#8a8fa3;text-decoration:underline;">Discord</a>
 </td></tr>
 </table>
 </td></tr>

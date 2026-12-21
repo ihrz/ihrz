@@ -20,7 +20,7 @@
 */
 
 /**
- * The images iHorizon hosts on its site (www.ihorizon.org/assets/...), every one of them in this enum, and
+ * The images iHorizon hosts on its site (bot.ihorizon.org/assets/...), every one of them in this enum, and
  * the one function that builds their URL (like apiUrlParser.ts for the gateway's routes).
  *
  * Every URL ends with `?v=<the process start>` (Unix epoch milliseconds, from the process uptime like
@@ -39,7 +39,7 @@ export enum iHorizonAsset {
 	SixSeven = "img/fun/67_command.gif"
 }
 
-const CDN = "https://www.ihorizon.org/assets/";
+const CDN = "https://bot.ihorizon.org/assets/";
 
 /** When this process started, in Unix epoch milliseconds (the uptime of `+status`, once for the process). */
 export const PROCESS_STARTED_AT = Math.round(

@@ -3218,7 +3218,7 @@ export default {
 	var_nm_ping_embed_fields_0_name: "時間帯",
 	var_nm_error_occured: "# ナイトモードの${type}中に問題が発生しました。\n",
 	nightmode_embed_desc:
-		"# ⭐️ ナイトモード\n> *ナイトモードとは？* ナイトモードは **[made by iHorizon](https://www.ihorizon.org)** によるセキュリティ機能で、指定された期間中にDiscordサーバーのすべての管理者権限を無効化できます。\n> *例：多くのスタッフがいるDiscordサーバーで、レイドやDiscord vanityスナイプなどを避けるために夜間にすべての管理者権限を削除したい場合*\n> *あなたは正しい場所にいます。**iHorizonは常に解決策です。***\n\n---\n",
+		"# ⭐️ ナイトモード\n> *ナイトモードとは？* ナイトモードは **[made by iHorizon](https://bot.ihorizon.org)** によるセキュリティ機能で、指定された期間中にDiscordサーバーのすべての管理者権限を無効化できます。\n> *例：多くのスタッフがいるDiscordサーバーで、レイドやDiscord vanityスナイプなどを避けるために夜間にすべての管理者権限を削除したい場合*\n> *あなたは正しい場所にいます。**iHorizonは常に解決策です。***\n\n---\n",
 	nightmode_embed_fields_0_name: "モジュールを有効化",
 	nightmode_embed_fields_1_name: "サーバーオーナーに通知",
 	nightmode_embed_fields_2_name: "ボットを降格？",
@@ -4568,9 +4568,9 @@ export default {
 	ai_intro_examples:
 		"**例：**\n> ${botMention} チケットパネルはどうやって作りますか？\n> ${botMention} サーバーをレイドから守るには？",
 	ai_intro_footer:
-		"回答は AI が作成しており、誤りを含む場合があります。最終的にはドキュメントが正しい情報です。質問はアシスタント改善のため 90 日間保存されます（[プライバシー](https://www.ihorizon.org/policy#assistant)）。",
+		"回答は AI が作成しており、誤りを含む場合があります。最終的にはドキュメントが正しい情報です。質問はアシスタント改善のため 90 日間保存されます（[プライバシー](https://bot.ihorizon.org/policy#assistant)）。",
 	ai_mention_disclaimer:
-		"iHorizon の AI アシスタントによる回答です。間違っている可能性があります。質問は改善のため 90 日間保存されます（[プライバシー](https://www.ihorizon.org/policy#assistant)）。",
+		"iHorizon の AI アシスタントによる回答です。間違っている可能性があります。質問は改善のため 90 日間保存されます（[プライバシー](https://bot.ihorizon.org/policy#assistant)）。",
 	ai_mention_sources: "出典: ${sources}",
 	ai_mention_too_long:
 		"質問が長すぎます。アシスタントへの質問は ${maxCount} 文字までです。",
@@ -4716,7 +4716,7 @@ export default {
 	welcome_start_dashboard:
 		"[ダッシュボード]({url}) でブラウザからすべて設定できます",
 	welcome_start_support: "質問や不具合は [サポートサーバー]({url}) へどうぞ",
-	welcome_footer: "2020 年から無料・オープンソース · ihorizon.org",
+	welcome_footer: "2020 年から無料・オープンソース · bot.ihorizon.org",
 	welcome_dm_title: "iHorizon を追加していただきありがとうございます！",
 	welcome_dm_intro:
 		"iHorizon が {guild} に参加しました。はじめるために必要なことをまとめました。",
@@ -4724,7 +4724,7 @@ export default {
 		"> *無料のボットでも、有料のボット以上のことができる。*\nそれが iHorizon。2020 年から情熱ある人たちが支えるコミュニティとプロジェクトです。ようこそ！",
 	welcome_btn_dashboard: "ダッシュボード",
 	bot_server_bio:
-		"{wink_emoji} **iHorizon Discord Bot** **`+{count} コマンド`**\n> *« 2022年から人々によって作られ、あなたのコミュニティのために。 »*\n**https://www.ihorizon.org**",
+		"{wink_emoji} **iHorizon Discord Bot** **`+{count} コマンド`**\n> *« 2022年から人々によって作られ、あなたのコミュニティのために。 »*\n**https://bot.ihorizon.org**",
 	guild_leave_data_clear_notice_title: "iHorizonが${guildName}を退出しました",
 	guild_leave_data_clear_notice_description:
 		"えーん、悲しいです。`${guildName}`からボットをキックしました。iHorizonがそれまでに戻らない場合、サーバーデータは${deleteAt}に削除されます。",
@@ -4802,7 +4802,7 @@ export default {
 		"<@${messageAuthorId}> が間違えました！！ 次の数字は **1** です。",
 
 	global_blacklist_msg_to_send:
-		"あなたのアカウントが iHorizon のグローバルブラックリストに登録されているため、このサーバーから自動的にBANされました。\n\n理由: `${reason}`\n\n利用規約の第3条に基づき、iHorizon を使用しているサーバーは、このグローバルブラックリストに関連する制裁をボットが自動的に適用することに同意しています。\n\nもしこれが誤りだと思われる場合、またはこの決定に異議を申し立てたい場合は、こちらからアピールできます:\nAppeal: <https://www.ihorizon.org/appeal>\n\n利用規約: <https://www.ihorizon.org/tos>",
+		"あなたのアカウントが iHorizon のグローバルブラックリストに登録されているため、このサーバーから自動的にBANされました。\n\n理由: `${reason}`\n\n利用規約の第3条に基づき、iHorizon を使用しているサーバーは、このグローバルブラックリストに関連する制裁をボットが自動的に適用することに同意しています。\n\nもしこれが誤りだと思われる場合、またはこの決定に異議を申し立てたい場合は、こちらからアピールできます:\nAppeal: <https://bot.ihorizon.org/appeal>\n\n利用規約: <https://bot.ihorizon.org/tos>",
 	global_blacklist_reason:
 		"iHorizon プロジェクト処分 - ブラックリスト | 理由: ${reason}",
 	server_blacklist_msg_to_send:
@@ -5877,6 +5877,6 @@ export default {
 	boostmsg_default_unboost:
 		"{memberMention} さんは **{guildName}** のブーストを終了しました。これまでの応援、本当にありがとう！💜",
 
-	// Bot banner (help, temporary voice panels): https://www.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
+	// Bot banner (help, temporary voice panels): https://bot.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
 	banner_tagline: "ひとつのボットで、すべてを。"
 } satisfies LanguageData;

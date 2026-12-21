@@ -3096,7 +3096,7 @@ export default {
 	var_nm_ping_embed_fields_0_name: "시간대",
 	var_nm_error_occured: "# 야간 모드 ${type} 중에 문제가 발생했어요.\n",
 	nightmode_embed_desc:
-		"# ⭐️ 야간 모드\n> *야간 모드란?* 야간 모드는 **[iHorizon이 만든](https://www.ihorizon.org)** 보안 기능으로, 정해진 시간 동안 Discord 서버의 모든 관리자 권한을 비활성화해요.\n> *예를 들어 스태프가 많은 Discord 서버에서 습격, Discord 커스텀 초대 링크(vanity) 탈취 등을 막기 위해 밤에는 모든 관리자 권한을 없애고 싶을 때*\n> *제대로 찾아오셨어요. **iHorizon이 언제나 해결책이에요.***\n\n---\n",
+		"# ⭐️ 야간 모드\n> *야간 모드란?* 야간 모드는 **[iHorizon이 만든](https://bot.ihorizon.org)** 보안 기능으로, 정해진 시간 동안 Discord 서버의 모든 관리자 권한을 비활성화해요.\n> *예를 들어 스태프가 많은 Discord 서버에서 습격, Discord 커스텀 초대 링크(vanity) 탈취 등을 막기 위해 밤에는 모든 관리자 권한을 없애고 싶을 때*\n> *제대로 찾아오셨어요. **iHorizon이 언제나 해결책이에요.***\n\n---\n",
 	nightmode_embed_fields_0_name: "모듈 사용",
 	nightmode_embed_fields_1_name: "서버 소유자에게 알림",
 	nightmode_embed_fields_2_name: "봇 권한 해제?",
@@ -4408,9 +4408,9 @@ export default {
 	ai_intro_examples:
 		"**예:**\n> ${botMention} 티켓 패널은 어떻게 만들어요?\n> ${botMention} 서버를 레이드로부터 어떻게 지켜요?",
 	ai_intro_footer:
-		"답변은 AI가 작성하며 틀릴 수 있어요. 최종 기준은 문서예요. 질문은 어시스턴트 개선을 위해 90일 동안 보관돼요 ([개인정보](https://www.ihorizon.org/policy#assistant)).",
+		"답변은 AI가 작성하며 틀릴 수 있어요. 최종 기준은 문서예요. 질문은 어시스턴트 개선을 위해 90일 동안 보관돼요 ([개인정보](https://bot.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"iHorizon AI 어시스턴트가 작성한 답변이에요. 틀린 내용이 있을 수 있어요. 질문은 개선을 위해 90일 동안 보관돼요 ([개인정보](https://www.ihorizon.org/policy#assistant)).",
+		"iHorizon AI 어시스턴트가 작성한 답변이에요. 틀린 내용이 있을 수 있어요. 질문은 개선을 위해 90일 동안 보관돼요 ([개인정보](https://bot.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "출처: ${sources}",
 	ai_mention_too_long:
 		"질문이 너무 길어요. 어시스턴트에게는 최대 ${maxCount}자까지 질문할 수 있어요.",
@@ -4550,7 +4550,7 @@ export default {
 		"[대시보드]({url})에서 브라우저로 모든 것을 설정할 수 있습니다",
 	welcome_start_support:
 		"질문이나 버그가 있나요? [지원 서버]({url})가 도와드립니다",
-	welcome_footer: "2020년부터 무료 오픈 소스 · ihorizon.org",
+	welcome_footer: "2020년부터 무료 오픈 소스 · bot.ihorizon.org",
 	welcome_dm_title: "iHorizon을 추가해 주셔서 감사합니다!",
 	welcome_dm_intro:
 		"iHorizon이 {guild}에 합류했습니다. 시작하는 데 필요한 모든 것을 알려드릴게요.",
@@ -4558,7 +4558,7 @@ export default {
 		"> *무료 봇도 유료 봇보다 더 잘할 수 있습니다.*\n그것이 iHorizon입니다. 2020년부터 열정적인 사람들이 이어온 커뮤니티이자 프로젝트예요. 환영합니다!",
 	welcome_btn_dashboard: "대시보드",
 	bot_server_bio:
-		"{wink_emoji} **iHorizon Discord 봇** **`명령어 +{count}개`**\n> *« 2022년부터 사람들이 만들어 온, 여러분의 커뮤니티를 위한 봇. »*\n**https://www.ihorizon.org**",
+		"{wink_emoji} **iHorizon Discord 봇** **`명령어 +{count}개`**\n> *« 2022년부터 사람들이 만들어 온, 여러분의 커뮤니티를 위한 봇. »*\n**https://bot.ihorizon.org**",
 	guild_leave_data_clear_notice_title: "iHorizon이 ${guildName}에서 나갔어요",
 	guild_leave_data_clear_notice_description:
 		"으앙, 슬퍼요. `${guildName}`에서 봇을 추방하셨네요. 그 전에 iHorizon이 돌아오지 않으면 서버 데이터는 ${deleteAt} 삭제돼요.",
@@ -4636,7 +4636,7 @@ export default {
 		"<@${messageAuthorId}>님이 실수했어요!! 다음 숫자는 **1**이에요.",
 
 	global_blacklist_msg_to_send:
-		"계정이 iHorizon 전역 블랙리스트에 등록되어 있어서 이 서버에서 자동으로 차단됐어요.\n\n사유: `${reason}`\n\n이용약관 제3조에 따라, iHorizon을 사용하는 서버는 봇이 이 전역 블랙리스트와 관련된 제재를 자동으로 적용하는 데 동의해요.\n\n잘못된 조치라고 생각하거나 이의를 제기하고 싶다면 여기에서 할 수 있어요:\n이의 제기: <https://www.ihorizon.org/appeal>\n\n이용약관: <https://www.ihorizon.org/tos>",
+		"계정이 iHorizon 전역 블랙리스트에 등록되어 있어서 이 서버에서 자동으로 차단됐어요.\n\n사유: `${reason}`\n\n이용약관 제3조에 따라, iHorizon을 사용하는 서버는 봇이 이 전역 블랙리스트와 관련된 제재를 자동으로 적용하는 데 동의해요.\n\n잘못된 조치라고 생각하거나 이의를 제기하고 싶다면 여기에서 할 수 있어요:\n이의 제기: <https://bot.ihorizon.org/appeal>\n\n이용약관: <https://bot.ihorizon.org/tos>",
 	global_blacklist_reason:
 		"iHorizon 프로젝트 제재 - 블랙리스트 | 사유: ${reason}",
 	server_blacklist_msg_to_send:
@@ -5689,6 +5689,6 @@ export default {
 	boostmsg_default_unboost:
 		"{memberMention}님이 **{guildName}** 부스트를 멈췄어요. 그동안 응원해 주셔서 고마워요! 💜",
 
-	// Bot banner (help, temporary voice panels): https://www.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
+	// Bot banner (help, temporary voice panels): https://bot.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
 	banner_tagline: "하나의 봇, 모든 것."
 } satisfies LanguageData;

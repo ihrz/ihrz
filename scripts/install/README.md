@@ -3,7 +3,7 @@
 `install.sh` installs and configures the iHorizon Discord Bot on Ubuntu / Debian, then starts it under `pm2`.
 
 ```bash
-curl -fsSL https://ihorizon.org/install.sh -o install.sh && bash install.sh
+curl -fsSL https://bot.ihorizon.org/install.sh -o install.sh && bash install.sh
 ```
 
 Run it as your normal user (not root): it uses `sudo` for the system packages only. Running it again updates the bot and lets you keep or redo the configuration.

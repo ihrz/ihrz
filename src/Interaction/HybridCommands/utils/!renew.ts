@@ -45,6 +45,15 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
+		// This deletes the current channel, so a public deferred reply would be
+		// deleted with it: acknowledge ephemerally (it survives the deletion)
+		// before the clone/delete to avoid 10062 Unknown interaction.
+		if (client.func.method.isSlash(interaction)) {
+			await interaction
+				.deferReply({ ephemeral: true })
+				.catch(() => undefined);
+		}
+
 		let channel = interaction.channel as BaseGuildTextChannel;
 
 		try {
@@ -86,11 +95,23 @@ export const subCommand: SubCommand = {
 					)
 				})
 				.catch(() => null);
+
+			if (client.func.method.isSlash(interaction)) {
+				await interaction
+					.editReply({
+						content: `${client.iHorizon_Emojis.GreenTick}`
+					})
+					.catch(() => undefined);
+			}
 			return;
 		} catch {
-			await client.func.method.interactionSend(interaction, {
-				content: lang.renew_dont_have_permission
-			});
+			// The clone/delete can run past the 3s window before throwing, so a
+			// failed reply here must not crash the command (10062).
+			await client.func.method
+				.interactionSend(interaction, {
+					content: lang.renew_dont_have_permission
+				})
+				.catch(() => undefined);
 			return;
 		}
 	}

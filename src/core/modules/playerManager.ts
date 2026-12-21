@@ -40,6 +40,7 @@ import {
 	handleH247PlayerCreated,
 	handleH247PlayerIdleDestroy
 } from "./h247Manager.js";
+import { checkpointMusic, clearMusicCheckpoint } from "./musicResume.js";
 
 let lavalink_error_channel: "dont_exist" | null | BaseGuildTextChannel = null;
 
@@ -85,6 +86,8 @@ export default async (client: Client) => {
 		// Before anything awaits: the dashboard and the card read it.
 		markTrackStart(player, track);
 		musicChanged(client, player.guildId);
+		// A new track: refresh the resume checkpoint now (musicResume.ts).
+		checkpointMusic(client, player, { force: true });
 		await resyncNextTrack(player);
 		const ttsData = await getTTSData(client, player.guildId);
 		if (ttsData && ttsData.enabled) return;
@@ -153,6 +156,8 @@ export default async (client: Client) => {
 	// ts spam the chat lol
 	client.player.on("queueEnd", async (player) => {
 		musicChanged(client, player.guildId);
+		// Nothing left to play: no stale session must be resumed.
+		clearMusicCheckpoint(player.guildId);
 		// const data = await client.func.getLanguageData(player.guildId);
 
 		// const channel = client.guilds.cache.get(player.guildId)?.channels.cache.get(player.textChannelId!);
@@ -179,11 +184,13 @@ export default async (client: Client) => {
 
 	client.player.on("playerDestroy", async (player) => {
 		musicChanged(client, player.guildId);
+		clearMusicCheckpoint(player.guildId);
 		await handleH247PlayerDestroyed(client, player.guildId);
 	});
 
 	client.player.on("playerCreate", async (player) => {
 		musicChanged(client, player.guildId);
+		checkpointMusic(client, player);
 		await handleH247PlayerCreated(client, player.guildId);
 	});
 
@@ -202,6 +209,8 @@ export default async (client: Client) => {
 	);
 
 	client.player.on("playerUpdate", async (oldPlayerJson, newPlayer) => {
+		// Keeps the resume checkpoint fresh (throttled in musicResume.ts).
+		checkpointMusic(client, newPlayer);
 		await syncNextTrack(newPlayer);
 		await client.lastFMScrobbler.handlePlayerUpdate(
 			oldPlayerJson,

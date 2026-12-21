@@ -2683,7 +2683,7 @@ export default {
 	var_nm_error_occured:
 		"# Під час події «${type}» нічного режиму виникла проблема.\n",
 	nightmode_embed_desc:
-		"# ⭐️ Нічний режим\n> *Що таке нічний режим?* Нічний режим — це функція безпеки **[від iHorizon](https://www.ihorizon.org)**, яка дає змогу вимкнути всі права адміністратора на сервері Discord протягом заданого періоду.\n> *Наприклад, ви на сервері Discord з великою кількістю персоналу й хочете вночі прибрати всі права адміністратора, щоб уникнути рейду, перехоплення vanity-посилання Discord тощо*\n> *Ви там, де треба, мій друже. **iHorizon завжди буде рішенням.***\n\n---\n",
+		"# ⭐️ Нічний режим\n> *Що таке нічний режим?* Нічний режим — це функція безпеки **[від iHorizon](https://bot.ihorizon.org)**, яка дає змогу вимкнути всі права адміністратора на сервері Discord протягом заданого періоду.\n> *Наприклад, ви на сервері Discord з великою кількістю персоналу й хочете вночі прибрати всі права адміністратора, щоб уникнути рейду, перехоплення vanity-посилання Discord тощо*\n> *Ви там, де треба, мій друже. **iHorizon завжди буде рішенням.***\n\n---\n",
 	nightmode_embed_fields_0_name: "Увімкнути модуль",
 	nightmode_embed_fields_1_name: "Сповіщати власника сервера",
 	nightmode_embed_fields_2_name: "Знімати ролі з ботів?",
@@ -3786,9 +3786,9 @@ export default {
 	ai_intro_examples:
 		"**Наприклад:**\n> ${botMention} як створити панель тікетів?\n> ${botMention} як захистити сервер від рейдів?",
 	ai_intro_footer:
-		"Відповіді пише ШІ, вони можуть містити помилки: останнє слово за документацією. Питання зберігаються 90 днів, щоб покращувати асистента ([конфіденційність](https://www.ihorizon.org/policy#assistant)).",
+		"Відповіді пише ШІ, вони можуть містити помилки: останнє слово за документацією. Питання зберігаються 90 днів, щоб покращувати асистента ([конфіденційність](https://bot.ihorizon.org/policy#assistant)).",
 	ai_mention_disclaimer:
-		"Відповідь написав ШІ-асистент iHorizon: у ній можуть бути помилки. Питання зберігаються 90 днів, щоб покращувати асистента ([конфіденційність](https://www.ihorizon.org/policy#assistant)).",
+		"Відповідь написав ШІ-асистент iHorizon: у ній можуть бути помилки. Питання зберігаються 90 днів, щоб покращувати асистента ([конфіденційність](https://bot.ihorizon.org/policy#assistant)).",
 	ai_mention_sources: "Джерела: ${sources}",
 	ai_mention_too_long:
 		"Ваше питання задовге для асистента: не більше ${maxCount} символів.",
@@ -3914,7 +3914,7 @@ export default {
 	welcome_start_support:
 		"Маєте запитання чи знайшли баг? Наш [сервер підтримки]({url}) до ваших послуг",
 	welcome_footer:
-		"Безкоштовно та з відкритим кодом з 2020 року · ihorizon.org",
+		"Безкоштовно та з відкритим кодом з 2020 року · bot.ihorizon.org",
 	welcome_dm_title: "Дякуємо, що додали iHorizon!",
 	welcome_dm_intro:
 		"iHorizon щойно приєднався до {guild}. Ось усе, що потрібно для початку.",
@@ -3922,7 +3922,7 @@ export default {
 		"> *Безкоштовний бот може бути кращим за платних.*\nЦе і є iHorizon: спільнота й проєкт, які з 2020 року підтримують ентузіасти. Ласкаво просимо на борт!",
 	welcome_btn_dashboard: "Панель керування",
 	bot_server_bio:
-		"{wink_emoji} **iHorizon Discord Bot** **`+{count} команд`**\n> *« Створено людьми з 2022 року для вашої спільноти. »*\n**https://www.ihorizon.org**",
+		"{wink_emoji} **iHorizon Discord Bot** **`+{count} команд`**\n> *« Створено людьми з 2022 року для вашої спільноти. »*\n**https://bot.ihorizon.org**",
 	guild_leave_data_clear_notice_title: "iHorizon покинув ${guildName}",
 	guild_leave_data_clear_notice_description:
 		"Ох, як сумно. Ви вигнали бота з `${guildName}`. Дані сервера буде видалено ${deleteAt}, якщо iHorizon до того часу не повернеться.",
@@ -3986,7 +3986,7 @@ export default {
 	counter_error_syntaxic:
 		"<@${messageAuthorId}> ПОМИЛИВСЯ!! Наступне число — **1**.",
 	global_blacklist_msg_to_send:
-		"Вас автоматично заблоковано на цьому сервері, оскільки ваш обліковий запис є в глобальному чорному списку iHorizon.\n\nПричина: `${reason}`\n\nЗгідно з розділом 3 наших Умов використання, сервери, що користуються iHorizon, погоджуються, що бот може автоматично застосовувати санкції, пов'язані з цим глобальним чорним списком.\n\nЯкщо ви вважаєте це помилкою або хочете оскаржити рішення, зробіть це тут:\nОскарження: <https://www.ihorizon.org/appeal>\n\nУмови використання: <https://www.ihorizon.org/tos>",
+		"Вас автоматично заблоковано на цьому сервері, оскільки ваш обліковий запис є в глобальному чорному списку iHorizon.\n\nПричина: `${reason}`\n\nЗгідно з розділом 3 наших Умов використання, сервери, що користуються iHorizon, погоджуються, що бот може автоматично застосовувати санкції, пов'язані з цим глобальним чорним списком.\n\nЯкщо ви вважаєте це помилкою або хочете оскаржити рішення, зробіть це тут:\nОскарження: <https://bot.ihorizon.org/appeal>\n\nУмови використання: <https://bot.ihorizon.org/tos>",
 	global_blacklist_reason:
 		"Покарання проєкту iHorizon - Чорний список | Причина: ${reason}",
 	server_blacklist_msg_to_send:
@@ -5006,6 +5006,6 @@ export default {
 	boostmsg_default_unboost:
 		"{memberMention} більше не бустить **{guildName}**. Дякуємо за підтримку весь цей час! 💜",
 
-	// Bot banner (help, temporary voice panels): https://www.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
+	// Bot banner (help, temporary voice panels): https://bot.ihorizon.org/assets/img/banner/ihrz_{lang}.png, rendered by the ihorizon-videos project
 	banner_tagline: "Один бот. Усе й одразу."
 } satisfies LanguageData;

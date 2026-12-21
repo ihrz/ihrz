@@ -406,21 +406,21 @@ describe("fitMarkdown", () => {
 describe("formatAnswer", () => {
 	test("the answer, up to 3 https sources, and the AI note", () => {
 		const text = assistant.formatAnswer(en, "Use **`/setup`**.", [
-			{ title: "Setup", url: "https://www.ihorizon.org/docs/setup" },
+			{ title: "Setup", url: "https://bot.ihorizon.org/docs/setup" },
 			{
 				title: "Setup again",
-				url: "https://www.ihorizon.org/docs/setup"
+				url: "https://bot.ihorizon.org/docs/setup"
 			},
 			{ title: "Plain http", url: "http://example.org" },
-			{ title: "Tickets [guide]", url: "https://www.ihorizon.org/t" },
+			{ title: "Tickets [guide]", url: "https://bot.ihorizon.org/t" },
 			{ title: "", url: "https://gitlab.com/ihrz/ihrz" },
-			{ title: "Fourth", url: "https://www.ihorizon.org/4" }
+			{ title: "Fourth", url: "https://bot.ihorizon.org/4" }
 		]);
 		expect(text).toBe(
 			[
 				"Use **`/setup`**.",
 				"",
-				"-# Sources: [Setup](https://www.ihorizon.org/docs/setup) · [Tickets \\[guide\\]](https://www.ihorizon.org/t) · [gitlab.com](https://gitlab.com/ihrz/ihrz)",
+				"-# Sources: [Setup](https://bot.ihorizon.org/docs/setup) · [Tickets \\[guide\\]](https://bot.ihorizon.org/t) · [gitlab.com](https://gitlab.com/ihrz/ihrz)",
 				`-# ${en.ai_mention_disclaimer}`
 			].join("\n")
 		);
@@ -442,7 +442,7 @@ describe("formatAnswer", () => {
 	test("a long answer is shortened, the message stays under 2000", () => {
 		const answer = "This is a sentence about iHorizon. ".repeat(200);
 		const text = assistant.formatAnswer(en, answer, [
-			{ title: "Docs", url: "https://www.ihorizon.org/docs" }
+			{ title: "Docs", url: "https://bot.ihorizon.org/docs" }
 		]);
 		expect(text.length).toBeLessThanOrEqual(assistant.MESSAGE_LIMIT);
 		expect(text).toContain("iHorizon.…\n\n-# Sources: [Docs]");
@@ -453,12 +453,12 @@ describe("formatAnswer", () => {
 		const answer = "Une phrase sur iHorizon. ".repeat(300);
 		const sources = [1, 2, 3].map((n) => ({
 			title: `${"Long title ".repeat(10)}${n}`,
-			url: `https://www.ihorizon.org/docs/${"section/".repeat(20)}${n}`
+			url: `https://bot.ihorizon.org/docs/${"section/".repeat(20)}${n}`
 		}));
 		for (const code of ["en-US", "fr-FR", "fr-ME"]) {
 			const lang = (await import(`../../src/lang/${code}.ts`)).default;
 			expect(lang.ai_mention_disclaimer).toContain(
-				"(https://www.ihorizon.org/policy#assistant)"
+				"(https://bot.ihorizon.org/policy#assistant)"
 			);
 			const text = assistant.formatAnswer(lang, answer, sources);
 			expect(text.length).toBeLessThanOrEqual(assistant.MESSAGE_LIMIT);
