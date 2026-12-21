@@ -33,10 +33,10 @@ mock.module("../../src/core/modules/musicApo.js", () => ({
 	applyGuildApo: async () => null
 }));
 
-const { snapshotPlayer } = await import("../../src/core/modules/musicResume.ts");
-const { toLavalinkTrack } = await import(
-	"../../src/core/modules/musicLibrary.ts"
-);
+const { snapshotPlayer } =
+	await import("../../src/core/modules/musicResume.ts");
+const { toLavalinkTrack } =
+	await import("../../src/core/modules/musicLibrary.ts");
 
 const client = {} as unknown as Client;
 
@@ -115,7 +115,10 @@ describe("snapshotPlayer", () => {
 		});
 		expect(snapshot.current?.track.encoded).toBe("enc-a");
 		expect(snapshot.current?.positionMs).toBe(61_234);
-		expect(snapshot.queue.map((t) => t.encoded)).toEqual(["enc-b", "enc-c"]);
+		expect(snapshot.queue.map((t) => t.encoded)).toEqual([
+			"enc-b",
+			"enc-c"
+		]);
 		expect(snapshot.volume).toBe(80);
 		expect(snapshot.paused).toBe(false);
 		expect(snapshot.repeatMode).toBe("queue");
