@@ -19,6 +19,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 - **`/custom avatar` and `/custom banner`** now refuse an image over **10 MB** with a clear message, instead of letting Discord reject the upload
 - **Google Forms** — responses from **blacklisted members** are now listed apart (a collapsed section under the latest responses on the dashboard), instead of being mixed in with the rest
 - **`/utils emojis`** no longer errors out when cloning emojis: the command now acknowledges the interaction up front, so Discord stops answering *Unknown interaction* while the emojis are being added
+- The same fix was applied to the other slow commands that could hit it — **`/utils vc`**, **`/utils nickrole`**, **`/utils vanity-generator`** and **`/utils renew`** acknowledge the interaction before their slow work, so they no longer risk the *Unknown interaction* error
 
 ---
 

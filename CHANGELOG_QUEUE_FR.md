@@ -19,6 +19,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 - **`/custom avatar` et `/custom banner`** refusent désormais une image de plus de **10 Mo** avec un message clair, au lieu de laisser Discord rejeter l'envoi
 - **Google Forms** — les réponses des **membres blacklistés** sont désormais rangées à part (une section repliée sous les dernières réponses sur le dashboard), au lieu d'être mélangées aux autres
 - **`/utils emojis`** ne plante plus en clonant des emojis : la commande accuse désormais réception de l'interaction tout de suite, Discord ne répond plus *Unknown interaction* pendant l'ajout des emojis
+- Le même correctif couvre les autres commandes lentes concernées — **`/utils vc`**, **`/utils nickrole`**, **`/utils vanity-generator`** et **`/utils renew`** accusent réception de l'interaction avant leur travail lent, supprimant le même risque d'erreur *Unknown interaction*
 
 ---
 
