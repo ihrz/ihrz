@@ -2400,6 +2400,8 @@ const enUS = {
 
 	// /music volume
 	music_volume_command_ok: "${emoji_Yes} **volume set to** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **Default volume set to** `${query}`% — it applies to the next tracks.",
 
 	// /music apo
 	music_apo_download_failed:

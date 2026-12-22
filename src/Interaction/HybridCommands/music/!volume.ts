@@ -29,7 +29,10 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import logger from "../../../core/logger.js";
 import { SubCommand } from "../../../../types/command.js";
-import { setMusicVolume } from "../../../core/modules/musicControls.js";
+import {
+	setGuildDefaultVolume,
+	setMusicVolume
+} from "../../../core/modules/musicControls.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -52,40 +55,62 @@ export const subCommand: SubCommand = {
 		const sanitizedVolume = parseInt(String(query));
 
 		try {
+			const member = interaction.member as GuildMember;
 			const result = await setMusicVolume(
 				client,
-				interaction.member as GuildMember,
+				member,
 				sanitizedVolume
 			);
-			if (!result.ok) {
-				const content = {
-					not_in_voice: lang.pause_nothing_playing,
-					nothing_playing: lang.pause_nothing_playing,
-					not_same_channel: lang.pause_nothing_playing,
-					audio_unavailable: lang.music_audio_unavailable,
-					requester_only: lang.music_requester_only.replace(
-						"${emoji_No}",
-						client.iHorizon_Emojis.No
-					),
-					manager_only: lang.music_manager_only.replace(
-						"${emoji_No}",
-						client.iHorizon_Emojis.No
-					),
-					not_enough_tracks: null
-				}[result.reason];
-				if (content) {
-					await client.func.method.interactionSend(interaction, {
-						content
-					});
-				}
+
+			if (result.ok) {
+				await client.func.method.interactionSend(interaction, {
+					content: (result.savedDefault
+						? lang.music_volume_default_saved
+						: lang.music_volume_command_ok
+					)
+						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+						.replace("${query}", String(query))
+				});
 				return;
 			}
 
-			await client.func.method.interactionSend(interaction, {
-				content: lang.music_volume_command_ok
-					.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
-					.replace("${query}", String(query))
-			});
+			// Nothing is playing: a manager can still set the server default.
+			if (result.reason === "nothing_playing") {
+				const def = await setGuildDefaultVolume(
+					client,
+					member,
+					sanitizedVolume
+				);
+				if (def.ok) {
+					await client.func.method.interactionSend(interaction, {
+						content: lang.music_volume_default_saved
+							.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+							.replace("${query}", String(query))
+					});
+					return;
+				}
+			}
+
+			const content = {
+				not_in_voice: lang.pause_nothing_playing,
+				nothing_playing: lang.pause_nothing_playing,
+				not_same_channel: lang.pause_nothing_playing,
+				audio_unavailable: lang.music_audio_unavailable,
+				requester_only: lang.music_requester_only.replace(
+					"${emoji_No}",
+					client.iHorizon_Emojis.No
+				),
+				manager_only: lang.music_manager_only.replace(
+					"${emoji_No}",
+					client.iHorizon_Emojis.No
+				),
+				not_enough_tracks: null
+			}[result.reason];
+			if (content) {
+				await client.func.method.interactionSend(interaction, {
+					content
+				});
+			}
 		} catch (error) {
 			logger.err(error);
 		}

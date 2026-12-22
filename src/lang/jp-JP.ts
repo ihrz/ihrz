@@ -2412,6 +2412,8 @@ export default {
 
 	music_volume_command_ok:
 		"${emoji_Yes} **音量を** `${query}`% **に設定しました**",
+	music_volume_default_saved:
+		"${emoji_Yes} **デフォルト音量を** `${query}`% **に設定しました** — 次の曲から適用されます。",
 
 	// /music apo
 	music_apo_download_failed:

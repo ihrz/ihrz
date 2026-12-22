@@ -5,8 +5,6 @@
 <br>
 <br>
 
-# 🌐 iHorizon
-
 ### _The most complete Discord bot on GitLab & GitHub_
 
 <br>

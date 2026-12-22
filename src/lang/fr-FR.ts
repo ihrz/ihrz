@@ -2487,6 +2487,8 @@ export default {
 	music_lyrics: "Paroles",
 
 	music_volume_command_ok: "${emoji_Yes} **volume réglé à** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **Volume par défaut réglé sur** `${query}`% — il s'applique aux prochains titres.",
 
 	// /music apo
 	music_apo_download_failed:

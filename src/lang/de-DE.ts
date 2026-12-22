@@ -2491,6 +2491,8 @@ export default {
 
 	music_volume_command_ok:
 		"${emoji_Yes} **Lautstärke auf** `${query}`% **gesetzt**",
+	music_volume_default_saved:
+		"${emoji_Yes} **Standardlautstärke auf** `${query}`% **gesetzt** — gilt für die nächsten Titel.",
 
 	// /music apo
 	music_apo_download_failed:

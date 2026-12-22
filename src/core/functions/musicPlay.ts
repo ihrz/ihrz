@@ -1251,9 +1251,18 @@ export async function enqueueMusicQueries({
 				voiceChannelId: voiceChannel.id
 			});
 
-			if (player.customVolume) {
-				player.setVolume(player.customVolume || DEFAULT_VOLUME);
-			}
+			// Start at the server's saved default (set by a manager with
+			// /volume or from the dashboard), falling back to DEFAULT_VOLUME.
+			// customVolume wins if this player instance was already adjusted.
+			const savedDefault = Number(
+				await client.db.get(`${guild.id}.GUILD.MUSIC.defaultVolume`)
+			);
+			player.setVolume(
+				player.customVolume ||
+					(Number.isFinite(savedDefault) && savedDefault > 0
+						? savedDefault
+						: DEFAULT_VOLUME)
+			);
 
 			// The server-wide APO filter (/music apo), if any. Never throws.
 			await applyGuildApo(player);

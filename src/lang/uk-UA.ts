@@ -1984,6 +1984,8 @@ export default {
 	music_lyrics: "Текст пісні",
 	music_volume_command_ok:
 		"${emoji_Yes} **гучність встановлено на** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **Гучність за замовчуванням встановлено на** `${query}`% — застосовується до наступних треків.",
 	music_apo_download_failed:
 		"${emoji_No} | Не вдалося завантажити файл, спробуйте ще раз.",
 	music_apo_no_node: "${emoji_No} | Зараз не під'єднано жодного аудіовузла.",

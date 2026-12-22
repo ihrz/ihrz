@@ -840,6 +840,15 @@ export namespace DatabaseStructure {
 		updatedAt: number;
 	}
 
+	// ---- Music settings (`{guildId}.GUILD.MUSIC`, table `json`) ----
+	// Read when a player is created (src/core/functions/musicPlay.ts), written
+	// by /volume used by a manager (src/core/modules/musicControls.ts) and by
+	// the dashboard's music module.
+	export interface MusicSettingsSchema {
+		/** Starting volume (0-100) for new players in this guild. Falls back to 75. */
+		defaultVolume?: number;
+	}
+
 	export interface DbGuildObject {
 		TAGS: GuildTagsStructure;
 		BOT?: DbGuildBotObject;
@@ -885,6 +894,7 @@ export namespace DatabaseStructure {
 		H247?: H247Schema;
 		H247_TAKEOVER?: H247TakeoverSchema;
 		MUSIC_APO?: MusicApoSchema;
+		MUSIC?: MusicSettingsSchema;
 		GOOGLE_FORMS?: GoogleFormsConfig;
 		BOOST_MESSAGE?: BoostMessageSchema;
 		GIVEAWAY_CONFIG?: GiveawayConfigSchema;

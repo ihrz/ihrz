@@ -2474,6 +2474,8 @@ export default {
 
 	music_volume_command_ok:
 		"${emoji_Yes} **volumen establecido en** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **Volumen predeterminado establecido en** `${query}`% — se aplica a las próximas pistas.",
 
 	// /music apo
 	music_apo_download_failed:
@@ -4821,7 +4823,8 @@ export default {
 		"El [panel]({url}) lo configura todo desde tu navegador",
 	welcome_start_support:
 		"¿Una pregunta o un error? Nuestro [servidor de soporte]({url}) está para ayudarte",
-	welcome_footer: "Gratuito y de código abierto desde 2020 · bot.ihorizon.org",
+	welcome_footer:
+		"Gratuito y de código abierto desde 2020 · bot.ihorizon.org",
 	welcome_dm_title: "¡Gracias por añadir iHorizon!",
 	welcome_dm_intro:
 		"iHorizon acaba de llegar a {guild}. Aquí tienes todo lo necesario para empezar.",
