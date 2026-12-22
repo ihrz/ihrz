@@ -4082,6 +4082,11 @@ export default {
 		"{memberMention}님(계정 생성일: {accountCreationTimestamp})이 서버에 들어왔어요. **{inviterUsername}**님(초대 **{invitesCount}**회)의 초대로 왔어요. 이제 {guildName}의 멤버는 {memberCount}명이에요",
 	event_welcomer_default:
 		"{memberMention}님(계정 생성일: {accountCreationTimestamp})이 서버에 들어왔어요. 이제 {guildName}의 멤버는 {memberCount}명이에요",
+	event_welcomer_oauth:
+		"{memberMention}님(계정 생성일: {accountCreationTimestamp})이 **iHorizon**({inviterUsername})을(를) 통해 들어왔어요. 이제 {guildName}의 멤버는 {memberCount}명이에요",
+	welcomer_oauth_dashboard: "대시보드",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "인증",
 
 	// Goodbye Message Events
 	event_goodbye_inviter:

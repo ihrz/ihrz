@@ -4232,6 +4232,11 @@ export default {
 		"{memberMention}（アカウント作成日：{accountCreationTimestamp}）がサーバーに参加しました。**{inviterUsername}** によって招待されました（**{invitesCount}**回の招待）。現在、{guildName} には{memberCount}人います",
 	event_welcomer_default:
 		"{memberMention}（アカウント作成日：{accountCreationTimestamp}）がサーバーに参加しました。現在、{guildName} には{memberCount}人います",
+	event_welcomer_oauth:
+		"{memberMention}（アカウント作成日：{accountCreationTimestamp}）が **iHorizon**（{inviterUsername}）経由で参加しました。現在、{guildName} には{memberCount}人います",
+	welcomer_oauth_dashboard: "ダッシュボード",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "認証",
 
 	// Goodbye Message Events
 	event_goodbye_inviter:

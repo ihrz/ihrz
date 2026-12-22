@@ -22,6 +22,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 - Le même correctif couvre les autres commandes lentes concernées — **`/utils vc`**, **`/utils nickrole`**, **`/utils vanity-generator`** et **`/utils renew`** accusent réception de l'interaction avant leur travail lent, supprimant le même risque d'erreur *Unknown interaction*
 - **La musique reprend après un redémarrage du bot** — quand iHorizon lui-même redémarre (une mise à jour ou un plantage), il remet désormais la musique tout seul pour **chaque** session active, et plus seulement en 24/7 : le titre en cours à sa position, toute la file, le salon vocal, le volume et le mode de boucle reviennent
 - **Le volume de la musique est mémorisé** — quand un gestionnaire règle `/music volume`, cela devient aussi le **volume par défaut** du serveur : chaque titre suivant démarre dessus au lieu de repartir de zéro. Un gestionnaire peut régler le défaut avec `/music volume` même quand rien ne joue (le niveau exact est gardé d'un redémarrage à l'autre)
+- **Message de bienvenue des arrivées via le dashboard** — quand un membre est ajouté à un serveur via le login du dashboard d'iHorizon (l'option *rejoindre le serveur support*, OAuth2), le message de bienvenue indique qu'il **a rejoint via iHorizon (le dashboard)** au lieu d'*invité par Unknown*
 
 ---
 

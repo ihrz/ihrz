@@ -22,6 +22,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 - The same fix was applied to the other slow commands that could hit it — **`/utils vc`**, **`/utils nickrole`**, **`/utils vanity-generator`** and **`/utils renew`** acknowledge the interaction before their slow work, so they no longer risk the *Unknown interaction* error
 - **Music resumes after a bot restart** — when iHorizon itself restarts (an update or a crash), it now puts the music back on its own for **every** active session, not only 24/7: the current track at its position, the whole queue, the voice channel, and the volume and loop mode all come back
 - **The music volume is remembered** — when a manager sets `/music volume`, it also becomes the server's **default volume**: every later track starts at it instead of snapping back. A manager can set the default with `/music volume` even when nothing is playing (the exact level sticks across restarts)
+- **Welcome message for dashboard joins** — when a member is added to a server through iHorizon's dashboard login (the *join the support server* option, OAuth2), the welcome now says they **joined via iHorizon (the dashboard)** instead of *invited by Unknown*
 
 ---
 

@@ -4361,6 +4361,11 @@ export default {
 		"{memberMention} (Konto erstellt am {accountCreationTimestamp}) ist dem Server beigetreten. Sie wurden von **{inviterUsername}** eingeladen (**{invitesCount}** Einladungen), wir sind jetzt {memberCount} in {guildName}",
 	event_welcomer_default:
 		"{memberMention} (Konto erstellt am {accountCreationTimestamp}) ist dem Server beigetreten. Wir sind jetzt {memberCount} in {guildName}",
+	event_welcomer_oauth:
+		"{memberMention} (Konto erstellt am {accountCreationTimestamp}) ist über **iHorizon** ({inviterUsername}) beigetreten, wir sind jetzt {memberCount} in {guildName}",
+	welcomer_oauth_dashboard: "das Dashboard",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "die Verifizierung",
 
 	// Ereignisse zur Verabschiedungsnachricht
 	event_goodbye_inviter:

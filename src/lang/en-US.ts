@@ -4200,6 +4200,11 @@ const enUS = {
 		"{memberMention} (account created at {accountCreationTimestamp}) joined the guild. They were invited by **{inviterUsername}** (**{invitesCount}** Invites), we are now {memberCount} members in {guildName}",
 	event_welcomer_default:
 		"{memberMention} (account created at {accountCreationTimestamp}) joined the guild. We are now {memberCount} members in {guildName}",
+	event_welcomer_oauth:
+		"{memberMention} (account created at {accountCreationTimestamp}) joined via **iHorizon** ({inviterUsername}), we are now {memberCount} members in {guildName}",
+	welcomer_oauth_dashboard: "the dashboard",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "the verification",
 
 	// Goodbye Message Events
 	event_goodbye_inviter:

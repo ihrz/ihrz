@@ -49,6 +49,7 @@ import { giveJoinRoles } from "./joinRole.js";
 import { sendJoinDm } from "./joinDm.js";
 import { ghostPingNewMember } from "./ghostPingModule.js";
 import { restoreSavedRoles } from "../rolesaver/onMemberJoin.js";
+import { takeOAuthJoin } from "../../core/modules/oauthJoinNotes.js";
 
 // The welcome never waits longer than this for its invite (or vanity) lookup.
 const INVITE_RESOLVE_TIMEOUT_MS = 1200;
@@ -663,6 +664,30 @@ export async function sendWelcomeMessage(
 				},
 				invitesAmount: ctx.vanity.uses
 			};
+		} else {
+			// Added by the gateway through OAuth2 (dashboard support-join,
+			// AuthRestore, verification): Discord gives no inviter, so name the
+			// source instead of "Unknown".
+			const oauthSource = takeOAuthJoin(member.guild.id, member.user.id);
+			if (oauthSource) {
+				const sourceLabel = {
+					dashboard: data.welcomer_oauth_dashboard,
+					authrestore: data.welcomer_oauth_authrestore,
+					verify: data.welcomer_oauth_verify
+				}[oauthSource];
+				variables.inviter = {
+					user: { username: sourceLabel, mention: sourceLabel },
+					invitesAmount: 0
+				};
+				await sendWelcome(
+					client.func.method.generateCustomMessagePreview(
+						joinMessage || data.event_welcomer_oauth,
+						variables
+					),
+					variables
+				);
+				return;
+			}
 		}
 
 		await sendWelcome(

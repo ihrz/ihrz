@@ -3520,6 +3520,11 @@ export default {
 		"{memberMention} (акаунт створено {accountCreationTimestamp}) приєднався(-лася) до сервера. Запросив(-ла) **{inviterUsername}** (**{invitesCount}** запрошень), тепер нас {memberCount} на сервері {guildName}",
 	event_welcomer_default:
 		"{memberMention} (акаунт створено {accountCreationTimestamp}) приєднався(-лася) до сервера. Тепер нас {memberCount} на сервері {guildName}",
+	event_welcomer_oauth:
+		"{memberMention} (акаунт створено {accountCreationTimestamp}) приєднався(-лася) через **iHorizon** ({inviterUsername}), тепер нас {memberCount} на сервері {guildName}",
+	welcomer_oauth_dashboard: "панель керування",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "перевірка",
 	event_goodbye_inviter:
 		"`{memberUsername}` (акаунт створено {accountCreationTimestamp}) покинув(-ла) сервер. Запросив(-ла) **{inviterUsername}** (**{invitesCount}** запрошень), тепер нас {memberCount} на сервері {guildName}",
 	event_goodbye_default:
