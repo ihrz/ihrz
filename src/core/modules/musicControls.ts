@@ -398,7 +398,7 @@ export async function setMusicVolume(
 	client: Client,
 	member: GuildMember,
 	volume: number
-): Promise<MusicControlResult> {
+): Promise<MusicControlResult<{ savedDefault: boolean }>> {
 	const player = playerOf(client, member);
 	if (!player || !active(player) || !member.voice.channel)
 		return refuse("nothing_playing");
@@ -406,6 +406,50 @@ export async function setMusicVolume(
 	if (!(await needsCurrent(member, player))) return refuse("requester_only");
 	await player.setVolume(volume);
 	player.customVolume = volume;
+	// A manager's change sticks: it becomes the server's default volume for the
+	// next players (saveGuildDefaultVolume, read back in musicPlay).
+	let savedDefault = false;
+	if ((await musicRights(member, player)).manager) {
+		// The live volume is already set; persisting the server default is a
+		// side effect that must never make the command fail.
+		try {
+			await saveGuildDefaultVolume(client, player.guildId, volume);
+			savedDefault = true;
+		} catch (e) {
+			logger.err(
+				`setMusicVolume: failed to save the guild default volume: ${e}`
+			);
+		}
+	}
 	musicChanged(client, player.guildId);
-	return { ok: true };
+	return { ok: true, savedDefault };
+}
+
+// 0-100, stored in GUILD.MUSIC.defaultVolume; new players start here.
+function clampVolume(volume: number): number {
+	return Math.min(100, Math.max(0, Math.round(Number(volume) || 0)));
+}
+
+async function saveGuildDefaultVolume(
+	client: Client,
+	guildId: string,
+	volume: number
+): Promise<void> {
+	await client.db.set(
+		`${guildId}.GUILD.MUSIC.defaultVolume`,
+		clampVolume(volume)
+	);
+}
+
+// Set the server's default volume without a player playing (manager only), so
+// a manager can configure it while nothing is playing.
+export async function setGuildDefaultVolume(
+	client: Client,
+	member: GuildMember,
+	volume: number
+): Promise<MusicControlResult<{ savedDefault: boolean }>> {
+	if (!(await musicRights(member, null)).manager)
+		return refuse("manager_only");
+	await saveGuildDefaultVolume(client, member.guild.id, volume);
+	return { ok: true, savedDefault: true };
 }

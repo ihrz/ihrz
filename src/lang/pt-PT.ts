@@ -2458,6 +2458,8 @@ export default {
 
 	music_volume_command_ok:
 		"${emoji_Yes} **volume definido para** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **Volume predefinido definido para** `${query}`% — aplica-se às próximas faixas.",
 
 	// /music apo
 	music_apo_download_failed:

@@ -2428,6 +2428,8 @@ export default {
 
 	music_volume_command_ok:
 		"${emoji_Yes} **громкость установлена на** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **Громкость по умолчанию установлена на** `${query}`% — применяется к следующим трекам.",
 
 	// /music apo
 	music_apo_download_failed:
@@ -4722,7 +4724,8 @@ export default {
 		"В [панели управления]({url}) всё настраивается прямо в браузере",
 	welcome_start_support:
 		"Вопрос или ошибка? Наш [сервер поддержки]({url}) всегда поможет",
-	welcome_footer: "Бесплатно и с открытым кодом с 2020 года · bot.ihorizon.org",
+	welcome_footer:
+		"Бесплатно и с открытым кодом с 2020 года · bot.ihorizon.org",
 	welcome_dm_title: "Спасибо, что добавили iHorizon!",
 	welcome_dm_intro:
 		"iHorizon только что присоединился к {guild}. Вот всё, что нужно, чтобы начать.",

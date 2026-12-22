@@ -1990,6 +1990,8 @@ export default {
 	music_lyrics: "Tekst",
 	music_volume_command_ok:
 		"${emoji_Yes} **głośność ustawiona na** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **Domyślna głośność ustawiona na** `${query}`% — obowiązuje dla następnych utworów.",
 	music_apo_download_failed:
 		"${emoji_No} | Nie udało się pobrać pliku, spróbuj ponownie.",
 	music_apo_no_node:

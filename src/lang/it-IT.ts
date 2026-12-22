@@ -2468,6 +2468,8 @@ export default {
 	music_lyrics: "Testi",
 
 	music_volume_command_ok: "${emoji_Yes} **volume impostato su** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **Volume predefinito impostato su** `${query}`% — si applica alle prossime tracce.",
 
 	// /music apo
 	music_apo_download_failed:

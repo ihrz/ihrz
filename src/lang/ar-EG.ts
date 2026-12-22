@@ -2302,6 +2302,8 @@ export default {
 
 	music_volume_command_ok:
 		"${emoji_Yes} **تم ضبط مستوى الصوت إلى** `${query}`%",
+	music_volume_default_saved:
+		"${emoji_Yes} **تم ضبط مستوى الصوت الافتراضي إلى** `${query}`% — يُطبَّق على المقاطع التالية.",
 
 	// /music apo
 	music_apo_download_failed: "${emoji_No} | تعذّر تنزيل الملف، حاول مرة أخرى.",

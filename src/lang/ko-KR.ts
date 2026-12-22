@@ -2334,6 +2334,8 @@ export default {
 
 	// /music volume
 	music_volume_command_ok: "${emoji_Yes} `${query}`%로 **볼륨을 설정했어요**",
+	music_volume_default_saved:
+		"${emoji_Yes} 기본 볼륨을 `${query}`%로 **설정했어요** — 다음 곡부터 적용돼요.",
 
 	// /music apo
 	music_apo_download_failed:
