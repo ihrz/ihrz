@@ -4377,6 +4377,11 @@ export default {
 		"let's go un con d'+! C'est {memberMention} (compte créé le {accountCreationTimestamp}) ce gars ou meuf lv jsp. Ce bg a été invité par **{inviterUsername}** (**{invitesCount}** invs), nous sommes maintenant {memberCount} dans ce serveur de con {guildName}",
 	event_welcomer_default:
 		"let's go un con d'+! C'est {memberMention} (compte créé le {accountCreationTimestamp}) ce gars ou meuf lv jsp. Il as rejoins rejoint le serveur. Nous sommes maintenant {memberCount} dans {guildName}",
+	event_welcomer_oauth:
+		"{memberMention} (compte créé le {accountCreationTimestamp}) a débarqué via **iHorizon** ({inviterUsername}), on est maintenant {memberCount} dans {guildName}",
+	welcomer_oauth_dashboard: "le dashboard",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "la vérif",
 
 	// Goodbye Message Events
 	event_goodbye_inviter:

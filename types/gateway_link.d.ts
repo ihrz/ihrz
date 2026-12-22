@@ -192,12 +192,26 @@ export namespace GatewayLink {
 		roleGiven: boolean;
 	}
 
+	// A member the gateway added via OAuth2 `guilds.join` (dashboard support-join
+	// at login, AuthRestore, or verification): Discord reports no inviter, so the
+	// bot names the source in the welcome message instead of "invited by Unknown".
+	// Fire-and-forget; the ack carries nothing.
+	export interface MemberOAuthJoinedEvent {
+		op: "event";
+		id: string;
+		type: "guild.member.oauth-joined";
+		guildId: string;
+		userId: string;
+		source: "dashboard" | "authrestore" | "verify";
+	}
+
 	export type Event =
 		| ConfigUpdatedEvent
 		| ActionEvent
 		| FormSubmittedEvent
 		| FormReviewEvent
-		| VerifySubmittedEvent;
+		| VerifySubmittedEvent
+		| MemberOAuthJoinedEvent;
 
 	export interface ChangeResult {
 		path: string;

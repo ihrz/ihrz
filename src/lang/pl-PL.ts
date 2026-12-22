@@ -3523,6 +3523,11 @@ export default {
 		"{memberMention} (konto utworzone {accountCreationTimestamp}) dołączył do serwera. Zaprosił go **{inviterUsername}** (zaproszeń: **{invitesCount}**), jest nas teraz {memberCount} na {guildName}",
 	event_welcomer_default:
 		"{memberMention} (konto utworzone {accountCreationTimestamp}) dołączył do serwera. Jest nas teraz {memberCount} na {guildName}",
+	event_welcomer_oauth:
+		"{memberMention} (konto utworzone {accountCreationTimestamp}) dołączył przez **iHorizon** ({inviterUsername}), jest nas teraz {memberCount} na {guildName}",
+	welcomer_oauth_dashboard: "panel",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "weryfikacja",
 	event_goodbye_inviter:
 		"`{memberUsername}` (konto utworzone {accountCreationTimestamp}) opuścił serwer. Zaprosił go **{inviterUsername}** (zaproszeń: **{invitesCount}**), jest nas teraz {memberCount} na {guildName}",
 	event_goodbye_default:

@@ -4023,6 +4023,11 @@ export default {
 		"{memberMention} (تم إنشاء الحساب في {accountCreationTimestamp}) انضم إلى الخادم. تمت دعوته بواسطة **{inviterUsername}** (**{invitesCount}** دعوات)، نحن الآن {memberCount} في {guildName}",
 	event_welcomer_default:
 		"{memberMention} (تم إنشاء الحساب في {accountCreationTimestamp}) انضم إلى الخادم. نحن الآن {memberCount} في {guildName}",
+	event_welcomer_oauth:
+		"{memberMention} (تم إنشاء الحساب في {accountCreationTimestamp}) انضم عبر **iHorizon** ({inviterUsername})، نحن الآن {memberCount} في {guildName}",
+	welcomer_oauth_dashboard: "لوحة التحكم",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "التحقق",
 
 	// أحداث وداع
 	event_goodbye_inviter:

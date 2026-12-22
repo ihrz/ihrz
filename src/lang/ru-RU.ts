@@ -4235,6 +4235,11 @@ export default {
 		"{memberMention} (аккаунт создан {accountCreationTimestamp}) присоединился к серверу. Их пригласил **{inviterUsername}** (**{invitesCount}** Приглашения), теперь нас {memberCount} в {guildName}",
 	event_welcomer_default:
 		"{memberMention} (аккаунт создан {accountCreationTimestamp}) присоединился к серверу. Теперь нас {memberCount} в {guildName}",
+	event_welcomer_oauth:
+		"{memberMention} (аккаунт создан {accountCreationTimestamp}) присоединился через **iHorizon** ({inviterUsername}), теперь нас {memberCount} в {guildName}",
+	welcomer_oauth_dashboard: "панель управления",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "проверка",
 
 	// События прощания
 	event_goodbye_inviter:

@@ -4353,6 +4353,11 @@ export default {
 		"{memberMention} (compte créé le {accountCreationTimestamp}) a rejoint le serveur. Elle/il a été invité(e) par **{inviterUsername}** (**{invitesCount}** invitations), nous sommes maintenant {memberCount} dans {guildName}",
 	event_welcomer_default:
 		"{memberMention} (compte créé le {accountCreationTimestamp}) a rejoint le serveur. Nous sommes maintenant {memberCount} dans {guildName}",
+	event_welcomer_oauth:
+		"{memberMention} (compte créé le {accountCreationTimestamp}) a rejoint via **iHorizon** ({inviterUsername}), nous sommes maintenant {memberCount} membres dans {guildName}",
+	welcomer_oauth_dashboard: "le dashboard",
+	welcomer_oauth_authrestore: "AuthRestore",
+	welcomer_oauth_verify: "la vérification",
 
 	// Goodbye Message Events
 	event_goodbye_inviter:
