@@ -7126,6 +7126,49 @@
                 "commandFullName": "inv addinvites"
             },
             {
+                "name": "inviter",
+                "description": "Show who invited a member and who they invited!",
+                "description_localizations": {
+                    "fr": "Affiche qui a invité un membre et qui ce membre a invité !",
+                    "ja": "メンバーを招待した人と、そのメンバーが招待した人を表示！",
+                    "ru": "Показать, кто пригласил участника и кого пригласил он!",
+                    "es-ES": "Muestra quién invitó a un miembro y a quién ha invitado!",
+                    "ko": "멤버를 초대한 사람과 그 멤버가 초대한 사람을 보여줘요!",
+                    "uk": "Показати, хто запросив учасника і кого запросив він!",
+                    "de": "Zeigt, wer ein Mitglied eingeladen hat und wen es eingeladen hat!",
+                    "it": "Mostra chi ha invitato un membro e chi ha invitato lui!",
+                    "pt-BR": "Mostra quem convidou um membro e quem ele convidou!",
+                    "pl": "Pokazuje, kto zaprosił członka i kogo on zaprosił!"
+                },
+                "aliases": [
+                    "invtree",
+                    "invby"
+                ],
+                "type": 1,
+                "options": [
+                    {
+                        "name": "member",
+                        "type": 6,
+                        "description": "the member whose invite connections you want to see",
+                        "description_localizations": {
+                            "fr": "le membre dont vous souhaitez voir les relations d'invitation",
+                            "ja": "招待関係を表示したいメンバー",
+                            "ru": "участник, чьи связи приглашений показать",
+                            "es-ES": "el miembro cuyas conexiones de invitación quieres ver",
+                            "ko": "초대 관계를 볼 멤버",
+                            "uk": "учасник, чиї зв'язки запрошень ви хочете побачити",
+                            "de": "Das Mitglied, dessen Einladungsverbindungen du sehen willst",
+                            "it": "Il membro di cui vedere le connessioni di invito",
+                            "pt-BR": "O membro cujas conexões de convite você quer ver",
+                            "pl": "Członek, którego połączenia zaproszeń chcesz zobaczyć"
+                        },
+                        "required": false,
+                        "commandFullName": "inv inviter member"
+                    }
+                ],
+                "commandFullName": "inv inviter"
+            },
+            {
                 "name": "invites",
                 "description": "Get the invites amount of a user!",
                 "description_localizations": {
@@ -9342,6 +9385,27 @@
                 },
                 "type": 1,
                 "commandFullName": "music clear-queue"
+            },
+            {
+                "name": "dj",
+                "description": "Set up the DJ role and which music actions it can control!",
+                "description_localizations": {
+                    "fr": "Configurer le rôle DJ et les actions musicales qu'il peut contrôler !",
+                    "ja": "DJロールと、それが操作できる音楽アクションを設定します！",
+                    "ru": "Настройте роль DJ и музыкальные действия, которыми она управляет!",
+                    "es-ES": "¡Configura el rol de DJ y qué acciones de música puede controlar!",
+                    "ko": "DJ 역할과 제어할 수 있는 음악 동작을 설정해요!",
+                    "uk": "Налаштуйте роль DJ і дії з музикою, якими вона керує!",
+                    "de": "Richte die DJ-Rolle ein und welche Musikaktionen sie steuern darf!",
+                    "it": "Configura il ruolo DJ e quali azioni musicali può controllare!",
+                    "pt-BR": "Configure o cargo de DJ e quais ações de música ele pode controlar!",
+                    "pl": "Skonfiguruj rolę DJ i akcje muzyczne, którymi może sterować!"
+                },
+                "type": 1,
+                "permissions": [
+                    "Administrator"
+                ],
+                "commandFullName": "music dj"
             },
             {
                 "name": "history",
@@ -20274,6 +20338,31 @@
         },
         "category": "utils",
         "options": [
+            {
+                "name": "autopublish",
+                "description": "Auto-publish (crosspost) new messages posted in announcement channels",
+                "description_localizations": {
+                    "fr": "Publier automatiquement les nouveaux messages des salons d'annonces",
+                    "ja": "アナウンスチャンネルの新しいメッセージを自動で公開（クロスポスト）",
+                    "ru": "Автоматически публиковать новые сообщения в каналах объявлений",
+                    "es-ES": "Publicar automáticamente los nuevos mensajes en los canales de anuncios",
+                    "ko": "공지 채널의 새 메시지를 자동으로 게시(크로스포스트)해요",
+                    "uk": "Автоматично публікувати нові повідомлення в каналах оголошень",
+                    "de": "Neue Nachrichten in Ankündigungskanälen automatisch veröffentlichen",
+                    "it": "Pubblica automaticamente i nuovi messaggi nei canali degli annunci",
+                    "pt-BR": "Publica automaticamente as novas mensagens nos canais de anúncios",
+                    "pl": "Automatycznie publikuj nowe wiadomości na kanałach ogłoszeń"
+                },
+                "aliases": [
+                    "autopub",
+                    "crosspost"
+                ],
+                "type": 1,
+                "permissions": [
+                    "Administrator"
+                ],
+                "commandFullName": "utilss autopublish"
+            },
             {
                 "name": "leashlist",
                 "description": "List every active leash in the guild",

@@ -105,6 +105,34 @@ export function requesterIdOf(track: unknown): string | null {
 	return typeof requester?.id === "string" ? requester.id : null;
 }
 
+/** Music actions a DJ role (GUILD.MUSIC.dj) can be granted, one per action. */
+export type MusicDjAction =
+	| "skip"
+	| "previous"
+	| "pause"
+	| "stop"
+	| "shuffle"
+	| "loop"
+	| "volume"
+	| "skipTo"
+	| "clear"
+	| "removeOthers";
+
+export type MusicDjGrants = Record<MusicDjAction, boolean>;
+
+const NO_DJ: MusicDjGrants = {
+	skip: false,
+	previous: false,
+	pause: false,
+	stop: false,
+	shuffle: false,
+	loop: false,
+	volume: false,
+	skipTo: false,
+	clear: false,
+	removeOthers: false
+};
+
 export interface MusicRights {
 	// Everything: owner, Administrator, Manage Server, iHorizon owner, or
 	// alone with the bot.
@@ -112,13 +140,19 @@ export interface MusicRights {
 	// The track playing: a manager, its requester, or anyone once its
 	// requester left the voice channel.
 	current: boolean;
+	// Per-action grants for a member holding the DJ role (GUILD.MUSIC.dj); all
+	// false when the member is not a DJ. ORed with the base tier per action
+	// (needsCurrent/needsManager), so a DJ runs exactly the actions the admin
+	// enabled, even without being the requester or a manager.
+	dj: MusicDjGrants;
 }
 
-/** musicRights without the lookups: `botOwner` already known. */
+/** musicRights without the lookups: `botOwner` and DJ grants already known. */
 export function musicRightsOf(
 	member: GuildMember,
 	player: MusicPlayer | undefined | null,
-	botOwner: boolean
+	botOwner: boolean,
+	dj: MusicDjGrants = NO_DJ
 ): MusicRights {
 	const staff =
 		botOwner ||
@@ -138,7 +172,39 @@ export function musicRightsOf(
 		!requester ||
 		requester === member.id ||
 		!listeners?.has(requester);
-	return { manager, current };
+	return { manager, current, dj };
+}
+
+/**
+ * The DJ grants (GUILD.MUSIC.dj) for a member: all false unless the member
+ * holds the configured DJ role. Never throws — a missing or broken config ⇒
+ * no grant — so the base tiers always still apply.
+ */
+async function djGrantsFor(member: GuildMember): Promise<MusicDjGrants> {
+	try {
+		const dj = (await member.client.db.get(
+			`${member.guild.id}.GUILD.MUSIC.dj`
+		)) as {
+			roleId?: string | null;
+			actions?: Partial<MusicDjGrants>;
+		} | null;
+		if (!dj?.roleId || !member.roles.cache.has(dj.roleId)) return NO_DJ;
+		const a = dj.actions ?? {};
+		return {
+			skip: !!a.skip,
+			previous: !!a.previous,
+			pause: !!a.pause,
+			stop: !!a.stop,
+			shuffle: !!a.shuffle,
+			loop: !!a.loop,
+			volume: !!a.volume,
+			skipTo: !!a.skipTo,
+			clear: !!a.clear,
+			removeOthers: !!a.removeOthers
+		};
+	} catch {
+		return NO_DJ;
+	}
 }
 
 export async function musicRights(
@@ -150,13 +216,28 @@ export async function musicRights(
 	const botOwner = await import("../functions/ownerHelper.js")
 		.then(({ isBotOwner }) => isBotOwner(member.id))
 		.catch(() => false);
-	return musicRightsOf(member, player, botOwner);
+	const dj = await djGrantsFor(member);
+	return musicRightsOf(member, player, botOwner, dj);
 }
 
-const needsCurrent = async (member: GuildMember, player: MusicPlayer) =>
-	(await musicRights(member, player)).current;
-const needsManager = async (member: GuildMember, player: MusicPlayer) =>
-	(await musicRights(member, player)).manager;
+// The base tier (requester / manager) OR the DJ grant for this action: a DJ
+// runs exactly the actions the admin enabled for the DJ role.
+const needsCurrent = async (
+	member: GuildMember,
+	player: MusicPlayer,
+	action?: MusicDjAction
+) => {
+	const rights = await musicRights(member, player);
+	return rights.current || (action ? rights.dj[action] : false);
+};
+const needsManager = async (
+	member: GuildMember,
+	player: MusicPlayer,
+	action?: MusicDjAction
+) => {
+	const rights = await musicRights(member, player);
+	return rights.manager || (action ? rights.dj[action] : false);
+};
 
 // /music pause
 export async function pauseMusic(
@@ -168,7 +249,8 @@ export async function pauseMusic(
 	if (!player || !active(player)) return refuse("nothing_playing");
 	if (!inBotChannel(member)) return refuse("not_same_channel");
 	if (nodeDown(player)) return refuse("audio_unavailable");
-	if (!(await needsCurrent(member, player))) return refuse("requester_only");
+	if (!(await needsCurrent(member, player, "pause")))
+		return refuse("requester_only");
 	if (!player.paused) {
 		await player.pause();
 		markPaused(player, true);
@@ -186,7 +268,8 @@ export async function resumeMusic(
 	if (!player || !member.voice.channel) return refuse("nothing_playing");
 	if (!inBotChannel(member)) return refuse("not_same_channel");
 	if (nodeDown(player)) return refuse("audio_unavailable");
-	if (!(await needsCurrent(member, player))) return refuse("requester_only");
+	if (!(await needsCurrent(member, player, "pause")))
+		return refuse("requester_only");
 	// lavalink-client throws when the player isn't paused.
 	if (player.paused) {
 		await player.resume();
@@ -210,7 +293,8 @@ export async function skipMusic(
 	const player = playerOf(client, member);
 	if (!player || !active(player)) return refuse("nothing_playing");
 	if (nodeDown(player)) return refuse("audio_unavailable");
-	if (!(await needsCurrent(member, player))) return refuse("requester_only");
+	if (!(await needsCurrent(member, player, "skip")))
+		return refuse("requester_only");
 
 	const oldName = player.queue.current?.info.title as string;
 	const channel = member.guild.channels.cache.get(
@@ -269,7 +353,8 @@ export async function previousMusic(
 	const player = playerOf(client, member);
 	if (!player || !player.queue.current) return refuse("nothing_playing");
 	if (nodeDown(player)) return refuse("audio_unavailable");
-	if (!(await needsManager(member, player))) return refuse("manager_only");
+	if (!(await needsManager(member, player, "previous")))
+		return refuse("manager_only");
 	const previous = await player.queue.shiftPrevious();
 	if (!previous) return { ok: false, reason: "no_previous" };
 
@@ -299,7 +384,8 @@ export async function stopMusic(
 	const player = playerOf(client, member);
 	if (!player || !active(player) || !member.voice.channel)
 		return refuse("nothing_playing");
-	if (!(await needsManager(member, player))) return refuse("manager_only");
+	if (!(await needsManager(member, player, "stop")))
+		return refuse("manager_only");
 	// The node is away: leave and empty the queue here, nothing to tell it.
 	if (nodeDown(player)) await destroyPlayerSafely(player, "stop");
 	else await player.stopPlaying();
@@ -316,7 +402,8 @@ export async function shuffleMusic(
 		return refuse("nothing_playing");
 	if (!inBotChannel(member)) return refuse("not_same_channel");
 	if (player.queue.tracks.length < 2) return refuse("not_enough_tracks");
-	if (!(await needsManager(member, player))) return refuse("manager_only");
+	if (!(await needsManager(member, player, "shuffle")))
+		return refuse("manager_only");
 	await player.queue.shuffle();
 	return { ok: true };
 }
@@ -331,7 +418,7 @@ export async function clearMusicQueue(
 	const player = playerOf(client, member);
 	if (!player || !member.voice.channel) return refuse("nothing_playing");
 	if (!inBotChannel(member)) return refuse("not_same_channel");
-	if (await needsManager(member, player)) {
+	if (await needsManager(member, player, "clear")) {
 		const removed = player.queue.tracks.length;
 		await player.queue.splice(0, removed);
 		return { ok: true, removed, own: false };
@@ -370,7 +457,7 @@ export async function removeQueuedTrack(
 		return { ok: false, reason: "queue_changed" };
 	if (
 		requesterIdOf(track) !== member.id &&
-		!(await needsManager(member, player))
+		!(await needsManager(member, player, "removeOthers"))
 	)
 		return refuse("requester_only");
 	await player.queue.splice(index, 1);
@@ -387,7 +474,8 @@ export async function setMusicLoop(
 	if (!player || !active(player) || !member.voice.channel)
 		return refuse("nothing_playing");
 	if (!inBotChannel(member)) return refuse("not_same_channel");
-	if (!(await needsManager(member, player))) return refuse("manager_only");
+	if (!(await needsManager(member, player, "loop")))
+		return refuse("manager_only");
 	await player.setRepeatMode(mode);
 	musicChanged(client, player.guildId);
 	return { ok: true };
@@ -404,7 +492,8 @@ export async function setMusicVolume(
 	if (!player || !active(player) || !member.voice.channel)
 		return refuse("nothing_playing");
 	if (nodeDown(player)) return refuse("audio_unavailable");
-	if (!(await needsCurrent(member, player))) return refuse("requester_only");
+	if (!(await needsCurrent(member, player, "volume")))
+		return refuse("requester_only");
 	// The user percent is perceptual; the node wants a linear gain.
 	await player.setVolume(perceptualVolume(volume));
 	player.customVolume = volume;

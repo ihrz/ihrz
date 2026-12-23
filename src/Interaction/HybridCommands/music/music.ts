@@ -313,6 +313,30 @@ export const command: Command = {
 			permission: PermissionFlagsBits.Administrator
 		},
 		{
+			name: "dj",
+
+			description:
+				"Set up the DJ role and which music actions it can control!",
+			description_localizations: {
+				fr: "Configurer le rôle DJ et les actions musicales qu'il peut contrôler !",
+				ja: "DJロールと、それが操作できる音楽アクションを設定します！",
+				ru: "Настройте роль DJ и музыкальные действия, которыми она управляет!",
+				"es-ES":
+					"¡Configura el rol de DJ y qué acciones de música puede controlar!",
+				ko: "DJ 역할과 제어할 수 있는 음악 동작을 설정해요!",
+				uk: "Налаштуйте роль DJ і дії з музикою, якими вона керує!",
+				de: "Richte die DJ-Rolle ein und welche Musikaktionen sie steuern darf!",
+				it: "Configura il ruolo DJ e quali azioni musicali può controllare!",
+				"pt-BR":
+					"Configure o cargo de DJ e quais ações de música ele pode controlar!",
+				pl: "Skonfiguruj rolę DJ i akcje muzyczne, którymi może sterować!"
+			},
+
+			type: ApplicationCommandOptionType.Subcommand,
+
+			permission: PermissionFlagsBits.Administrator
+		},
+		{
 			name: "clear-queue",
 			aliases: ["clearqueue"],
 

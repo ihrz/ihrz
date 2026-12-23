@@ -844,9 +844,31 @@ export namespace DatabaseStructure {
 	// Read when a player is created (src/core/functions/musicPlay.ts), written
 	// by /volume used by a manager (src/core/modules/musicControls.ts) and by
 	// the dashboard's music module.
+	// DJ role + per-action grants (`{guildId}.GUILD.MUSIC.dj`). A member with
+	// `roleId` may run each music action whose flag is true, even without being
+	// the track requester or a server manager. Set by /music dj (Administrator)
+	// and the dashboard; read by musicControls.ts `musicRights`.
+	export interface MusicDjSchema {
+		roleId: string | null;
+		actions: {
+			skip?: boolean;
+			previous?: boolean;
+			pause?: boolean;
+			stop?: boolean;
+			shuffle?: boolean;
+			loop?: boolean;
+			volume?: boolean;
+			skipTo?: boolean;
+			clear?: boolean;
+			removeOthers?: boolean;
+		};
+	}
+
 	export interface MusicSettingsSchema {
 		/** Starting volume (0-100) for new players in this guild. Falls back to 75. */
 		defaultVolume?: number;
+		/** DJ role + per-action grants; absent or roleId null = no DJ. */
+		dj?: MusicDjSchema;
 	}
 
 	export interface DbGuildObject {

@@ -2415,6 +2415,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} **デフォルト音量を** `${query}`% **に設定しました** — 次の曲から適用されます。",
 
+	// /music dj
+	music_dj_panel_title: "DJロール",
+	music_dj_panel_desc:
+		"DJロールを選び、そのメンバーが操作できる音楽アクションを選択してください — 自分でキューに追加していない曲でも操作できます。サーバー管理者は常にすべての操作権限を保持します。",
+	music_dj_select_role: "DJロールを選ぶ",
+	music_dj_field_role: "DJロール",
+	music_dj_no_role: "なし — 下から選んでください",
+	music_dj_field_allowed: "許可されたアクション",
+	music_dj_none: "まだありません",
+	music_dj_action_skip: "スキップ",
+	music_dj_action_previous: "前の曲",
+	music_dj_action_pause: "一時停止 / 再開",
+	music_dj_action_stop: "停止",
+	music_dj_action_shuffle: "シャッフル",
+	music_dj_action_loop: "ループ",
+	music_dj_action_volume: "音量",
+	music_dj_action_skipTo: "曲へ移動",
+	music_dj_action_clear: "キューを空にする",
+	music_dj_action_removeOthers: "他の人の曲を削除",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | ファイルをダウンロードできませんでした。もう一度お試しください。",

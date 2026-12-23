@@ -261,7 +261,19 @@ describe("music.state", () => {
 			voiceChannelId: null,
 			inBotChannel: false,
 			manager: true,
-			controlsCurrent: true
+			controlsCurrent: true,
+			dj: {
+				skip: false,
+				previous: false,
+				pause: false,
+				stop: false,
+				shuffle: false,
+				loop: false,
+				volume: false,
+				skipTo: false,
+				clear: false,
+				removeOthers: false
+			}
 		});
 	});
 
@@ -309,7 +321,19 @@ describe("music.state", () => {
 			player as unknown as MusicPlayer,
 			{
 				manager: false,
-				current: false
+				current: false,
+				dj: {
+					skip: false,
+					previous: false,
+					pause: false,
+					stop: false,
+					shuffle: false,
+					loop: false,
+					volume: false,
+					skipTo: false,
+					clear: false,
+					removeOthers: false
+				}
 			}
 		);
 		expect(s.queue.length).toBe(QUEUE_MAX);
@@ -434,7 +458,9 @@ describe("music controls", () => {
 			await refused(musicActions["music.volume"].run(ctx({ value: 500 })))
 		).toContain("at most");
 		await musicActions["music.volume"].run(ctx({ value: 40 }));
-		expect(player.volume).toBe(40);
+		// The node receives the perceptual gain (musicVolume: 40 -> 16); the
+		// user percent is kept on customVolume.
+		expect(player.volume).toBe(16);
 		expect(player.customVolume).toBe(40);
 	});
 

@@ -43,7 +43,7 @@
 import { markPaused, trackPosition } from "./trackClock.js";
 import { destroyPlayerSafely, playerNodeReady } from "./audioNode.js";
 import { crossfadeSkip } from "./musicCrossfadeSkip.js";
-import { musicRights } from "./musicControls.js";
+import { musicRights, type MusicDjAction } from "./musicControls.js";
 import { handleLoveClick, LOVE_BUTTON, loveButton } from "./musicLove.js";
 import {
 	ActionRowBuilder,
@@ -647,7 +647,20 @@ export async function openNowPlayingPanel(
 			const rights = await musicRights(member, live);
 			const current =
 				i.customId === BUTTON.pause || i.customId === BUTTON.skip;
-			if (current ? !rights.current : !rights.manager) {
+			// Each control button maps to a DJ action (musicControls.ts): a DJ
+			// with that action enabled passes even without the base tier.
+			const djAction: MusicDjAction | null =
+				i.customId === BUTTON.pause
+					? "pause"
+					: i.customId === BUTTON.skip
+						? "skip"
+						: i.customId === BUTTON.loop
+							? "loop"
+							: i.customId === BUTTON.stop
+								? "stop"
+								: null;
+			const base = current ? rights.current : rights.manager;
+			if (!base && !(djAction && rights.dj[djAction])) {
 				await i.reply({
 					content: (current
 						? lang.music_requester_only

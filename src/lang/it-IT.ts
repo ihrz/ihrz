@@ -2471,6 +2471,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} **Volume predefinito impostato su** `${query}`% — si applica alle prossime tracce.",
 
+	// /music dj
+	music_dj_panel_title: "Ruolo DJ",
+	music_dj_panel_desc:
+		"Scegli un ruolo DJ, poi seleziona quali azioni musicali i suoi membri possono controllare — anche quando non sono stati loro ad aggiungere il brano alla coda. I gestori del server mantengono sempre il controllo totale.",
+	music_dj_select_role: "Scegli il ruolo DJ",
+	music_dj_field_role: "Ruolo DJ",
+	music_dj_no_role: "nessuno — scegline uno qui sotto",
+	music_dj_field_allowed: "Azioni consentite",
+	music_dj_none: "ancora nessuna",
+	music_dj_action_skip: "Salta",
+	music_dj_action_previous: "Precedente",
+	music_dj_action_pause: "Pausa / riprendi",
+	music_dj_action_stop: "Ferma",
+	music_dj_action_shuffle: "Mescola",
+	music_dj_action_loop: "Ripeti",
+	music_dj_action_volume: "Volume",
+	music_dj_action_skipTo: "Vai a un brano",
+	music_dj_action_clear: "Svuota la coda",
+	music_dj_action_removeOthers: "Rimuovi i brani degli altri",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | Impossibile scaricare il file, riprova.",

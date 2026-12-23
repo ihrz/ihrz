@@ -2461,6 +2461,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} **Volume predefinido definido para** `${query}`% — aplica-se às próximas faixas.",
 
+	// /music dj
+	music_dj_panel_title: "Cargo DJ",
+	music_dj_panel_desc:
+		"Escolhe um cargo DJ e depois seleciona que ações de música os seus membros podem controlar — mesmo quando não foram eles a adicionar a faixa à fila. Os gestores do servidor mantêm sempre o controlo total.",
+	music_dj_select_role: "Escolher o cargo DJ",
+	music_dj_field_role: "Cargo DJ",
+	music_dj_no_role: "nenhum — escolhe um abaixo",
+	music_dj_field_allowed: "Ações permitidas",
+	music_dj_none: "nenhuma ainda",
+	music_dj_action_skip: "Saltar",
+	music_dj_action_previous: "Anterior",
+	music_dj_action_pause: "Pausar / retomar",
+	music_dj_action_stop: "Parar",
+	music_dj_action_shuffle: "Baralhar",
+	music_dj_action_loop: "Repetir",
+	music_dj_action_volume: "Volume",
+	music_dj_action_skipTo: "Ir para uma faixa",
+	music_dj_action_clear: "Esvaziar a fila",
+	music_dj_action_removeOthers: "Remover faixas de outros",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | Não foi possível transferir o ficheiro, tenta de novo.",

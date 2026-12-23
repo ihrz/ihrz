@@ -4,6 +4,15 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🎧 DJ role — share music control, action by action
+
+- **`/music dj`** (Administrator) sets up a **DJ role**: pick one role, then toggle, **per action**, what its members may control on the music — **skip, previous, pause/resume, stop, shuffle, loop, volume, jump to a track, clear the queue, remove others' tracks**
+- Members with the DJ role can then use exactly those controls **even when they did not queue the track** — handy for events and radios without handing out *Manage Server*
+- Server managers (owner, Administrator, Manage Server) always keep full control, and everyone still manages their own tracks
+- Set it from a modern **Components V2 panel** (`/music dj`) or from the **web dashboard** (*Voice › DJ role*, admins) — a role picker and one toggle per action; the DJ's rights then apply wherever the music is controlled: slash commands, the player panels, the dashboard player and the Discord Activity
+
+---
+
 ## 📣 Auto-publish — crosspost your announcements automatically
 
 - Turn on **auto-publish** with `/utilss autopublish` (a channel menu picks the announcement channels, a button flips it on or off, and **Save** stores it) or the dashboard

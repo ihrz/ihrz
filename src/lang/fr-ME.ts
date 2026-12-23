@@ -2512,6 +2512,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} **Volume par défaut mis sur** `${query}`% — ça restera pour les prochains sons.",
 
+	// /music dj
+	music_dj_panel_title: "Rôle DJ",
+	music_dj_panel_desc:
+		"Choisis un rôle DJ, puis coche les actions musique que ses membres ont le droit de gérer — même s'ils ont pas mis le son dans la file. Les gestionnaires du serveur, eux, gardent le contrôle total.",
+	music_dj_select_role: "Choisis le rôle DJ",
+	music_dj_field_role: "Rôle DJ",
+	music_dj_no_role: "aucun — choisis-en un en dessous",
+	music_dj_field_allowed: "Actions autorisées",
+	music_dj_none: "rien pour le moment",
+	music_dj_action_skip: "Passer",
+	music_dj_action_previous: "Précédent",
+	music_dj_action_pause: "Pause / reprise",
+	music_dj_action_stop: "Couper",
+	music_dj_action_shuffle: "Mélanger",
+	music_dj_action_loop: "Boucle",
+	music_dj_action_volume: "Volume",
+	music_dj_action_skipTo: "Aller à un son",
+	music_dj_action_clear: "Vider la file",
+	music_dj_action_removeOthers: "Virer les sons des autres",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | Impossible de télécharger le fichier, réessaie.",

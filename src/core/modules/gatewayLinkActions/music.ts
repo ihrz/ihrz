@@ -129,6 +129,9 @@ export interface MusicStateView {
 		// or the track playing; the player greys out the rest.
 		manager: boolean;
 		controlsCurrent: boolean;
+		// Per-action DJ grants (GUILD.MUSIC.dj): the dashboard greys a control
+		// unless the matching grant (or manager/current) allows it.
+		dj: MusicRights["dj"];
 	};
 }
 
@@ -167,7 +170,8 @@ export function musicState(
 	const who = {
 		id: actor.id,
 		manager: rights.manager,
-		controlsCurrent: rights.current
+		controlsCurrent: rights.current,
+		dj: rights.dj
 	};
 	const botAvatar =
 		guild.members.me?.displayAvatarURL?.({ extension: "png", size: 128 }) ??
@@ -431,7 +435,8 @@ export const musicActions: ActionGroup = {
 			}
 			if (!playerNodeReady(player)) return fail(AUDIO_UNAVAILABLE);
 			// Jumping skips the others' tracks: a manager's call.
-			if (!(await musicRights(actor, player)).manager)
+			const jumpRights = await musicRights(actor, player);
+			if (!jumpRights.manager && !jumpRights.dj.skipTo)
 				return fail(CONTROL_ERRORS.manager_only);
 			const target = player.queue.tracks[index] as Track | undefined;
 			if (!target) return fail("track not found");

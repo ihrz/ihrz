@@ -2305,6 +2305,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} **تم ضبط مستوى الصوت الافتراضي إلى** `${query}`% — يُطبَّق على المقاطع التالية.",
 
+	// /music dj
+	music_dj_panel_title: "رتبة DJ",
+	music_dj_panel_desc:
+		"اختر رتبة DJ، ثم حدِّد إجراءات الموسيقى التي يمكن لأعضائها التحكم بها — حتى لو لم يكونوا هم من أضافوا المقطع إلى قائمة الانتظار. يحتفظ مديرو السيرفر دائمًا بالتحكم الكامل.",
+	music_dj_select_role: "اختر رتبة DJ",
+	music_dj_field_role: "رتبة DJ",
+	music_dj_no_role: "لا شيء — اختر واحدة بالأسفل",
+	music_dj_field_allowed: "الإجراءات المسموح بها",
+	music_dj_none: "لا شيء بعد",
+	music_dj_action_skip: "تخطّي",
+	music_dj_action_previous: "السابق",
+	music_dj_action_pause: "إيقاف مؤقت / استئناف",
+	music_dj_action_stop: "إيقاف",
+	music_dj_action_shuffle: "خلط",
+	music_dj_action_loop: "تكرار",
+	music_dj_action_volume: "مستوى الصوت",
+	music_dj_action_skipTo: "الانتقال إلى مقطع",
+	music_dj_action_clear: "تفريغ قائمة الانتظار",
+	music_dj_action_removeOthers: "إزالة مقاطع الآخرين",
+
 	// /music apo
 	music_apo_download_failed: "${emoji_No} | تعذّر تنزيل الملف، حاول مرة أخرى.",
 	music_apo_no_node: "${emoji_No} | لا توجد عقدة صوت متصلة حاليًا.",

@@ -1986,6 +1986,27 @@ export default {
 		"${emoji_Yes} **гучність встановлено на** `${query}`%",
 	music_volume_default_saved:
 		"${emoji_Yes} **Гучність за замовчуванням встановлено на** `${query}`% — застосовується до наступних треків.",
+
+	// /music dj
+	music_dj_panel_title: "Роль DJ",
+	music_dj_panel_desc:
+		"Виберіть роль DJ, а потім позначте, якими музичними діями можуть керувати її учасники — навіть якщо вони не додавали трек до черги. Керівники сервера завжди зберігають повний контроль.",
+	music_dj_select_role: "Вибрати роль DJ",
+	music_dj_field_role: "Роль DJ",
+	music_dj_no_role: "немає — виберіть нижче",
+	music_dj_field_allowed: "Дозволені дії",
+	music_dj_none: "поки немає",
+	music_dj_action_skip: "Пропустити",
+	music_dj_action_previous: "Попередній",
+	music_dj_action_pause: "Пауза / відновити",
+	music_dj_action_stop: "Зупинити",
+	music_dj_action_shuffle: "Перемішати",
+	music_dj_action_loop: "Повтор",
+	music_dj_action_volume: "Гучність",
+	music_dj_action_skipTo: "Перейти до треку",
+	music_dj_action_clear: "Очистити чергу",
+	music_dj_action_removeOthers: "Видаляти чужі треки",
+
 	music_apo_download_failed:
 		"${emoji_No} | Не вдалося завантажити файл, спробуйте ще раз.",
 	music_apo_no_node: "${emoji_No} | Зараз не під'єднано жодного аудіовузла.",

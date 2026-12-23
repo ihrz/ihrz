@@ -2477,6 +2477,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} **Volumen predeterminado establecido en** `${query}`% — se aplica a las próximas pistas.",
 
+	// /music dj
+	music_dj_panel_title: "Rol DJ",
+	music_dj_panel_desc:
+		"Elige un rol DJ y luego selecciona qué acciones de música pueden controlar sus miembros, incluso cuando no hayan añadido ellos la pista a la cola. Los gestores del servidor siempre mantienen el control total.",
+	music_dj_select_role: "Elige el rol DJ",
+	music_dj_field_role: "Rol DJ",
+	music_dj_no_role: "ninguno — elige uno abajo",
+	music_dj_field_allowed: "Acciones permitidas",
+	music_dj_none: "ninguna todavía",
+	music_dj_action_skip: "Saltar",
+	music_dj_action_previous: "Anterior",
+	music_dj_action_pause: "Pausar / reanudar",
+	music_dj_action_stop: "Detener",
+	music_dj_action_shuffle: "Mezclar",
+	music_dj_action_loop: "Bucle",
+	music_dj_action_volume: "Volumen",
+	music_dj_action_skipTo: "Ir a una pista",
+	music_dj_action_clear: "Vaciar la cola",
+	music_dj_action_removeOthers: "Quitar pistas de otros",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | No se pudo descargar el archivo, inténtalo de nuevo.",
