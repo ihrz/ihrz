@@ -84,7 +84,7 @@ export const subCommand: SubCommand = {
 		const inviter = baseData?.BY?.inviter;
 
 		const invitedByLine = inviter
-			? `${e.Ticket_User} **${lang.invites_label_invited_by}** : <@${inviter}>${baseData?.BY?.invite ? ` · \`${baseData.BY.invite}\`` : ""}`
+			? `${e.Ticket_User} **${lang.invites_label_invited_by}** : ${inviter === "DASHBOARD" ? lang.welcomer_oauth_dashboard : `<@${inviter}>`}${baseData?.BY?.invite ? ` · \`${baseData.BY.invite}\`` : ""}`
 			: `${e.Ticket_User} **${lang.invites_label_invited_by}** : ${lang.invites_inviter_invited_by_unknown}`;
 
 		let invitedBlock: string;

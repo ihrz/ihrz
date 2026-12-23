@@ -27,6 +27,11 @@
 
 export type OAuthJoinSource = "dashboard" | "authrestore" | "verify";
 
+// Virtual inviter id for a member the gateway added via the dashboard OAuth2
+// join: not a Discord user. Credited and decremented in the invite logger like
+// a real inviter, and shown as "the dashboard" (welcomer_oauth_dashboard).
+export const DASHBOARD_INVITER = "DASHBOARD";
+
 const NOTE_TTL_MS = 3 * 60 * 1000;
 
 interface Note {

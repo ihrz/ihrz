@@ -70,20 +70,26 @@ export const event: BotEvent = {
 				(await client.users.fetch(base.inviter).catch(() => null))
 			: null;
 
-		if (inviter) {
+		// The virtual "Dashboard" inviter (OAuth joins, oauthJoinNotes.ts
+		// DASHBOARD_INVITER) is not a Discord user: decrement it by its id,
+		// without a user fetch.
+		const inviterId =
+			inviter?.id ?? (base?.inviter === "DASHBOARD" ? "DASHBOARD" : null);
+
+		if (inviterId) {
 			const inviterStats = (await client.db.get(
-				`${member.guild.id}.USER.${inviter.id}.INVITES`
+				`${member.guild.id}.USER.${inviterId}.INVITES`
 			)) as DatabaseStructure.InvitesUserData;
 
 			if (inviterStats) {
 				if (inviterStats?.invites && inviterStats.invites >= 1) {
 					await client.db.sub(
-						`${member.guild.id}.USER.${inviter.id}.INVITES.invites`,
+						`${member.guild.id}.USER.${inviterId}.INVITES.invites`,
 						1
 					);
 				}
 				await client.db.add(
-					`${member.guild.id}.USER.${inviter.id}.INVITES.leaves`,
+					`${member.guild.id}.USER.${inviterId}.INVITES.leaves`,
 					1
 				);
 			}

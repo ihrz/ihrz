@@ -49,7 +49,10 @@ import { giveJoinRoles } from "./joinRole.js";
 import { sendJoinDm } from "./joinDm.js";
 import { ghostPingNewMember } from "./ghostPingModule.js";
 import { restoreSavedRoles } from "../rolesaver/onMemberJoin.js";
-import { takeOAuthJoin } from "../../core/modules/oauthJoinNotes.js";
+import {
+	DASHBOARD_INVITER,
+	takeOAuthJoin
+} from "../../core/modules/oauthJoinNotes.js";
 
 // The welcome never waits longer than this for its invite (or vanity) lookup.
 const INVITE_RESOLVE_TIMEOUT_MS = 1200;
@@ -406,6 +409,36 @@ function clientInviteCache(guild: Guild, invites: Collection<string, Invite>) {
 	);
 }
 
+// A dashboard OAuth join is credited to the virtual "Dashboard" inviter (a
+// non-user sentinel id): it shows a running count in the welcome and the invite
+// leaderboard, and is decremented on leave like a real invite. Returns the new
+// invite count.
+async function creditDashboardInvite(
+	client: Client,
+	member: GuildMember
+): Promise<number> {
+	const key = `${member.guild.id}.USER.${DASHBOARD_INVITER}.INVITES`;
+	if (!(await client.db.get(key))) {
+		await client.db.set(key, {
+			regular: 0,
+			bonus: 0,
+			leaves: 0,
+			invites: 0
+		});
+	}
+	await client.db.add(`${key}.regular`, 1);
+	await client.db.add(`${key}.invites`, 1);
+	await client.db.set(
+		`${member.guild.id}.USER.${member.user.id}.INVITES.BY`,
+		{
+			inviter: DASHBOARD_INVITER,
+			invite: "dashboard"
+		}
+	);
+	const stats = (await client.db.get(key)) as { invites?: number } | null;
+	return stats?.invites ?? 1;
+}
+
 async function recordInviterStats(
 	client: Client,
 	guild: Guild,
@@ -675,9 +708,15 @@ export async function sendWelcomeMessage(
 					authrestore: data.welcomer_oauth_authrestore,
 					verify: data.welcomer_oauth_verify
 				}[oauthSource];
+				// A dashboard join counts under the virtual "Dashboard" inviter
+				// (decremented on leave); the others are label-only.
+				const invitesAmount =
+					oauthSource === "dashboard"
+						? await creditDashboardInvite(client, member)
+						: 0;
 				variables.inviter = {
 					user: { username: sourceLabel, mention: sourceLabel },
-					invitesAmount: 0
+					invitesAmount
 				};
 				await sendWelcome(
 					client.func.method.generateCustomMessagePreview(

@@ -133,7 +133,7 @@ export const subCommand: SubCommand = {
 								const rank = page * PER_PAGE + index + 1;
 								const badge = rank === 1 ? `${e.Crown} ` : "";
 								return (
-									`${badge}\`#${rank}\` <@${entry.inviter}> · ${lang.invites_label_total} **${entry.invites}**\n` +
+									`${badge}\`#${rank}\` ${entry.inviter === "DASHBOARD" ? lang.welcomer_oauth_dashboard : `<@${entry.inviter}>`} · ${lang.invites_label_total} **${entry.invites}**\n` +
 									`-# ${lang.invites_label_regular} \`${entry.regular}\` · ${lang.invites_label_bonus} \`${entry.bonus}\` · ${lang.invites_label_left} \`${entry.leaves}\``
 								);
 							})
