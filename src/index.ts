@@ -211,7 +211,11 @@ manager.on("shardCreate", (shard) => {
 await manager.spawn({
 	amount: totalShards,
 	delay: 5500,
-	timeout: 30_000
+	// No "ready" deadline: a slow shard (Discord identify throttle + command
+	// sync + H24/7 recovery can push one past 30 s) must not throw
+	// ShardingReadyTimeout and crash the whole process into a PM2 bootloop.
+	// respawn:true still relaunches a shard that genuinely dies.
+	timeout: -1
 });
 
 logger.log(`✅ All ${totalShards} shards spawned`.green);
