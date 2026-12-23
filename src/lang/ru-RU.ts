@@ -2431,6 +2431,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} **Громкость по умолчанию установлена на** `${query}`% — применяется к следующим трекам.",
 
+	// /music dj
+	music_dj_panel_title: "Роль DJ",
+	music_dj_panel_desc:
+		"Выберите роль DJ, затем укажите, какими музыкальными действиями могут управлять её участники — даже если они не добавляли трек в очередь. Управляющие сервером всегда сохраняют полный контроль.",
+	music_dj_select_role: "Выбрать роль DJ",
+	music_dj_field_role: "Роль DJ",
+	music_dj_no_role: "нет — выберите одну ниже",
+	music_dj_field_allowed: "Разрешённые действия",
+	music_dj_none: "пока нет",
+	music_dj_action_skip: "Пропустить",
+	music_dj_action_previous: "Предыдущий",
+	music_dj_action_pause: "Пауза / продолжить",
+	music_dj_action_stop: "Остановить",
+	music_dj_action_shuffle: "Перемешать",
+	music_dj_action_loop: "Повтор",
+	music_dj_action_volume: "Громкость",
+	music_dj_action_skipTo: "Перейти к треку",
+	music_dj_action_clear: "Очистить очередь",
+	music_dj_action_removeOthers: "Удалять чужие треки",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | Не удалось скачать файл, попробуйте ещё раз.",

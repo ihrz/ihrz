@@ -24,9 +24,15 @@
 
 import { expect, test } from "bun:test";
 
-import { musicChanged } from "../../src/core/modules/musicChanges.ts";
+import {
+	musicChanged,
+	__resetMusicChanges
+} from "../../src/core/modules/musicChanges.ts";
 
 test("a burst sends one signal per guild, a later change another", async () => {
+	// The pending map is module-global: clear any debounce leaked by another
+	// test file so this one starts clean.
+	__resetMusicChanges();
 	const sent: string[] = [];
 	const client = {
 		gatewayLink: { notifyMusic: (guildId: string) => sent.push(guildId) }

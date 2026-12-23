@@ -37,6 +37,20 @@ mock.module("../../src/core/functions/ownerHelper.js", () => ({
 const { musicRights, musicRightsOf, clearMusicQueue, removeQueuedTrack } =
 	await import("../../src/core/modules/musicControls.ts");
 
+// A member with no DJ role: every per-action grant is false.
+const noDj = {
+	skip: false,
+	previous: false,
+	pause: false,
+	stop: false,
+	shuffle: false,
+	loop: false,
+	volume: false,
+	skipTo: false,
+	clear: false,
+	removeOthers: false
+};
+
 const VC = "500";
 type Fake = { id: string; perms?: bigint[]; vc?: string | null; bot?: boolean };
 
@@ -108,11 +122,13 @@ describe("music rights", () => {
 		const p = player("10");
 		expect(musicRightsOf(member("10"), p, false)).toEqual({
 			manager: false,
-			current: true
+			current: true,
+			dj: noDj
 		});
 		expect(musicRightsOf(member("11"), p, false)).toEqual({
 			manager: false,
-			current: false
+			current: false,
+			dj: noDj
 		});
 	});
 
@@ -130,8 +146,21 @@ describe("music rights", () => {
 		const { member } = server([{ id: "10" }]);
 		expect(musicRightsOf(member("10"), player("42"), false)).toEqual({
 			manager: true,
-			current: true
+			current: true,
+			dj: noDj
 		});
+	});
+
+	test("a DJ gets exactly the enabled actions, not the base tiers", () => {
+		const { member } = server([{ id: "10" }, { id: "11" }]);
+		// Member 11 is neither a manager nor the requester (10 requested).
+		const grants = { ...noDj, skip: true, stop: true };
+		const r = musicRightsOf(member("11"), player("10"), false, grants);
+		expect(r.manager).toBe(false);
+		expect(r.current).toBe(false);
+		expect(r.dj.skip).toBe(true);
+		expect(r.dj.stop).toBe(true);
+		expect(r.dj.loop).toBe(false);
 	});
 });
 

@@ -51,3 +51,12 @@ export function musicChanged(
 	timer.unref?.();
 	pending.set(guildId, timer);
 }
+
+/**
+ * Tests only: drop every pending debounce (the `pending` map is module-global,
+ * so one test file's signals would otherwise leak into the next).
+ */
+export function __resetMusicChanges(): void {
+	for (const timer of pending.values()) clearTimeout(timer);
+	pending.clear();
+}

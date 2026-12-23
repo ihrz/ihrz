@@ -115,7 +115,7 @@ Click a category to see what it includes.
 - **Playlists & Likes**: Personal playlists and liked tracks, importable from music sites and shareable on `music.ihorizon.org`
 - **Synced Lyrics**: Karaoke-style lyrics that follow the track, Equalizer APO presets and 24/7 mode
 - **Live Player Panel**: Artwork, progress, what comes next and the controls in one card that follows the queue, with cross-fades between tracks
-- **Fair Controls**: Everyone manages their own tracks, managers keep control of everything
+- **Fair Controls & DJ Role**: Everyone manages their own tracks, managers keep control of everything, and a **DJ role** (`/music dj`) can be granted granular, per-action control — skip, stop, volume, shuffle, loop, jump and more — set from a Components V2 panel
 - **Queue & History**: Browse, shuffle or jump into the queue, and see what the server played over the last 30 days
 - **Loop Modes**: Track loop, queue loop, and autoplay
 - **Lyrics Finder**: Search and display song lyrics instantly, with track suggestions as you type

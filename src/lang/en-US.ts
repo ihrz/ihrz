@@ -2403,6 +2403,26 @@ const enUS = {
 	music_volume_default_saved:
 		"${emoji_Yes} **Default volume set to** `${query}`% — it applies to the next tracks.",
 
+	// /music dj
+	music_dj_panel_title: "DJ role",
+	music_dj_panel_desc:
+		"Pick a DJ role, then choose which music actions its members may control — even when they did not queue the track. Server managers always keep full control.",
+	music_dj_select_role: "Pick the DJ role",
+	music_dj_field_role: "DJ role",
+	music_dj_no_role: "none — pick one below",
+	music_dj_field_allowed: "Allowed actions",
+	music_dj_none: "none yet",
+	music_dj_action_skip: "Skip",
+	music_dj_action_previous: "Previous",
+	music_dj_action_pause: "Pause / resume",
+	music_dj_action_stop: "Stop",
+	music_dj_action_shuffle: "Shuffle",
+	music_dj_action_loop: "Loop",
+	music_dj_action_volume: "Volume",
+	music_dj_action_skipTo: "Jump to a track",
+	music_dj_action_clear: "Clear the queue",
+	music_dj_action_removeOthers: "Remove others' tracks",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | The file could not be downloaded, try again.",

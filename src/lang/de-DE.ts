@@ -2494,6 +2494,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} **Standardlautstärke auf** `${query}`% **gesetzt** — gilt für die nächsten Titel.",
 
+	// /music dj
+	music_dj_panel_title: "DJ-Rolle",
+	music_dj_panel_desc:
+		"Wähle eine DJ-Rolle und lege dann fest, welche Musikaktionen ihre Mitglieder steuern dürfen — auch wenn sie den Titel nicht selbst in die Warteschlange gestellt haben. Server-Manager behalten immer die volle Kontrolle.",
+	music_dj_select_role: "DJ-Rolle auswählen",
+	music_dj_field_role: "DJ-Rolle",
+	music_dj_no_role: "keine — wähle unten eine aus",
+	music_dj_field_allowed: "Erlaubte Aktionen",
+	music_dj_none: "noch keine",
+	music_dj_action_skip: "Überspringen",
+	music_dj_action_previous: "Zurück",
+	music_dj_action_pause: "Pause / Fortsetzen",
+	music_dj_action_stop: "Stopp",
+	music_dj_action_shuffle: "Mischen",
+	music_dj_action_loop: "Wiederholen",
+	music_dj_action_volume: "Lautstärke",
+	music_dj_action_skipTo: "Zu einem Titel springen",
+	music_dj_action_clear: "Warteschlange leeren",
+	music_dj_action_removeOthers: "Titel anderer entfernen",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | Die Datei konnte nicht heruntergeladen werden, versuche es erneut.",

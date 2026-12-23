@@ -1992,6 +1992,27 @@ export default {
 		"${emoji_Yes} **głośność ustawiona na** `${query}`%",
 	music_volume_default_saved:
 		"${emoji_Yes} **Domyślna głośność ustawiona na** `${query}`% — obowiązuje dla następnych utworów.",
+
+	// /music dj
+	music_dj_panel_title: "Rola DJ",
+	music_dj_panel_desc:
+		"Wybierz rolę DJ, a następnie zaznacz, którymi akcjami muzycznymi mogą sterować jej członkowie — nawet gdy to nie oni dodali utwór do kolejki. Menedżerowie serwera zawsze zachowują pełną kontrolę.",
+	music_dj_select_role: "Wybierz rolę DJ",
+	music_dj_field_role: "Rola DJ",
+	music_dj_no_role: "brak — wybierz poniżej",
+	music_dj_field_allowed: "Dozwolone akcje",
+	music_dj_none: "jeszcze brak",
+	music_dj_action_skip: "Pomiń",
+	music_dj_action_previous: "Poprzedni",
+	music_dj_action_pause: "Pauza / wznów",
+	music_dj_action_stop: "Zatrzymaj",
+	music_dj_action_shuffle: "Wymieszaj",
+	music_dj_action_loop: "Zapętlenie",
+	music_dj_action_volume: "Głośność",
+	music_dj_action_skipTo: "Przejdź do utworu",
+	music_dj_action_clear: "Wyczyść kolejkę",
+	music_dj_action_removeOthers: "Usuwaj utwory innych",
+
 	music_apo_download_failed:
 		"${emoji_No} | Nie udało się pobrać pliku, spróbuj ponownie.",
 	music_apo_no_node:

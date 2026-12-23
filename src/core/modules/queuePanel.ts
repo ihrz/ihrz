@@ -34,7 +34,7 @@
  */
 
 import { crossfadeSkip } from "./musicCrossfadeSkip.js";
-import { musicRights } from "./musicControls.js";
+import { musicRights, type MusicDjAction } from "./musicControls.js";
 import {
 	ActionRowBuilder,
 	BaseGuildTextChannel,
@@ -353,7 +353,8 @@ export async function openQueuePanel(
 	 */
 	const canControl = async (
 		i: MessageComponentInteraction,
-		p: Player
+		p: Player,
+		action: MusicDjAction
 	): Promise<boolean> => {
 		const member = i.member as GuildMember | null;
 		if (
@@ -366,7 +367,8 @@ export async function openQueuePanel(
 			});
 			return false;
 		}
-		if ((await musicRights(member, p as never)).manager) return true;
+		const rights = await musicRights(member, p as never);
+		if (rights.manager || rights.dj[action]) return true;
 		await i.reply({
 			content: lang.music_manager_only.replace("${emoji_No}", emojis.No),
 			flags: [MessageFlags.Ephemeral]
@@ -408,14 +410,14 @@ export async function openQueuePanel(
 				case ID.refresh:
 					break;
 				case ID.shuffle:
-					if (!(await canControl(i, p))) return;
+					if (!(await canControl(i, p, "shuffle"))) return;
 					await p.queue.shuffle();
 					page = 0;
 					announce(lang.queue_shuffled.replace("${author}", user));
 					break;
 				case ID.jump: {
 					if (!i.isStringSelectMenu()) return;
-					if (!(await canControl(i, p))) return;
+					if (!(await canControl(i, p, "skipTo"))) return;
 					const index = Number(i.values[0]);
 					const target = p.queue.tracks[index] as Track | undefined;
 					const identity = drawn[index - page * PAGE_SIZE];

@@ -2337,6 +2337,26 @@ export default {
 	music_volume_default_saved:
 		"${emoji_Yes} 기본 볼륨을 `${query}`%로 **설정했어요** — 다음 곡부터 적용돼요.",
 
+	// /music dj
+	music_dj_panel_title: "DJ 역할",
+	music_dj_panel_desc:
+		"DJ 역할을 고른 다음, 그 멤버들이 제어할 수 있는 음악 동작을 선택하세요 — 직접 대기열에 추가하지 않은 곡이라도 가능해요. 서버 관리자는 항상 모든 제어 권한을 유지해요.",
+	music_dj_select_role: "DJ 역할 고르기",
+	music_dj_field_role: "DJ 역할",
+	music_dj_no_role: "없음 — 아래에서 하나 골라 주세요",
+	music_dj_field_allowed: "허용된 동작",
+	music_dj_none: "아직 없음",
+	music_dj_action_skip: "건너뛰기",
+	music_dj_action_previous: "이전 곡",
+	music_dj_action_pause: "일시정지 / 재생",
+	music_dj_action_stop: "정지",
+	music_dj_action_shuffle: "셔플",
+	music_dj_action_loop: "반복",
+	music_dj_action_volume: "볼륨",
+	music_dj_action_skipTo: "특정 곡으로 이동",
+	music_dj_action_clear: "대기열 비우기",
+	music_dj_action_removeOthers: "다른 사람의 곡 제거",
+
 	// /music apo
 	music_apo_download_failed:
 		"${emoji_No} | 파일을 내려받지 못했어요. 다시 시도해 주세요.",
