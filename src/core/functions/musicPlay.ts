@@ -71,6 +71,7 @@ import tidalMusic from "../extractors/tidal/index.js";
 import avaMusic, { isAvaURL } from "../extractors/ava/index.js";
 import { recordPlayedTrack } from "../modules/musicHistory.js";
 import { applyGuildApo } from "../modules/musicApo.js";
+import { perceptualVolume } from "../modules/musicVolume.js";
 import {
 	NowPlayingPayload,
 	openNowPlayingPanel
@@ -1252,17 +1253,19 @@ export async function enqueueMusicQueries({
 			});
 
 			// Start at the server's saved default (set by a manager with
-			// /volume or from the dashboard), falling back to DEFAULT_VOLUME.
-			// customVolume wins if this player instance was already adjusted.
+			// /music volume or from the dashboard), falling back to
+			// DEFAULT_VOLUME. The stored value is a user percent; the node is
+			// driven at the perceptual gain, while customVolume keeps the
+			// percent for the state and the display.
 			const savedDefault = Number(
 				await client.db.get(`${guild.id}.GUILD.MUSIC.defaultVolume`)
 			);
-			player.setVolume(
-				player.customVolume ||
-					(Number.isFinite(savedDefault) && savedDefault > 0
-						? savedDefault
-						: DEFAULT_VOLUME)
-			);
+			const startPercent =
+				Number.isFinite(savedDefault) && savedDefault > 0
+					? savedDefault
+					: DEFAULT_VOLUME;
+			player.customVolume = startPercent;
+			player.setVolume(perceptualVolume(startPercent));
 
 			// The server-wide APO filter (/music apo), if any. Never throws.
 			await applyGuildApo(player);

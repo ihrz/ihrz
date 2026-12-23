@@ -50,6 +50,7 @@ import { destroyPlayerSafely, playerNodeReady } from "./audioNode.js";
 import { crossfadeSkip } from "./musicCrossfadeSkip.js";
 import { markPaused } from "./trackClock.js";
 import { musicChanged } from "./musicChanges.js";
+import { perceptualVolume } from "./musicVolume.js";
 import { cleanupTTS, getTTSData } from "./ttsManager.js";
 
 export type MusicPlayer = NonNullable<
@@ -404,7 +405,8 @@ export async function setMusicVolume(
 		return refuse("nothing_playing");
 	if (nodeDown(player)) return refuse("audio_unavailable");
 	if (!(await needsCurrent(member, player))) return refuse("requester_only");
-	await player.setVolume(volume);
+	// The user percent is perceptual; the node wants a linear gain.
+	await player.setVolume(perceptualVolume(volume));
 	player.customVolume = volume;
 	// A manager's change sticks: it becomes the server's default volume for the
 	// next players (saveGuildDefaultVolume, read back in musicPlay).
