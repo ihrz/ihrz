@@ -1596,8 +1596,9 @@ export namespace DatabaseStructure {
 		voiceChannelId: string;
 		// Where the player posts its notices (null: the voice channel is used).
 		textChannelId: string | null;
-		// The live voice session, replayed to re-adopt it while Discord still
-		// holds it (like audioNode.ts `restorePlayer`); null when it is gone.
+		// Legacy field, always null now: restore always re-opens the voice
+		// connection from scratch (a restart invalidates the old token), so no
+		// live voice token is kept here.
 		voice: {
 			sessionId: string;
 			token: string;

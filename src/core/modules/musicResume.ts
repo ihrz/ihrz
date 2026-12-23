@@ -33,12 +33,15 @@
  *
  * Only the track is replayed, the queue is rebuilt from the encoded tracks
  * (ManagerUtils.buildTrack, like a library playlist, no re-search). The voice
- * session is re-adopted like audioNode.ts `restorePlayer` while Discord still
- * holds it (~95 s, see h247ShardHint.ts); after a longer reboot the stored
- * credentials are stale, so the player falls back to a fresh `connect()`.
+ * connection is always re-opened from scratch (`player.connect()`): the bot
+ * has a new gateway session after a restart, so any voice token Discord gave
+ * the previous process is already invalid. Re-adopting it makes the voice
+ * gateway start, then Discord kills it with close 4006 "Session is no longer
+ * valid" once the DAVE handshake runs, and the bot leaves the channel ~30 s
+ * later.
  *
- * The checkpoint holds the live voice token: table `music_resume`, bot only,
- * never read or written by the gateway or the dashboard.
+ * Table `music_resume`, bot only, never read or written by the gateway or the
+ * dashboard; no live voice token is stored.
  */
 
 import type { Client } from "discord.js";
@@ -67,10 +70,6 @@ const STALE_MS = 120_000;
 // Wait at boot for a node able to take players (init connects them).
 const NODE_WAIT_MS = 60_000;
 const NODE_WAIT_STEP_MS = 500;
-// After re-adopting the voice session, how long to wait for the node to
-// report the player connected before falling back to a fresh handshake.
-const CONNECT_WAIT_ATTEMPTS = 14;
-const CONNECT_WAIT_STEP_MS = 300;
 
 // Last checkpoint write per guild (in memory), for the throttle.
 const lastWrite = new Map<string, number>();
@@ -101,21 +100,12 @@ export function snapshotPlayer(
 		if (kept) queue.push(kept);
 	}
 
-	const voice = player.voice;
-	const voiceData =
-		voice?.token && voice.endpoint && voice.sessionId
-			? {
-					sessionId: voice.sessionId,
-					token: voice.token,
-					endpoint: voice.endpoint,
-					channelId: voice.channelId ?? voiceChannelId
-				}
-			: null;
-
 	return {
 		voiceChannelId,
 		textChannelId: player.textChannelId ?? null,
-		voice: voiceData,
+		// No live voice token is kept: a restart invalidates it, and restore
+		// always re-opens the voice connection from scratch.
+		voice: null,
 		current: {
 			track: currentTrack,
 			positionMs: Math.max(0, Math.floor(player.lastPosition || 0))
@@ -196,15 +186,6 @@ async function waitForNode(client: Client): Promise<LavalinkNode | undefined> {
 	return node;
 }
 
-// Waits for the node to report the player connected (set from playerUpdate).
-async function waitConnected(player: Player): Promise<boolean> {
-	for (let attempt = 0; attempt < CONNECT_WAIT_ATTEMPTS; attempt++) {
-		if (player.connected) return true;
-		await wait(CONNECT_WAIT_STEP_MS);
-	}
-	return !!player.connected;
-}
-
 type RestoreOutcome = "restored" | "rejoined" | "gone";
 
 async function restoreOne(
@@ -274,39 +255,22 @@ async function restoreOne(
 	const hasVolume = typeof snapshot.volume === "number";
 	let rejoined = false;
 
-	if (snapshot.voice) {
-		// Re-adopt the still-alive voice session like audioNode `restorePlayer`.
-		await node
-			.updatePlayer({
-				guildId,
-				noReplace: false,
-				playerOptions: {
-					track: {
-						encoded: currentTrack.encoded,
-						userData: currentTrack.userData ?? {}
-					},
-					position,
-					paused: !!snapshot.paused,
-					...(hasVolume ? { volume: snapshot.volume } : {}),
-					voice: snapshot.voice
-				}
-			})
-			.catch(() => null);
-	}
-
-	if (!snapshot.voice || !(await waitConnected(player))) {
-		// No stored session, or it is stale after a long reboot: fresh handshake.
-		rejoined = true;
-		await player.connect().catch(() => null);
-		await player
-			.play({
-				clientTrack: currentTrack,
-				position,
-				paused: !!snapshot.paused,
-				...(hasVolume ? { volume: snapshot.volume } : {})
-			})
-			.catch(() => null);
-	}
+	// A bot restart gives the gateway a new session, so any stored voice token
+	// is already stale: re-adopting it lets the voice gateway start, then
+	// Discord invalidates it (DAVE epoch never becomes ready -> close 4006
+	// "Session is no longer valid") and the bot leaves ~30 s later. Always do a
+	// fresh voice handshake (rejoin the channel for a new token); the track,
+	// position and queue are restored on it.
+	rejoined = true;
+	await player.connect().catch(() => null);
+	await player
+		.play({
+			clientTrack: currentTrack,
+			position,
+			paused: !!snapshot.paused,
+			...(hasVolume ? { volume: snapshot.volume } : {})
+		})
+		.catch(() => null);
 
 	await player.filterManager.applyPlayerFilters().catch(() => null);
 	await applyGuildApo(player).catch(() => null);
