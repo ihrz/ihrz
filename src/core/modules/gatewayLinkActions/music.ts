@@ -73,6 +73,7 @@ import {
 	stopMusic
 } from "../musicControls.js";
 import { ActionContext, ActionGroup, fail } from "./types.js";
+import { volumeToPercent } from "../musicVolume.js";
 
 type Track = NonNullable<MusicPlayer["queue"]["current"]>;
 
@@ -200,7 +201,7 @@ export function musicState(
 		textChannel: channelRef(guild, player.textChannelId),
 		playing: !!player.playing,
 		paused: !!player.paused,
-		volume: player.volume,
+		volume: player.customVolume ?? volumeToPercent(player.volume),
 		loop: (REPEAT_MODES as readonly string[]).includes(player.repeatMode)
 			? (player.repeatMode as RepeatMode)
 			: "off",
