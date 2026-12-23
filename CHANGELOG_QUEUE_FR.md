@@ -9,7 +9,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 - **`/music dj`** (Administrateur) met en place un **rôle DJ** : choisissez un rôle, puis cochez, **action par action**, ce que ses membres peuvent contrôler sur la musique — **passer, précédent, pause/reprise, stop, mélanger, boucle, volume, aller à un titre, vider la file, retirer les titres des autres**
 - Les membres avec le rôle DJ utilisent alors exactement ces contrôles **même quand ce n'est pas eux qui ont lancé le titre** — pratique pour les events et les radios, sans distribuer *Gérer le serveur*
 - Les gestionnaires (propriétaire, Administrateur, Gérer le serveur) gardent toujours le contrôle total, et chacun gère toujours ses propres titres
-- Réglé depuis un **panneau Components V2** moderne avec un sélecteur de rôle et un interrupteur par action (emojis custom), partout où la musique se pilote (commandes slash, panneaux du lecteur, dashboard et Activité Discord)
+- Réglable depuis un **panneau Components V2** moderne (`/music dj`) ou depuis le **dashboard web** (*Vocal › Rôle DJ*, admins) — un sélecteur de rôle et un interrupteur par action ; les droits du DJ s'appliquent ensuite partout où la musique se pilote : commandes slash, panneaux du lecteur, lecteur du dashboard et Activité Discord
 
 ---
 
