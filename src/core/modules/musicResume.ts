@@ -32,13 +32,19 @@
  * them once at boot to put the music back.
  *
  * Only the track is replayed, the queue is rebuilt from the encoded tracks
- * (ManagerUtils.buildTrack, like a library playlist, no re-search). The voice
- * connection is always re-opened from scratch (`player.connect()`): the bot
- * has a new gateway session after a restart, so any voice token Discord gave
- * the previous process is already invalid. Re-adopting it makes the voice
- * gateway start, then Discord kills it with close 4006 "Session is no longer
- * valid" once the DAVE handshake runs, and the bot leaves the channel ~30 s
- * later.
+ * (ManagerUtils.buildTrack, like a library playlist, no re-search). The two
+ * kinds of session are handled differently:
+ *
+ *   - 24/7 (`GUILD.H247`): h247Manager owns the voice. Its recovery runs first
+ *     at boot and re-adopts the session WITHOUT a visible leave/join, to keep
+ *     the channel's presence streak; musicResume only restores the music onto
+ *     that connection and never connect()s (that would break the streak).
+ *   - everything else: musicResume opens the voice from scratch
+ *     (`player.connect()`). The bot has a new gateway session after a restart,
+ *     so any voice token Discord gave the previous process is already invalid;
+ *     re-adopting a stale one makes the voice gateway start, then Discord kills
+ *     it with close 4006 "Session is no longer valid" once the DAVE handshake
+ *     runs, and the bot leaves the channel ~30 s later.
  *
  * Table `music_resume`, bot only, never read or written by the gateway or the
  * dashboard; no live voice token is stored.
@@ -53,6 +59,7 @@ import logger from "../logger.js";
 import wait from "../functions/wait.js";
 import { audioAvailable, musicInUse } from "./audioNode.js";
 import { applyGuildApo } from "./musicApo.js";
+import { getH247Data } from "./h247Manager.js";
 import { resyncNextTrack } from "./nextTrackSync.js";
 import { toLavalinkTrack, toLibraryTrack } from "./musicLibrary.js";
 
@@ -70,6 +77,10 @@ const STALE_MS = 120_000;
 // Wait at boot for a node able to take players (init connects them).
 const NODE_WAIT_MS = 60_000;
 const NODE_WAIT_STEP_MS = 500;
+// How long to wait for the 24/7 takeover (h247Manager) to report the player
+// connected before restoring the music onto it.
+const CONNECT_WAIT_ATTEMPTS = 14;
+const CONNECT_WAIT_STEP_MS = 300;
 
 // Last checkpoint write per guild (in memory), for the throttle.
 const lastWrite = new Map<string, number>();
@@ -186,6 +197,16 @@ async function waitForNode(client: Client): Promise<LavalinkNode | undefined> {
 	return node;
 }
 
+// Waits for the node to report the player connected (set from playerUpdate),
+// to let the 24/7 takeover settle before restoring the music onto it.
+async function waitConnected(player: Player): Promise<boolean> {
+	for (let attempt = 0; attempt < CONNECT_WAIT_ATTEMPTS; attempt++) {
+		if (player.connected) return true;
+		await wait(CONNECT_WAIT_STEP_MS);
+	}
+	return !!player.connected;
+}
+
 type RestoreOutcome = "restored" | "rejoined" | "gone";
 
 async function restoreOne(
@@ -253,24 +274,39 @@ async function restoreOne(
 	player.queue.current = currentTrack;
 
 	const hasVolume = typeof snapshot.volume === "number";
+	const playOptions = {
+		clientTrack: currentTrack,
+		position,
+		paused: !!snapshot.paused,
+		...(hasVolume ? { volume: snapshot.volume } : {})
+	};
 	let rejoined = false;
 
-	// A bot restart gives the gateway a new session, so any stored voice token
-	// is already stale: re-adopting it lets the voice gateway start, then
-	// Discord invalidates it (DAVE epoch never becomes ready -> close 4006
-	// "Session is no longer valid") and the bot leaves ~30 s later. Always do a
-	// fresh voice handshake (rejoin the channel for a new token); the track,
-	// position and queue are restored on it.
-	rejoined = true;
-	await player.connect().catch(() => null);
-	await player
-		.play({
-			clientTrack: currentTrack,
-			position,
-			paused: !!snapshot.paused,
-			...(hasVolume ? { volume: snapshot.volume } : {})
-		})
-		.catch(() => null);
+	// The two kinds of session are handled differently on purpose.
+	const h247 = await getH247Data(client, guildId).catch(() => null);
+	const is247 =
+		!!h247?.enabled && h247.voiceChannelId === snapshot.voiceChannelId;
+
+	if (is247) {
+		// 24/7: h247Manager owns the voice. Its recovery runs first at boot and
+		// re-adopts the session WITHOUT a visible leave/join, to keep the
+		// channel's presence streak. musicResume must never connect() here (that
+		// would be the leave/join that breaks the streak): wait for the takeover
+		// to settle, then restore the music onto its connection. If the takeover
+		// could not reconnect, the h247 watchdog recovers the voice; we still
+		// never force a rejoin from here.
+		await waitConnected(player);
+		await player.play(playOptions).catch(() => null);
+	} else {
+		// Normal session: musicResume owns the voice. The voice token saved
+		// before the restart is stale (a new gateway session invalidates it), so
+		// do a fresh handshake rather than re-adopt a dead session — Discord
+		// kills a re-adopted one with close 4006 after the DAVE handshake and the
+		// bot leaves ~30 s later. A fresh connect rejoins for a new token.
+		rejoined = true;
+		await player.connect().catch(() => null);
+		await player.play(playOptions).catch(() => null);
+	}
 
 	await player.filterManager.applyPlayerFilters().catch(() => null);
 	await applyGuildApo(player).catch(() => null);
