@@ -21,7 +21,7 @@
 
 // Resuming the music after a BOT restart (musicResume.ts): a live player is
 // turned into a checkpoint that survives serialization and can rebuild the
-// encoded tracks, the position, the voice session and the settings; a player
+// encoded tracks, the position and the settings; a player
 // that is not playing gives nothing. No live audio node is needed.
 import { beforeEach, afterEach, describe, expect, mock, test } from "bun:test";
 import type { Client } from "discord.js";
@@ -100,19 +100,16 @@ afterEach(() => {
 });
 
 describe("snapshotPlayer", () => {
-	test("a playing session keeps its track, queue, voice and settings", () => {
+	test("a playing session keeps its track, queue and settings, no voice token", () => {
 		const snapshot = snapshotPlayer(client, makePlayer());
 		expect(snapshot).not.toBeNull();
 		if (!snapshot) return;
 
 		expect(snapshot.voiceChannelId).toBe("700000000000000000");
 		expect(snapshot.textChannelId).toBe("800000000000000000");
-		expect(snapshot.voice).toEqual({
-			sessionId: "voice-session",
-			token: "voice-token",
-			endpoint: "eu-west.discord.media",
-			channelId: "700000000000000000"
-		});
+		// No live voice token is stored any more: restore always re-opens the
+		// voice connection from scratch.
+		expect(snapshot.voice).toBeNull();
 		expect(snapshot.current?.track.encoded).toBe("enc-a");
 		expect(snapshot.current?.positionMs).toBe(61_234);
 		expect(snapshot.queue.map((t) => t.encoded)).toEqual([
