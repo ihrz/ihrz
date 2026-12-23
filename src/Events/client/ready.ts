@@ -133,7 +133,12 @@ export const event: BotEvent = {
 		// The emojis were created before the start (ShardingManager, or core.ts
 		// for a bot started alone) and loaded at boot: this refreshes them, and
 		// the main shard creates any still missing (Discord unreachable then).
-		await client.emojisManager.startSync({ create: client.isMainShard() });
+		// Emojis are synced once BEFORE the shards start — in the ShardingManager
+		// (index.ts, syncEmojisBeforeStart) and in core.ts for a standalone bot —
+		// so every shard loads the finished map from the shared JSON file
+		// (savedEmojis, in core.ts) before it connects. Nothing to sync per shard
+		// here: a main-shard refresh at ready would re-create/rewrite emojis the
+		// other shards already loaded, leaving them out of sync until a restart.
 
 		prefetchFloweryVoices();
 		cleanupOrphanedTTS(client);
@@ -485,7 +490,11 @@ export const event: BotEvent = {
 			logger.err("Release notifier failed:", err);
 		});
 
-		await client.email.init(true);
+		// Non-blocking: nothing below needs email, and awaiting the SMTP
+		// handshake serialized the rest of the boot behind it.
+		client.email
+			.init(true)
+			.catch((err) => logger.err("email init failed:", err));
 
 		setInterval(quotesPresence, 120_000);
 		setInterval(refreshSchedule, 50_000);
@@ -554,7 +563,9 @@ export const event: BotEvent = {
 		}
 
 		// First run now, then on their interval; none is awaited (the boot goes on).
-		void fetchInvites();
+		// Delayed a few seconds so the per-guild invite REST burst does not
+		// compete with the other shards still spawning (REST + rate-limit).
+		setTimeout(() => void fetchInvites(), 5_000);
 		void refreshDatabaseModel();
 		void quotesPresence();
 		void refreshSchedule();
@@ -573,14 +584,21 @@ export const event: BotEvent = {
 			`${client.config.console.emojis.HOST} >> Bot is ready`.white
 		);
 
-		client.guilds.cache.forEach((guild) => {
+		// Seed the prev-names cache off the ready path, one guild per tick, so a
+		// big shard's member cache never freezes the event loop right at boot.
+		const guildsToSeedNames = [...client.guilds.cache.values()];
+		const seedNames = (i: number): void => {
+			const guild = guildsToSeedNames[i];
+			if (!guild) return;
 			for (const member of guild.members.cache.values()) {
 				usersNamesMap.set(member.user.id, {
 					username: member.user.username,
 					globalName: member.user.globalName
 				});
 			}
-		});
+			setImmediate(() => seedNames(i + 1));
+		};
+		setImmediate(() => seedNames(0));
 
 		if (client.version.env === "dev") {
 			writeFileSync(
