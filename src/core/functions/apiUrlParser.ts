@@ -32,10 +32,10 @@ export enum GatewayMethod {
 	ServerBackup = 6,
 	SecureWebhook = 7,
 	CreateCustomVanity = 8,
-	ImageGeneration = 9,
 	BotLink = 10,
 	SvgRendering = 11,
-	AiAsk = 12
+	AiAsk = 12,
+	AuthRestoreStart = 13
 }
 
 export function assetsFinder(body: Assets, type: string): string {
@@ -95,9 +95,6 @@ function buildGatewayUrl(
 		case 8:
 			data += "/api/ihorizon/v1/vanity-creation";
 			break;
-		case 9:
-			data += "/api/ihorizon/v1/image";
-			break;
 		case 10:
 			data += "/api/ihorizon/v1/bot/link";
 			break;
@@ -106,6 +103,9 @@ function buildGatewayUrl(
 			break;
 		case 12:
 			data += "/api/ihorizon/v1/ai/ask";
+			break;
+		case 13:
+			data += "/api/ihorizon/v1/authrestore";
 			break;
 	}
 

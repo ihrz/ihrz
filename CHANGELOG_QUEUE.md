@@ -24,6 +24,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ## ✨ Smaller touches
 
+- **AuthRestore** — the **Verify** button now goes through iHorizon's own page before Discord: Discord's authorization screen is **always shown**, and a verification only counts in the browser that started it. A copied or crafted link can no longer add someone to a server without them seeing what they accept. Buttons already posted keep working and are moved to the new link
 - **`/invites inviter [member]`** — one card showing **who invited that member** (with the invite code) and **everyone they have invited** (the total and the first names on the list); leave the member out to look yourself up
 - **`/custom avatar` and `/custom banner`** now refuse an image over **10 MB** with a clear message, instead of letting Discord reject the upload
 - **Google Forms** — responses from **blacklisted members** are now listed apart (a collapsed section under the latest responses on the dashboard), instead of being mixed in with the rest
@@ -32,6 +33,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 - **Music resumes after a bot restart** — when iHorizon itself restarts (an update or a crash), it now puts the music back on its own for **every** active session, not only 24/7: the current track at its position, the whole queue, the voice channel, and the volume and loop mode all come back
 - **The music volume is remembered** — when a manager sets `/music volume`, it also becomes the server's **default volume**: every later track starts at it instead of snapping back. A manager can set the default with `/music volume` even when nothing is playing (the exact level sticks across restarts). The volume scale is now **perceptual**: `50%` sounds about half as loud instead of barely quieter, and low percentages are genuinely quiet (the number you set and see is unchanged)
 - **Welcome message for dashboard joins** — when a member is added to a server through iHorizon's dashboard login (the *join the support server* option, OAuth2), the welcome now says they **joined via iHorizon (the dashboard)** instead of *invited by Unknown*. These joins are now **counted** under a virtual **Dashboard** inviter in the invite logger (shown in `/invites`), and decremented when the member leaves — like a real inviter
+- **Find the right feature** — ask the iHorizon assistant in your own words and it now points you to the exact command or dashboard page (*"what command makes a rules message that gives a role when accepted?"* → `/rolebutton`). A new **Find the right feature** help page lists what you'd want to do across every module and the command or dashboard page that does it
 
 ---
 

@@ -24,6 +24,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ## ✨ Petits ajouts
 
+- **AuthRestore** — le bouton **Vérifier** passe désormais par une page d'iHorizon avant Discord : l'écran d'autorisation de Discord est **toujours affiché**, et une vérification ne compte que dans le navigateur qui l'a lancée. Un lien copié ou fabriqué ne peut plus faire rejoindre un serveur à quelqu'un sans qu'il voie ce qu'il accepte. Les boutons déjà publiés continuent de marcher et passent au nouveau lien
 - **`/invites inviter [membre]`** — une carte montrant **qui a invité ce membre** (avec le code d'invitation) et **toutes les personnes qu'il a invitées** (le total et les premiers noms de la liste) ; sans membre, vous vous regardez vous-même
 - **`/custom avatar` et `/custom banner`** refusent désormais une image de plus de **10 Mo** avec un message clair, au lieu de laisser Discord rejeter l'envoi
 - **Google Forms** — les réponses des **membres blacklistés** sont désormais rangées à part (une section repliée sous les dernières réponses sur le dashboard), au lieu d'être mélangées aux autres
@@ -32,6 +33,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 - **La musique reprend après un redémarrage du bot** — quand iHorizon lui-même redémarre (une mise à jour ou un plantage), il remet désormais la musique tout seul pour **chaque** session active, et plus seulement en 24/7 : le titre en cours à sa position, toute la file, le salon vocal, le volume et le mode de boucle reviennent
 - **Le volume de la musique est mémorisé** — quand un gestionnaire règle `/music volume`, cela devient aussi le **volume par défaut** du serveur : chaque titre suivant démarre dessus au lieu de repartir de zéro. Un gestionnaire peut régler le défaut avec `/music volume` même quand rien ne joue (le niveau exact est gardé d'un redémarrage à l'autre). L'échelle de volume est désormais **perceptuelle** : `50 %` sonne environ deux fois moins fort au lieu de rester presque aussi fort, et les petits pourcentages sont vraiment bas (le nombre que tu règles et vois ne change pas)
 - **Message de bienvenue des arrivées via le dashboard** — quand un membre est ajouté à un serveur via le login du dashboard d'iHorizon (l'option *rejoindre le serveur support*, OAuth2), le message de bienvenue indique qu'il **a rejoint via iHorizon (le dashboard)** au lieu d'*invité par Unknown*. Ces arrivées sont désormais **comptées** sous un inviteur virtuel **Dashboard** dans l'invite logger (visible dans `/invites`), et décomptées quand le membre part — comme un vrai inviteur
+- **Trouver la bonne fonction** — demande à l'assistant iHorizon avec tes mots et il te pointe désormais la commande ou la page du dashboard exacte (*« quelle commande pour un message de règlement qui donne un rôle quand on accepte ? »* → `/rolebutton`). Une nouvelle page d'aide **Trouver la bonne fonction** liste ce que tu voudrais faire dans chaque module et la commande ou la page du dashboard qui le fait
 
 ---
 
