@@ -24,6 +24,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ## ✨ Petits ajouts
 
+- **AuthRestore** — le bouton **Vérifier** passe désormais par une page d'iHorizon avant Discord : l'écran d'autorisation de Discord est **toujours affiché**, et une vérification ne compte que dans le navigateur qui l'a lancée. Un lien copié ou fabriqué ne peut plus faire rejoindre un serveur à quelqu'un sans qu'il voie ce qu'il accepte. Les boutons déjà publiés continuent de marcher et passent au nouveau lien
 - **`/invites inviter [membre]`** — une carte montrant **qui a invité ce membre** (avec le code d'invitation) et **toutes les personnes qu'il a invitées** (le total et les premiers noms de la liste) ; sans membre, vous vous regardez vous-même
 - **`/custom avatar` et `/custom banner`** refusent désormais une image de plus de **10 Mo** avec un message clair, au lieu de laisser Discord rejeter l'envoi
 - **Google Forms** — les réponses des **membres blacklistés** sont désormais rangées à part (une section repliée sous les dernières réponses sur le dashboard), au lieu d'être mélangées aux autres
