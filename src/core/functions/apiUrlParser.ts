@@ -32,7 +32,6 @@ export enum GatewayMethod {
 	ServerBackup = 6,
 	SecureWebhook = 7,
 	CreateCustomVanity = 8,
-	ImageGeneration = 9,
 	BotLink = 10,
 	SvgRendering = 11,
 	AiAsk = 12,
@@ -95,9 +94,6 @@ function buildGatewayUrl(
 			break;
 		case 8:
 			data += "/api/ihorizon/v1/vanity-creation";
-			break;
-		case 9:
-			data += "/api/ihorizon/v1/image";
 			break;
 		case 10:
 			data += "/api/ihorizon/v1/bot/link";
