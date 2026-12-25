@@ -35,7 +35,8 @@ export enum GatewayMethod {
 	ImageGeneration = 9,
 	BotLink = 10,
 	SvgRendering = 11,
-	AiAsk = 12
+	AiAsk = 12,
+	AuthRestoreStart = 13
 }
 
 export function assetsFinder(body: Assets, type: string): string {
@@ -106,6 +107,9 @@ function buildGatewayUrl(
 			break;
 		case 12:
 			data += "/api/ihorizon/v1/ai/ask";
+			break;
+		case 13:
+			data += "/api/ihorizon/v1/authrestore";
 			break;
 	}
 

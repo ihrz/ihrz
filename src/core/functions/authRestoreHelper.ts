@@ -41,6 +41,100 @@ export const Oauth2_Link =
 // {client_id}: id of the app/bot,
 // {redirect_uri}: URL OF HORIZON GATEWAY,
 // {guild_id}: id of the verified guild,
+// Only the link without a guild (/userinfo) still uses it: the Verify button
+// goes through the gateway (see authRestoreStartLink).
+
+/** Path of the gateway page a Verify button opens, followed by the guild id. */
+export const AUTHRESTORE_START_PATH = "/api/ihorizon/v1/authrestore/";
+
+/**
+ * The Verify button's link: a gateway page that starts Discord's OAuth2 with
+ * a one-time state tied to the browser, PKCE and Discord's consent screen
+ * always shown. The old button linked to Discord with `state={guildId}`, a
+ * value anyone can forge (a crafted link joined people to another server
+ * without showing them Discord's screen).
+ */
+export function authRestoreStartLink(
+	gatewayBase: string,
+	guildId: string
+): string {
+	return `${gatewayBase.replace(/\/+$/, "")}${AUTHRESTORE_START_PATH}${guildId}`;
+}
+
+/** The old Verify link: Discord's OAuth2 page with this bot and a guild as state. */
+export function isLegacyAuthRestoreLink(
+	url: unknown,
+	clientId: string
+): url is string {
+	if (typeof url !== "string") return false;
+	if (!url.startsWith("https://discord.com/oauth2/authorize")) return false;
+	try {
+		const params = new URL(url).searchParams;
+		return (
+			params.get("client_id") === clientId &&
+			/^\d{17,20}$/.test(params.get("state") ?? "")
+		);
+	} catch {
+		return false;
+	}
+}
+
+/**
+ * A Verify link, old or new: any OAuth2 link of this bot (as the button was
+ * always found), or the gateway's Verify page.
+ */
+export function isAuthRestoreLink(url: unknown, clientId: string): boolean {
+	if (typeof url !== "string") return false;
+	try {
+		const parsed = new URL(url);
+		if (url.startsWith("https://discord.com/oauth2/authorize"))
+			return parsed.searchParams.get("client_id") === clientId;
+		return parsed.pathname.startsWith(AUTHRESTORE_START_PATH);
+	} catch {
+		return false;
+	}
+}
+
+type RawComponent = {
+	type?: number;
+	style?: number;
+	url?: string;
+	components?: RawComponent[];
+	accessory?: RawComponent;
+};
+
+/**
+ * Points the old Verify buttons of a raw message (API JSON, Components V2
+ * included: rows, sections' accessories, containers) to `link`. Nothing else
+ * changes: labels, emojis and the other components stay as they are.
+ */
+export function portVerifyLinks<T>(
+	components: T[],
+	clientId: string,
+	link: string
+): { components: T[]; changed: number } {
+	let changed = 0;
+	const walk = (c: RawComponent): RawComponent => {
+		const out: RawComponent = { ...c };
+		if (
+			c.type === ComponentType.Button &&
+			c.style === ButtonStyle.Link &&
+			isLegacyAuthRestoreLink(c.url, clientId)
+		) {
+			out.url = link;
+			changed++;
+		}
+		if (Array.isArray(c.components))
+			out.components = c.components.map(walk);
+		if (c.accessory && typeof c.accessory === "object")
+			out.accessory = walk(c.accessory);
+		return out;
+	};
+	const ported = components.map((c) =>
+		walk(c as unknown as RawComponent)
+	) as unknown as T[];
+	return { components: ported, changed };
+}
 
 export interface GuildAuthRestore {
 	config: {
@@ -118,15 +212,9 @@ export interface Oauth2_Link_Entry {
 }
 
 export function createOauth2LinkWithGuild(data: AuthRestore_EntryType): string {
-	return Oauth2_Link.replace("{client_id}", data.clientId!)
-		.replace("{guild_id}", data.guildId)
-		.replace(
-			"{redirect_uri}",
-			apiUrlParser.HorizonGateway(
-				apiUrlParser.GatewayMethod.GenerateOauthLink
-			)
-		)
-		.replace("{scope}", data?.scope || "identify");
+	return `${apiUrlParser.HorizonGateway(
+		apiUrlParser.GatewayMethod.AuthRestoreStart
+	)}/${data.guildId}`;
 }
 
 export function createOauth2LinkWithoutGuild(data: Oauth2_Link_Entry): string {
@@ -381,7 +469,7 @@ export function authRestoreKeyInForce(
 	return typeof code === "string" && code.length > 0;
 }
 
-/** The verify button's row: a link to the bot's OAuth2 page. */
+/** The verify button's row: a link to the gateway's Verify page (or the old OAuth2 link). */
 function isVerifyRow(component: TopLevelComponent, clientId: string): boolean {
 	return (
 		component.type === ComponentType.ActionRow &&
@@ -389,9 +477,7 @@ function isVerifyRow(component: TopLevelComponent, clientId: string): boolean {
 			(c) =>
 				c.type === ComponentType.Button &&
 				c.style === ButtonStyle.Link &&
-				typeof c.url === "string" &&
-				c.url.startsWith("https://discord.com/oauth2/authorize") &&
-				c.url.includes(`client_id=${clientId}`)
+				isAuthRestoreLink(c.url, clientId)
 		)
 	);
 }
