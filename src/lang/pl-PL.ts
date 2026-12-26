@@ -973,6 +973,9 @@ export default {
 	profil_embed_fields_gender: "👤 ・ __Płeć__",
 	profil_embed_fields_pronouns: "📌 ・ __Zaimki__",
 	profil_embed_fields_birthdate: "🎂 ・ __Data urodzin__",
+	profil_public_card_title: "${emoji_Sparkles} Twoja publiczna karta profilu",
+	profil_public_card_description:
+		"Zamień swój profil w kartę, którą udostępnisz pod **discord.wf/@you** — Twój opis, Twoje linki i Twoje statystyki iHorizon na jednej stronie.\n\n**[Odbierz swoją w panelu →](https://dash.ihorizon.org/settings/profile)**",
 	profil_birthday_month_button_label: "Ustaw miesiąc",
 	profil_birthday_day_button_label: "Ustaw dzień",
 	profil_birthday_year_button_label: "Ustaw rok",

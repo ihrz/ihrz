@@ -144,8 +144,22 @@ export const subCommand: SubCommand = {
 				)
 			);
 
+		const embeds = [profil];
+
+		// Nudge toward the public profile card, but only on the viewer's own
+		// profile: it invites them to claim THEIR shareable card, so it would
+		// make no sense when looking someone else up.
+		if (member.id === client.func.method.authorOf(interaction).id) {
+			const publicCard = new EmbedBuilder()
+				.setColor("#8b5cf6")
+				.setTitle(lang.profil_public_card_title)
+				.setDescription(lang.profil_public_card_description);
+
+			embeds.push(publicCard);
+		}
+
 		await client.func.method.interactionSend(interaction, {
-			embeds: [profil],
+			embeds,
 			files: [
 				await client.func.displayBotName.footerAttachmentBuilder(
 					interaction

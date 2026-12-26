@@ -1220,6 +1220,9 @@ export default {
 	profil_embed_fields_gender: "👤 ・ __Género__",
 	profil_embed_fields_pronouns: "📌 ・ __Pronombre__",
 	profil_embed_fields_birthdate: "🎂 ・ __Fecha de cumpleaños__",
+	profil_public_card_title: "${emoji_Sparkles} Tu tarjeta de perfil pública",
+	profil_public_card_description:
+		"Convierte tu perfil en una tarjeta para compartir en **discord.wf/@you** — tu biografía, tus enlaces y tus estadísticas de iHorizon, todo en una página.\n\n**[Consigue la tuya en el panel →](https://dash.ihorizon.org/settings/profile)**",
 
 	// /perfil establecer-cumpleaños
 	profil_birthday_month_button_label: "Establecer mes",

@@ -1178,6 +1178,9 @@ const enUS = {
 	profil_embed_fields_gender: "👤 ・ __Gender__",
 	profil_embed_fields_pronouns: "📌 ・ __Pronoun__",
 	profil_embed_fields_birthdate: "🎂 ・ __Birthday date__",
+	profil_public_card_title: "${emoji_Sparkles} Your public profile card",
+	profil_public_card_description:
+		"Turn your profile into a card you can share at **discord.wf/@you** — your bio, your links and your iHorizon stats, all on one page.\n\n**[Claim yours on the dashboard →](https://dash.ihorizon.org/settings/profile)**",
 
 	// /profil set-birthday
 	profil_birthday_month_button_label: "Set month",
