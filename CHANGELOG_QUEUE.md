@@ -4,6 +4,15 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🔑 API tokens — let an AI agent drive your dashboard, safely
+
+- Create **personal access tokens** from the web dashboard (*Settings › API tokens*) so an **AI agent or MCP client** can act on the dashboard API for you — no password, no session cookie
+- Each token is **scoped**: pick **read-only** or **read & write**, and limit it to **all the servers you manage** or **only the ones you choose** — a token can never reach a server outside its scope, even one you come to manage later
+- The token is shown **once** at creation (treat it like a password); revoke any token at any time, up to 20 per account
+- Built as the foundation for the upcoming iHorizon MCP, so your own AI tools can read and change your settings within the limits you set
+
+---
+
 ## 🎧 DJ role — share music control, action by action
 
 - **`/music dj`** (Administrator) sets up a **DJ role**: pick one role, then toggle, **per action**, what its members may control on the music — **skip, previous, pause/resume, stop, shuffle, loop, volume, jump to a track, clear the queue, remove others' tracks**

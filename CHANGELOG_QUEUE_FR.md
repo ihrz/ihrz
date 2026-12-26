@@ -4,6 +4,15 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 🔑 Jetons d'API — laissez un agent IA piloter votre dashboard, en sûreté
+
+- Créez des **jetons d'accès personnels** depuis le dashboard web (*Réglages › Jetons d'API*) pour qu'un **agent IA ou un client MCP** agisse sur l'API du dashboard à votre place — sans mot de passe, sans cookie de session
+- Chaque jeton est **limité** : choisissez **lecture seule** ou **lecture et écriture**, et restreignez-le à **tous les serveurs que vous gérez** ou **seulement ceux que vous choisissez** — un jeton ne peut jamais atteindre un serveur hors de sa portée, même un que vous gérerez plus tard
+- Le jeton n'est affiché **qu'une seule fois** à la création (traitez-le comme un mot de passe) ; révoquez n'importe quel jeton à tout moment, jusqu'à 20 par compte
+- Pensé comme la fondation du futur MCP d'iHorizon, pour que vos propres outils IA lisent et modifient vos réglages dans les limites que vous fixez
+
+---
+
 ## 🎧 Rôle DJ — partagez le contrôle de la musique, action par action
 
 - **`/music dj`** (Administrateur) met en place un **rôle DJ** : choisissez un rôle, puis cochez, **action par action**, ce que ses membres peuvent contrôler sur la musique — **passer, précédent, pause/reprise, stop, mélanger, boucle, volume, aller à un titre, vider la file, retirer les titres des autres**
