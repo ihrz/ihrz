@@ -848,6 +848,7 @@ export const command: Command = {
 				pl: "Nazwa komendy, o której chcesz informacje"
 			},
 
+			autocomplete: true,
 			type: ApplicationCommandOptionType.String,
 			required: false,
 			permission: null
@@ -1042,6 +1043,55 @@ export const command: Command = {
 				} as never)
 				.catch(() => undefined);
 		});
+	},
+	async autocomplete(client, interaction) {
+		const focused = interaction.options.getFocused(true);
+		if (focused.name !== "command-name") {
+			await interaction.respond([]).catch(() => undefined);
+			return;
+		}
+		try {
+			const query = focused.value.trim().toLowerCase();
+			const prefix = await client.func.prefix.guildPrefix(
+				client,
+				interaction.guildId ?? ""
+			);
+			// Prefix-only commands are shown with the server's prefix (or an @mention
+			// when that is how the bot takes prefix commands).
+			const prefixForm = (name: string): string =>
+				prefix.type === "mention"
+					? `@${client.user?.username ?? "iHorizon"} ${name}`
+					: `${prefix.string}${name}`;
+			// One suggestion per command: slash/hybrid shown as "/cmd", prefix-only as
+			// "{prefix}cmd". The value is the command path (BotContent.cmd), which
+			// /help resolves unchanged through findEntry.
+			const seen = new Set<string>();
+			const choices: { name: string; value: string }[] = [];
+			for (const entry of client.content) {
+				if (seen.has(entry.cmd)) continue;
+				const hasSlash =
+					entry.messageCmd === 0 || entry.messageCmd === 2;
+				const display = hasSlash
+					? `/${entry.cmd}`
+					: prefixForm(entry.prefixCmd || entry.cmd);
+				const haystack =
+					`${entry.cmd} ${entry.prefixCmd ?? ""} ${display}`.toLowerCase();
+				if (query && !haystack.includes(query)) continue;
+				seen.add(entry.cmd);
+				choices.push({
+					name: display.slice(0, 100),
+					value: entry.cmd.slice(0, 100)
+				});
+			}
+			choices.sort((a, b) => {
+				const aStarts = a.value.toLowerCase().startsWith(query) ? 0 : 1;
+				const bStarts = b.value.toLowerCase().startsWith(query) ? 0 : 1;
+				return aStarts - bStarts || a.value.localeCompare(b.value);
+			});
+			await interaction.respond(choices.slice(0, 25));
+		} catch {
+			await interaction.respond([]).catch(() => undefined);
+		}
 	},
 	permission: null
 };
