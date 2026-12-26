@@ -4,6 +4,23 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 🔑 Jetons d'API — laissez un agent IA piloter votre dashboard, en sûreté
+
+- Créez des **jetons d'accès personnels** depuis le dashboard web (*Réglages › Jetons d'API*) pour qu'un **agent IA ou un client MCP** agisse sur l'API du dashboard à votre place — sans mot de passe, sans cookie de session
+- Chaque jeton est **limité** : choisissez **lecture seule** ou **lecture et écriture**, et restreignez-le à **tous les serveurs que vous gérez** ou **seulement ceux que vous choisissez** — un jeton ne peut jamais atteindre un serveur hors de sa portée, même un que vous gérerez plus tard
+- Le jeton n'est affiché **qu'une seule fois** à la création (traitez-le comme un mot de passe) ; révoquez n'importe quel jeton à tout moment, jusqu'à 20 par compte
+- Pensé comme la fondation du futur MCP d'iHorizon, pour que vos propres outils IA lisent et modifient vos réglages dans les limites que vous fixez
+
+---
+
+## 🤖 MCP iHorizon — pilotez votre dashboard depuis votre agent IA
+
+- Le **MCP iHorizon** est publié : `npx -y @ihrz/mcp` branche iHorizon dans votre agent IA (**Claude Code**, **opencode**)
+- Il **lit** votre dashboard et, avec un jeton **lecture & écriture**, **modifie** votre config et lance des actions du bot — toujours dans la portée du jeton, avec une confirmation avant chaque écriture
+- Authentifié par un **jeton d'accès personnel** créé dans *Réglages › Jetons d'API* ; sources sur [gitlab.com/ihrz/mcp](https://gitlab.com/ihrz/mcp)
+
+---
+
 ## 🎧 Rôle DJ — partagez le contrôle de la musique, action par action
 
 - **`/music dj`** (Administrateur) met en place un **rôle DJ** : choisissez un rôle, puis cochez, **action par action**, ce que ses membres peuvent contrôler sur la musique — **passer, précédent, pause/reprise, stop, mélanger, boucle, volume, aller à un titre, vider la file, retirer les titres des autres**
@@ -34,6 +51,9 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 - **Le volume de la musique est mémorisé** — quand un gestionnaire règle `/music volume`, cela devient aussi le **volume par défaut** du serveur : chaque titre suivant démarre dessus au lieu de repartir de zéro. Un gestionnaire peut régler le défaut avec `/music volume` même quand rien ne joue (le niveau exact est gardé d'un redémarrage à l'autre). L'échelle de volume est désormais **perceptuelle** : `50 %` sonne environ deux fois moins fort au lieu de rester presque aussi fort, et les petits pourcentages sont vraiment bas (le nombre que tu règles et vois ne change pas)
 - **Message de bienvenue des arrivées via le dashboard** — quand un membre est ajouté à un serveur via le login du dashboard d'iHorizon (l'option *rejoindre le serveur support*, OAuth2), le message de bienvenue indique qu'il **a rejoint via iHorizon (le dashboard)** au lieu d'*invité par Unknown*. Ces arrivées sont désormais **comptées** sous un inviteur virtuel **Dashboard** dans l'invite logger (visible dans `/invites`), et décomptées quand le membre part — comme un vrai inviteur
 - **Trouver la bonne fonction** — demande à l'assistant iHorizon avec tes mots et il te pointe désormais la commande ou la page du dashboard exacte (*« quelle commande pour un message de règlement qui donne un rôle quand on accepte ? »* → `/rolebutton`). Une nouvelle page d'aide **Trouver la bonne fonction** liste ce que tu voudrais faire dans chaque module et la commande ou la page du dashboard qui le fait
+- **Panneaux de tickets du dashboard — corrigés et plus clairs** — **Nouveau panneau** enregistre tout de suite un brouillon (il ne disparaît plus au rechargement), **Enregistrer** et **Envoyer** sont deux étapes bien distinctes (Envoyer reste bloqué tant que le panneau n'est pas enregistré, impossible de publier un panneau vide ou périmé), les questions ou placeholders vides sont signalés par un message précis au lieu d'un « Échec de l'enregistrement » générique, et créer/modifier/envoyer un panneau est clairement réservé aux administrateurs (les gestionnaires peuvent quand même les consulter)
+- **La musique se met en pause quand iHorizon reste seul** — quand la dernière personne quitte son salon vocal, la musique se met en pause toute seule, et reprend dès que quelqu'un revient (une session 24/7 reste connectée, elle se contente de mettre en pause). Le dashboard web, l'Activité Discord et le bouton du panneau « en cours » reflètent désormais la pause/reprise en direct, y compris sur téléphone
+- **`/help` complète les commandes** — en tapant dans `/help`, les commandes correspondantes sont suggérées au fil de la frappe, avec `/` pour les commandes slash et le préfixe de ton serveur pour les commandes préfixe
 
 ---
 

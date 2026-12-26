@@ -205,6 +205,7 @@ Click a category to see what it includes.
 - **Prefix Customization**: Change bot prefix per server
 - **Language Selection**: Choose from 13 supported languages with `/setlang`
 - **Web Dashboard**: Configure every module, read the activity journal, manage sanctions, members, tickets, transcripts, giveaways and backups at [dash.ihorizon.org](https://dash.ihorizon.org), on a computer or a phone; changes apply at once
+- **MCP for AI Agents**: Let your own AI agent (Claude Code, opencode) read and — with a write token — change your dashboard, through `@ihrz/mcp` (`npx -y @ihrz/mcp`) and a personal access token created in *Settings › API tokens* ([guide](https://bot.ihorizon.org/docs/dashboard-guide/mcp) · [gitlab.com/ihrz/mcp](https://gitlab.com/ihrz/mcp))
 - **Module Toggles**: Enable/disable entire feature categories
 - **Join/Leave System**: Custom messages, ghost ping prevention, and welcome DMs
 - **Auto-Moderation**: Link blocking, invite filtering, and configurable punishments
@@ -304,6 +305,7 @@ That's it! The script handles everything for you: dependencies (Bun), configurat
 | 🤖 **Invite iHorizon**            | [bot.ihorizon.org/invite](https://bot.ihorizon.org/invite)                              |
 | 🦊 **GitLab (Main)**              | [gitlab.com/ihrz](https://gitlab.com/ihrz/ihrz)                                 |
 | 🐙 **GitHub (Mirror)**            | [github.com/ihrz/ihrz](https://github.com/ihrz/ihrz)                            |
+| 🧩 **MCP (AI agents)**            | [gitlab.com/ihrz/mcp](https://gitlab.com/ihrz/mcp) · [`@ihrz/mcp`](https://www.npmjs.com/package/@ihrz/mcp) |
 
 ---
 

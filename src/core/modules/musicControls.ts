@@ -50,6 +50,7 @@ import { destroyPlayerSafely, playerNodeReady } from "./audioNode.js";
 import { crossfadeSkip } from "./musicCrossfadeSkip.js";
 import { markPaused } from "./trackClock.js";
 import { musicChanged } from "./musicChanges.js";
+import { clearAutoPause } from "./autoPause.js";
 import { perceptualVolume } from "./musicVolume.js";
 import { cleanupTTS, getTTSData } from "./ttsManager.js";
 
@@ -251,6 +252,8 @@ export async function pauseMusic(
 	if (nodeDown(player)) return refuse("audio_unavailable");
 	if (!(await needsCurrent(member, player, "pause")))
 		return refuse("requester_only");
+	// A manual pause takes ownership: a human rejoining won't undo it.
+	clearAutoPause(player.guildId);
 	if (!player.paused) {
 		await player.pause();
 		markPaused(player, true);
@@ -270,6 +273,7 @@ export async function resumeMusic(
 	if (nodeDown(player)) return refuse("audio_unavailable");
 	if (!(await needsCurrent(member, player, "pause")))
 		return refuse("requester_only");
+	clearAutoPause(player.guildId);
 	// lavalink-client throws when the player isn't paused.
 	if (player.paused) {
 		await player.resume();

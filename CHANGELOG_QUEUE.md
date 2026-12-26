@@ -4,6 +4,23 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🔑 API tokens — let an AI agent drive your dashboard, safely
+
+- Create **personal access tokens** from the web dashboard (*Settings › API tokens*) so an **AI agent or MCP client** can act on the dashboard API for you — no password, no session cookie
+- Each token is **scoped**: pick **read-only** or **read & write**, and limit it to **all the servers you manage** or **only the ones you choose** — a token can never reach a server outside its scope, even one you come to manage later
+- The token is shown **once** at creation (treat it like a password); revoke any token at any time, up to 20 per account
+- Built as the foundation for the upcoming iHorizon MCP, so your own AI tools can read and change your settings within the limits you set
+
+---
+
+## 🤖 iHorizon MCP — drive your dashboard from your AI agent
+
+- The **iHorizon MCP** is published: `npx -y @ihrz/mcp` plugs iHorizon into your AI agent (**Claude Code**, **opencode**)
+- It **reads** your dashboard and, with a **read & write** API token, **changes** your config and runs bot actions — always within the token's scope, with a confirmation step before any write
+- Authenticated by a **personal access token** you create in *Settings › API tokens*; source at [gitlab.com/ihrz/mcp](https://gitlab.com/ihrz/mcp)
+
+---
+
 ## 🎧 DJ role — share music control, action by action
 
 - **`/music dj`** (Administrator) sets up a **DJ role**: pick one role, then toggle, **per action**, what its members may control on the music — **skip, previous, pause/resume, stop, shuffle, loop, volume, jump to a track, clear the queue, remove others' tracks**
@@ -34,6 +51,9 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 - **The music volume is remembered** — when a manager sets `/music volume`, it also becomes the server's **default volume**: every later track starts at it instead of snapping back. A manager can set the default with `/music volume` even when nothing is playing (the exact level sticks across restarts). The volume scale is now **perceptual**: `50%` sounds about half as loud instead of barely quieter, and low percentages are genuinely quiet (the number you set and see is unchanged)
 - **Welcome message for dashboard joins** — when a member is added to a server through iHorizon's dashboard login (the *join the support server* option, OAuth2), the welcome now says they **joined via iHorizon (the dashboard)** instead of *invited by Unknown*. These joins are now **counted** under a virtual **Dashboard** inviter in the invite logger (shown in `/invites`), and decremented when the member leaves — like a real inviter
 - **Find the right feature** — ask the iHorizon assistant in your own words and it now points you to the exact command or dashboard page (*"what command makes a rules message that gives a role when accepted?"* → `/rolebutton`). A new **Find the right feature** help page lists what you'd want to do across every module and the command or dashboard page that does it
+- **Ticket panels on the dashboard — fixed and clearer** — **New panel** now saves a draft right away (it no longer vanishes on reload), **Save** and **Send** are two clearly separate steps (Send stays locked until the panel is saved, so it can't publish an empty or stale panel), empty questions or placeholders are flagged with a precise message instead of a generic "Save failed", and creating/editing/sending panels is clearly reserved for administrators (server managers can still view them)
+- **Music pauses when iHorizon is left alone** — when the last person leaves its voice channel the music pauses on its own, and resumes the moment someone comes back (a 24/7 session stays connected, it just pauses). The web dashboard, the Discord Activity and the now-playing panel button now reflect pause/resume live, including on phones
+- **`/help` autocompletes commands** — typing in `/help` now suggests matching commands as you go, shown with `/` for slash commands and your server's prefix for prefix-only commands
 
 ---
 
