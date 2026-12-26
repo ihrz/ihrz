@@ -13,6 +13,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🤖 iHorizon MCP — drive your dashboard from your AI agent
+
+- The **iHorizon MCP** is published: `npx -y @ihrz/mcp` plugs iHorizon into your AI agent (**Claude Code**, **opencode**)
+- It **reads** your dashboard and, with a **read & write** API token, **changes** your config and runs bot actions — always within the token's scope, with a confirmation step before any write
+- Authenticated by a **personal access token** you create in *Settings › API tokens*; source at [gitlab.com/ihrz/mcp](https://gitlab.com/ihrz/mcp)
+
+---
+
 ## 🎧 DJ role — share music control, action by action
 
 - **`/music dj`** (Administrator) sets up a **DJ role**: pick one role, then toggle, **per action**, what its members may control on the music — **skip, previous, pause/resume, stop, shuffle, loop, volume, jump to a track, clear the queue, remove others' tracks**

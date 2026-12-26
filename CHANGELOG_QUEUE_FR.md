@@ -13,6 +13,14 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 🤖 MCP iHorizon — pilotez votre dashboard depuis votre agent IA
+
+- Le **MCP iHorizon** est publié : `npx -y @ihrz/mcp` branche iHorizon dans votre agent IA (**Claude Code**, **opencode**)
+- Il **lit** votre dashboard et, avec un jeton **lecture & écriture**, **modifie** votre config et lance des actions du bot — toujours dans la portée du jeton, avec une confirmation avant chaque écriture
+- Authentifié par un **jeton d'accès personnel** créé dans *Réglages › Jetons d'API* ; sources sur [gitlab.com/ihrz/mcp](https://gitlab.com/ihrz/mcp)
+
+---
+
 ## 🎧 Rôle DJ — partagez le contrôle de la musique, action par action
 
 - **`/music dj`** (Administrateur) met en place un **rôle DJ** : choisissez un rôle, puis cochez, **action par action**, ce que ses membres peuvent contrôler sur la musique — **passer, précédent, pause/reprise, stop, mélanger, boucle, volume, aller à un titre, vider la file, retirer les titres des autres**
