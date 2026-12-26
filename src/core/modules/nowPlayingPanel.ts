@@ -41,6 +41,8 @@
  */
 
 import { markPaused, trackPosition } from "./trackClock.js";
+import { musicChanged } from "./musicChanges.js";
+import { clearAutoPause } from "./autoPause.js";
 import { destroyPlayerSafely, playerNodeReady } from "./audioNode.js";
 import { crossfadeSkip } from "./musicCrossfadeSkip.js";
 import { musicRights, type MusicDjAction } from "./musicControls.js";
@@ -140,6 +142,8 @@ export const SOURCES: Record<string, { name: string; emoji?: string }> = {
 interface ActivePanel {
 	finish: () => void;
 	renew: (notes: string[]) => Promise<unknown>;
+	/** Re-render the card now from the live player state (real panels set it). */
+	sync?: () => Promise<unknown>;
 	channelId: string;
 	message: Message;
 }
@@ -147,6 +151,16 @@ const activePanels = new Map<string, ActivePanel>();
 
 /** Tests only: the live panels. */
 export const __panelTest = { activePanels };
+
+/**
+ * Re-render a guild's live now-playing card right now (e.g. after the music was
+ * auto-paused because the bot was left alone), so the card does not sit on a
+ * stale "playing" state until its next periodic refresh. No-op if that guild
+ * has no live panel.
+ */
+export function refreshNowPlayingPanel(guildId: string): void {
+	void activePanels.get(guildId)?.sync?.();
+}
 
 /** Markdown link label: escaped, brackets included. */
 function linkLabel(value: string): string {
@@ -520,6 +534,7 @@ export async function openNowPlayingPanel(
 			notes = next;
 			return update();
 		},
+		sync: () => update(),
 		channelId: response.channelId,
 		message: response
 	});
@@ -695,6 +710,10 @@ export async function openNowPlayingPanel(
 							)
 						);
 					}
+					// A panel toggle is manual: it wins over the alone auto-pause
+					// and wakes the dashboard / Activity watch.
+					clearAutoPause(live.guildId);
+					musicChanged(client, live.guildId);
 					await update();
 					break;
 				case BUTTON.skip:
