@@ -31,6 +31,15 @@
  * other test files, so the global ignores later assignments.
  */
 
+import { beforeEach } from "bun:test";
+import { resetReadyTables } from "./readyTables.ts";
+
+// Empty every readyTables() fake store before each test, suite-wide. A fake
+// table can be aliased onto tables.js's export process-wide once a ready.js
+// mock meets the clientDi barrel, so without this its writes would leak across
+// test files; this guarantees each test starts from an empty fake.
+beforeEach(resetReadyTables);
+
 const loggerStandIn = {
 	log: () => {},
 	warn: () => {},

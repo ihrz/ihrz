@@ -96,7 +96,7 @@ describe("bot blocker", () => {
 			func: {
                 ...clientFunc(),
                 ownerHelper: { isGuildOwner },
-				method: { punish },
+				method: { ...(clientFunc().method as Record<string, unknown>), punish },
 				getLanguageData: async () =>
 					new Proxy({}, { get: () => "text" }),
 				displayBotName: {
@@ -172,8 +172,10 @@ describe("too-new account", () => {
 				set: async (key: string, value: unknown) => {
 					store.set(key, value);
 				}
-			}
-		} as unknown as Client;
+			},
+            modules: clientModules(),
+            func: clientFunc()
+        } as unknown as Client;
 		return { client, member, ban, kick };
 	}
 

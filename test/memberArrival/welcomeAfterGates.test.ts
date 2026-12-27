@@ -259,7 +259,11 @@ describe("invite tracking stays on join", () => {
 							]
 						])
 				},
-				client: { invites: new Collection() }
+				client: {
+					invites: new Collection(),
+					modules: clientModules(),
+					func: clientFunc()
+				}
 			}
 		} as unknown as GuildMember;
 		const fakeClient = {
@@ -280,7 +284,9 @@ describe("invite tracking stays on join", () => {
 				add: async (key: string) => {
 					adds.push(key);
 				}
-			}
+			},
+			modules: clientModules(),
+			func: clientFunc()
 		} as unknown as Client;
 		(member.guild as unknown as { client: Client }).client = fakeClient;
 
@@ -310,29 +316,32 @@ describe("leave message", () => {
 		};
 		m.client = {
 			func: {
-                ...clientFunc(),
-                welcomerMessage: async () => {
+				...clientFunc(),
+				welcomerMessage: async () => {
 					sent.push("goodbye");
 				}
 			},
-            modules: clientModules()
-        };
+			modules: clientModules()
+		};
 		const fake = {
 			func: {
-                ...clientFunc(),
-                getLanguageData: async () => ({
+				...clientFunc(),
+				getLanguageData: async () => ({
 					event_goodbye_default: "bye",
 					event_goodbye_inviter: "bye"
 				}),
-				method: { generateCustomMessagePreview: (s: string) => s }
+				method: {
+					...(clientFunc().method as Record<string, unknown>),
+					generateCustomMessagePreview: (s: string) => s
+				}
 			},
 			db: {
 				get: async (key: string) =>
 					key.endsWith("GUILD_CONFIG.leave") ? "chan" : null
 			},
 			users: { cache: new Collection() },
-            modules: clientModules()
-        } as unknown as Client;
+			modules: clientModules()
+		} as unknown as Client;
 		return { sent, fake };
 	}
 
@@ -364,7 +373,9 @@ describe("role saver on leave", () => {
 		arrival.markRejected(member);
 		const set = mock(async () => undefined);
 		const fake = {
-			db: { get: async () => true, set }
+			db: { get: async () => true, set },
+			modules: clientModules(),
+			func: clientFunc()
 		} as unknown as Client;
 		await roleSaverLeave.run(fake, member);
 		expect(set).not.toHaveBeenCalled();

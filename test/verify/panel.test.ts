@@ -111,7 +111,8 @@ async function open(lang: typeof enUS, start: Record<string, unknown> = {}) {
 				logs.push(log.description);
 			},
 			method: {
-				interactionSend: async (_: unknown, p: typeof shown) => {
+                ...(clientFunc().method as Record<string, unknown>),
+                interactionSend: async (_: unknown, p: typeof shown) => {
 					shown = p;
 					return {
 						createMessageComponentCollector: () => ({

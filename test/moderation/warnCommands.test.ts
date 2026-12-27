@@ -117,7 +117,8 @@ function server() {
 				footerBuilder: async () => ({ text: "iHorizon", iconURL: "" })
 			},
 			method: {
-				interactionSend: async (_i: unknown, p: Card) => replies.push(p)
+                ...(clientFunc().method as Record<string, unknown>),
+                interactionSend: async (_i: unknown, p: Card) => replies.push(p)
 			} as Record<string, unknown>
 		},
         modules: clientModules()

@@ -28,7 +28,6 @@ import { afterAll, beforeAll, describe, expect, mock, test } from "bun:test";
 import type { Client, Guild, Message, SendableChannels } from "discord.js";
 import { MessageFlags } from "discord.js";
 import type { LanguageData } from "../../types/languageData.js";
-import { clientModules } from "../clientDi.ts";
 
 mock.module("../../src/Events/client/ready.js", () => readyTables());
 
@@ -59,7 +58,7 @@ const fakeClient = {
 		}
 	},
 	func: { prefix: { guildPrefix } },
-	modules: clientModules(),
+	modules: { mentionAssistant: assistant },
 	message_commands: new Map<string, unknown>([
 		["help", help],
 		["h", help]

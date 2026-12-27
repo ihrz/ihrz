@@ -71,15 +71,15 @@ function makeGuild(channels: { name: string; public: boolean }[]) {
 	} = {
 		iHorizon_Emojis: { Logs: "<:Logs:1>" },
 		func: {
-            ...clientFunc(),
-            displayBotName: {
+			...clientFunc(),
+			displayBotName: {
 				footerBuilder: async () => ({ text: "iHorizon" })
 			},
 			hasIhorizonLogs: (g: Guild) => hasIhorizonLogs(g)
 		},
 		db: { get: async () => null },
-        modules: clientModules()
-    };
+		modules: clientModules()
+	};
 	const guild = {
 		id: "g",
 		client,
@@ -210,7 +210,11 @@ describe("honeypot log", () => {
 			]
 		]);
 		const message = {
-			client: { iHorizon_Emojis: { Honey_Pot: "<:Honey:1>" }, modules: clientModules(), func: clientFunc() },
+			client: {
+				iHorizon_Emojis: { Honey_Pot: "<:Honey:1>" },
+				modules: clientModules(),
+				func: clientFunc()
+			},
 			author: {
 				id: "42",
 				toString: () => "<@42>",
@@ -286,8 +290,8 @@ describe("/setlogs Delete all settings", () => {
 				}
 			},
 			func: {
-                ...clientFunc(),
-                method: {
+				...clientFunc(),
+				method: {
 					options: () => ({
 						string: () => "off",
 						channel: async () => null
@@ -305,8 +309,8 @@ describe("/setlogs Delete all settings", () => {
 					calls.push("log");
 				}
 			},
-            modules: clientModules()
-        } as unknown as Client;
+			modules: clientModules()
+		} as unknown as Client;
 		const interaction = {
 			guildId: "g",
 			guild: { name: "G" },

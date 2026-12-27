@@ -31,6 +31,7 @@ import {
 	reviewsKey,
 	trimReviews
 } from "../../src/core/modules/googleForms.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const GUILD = "100000000000000000";
 const BOT = "900000000000000000";
@@ -172,13 +173,15 @@ function fakeClient(
 		user: { id: BOT },
 		guilds: { cache: new Collection([[GUILD, guild]]) },
 		func: {
-			getLanguageData: async () => enUS,
+            ...clientFunc(),
+            getLanguageData: async () => enUS,
 			displayBotName: {
 				footerBuilder: async () => ({ text: "iHorizon" })
 			}
 		},
-		iHorizon_Emojis: { Yes: "<:Yes:1>", No: "<:No:2>" }
-	} as unknown as Client;
+		iHorizon_Emojis: { Yes: "<:Yes:1>", No: "<:No:2>" },
+        modules: clientModules()
+    } as unknown as Client;
 }
 
 const submitted = (o: Record<string, unknown> = {}) =>
@@ -428,8 +431,10 @@ describe("applications (Google Forms review mode)", () => {
 			x: { status: "pending" }
 		});
 		const client = {
-			db: { get: async () => ({ links: [{ id: LINK }] }) }
-		} as unknown as Client;
+			db: { get: async () => ({ links: [{ id: LINK }] }) },
+            modules: clientModules(),
+            func: clientFunc()
+        } as unknown as Client;
 		await deleteGuildForms(client, GUILD);
 		expect(await googleFormsTable.get(reviewsKey(GUILD, LINK))).toBeNull();
 	});
