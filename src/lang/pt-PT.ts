@@ -1214,7 +1214,7 @@ export default {
 	profil_public_card_title:
 		"${emoji_Sparkles} O teu cartão de perfil público",
 	profil_public_card_description:
-		"Transforma o teu perfil num cartão para partilhar em **discord.wf/@you** — a tua bio, os teus links e as tuas estatísticas iHorizon, tudo numa só página.\n\n**[Cria o teu no dashboard →](https://dash.ihorizon.org/settings/profile)**",
+		"Transforma o teu perfil num cartão para partilhar em **discord.wf/@${username}** — a tua bio, os teus links e as tuas estatísticas iHorizon, tudo numa só página.\n\n**[Cria o teu no dashboard →](https://dash.ihorizon.org/settings/profile)**",
 
 	// /perfil definir-aniversário
 	profil_birthday_month_button_label: "Definir mês",

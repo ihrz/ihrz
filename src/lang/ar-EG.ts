@@ -1132,7 +1132,7 @@ export default {
 	profil_embed_fields_birthdate: "🎂 ・ __تاريخ عيد الميلاد__",
 	profil_public_card_title: "${emoji_Sparkles} بطاقة ملفك الشخصي العامة",
 	profil_public_card_description:
-		"حوّل ملفك الشخصي إلى بطاقة تقدر تشاركها على **discord.wf/@you** — نبذتك وروابطك وإحصائياتك في iHorizon، كلها في صفحة واحدة.\n\n**[اصنع بطاقتك من لوحة التحكم](https://dash.ihorizon.org/settings/profile)**",
+		"حوّل ملفك الشخصي إلى بطاقة تقدر تشاركها على **discord.wf/@${username}** — نبذتك وروابطك وإحصائياتك في iHorizon، كلها في صفحة واحدة.\n\n**[اصنع بطاقتك من لوحة التحكم](https://dash.ihorizon.org/settings/profile)**",
 
 	// /تعيين-تاريخ-الميلاد
 	profil_birthday_month_button_label: "تعيين الشهر",
