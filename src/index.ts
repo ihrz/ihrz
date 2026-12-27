@@ -38,6 +38,7 @@ import {
 	readH247Hints
 } from "./core/modules/h247ShardHint.js";
 import { extractResources, IS_STANDALONE } from "./core/modules/resources.js";
+import { startDeployWatcher } from "./core/deployWatcher.js";
 import { syncEmojisBeforeStart } from "./core/modules/emojisManager.js";
 import pkg from "../package.json";
 
@@ -220,3 +221,7 @@ await manager.spawn({
 
 logger.log(`✅ All ${totalShards} shards spawned`.green);
 shardLog(`🚀 All ${totalShards} shards spawned (v${pkg.version})`);
+
+// Rolling-deploy watcher (hot-reload Tier 1): OFF unless IHORIZON_DEPLOY_WATCH=1,
+// and never in a standalone binary (it git-resets + rebuilds the source tree).
+if (!IS_STANDALONE) startDeployWatcher(manager, config.database);
