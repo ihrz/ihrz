@@ -21,12 +21,7 @@
 
 import { Client } from "discord.js";
 
-import { Client_Functions } from "../../../types/client_functions.js";
 import { ExportedFiles } from "../modules/exportsManifest.js";
-
-export type FunctionModule = {
-	[K in keyof typeof Client_Functions]: (typeof Client_Functions)[K];
-};
 
 // Export keys are file names: "name.ts" registers as "name".
 const baseName = (file: string) => file.slice(0, -".ts".length);
@@ -41,9 +36,7 @@ export default async (client: Client) => {
 	const { default: functions } = await import("../../exports/functions.ts");
 
 	for (const [file, module] of Object.entries(functions as ExportedFiles)) {
-		const functionName = baseName(file) as keyof typeof Client_Functions;
-
-		(client.func as FunctionModule)[functionName] =
+		(client.func as unknown as Record<string, unknown>)[baseName(file)] =
 			module.default || module;
 	}
 
@@ -53,9 +46,8 @@ export default async (client: Client) => {
 	// client.modules.<file>.<export>. Commands/events use this instead of
 	// importing functions from files (see guide/HOT_RELOAD_ROLLING_DEPLOY.md).
 	for (const [file, module] of Object.entries(modules as ExportedFiles)) {
-		(client.modules as unknown as Record<string, unknown>)[
-			baseName(file)
-		] = module;
+		(client.modules as unknown as Record<string, unknown>)[baseName(file)] =
+			module;
 	}
 
 	const { default: selectMenus } =

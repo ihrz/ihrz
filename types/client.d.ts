@@ -85,7 +85,7 @@ export type SelectMenuComponentHandler = (
 
 declare module "discord.js" {
 	export interface Client {
-		func: typeof Client_Functions;
+		func: Client_Functions;
 		modules: Client_Modules;
 		commands: Collection<string, Command>;
 		subCommands: Collection<string, Command>;

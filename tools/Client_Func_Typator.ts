@@ -559,19 +559,30 @@ export async function generateFunctionInterfaces(
 	}
 }
 
-generateFunctionInterfaces(
-	path.join(process.cwd(), "src", "core", "functions"),
-	"./types/client_functions.d.ts"
-);
-
-// client.modules.* — core/modules exports classes, consts and functions, so
-// the function analyzer above can't describe them. A `typeof import()` per
-// top-level file is accurate for every export kind. Read-only DI surface for
-// commands/events (see guide/HOT_RELOAD_ROLLING_DEPLOY.md, Part 1).
-export async function generateModuleInterfaces(
-	sourceDir: string,
-	outputPath: string
-): Promise<void> {
+// client.func.* and client.modules.* are generated the same way: a
+// `typeof import()` per top-level file, so EVERY export kind (function, const,
+// class) is typed accurately and the type matches the runtime. This supersedes
+// the FunctionAnalyzer above for the functions file (kept for reference; no
+// longer invoked). See guide/HOT_RELOAD_ROLLING_DEPLOY.md, Part 1.
+//
+// `unwrapDefault` mirrors the loader's `module.default || module` (functions):
+// a file with a default export is reachable as client.func.<file>(...) (the
+// default), otherwise the whole module namespace (client.func.<file>.<export>).
+// client.modules assigns `module` (no unwrap), so it stays a plain namespace.
+export async function generateDiInterface(options: {
+	sourceDir: string;
+	outputPath: string;
+	interfaceName: string;
+	importSubdir: string;
+	unwrapDefault: boolean;
+}): Promise<void> {
+	const {
+		sourceDir,
+		outputPath,
+		interfaceName,
+		importSubdir,
+		unwrapDefault
+	} = options;
 	if (!existsSync(sourceDir)) {
 		throw new Error(`Source directory does not exist: ${sourceDir}`);
 	}
@@ -581,9 +592,13 @@ export async function generateModuleInterfaces(
 		.map((entry) => entry.name.slice(0, -".ts".length))
 		.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
-	let body = "export interface Client_Modules {\n";
+	let body = unwrapDefault
+		? "type DiDefault<M> = M extends { default: infer D } ? D : M;\n\n"
+		: "";
+	body += `export interface ${interfaceName} {\n`;
 	for (const name of files) {
-		body += `\t"${name}": typeof import("../src/core/modules/${name}.js");\n`;
+		const imp = `typeof import("../src/core/${importSubdir}/${name}.js")`;
+		body += `\t"${name}": ${unwrapDefault ? `DiDefault<${imp}>` : imp};\n`;
 	}
 	body += "}\n";
 
@@ -602,7 +617,7 @@ export async function generateModuleInterfaces(
 		});
 	} catch (formatterError) {
 		console.warn(
-			"Prettier failed (modules), using unformatted code:",
+			"Prettier failed, using unformatted code:",
 			formatterError
 		);
 	}
@@ -613,10 +628,21 @@ export async function generateModuleInterfaces(
 	}
 
 	writeFileSync(outputPath, out, "utf-8");
-	logger.log(`Generated module interface written to ${outputPath}`);
+	logger.log(`Generated interface written to ${outputPath}`);
 }
 
-generateModuleInterfaces(
-	path.join(process.cwd(), "src", "core", "modules"),
-	"./types/client_modules.d.ts"
-);
+generateDiInterface({
+	sourceDir: path.join(process.cwd(), "src", "core", "functions"),
+	outputPath: "./types/client_functions.d.ts",
+	interfaceName: "Client_Functions",
+	importSubdir: "functions",
+	unwrapDefault: true
+});
+
+generateDiInterface({
+	sourceDir: path.join(process.cwd(), "src", "core", "modules"),
+	outputPath: "./types/client_modules.d.ts",
+	interfaceName: "Client_Modules",
+	importSubdir: "modules",
+	unwrapDefault: false
+});
