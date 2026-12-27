@@ -526,6 +526,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 ---
 
 ## 🛠️ Fixes & improvements
+- **Reaction roles**: a self-assign button or menu no longer wrongly says the role is "too high" when the bot can actually give it — the hierarchy check now uses Discord's real role order instead of the raw position
 - **Website**: iHorizon's site and documentation now live at **[bot.ihorizon.org](https://bot.ihorizon.org)**; www.ihorizon.org becomes the site of the iHorizon Project collective. Every link the bot shows (help, terms, privacy, appeal, documentation, images, emails, the dashboard) points there directly, and every old www.ihorizon.org address still leads to the same page
 - **Anti-spam**: the warning no longer glues its two sentences together in English, Arabic, Korean and Polish ("…may be punished.If you continue…")
 - **Website**: the [Botillon page](https://bot.ihorizon.org/botillon) and the questions on the home page show the latest reviews of iHorizon on Botillon, and the footer says the bot is listed there

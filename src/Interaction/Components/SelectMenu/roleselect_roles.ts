@@ -58,8 +58,13 @@ export default async function (
 			flags: [1 << 6]
 		});
 	} else if (
-		fetched_role.rawPosition >=
-		Number(interaction.guild.members.me?.roles.highest.rawPosition)
+		// Hierarchy by Discord's computed order (comparePositionTo), not
+		// rawPosition, which can tie and mis-order — the old check wrongly
+		// refused roles the bot actually sits above. Give only if the bot's
+		// highest role is strictly above (> 0); undefined `me` refuses safely.
+		(interaction.guild.members.me?.roles.highest.comparePositionTo(
+			fetched_role
+		) ?? 0) <= 0
 	) {
 		await interaction.reply({
 			content: lang.buttonreaction_role_too_high,
