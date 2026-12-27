@@ -19,7 +19,6 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { readyMail } from "../../core/modules/mailTemplates.js";
 import {
 	Client,
 	Collection,
@@ -27,7 +26,6 @@ import {
 	GuildFeature,
 	User
 } from "discord.js";
-import { PfpsManager_Init } from "../../core/modules/pfpsManager.js";
 
 import logger from "../../core/logger.js";
 
@@ -42,28 +40,9 @@ import {
 	withReadablePermissions
 } from "../../core/commandsSync.js";
 import { recoverCustomVoiceChannels } from "../voicedashboard/voiceState.js";
-import { getShardStats } from "../../core/functions/shard_helper.js";
-import { AvailableLanguage } from "../../core/functions/getLanguageData.js";
-import { scheduleReminderPayload } from "../../core/modules/scheduleCards.js";
 import { recoverPendingGuildDataDeletions } from "./deleteDatabaseDataOnGuildLeave.js";
 import { usersNamesMap } from "../../core/prevnamesModule.js";
-import {
-	prefetchFloweryVoices,
-	cleanupOrphanedTTS
-} from "../../core/modules/ttsManager.js";
-import { checkAndNotifyRelease } from "../../core/modules/releaseNotifier.js";
-import { sweepExpired } from "../../core/modules/verification.js";
-import {
-	SUPPORT_SWEEP_DELAY_MS,
-	SUPPORT_SWEEP_INTERVAL_MS,
-	sweepSupportRoles
-} from "../../core/modules/supportRole.js";
 import { commandLogs } from "../logs/slashCommandLogger.js";
-import {
-	recoverH247Sessions,
-	watchdogH247Sessions
-} from "../../core/modules/h247Manager.js";
-import { restoreMusicSessions } from "../../core/modules/musicResume.js";
 import path from "node:path";
 import {
 	ownerTable,
@@ -102,7 +81,7 @@ export const event: BotEvent = {
 		// First of all: Discord keeps the voice session of the stopped bot for
 		// ~95 s, the H24/7 takeover has to happen inside that window (it only
 		// needs the guild cache and client.db, both ready here).
-		recoverH247Sessions(client).catch((err) => {
+		client.modules.h247Manager.recoverH247Sessions(client).catch((err) => {
 			logger.err("H24/7 session recovery failed:", err);
 		});
 		await initTables(client, [
@@ -142,8 +121,8 @@ export const event: BotEvent = {
 		// here: a main-shard refresh at ready would re-create/rewrite emojis the
 		// other shards already loaded, leaving them out of sync until a restart.
 
-		prefetchFloweryVoices();
-		cleanupOrphanedTTS(client);
+		client.modules.ttsManager.prefetchFloweryVoices();
+		client.modules.ttsManager.cleanupOrphanedTTS(client);
 
 		async function fetchInvites() {
 			const guilds = [...client.guilds.cache.values()];
@@ -276,7 +255,7 @@ export const event: BotEvent = {
 						try {
 							if (member) {
 								await member.send(
-									(await scheduleReminderPayload(
+									(await client.modules.scheduleCards.scheduleReminderPayload(
 										client,
 										await client.func.getLanguageData(null),
 										member,
@@ -302,7 +281,8 @@ export const event: BotEvent = {
 			const RETRY_MS = 5_000;
 			for (let attempt = 1; ; attempt++) {
 				try {
-					const result = await getShardStats(client);
+					const result =
+						await client.func.shard_helper.getShardStats(client);
 					const pushedAt = Date.now();
 
 					await metasTable.set("BOT", {
@@ -318,7 +298,9 @@ export const event: BotEvent = {
 								client.message_commands.size +
 								client.applicationsCommands.size,
 							category: client.category.length,
-							langs: AvailableLanguage.map((x) => x.name)
+							langs: client.func.getLanguageData.AvailableLanguage.map(
+								(x) => x.name
+							)
 						},
 						user: {
 							username: client.user?.username,
@@ -470,9 +452,11 @@ export const event: BotEvent = {
 			.then(() => {
 				// Nodes are connecting now: put every active music session
 				// back after a bot restart (musicResume.ts waits for a node).
-				restoreMusicSessions(client).catch((err) => {
-					logger.err("Music resume failed:", err);
-				});
+				client.modules.musicResume
+					.restoreMusicSessions(client)
+					.catch((err) => {
+						logger.err("Music resume failed:", err);
+					});
 			});
 		recoverActiveSessions(client).then(() => {});
 		client.memberCountManager.init().then(() => {});
@@ -488,9 +472,11 @@ export const event: BotEvent = {
 		client.temproleManager.init();
 		client.tempbanManager.init();
 		client.giveawaysManager.init();
-		checkAndNotifyRelease(client).catch((err) => {
-			logger.err("Release notifier failed:", err);
-		});
+		client.modules.releaseNotifier
+			.checkAndNotifyRelease(client)
+			.catch((err) => {
+				logger.err("Release notifier failed:", err);
+			});
 
 		// Non-blocking: nothing below needs email, and awaiting the SMTP
 		// handshake serialized the rest of the boot behind it.
@@ -508,14 +494,16 @@ export const event: BotEvent = {
 		setInterval(() => recoverCustomVoiceChannels(client), 120_000);
 		setInterval(
 			() =>
-				watchdogH247Sessions(client).catch((err) => {
-					logger.err("H24/7 watchdog failed:", err);
-				}),
+				client.modules.h247Manager
+					.watchdogH247Sessions(client)
+					.catch((err) => {
+						logger.err("H24/7 watchdog failed:", err);
+					}),
 			60_000
 		);
 
 		const sweepVerifications = () =>
-			sweepExpired(client).catch((err) => {
+			client.modules.verification.sweepExpired(client).catch((err) => {
 				logger.err("Verification retention sweep failed:", err);
 			});
 		setInterval(sweepVerifications, 86_400_000);
@@ -527,7 +515,7 @@ export const event: BotEvent = {
 			if (supportSweepRunning) return;
 			supportSweepRunning = true;
 			try {
-				await sweepSupportRoles(client);
+				await client.modules.supportRole.sweepSupportRoles(client);
 			} catch (err) {
 				logger.err("Supporter role sweep failed:", err);
 			} finally {
@@ -536,8 +524,11 @@ export const event: BotEvent = {
 		};
 		setTimeout(() => {
 			void sweepSupporters();
-			setInterval(sweepSupporters, SUPPORT_SWEEP_INTERVAL_MS);
-		}, SUPPORT_SWEEP_DELAY_MS);
+			setInterval(
+				sweepSupporters,
+				client.modules.supportRole.SUPPORT_SWEEP_INTERVAL_MS
+			);
+		}, client.modules.supportRole.SUPPORT_SWEEP_DELAY_MS);
 
 		// Statistics older than 30 days: trimmed at boot and then every day, so
 		// a long uptime never keeps them longer than the privacy policy says.
@@ -580,7 +571,7 @@ export const event: BotEvent = {
 			refreshBotData();
 		}
 
-		PfpsManager_Init(client);
+		client.modules.pfpsManager.PfpsManager_Init(client);
 
 		logger.log(
 			`${client.config.console.emojis.HOST} >> Bot is ready`.white
@@ -642,7 +633,7 @@ export const event: BotEvent = {
 		if (client.email.connected && client.isMainShard()) {
 			client.email.sendMail(
 				client.email.ownerMail,
-				readyMail({
+				client.modules.mailTemplates.readyMail({
 					botTag: client.user?.tag ?? "iHorizon",
 					botName: client.user?.username ?? "iHorizon",
 					shard: client.shard?.ids[0] ?? 0,

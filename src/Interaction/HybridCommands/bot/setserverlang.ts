@@ -37,7 +37,6 @@ import {
 
 import { Command } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { AvailableLanguage } from "../../../core/functions/getLanguageData.js";
 
 export const command: Command = {
 	name: "setlang",
@@ -90,7 +89,9 @@ export const command: Command = {
 		const currentLang = (await client.db.get(
 			`${interaction.guildId}.GUILD.LANG.lang`
 		)) as string;
-		const current = AvailableLanguage.find((l) => l.code === currentLang);
+		const current = client.func.getLanguageData.AvailableLanguage.find(
+			(l) => l.code === currentLang
+		);
 
 		const embed = new EmbedBuilder()
 			.setTitle(lang.setserverlang_panel_title)
@@ -114,7 +115,7 @@ export const command: Command = {
 			.setCustomId("setlang-language-selecter")
 			.setPlaceholder(lang.setserverlang_panel_select)
 			.addOptions(
-				AvailableLanguage.map((l) => ({
+				client.func.getLanguageData.AvailableLanguage.map((l) => ({
 					label: l.name,
 					value: l.code,
 					emoji: l.flag,
@@ -170,9 +171,10 @@ export const command: Command = {
 
 				const newLang =
 					await client.func.getLanguageDataByCode(selectedLang);
-				const chosen = AvailableLanguage.find(
-					(l) => l.code === selectedLang
-				);
+				const chosen =
+					client.func.getLanguageData.AvailableLanguage.find(
+						(l) => l.code === selectedLang
+					);
 
 				embed
 					.setTitle(newLang.setserverlang_panel_title)
@@ -188,12 +190,14 @@ export const command: Command = {
 					.setCustomId("setlang-language-selecter")
 					.setPlaceholder(newLang.setserverlang_panel_select)
 					.addOptions(
-						AvailableLanguage.map((l) => ({
-							label: l.name,
-							value: l.code,
-							emoji: l.flag,
-							default: l.code === selectedLang
-						}))
+						client.func.getLanguageData.AvailableLanguage.map(
+							(l) => ({
+								label: l.name,
+								value: l.code,
+								emoji: l.flag,
+								default: l.code === selectedLang
+							})
+						)
 					);
 
 				const updatedSelectRow =
@@ -232,12 +236,14 @@ export const command: Command = {
 
 					selectMenu.setDisabled(true);
 					selectMenu.setOptions(
-						AvailableLanguage.map((l) => ({
-							label: l.name,
-							value: l.code,
-							emoji: l.flag,
-							default: l.code === selectedLang
-						}))
+						client.func.getLanguageData.AvailableLanguage.map(
+							(l) => ({
+								label: l.name,
+								value: l.code,
+								emoji: l.flag,
+								default: l.code === selectedLang
+							})
+						)
 					);
 					const disabledSelectRow =
 						new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(

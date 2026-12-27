@@ -36,8 +36,16 @@ export default async (client: Client) => {
 	const { default: functions } = await import("../../exports/functions.ts");
 
 	for (const [file, module] of Object.entries(functions as ExportedFiles)) {
+		// A file with a default export is exposed AS that default (so it stays
+		// callable: client.func.<file>(...)), with its NAMED exports merged onto
+		// it too, so client.func.<file>.<name> also works. Files without a default
+		// expose the whole namespace. Mirrors the DiDefault<> type in the typator.
+		const value =
+			module.default != null
+				? Object.assign(module.default as object, module)
+				: module;
 		(client.func as unknown as Record<string, unknown>)[baseName(file)] =
-			module.default || module;
+			value;
 	}
 
 	const { default: modules } = await import("../../exports/modules.ts");

@@ -19,7 +19,6 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { guildJoinedMail } from "../../core/modules/mailTemplates.js";
 import {
 	Collection,
 	EmbedBuilder,
@@ -37,15 +36,8 @@ import {
 import logger from "../../core/logger.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { getShardStats } from "../../core/functions/shard_helper.js";
 import { blacklistTable } from "./ready.js";
-import { Expressions } from "../../core/functions/randomExpression.js";
 import { cancelPendingGuildDataDeletion } from "./deleteDatabaseDataOnGuildLeave.js";
-import {
-	ownerWelcomePayload,
-	serverWelcomePayload
-} from "../../core/modules/guildWelcome.js";
-import { sendAssistantIntro } from "../../core/modules/mentionAssistant.js";
 
 export const event: BotEvent = {
 	name: "guildCreate",
@@ -114,7 +106,7 @@ export const event: BotEvent = {
 						guild.id
 					)
 				)
-				.setThumbnail(Expressions.Sob);
+				.setThumbnail(client.func.randomExpression.Expressions.Sob);
 
 			const isBL =
 				(await blacklistTable.get(`${guild.ownerId}.blacklisted`)) ||
@@ -144,10 +136,21 @@ export const event: BotEvent = {
 			if (!channel?.isSendable()) return;
 			const lang = await client.func.getLanguageData(guild.id);
 			await channel
-				.send(await serverWelcomePayload(client, guild, lang))
+				.send(
+					await client.modules.guildWelcome.serverWelcomePayload(
+						client,
+						guild,
+						lang
+					)
+				)
 				.catch(() => {});
 			// How to ask the AI assistant a question (servers in English or French).
-			await sendAssistantIntro(client, guild, channel, lang);
+			await client.modules.mentionAssistant.sendAssistantIntro(
+				client,
+				guild,
+				channel,
+				lang
+			);
 		}
 
 		async function getInvites() {
@@ -212,7 +215,12 @@ export const event: BotEvent = {
 				}
 
 				// Same card for the owner and whoever added the bot (guildWelcome.ts).
-				const payload = await ownerWelcomePayload(client, guild, lang);
+				const payload =
+					await client.modules.guildWelcome.ownerWelcomePayload(
+						client,
+						guild,
+						lang
+					);
 				const sendDM = async (user: typeof owner.user) => {
 					await user.send(payload);
 				};
@@ -250,7 +258,7 @@ export const event: BotEvent = {
 				}
 			}
 
-			const stats = await getShardStats(client);
+			const stats = await client.func.shard_helper.getShardStats(client);
 
 			const inviteLink = await createInvite(
 				channel as BaseGuildTextChannel
@@ -336,7 +344,7 @@ export const event: BotEvent = {
 			if (client.email.connected && client.email.notifyNewGuild) {
 				client.email.sendMail(
 					client.email.ownerMail,
-					guildJoinedMail({
+					client.modules.mailTemplates.guildJoinedMail({
 						name: guild.name,
 						id: guild.id,
 						memberCount: guild.memberCount,

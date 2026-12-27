@@ -593,7 +593,7 @@ export async function generateDiInterface(options: {
 		.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
 	let body = unwrapDefault
-		? "type DiDefault<M> = M extends { default: infer D } ? D : M;\n\n"
+		? 'type DiDefault<M> = M extends { default: infer D } ? D & Omit<M, "default"> : M;\n\n'
 		: "";
 	body += `export interface ${interfaceName} {\n`;
 	for (const name of files) {

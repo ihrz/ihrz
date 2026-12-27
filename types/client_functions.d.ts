@@ -19,7 +19,7 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-type DiDefault<M> = M extends { default: infer D } ? D : M;
+type DiDefault<M> = M extends { default: infer D } ? D & Omit<M, "default"> : M;
 
 export interface Client_Functions {
 	apiUrlParser: DiDefault<
