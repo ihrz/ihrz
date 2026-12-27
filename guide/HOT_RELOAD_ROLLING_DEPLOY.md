@@ -87,7 +87,7 @@ Add a generated `client.modules.*` namespace mirroring `src/core/modules/*`, usi
 the exact machinery that already builds `client.func`:
 - New `EXPORT_SPEC` `modules` in `exportsManifest.ts` (`root: "core/modules"`, `kind: "module"`, top-level `.ts`).
 - New loader step in `loadAnotherStuff.ts`: `client.modules[basename] = module` (idempotent, same as `func`).
-- Extend the client typator (`type:func` / `tools/Client_Func_Typator.ts`) to emit `client.modules.*` types.
+- Extend the client typator (`tools/Client_Func_Typator.ts`, run by `type:func`) with a **separate `typeof import()` generator** (`generateModuleInterfaces` → `types/client_modules.d.ts`): the existing function analyzer only captures exported *function declarations*, but `core/modules/*` is mostly classes/consts, so a `typeof import()` per top-level file is used instead (accurate for every export kind). **DONE in Part 1a.**
 - Mapping is mechanical: `import { sendLogCard } from ".../core/modules/logCard.js"` → `client.modules.logCard.sendLogCard`; `import { generatePassword } from ".../core/functions/random.js"` → `client.func.random.generatePassword`; `import { authorOf } from ".../core/functions/method/source.js"` → `client.func.method.authorOf` (method.ts re-exports its subfolder).
 
 ### 4b. Codemod the 566 sites

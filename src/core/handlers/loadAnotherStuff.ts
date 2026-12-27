@@ -47,6 +47,17 @@ export default async (client: Client) => {
 			module.default || module;
 	}
 
+	const { default: modules } = await import("../../exports/modules.ts");
+
+	// Read-only DI surface: every top-level core/modules file is reachable at
+	// client.modules.<file>.<export>. Commands/events use this instead of
+	// importing functions from files (see guide/HOT_RELOAD_ROLLING_DEPLOY.md).
+	for (const [file, module] of Object.entries(modules as ExportedFiles)) {
+		(client.modules as unknown as Record<string, unknown>)[
+			baseName(file)
+		] = module;
+	}
+
 	const { default: selectMenus } =
 		await import("../../exports/selectMenus.ts");
 

@@ -41,7 +41,7 @@ export interface FileMetadata {
 import ts from "typescript";
 import path from "path";
 
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, readdirSync } from "node:fs";
 import logger from "../src/core/logger.js";
 import { LICENCE_HEADER } from "./LicenceHeader.js";
 import prettier from "prettier";
@@ -562,4 +562,61 @@ export async function generateFunctionInterfaces(
 generateFunctionInterfaces(
 	path.join(process.cwd(), "src", "core", "functions"),
 	"./types/client_functions.d.ts"
+);
+
+// client.modules.* — core/modules exports classes, consts and functions, so
+// the function analyzer above can't describe them. A `typeof import()` per
+// top-level file is accurate for every export kind. Read-only DI surface for
+// commands/events (see guide/HOT_RELOAD_ROLLING_DEPLOY.md, Part 1).
+export async function generateModuleInterfaces(
+	sourceDir: string,
+	outputPath: string
+): Promise<void> {
+	if (!existsSync(sourceDir)) {
+		throw new Error(`Source directory does not exist: ${sourceDir}`);
+	}
+
+	const files = readdirSync(sourceDir, { withFileTypes: true })
+		.filter((entry) => entry.isFile() && entry.name.endsWith(".ts"))
+		.map((entry) => entry.name.slice(0, -".ts".length))
+		.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+	let body = "export interface Client_Modules {\n";
+	for (const name of files) {
+		body += `\t"${name}": typeof import("../src/core/modules/${name}.js");\n`;
+	}
+	body += "}\n";
+
+	let out = LICENCE_HEADER + "\n\n" + body;
+	try {
+		out = await prettier.format(out, {
+			parser: "typescript",
+			endOfLine: "lf",
+			tabWidth: 4,
+			useTabs: true,
+			semi: true,
+			singleQuote: false,
+			trailingComma: "none",
+			bracketSpacing: true,
+			arrowParens: "always"
+		});
+	} catch (formatterError) {
+		console.warn(
+			"Prettier failed (modules), using unformatted code:",
+			formatterError
+		);
+	}
+
+	const outputDir = path.dirname(outputPath);
+	if (!existsSync(outputDir)) {
+		mkdirSync(outputDir, { recursive: true });
+	}
+
+	writeFileSync(outputPath, out, "utf-8");
+	logger.log(`Generated module interface written to ${outputPath}`);
+}
+
+generateModuleInterfaces(
+	path.join(process.cwd(), "src", "core", "modules"),
+	"./types/client_modules.d.ts"
 );

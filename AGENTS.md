@@ -84,6 +84,7 @@ bun run type:func
 - Generator: `tools/Client_Func_Typator.ts`. If you add a function file, run it.
 - `type:func` rewrites the whole file and loses the declarations fixed by hand (namespaces such as `typeGuards`, `roleSelectMenu`, `iHorizonAssets`; `getLanguageData` callable): after running it, compare with `git diff types/client_functions.d.ts`, keep only the new function's declaration, restore the rest. Check with `bun run build`.
 - Only the top-level files of `src/core/functions/` become `client.func` entries (`gen:exports` and `type:func` skip subfolders). A large file may be split into a subfolder of themed modules that its top-level file re-exports with `export * from "./<name>/<module>.js"` (e.g. `method.ts` -> `method/*.ts`): the typator follows those re-exports, so `client.func.<name>.*` keeps every function. A new `method.*` function goes in the module of its theme.
+- `client.modules.*` mirrors `client.func` for **`src/core/modules/`** (read-only DI so commands/events never import functions from files — see `guide/HOT_RELOAD_ROLLING_DEPLOY.md`). `type:func` now also writes `types/client_modules.d.ts`: a `typeof import()` per top-level module (accurate for the classes/consts/functions those files export). Unlike `client_functions.d.ts` it has **no** hand-fixes, so it is safe to regenerate wholesale — but `type:func` still clobbers `client_functions.d.ts`, so restore that file after running it (§ above). The surface is built; the file-import → `client.modules` migration is not done yet.
 
 ## Commands
 
