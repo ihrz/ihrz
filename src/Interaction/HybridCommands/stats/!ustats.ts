@@ -28,12 +28,6 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	sendStatsCard,
-	statsContext,
-	userViews
-} from "../../../core/modules/statsCommand.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 // /stats ustats [member]: a member's last 30 days (overview and rhythm).
 export const subCommand: SubCommand = {
@@ -55,20 +49,27 @@ export const subCommand: SubCommand = {
 		const member = opts.member("member", 0);
 		const target = member ?? (interaction.member as GuildMember);
 
-		const ctx = await statsContext(client, interaction, lang);
-		const views = await userViews(ctx, target.id);
+		const ctx = await client.modules.statsCommand.statsContext(
+			client,
+			interaction,
+			lang
+		);
+		const views = await client.modules.statsCommand.userViews(
+			ctx,
+			target.id
+		);
 		if (!views) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"info",
 					`${client.iHorizon_Emojis.Stats} ${lang.stats_card_no_data}`
 				)
 			);
 			return;
 		}
-		await sendStatsCard(ctx, {
+		await client.modules.statsCommand.sendStatsCard(ctx, {
 			title: lang.stats_title_user.replace("${user}", target.displayName),
 			emoji: client.iHorizon_Emojis.Stats,
 			accent: target.displayColor || undefined,

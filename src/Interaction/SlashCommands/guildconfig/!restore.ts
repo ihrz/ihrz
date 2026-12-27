@@ -22,11 +22,7 @@
 import { Client, ChatInputCommandInteraction } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { decrypt } from "../../../core/functions/encryptDecryptMethod.js";
-
-import { invalidateProtectionContext } from "../../../core/modules/protectionEngine.js";
 import { SubCommand } from "../../../../types/command.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
 
 const PRESERVED_FIELDS = [
 	"OWNER",
@@ -72,7 +68,7 @@ export const subCommand: SubCommand = {
 			try {
 				const response = await fetch(backup.url);
 				const res = JSON.parse(
-					decrypt(
+					client.func.encryptDecryptMethod.decrypt(
 						client.config.api.apiToken,
 						await response.text()
 					) || "{}"
@@ -126,7 +122,9 @@ export const subCommand: SubCommand = {
 					...data,
 					...kept
 				});
-				invalidateProtectionContext(interaction.guildId);
+				client.modules.protectionEngine.invalidateProtectionContext(
+					interaction.guildId
+				);
 			} catch {
 				await interaction.editReply({
 					content: lang.guildconfig_config_restore_err_msg
@@ -136,8 +134,11 @@ export const subCommand: SubCommand = {
 		}
 
 		await interaction.editReply(
-			cardPayload(
-				notice("success", lang.guildconfig_config_restore_msg)
+			client.modules.uiCard.cardPayload(
+				client.modules.uiCard.notice(
+					"success",
+					lang.guildconfig_config_restore_msg
+				)
 			) as never
 		);
 		return;

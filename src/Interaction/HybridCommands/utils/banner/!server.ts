@@ -23,12 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -66,11 +60,11 @@ export const subCommand: SubCommand = {
 			guild.banner.startsWith("a_") ? `[GIF](${await url("gif")})` : null
 		].filter(Boolean);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.neutral,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: client.iHorizon_Emojis.Camera,
 				title: lang.banner_card_guild_title.replace(
 					"${guild}",
@@ -84,7 +78,10 @@ export const subCommand: SubCommand = {
 						forceStatic: false
 					})
 				],
-				signature: await botSignature(client, guild.id)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					guild.id
+				)
 			})
 		);
 		return;

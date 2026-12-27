@@ -37,19 +37,11 @@ import {
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
-import {
-	AUTHRESTORE_ACCENT,
-	getGuildDataPerSecretCode,
-	SavedMembersAuthRestore,
-	securityCodeUpdate
-} from "../../../core/functions/authRestoreHelper.js";
+import { SavedMembersAuthRestore } from "../../../core/functions/authRestoreHelper.js";
 import { discordLocales } from "../../../core/locales.js";
 
 import { SubCommand } from "../../../../types/command.js";
 import { authRestoreTable } from "../../../Events/client/ready.js";
-import { fetchAvatar } from "../../../core/modules/statsPage.js";
-import { renderAuthRestoreImage } from "../../../core/modules/authRestoreImage.js";
-import { botSignature, pageLabel } from "../../../core/modules/uiCard.js";
 
 const PER_PAGE = 8;
 const IMAGE = "authrestore.png";
@@ -76,7 +68,10 @@ export const subCommand: SubCommand = {
 			return;
 
 		const secretCode = interaction.options.getString("key")!;
-		const Data = await getGuildDataPerSecretCode(secretCode);
+		const Data =
+			await client.func.authRestoreHelper.getGuildDataPerSecretCode(
+				secretCode
+			);
 		const AllUsersData = (await authRestoreTable.get(
 			"saved_users"
 		)) as SavedMembersAuthRestore;
@@ -89,7 +84,7 @@ export const subCommand: SubCommand = {
 				flags: [1 << 6]
 			});
 
-		await securityCodeUpdate({
+		await client.func.authRestoreHelper.securityCodeUpdate({
 			guildId: Data.id,
 			apiToken: client.config.api.apiToken,
 			secretCode
@@ -118,7 +113,10 @@ export const subCommand: SubCommand = {
 					: `\`${config.roleId}\``;
 		const last = members[0]?.registerTimestamp;
 		const pages = Math.max(1, Math.ceil(members.length / PER_PAGE));
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
 		let tab: Tab = "overview";
 		let page = 0;
@@ -130,23 +128,27 @@ export const subCommand: SubCommand = {
 				size: 256,
 				extension: "png"
 			});
-			return renderAuthRestoreImage({
-				guildName,
-				guildIcon: iconURL ? await fetchAvatar(iconURL) : null,
-				roleName: role?.name ?? null,
-				authorName: config.author.username,
-				createdAt: config.createDate || 0,
-				members,
-				hereCount,
-				keyUses: config.securityCodeUsed || 0,
-				now: Date.now(),
-				locale: lang.stats_locale,
-				flags: discordLocales,
-				lang
-			}).catch((err) => {
-				logger.err(err as Error);
-				return null;
-			});
+			return client.modules.authRestoreImage
+				.renderAuthRestoreImage({
+					guildName,
+					guildIcon: iconURL
+						? await client.modules.statsPage.fetchAvatar(iconURL)
+						: null,
+					roleName: role?.name ?? null,
+					authorName: config.author.username,
+					createdAt: config.createDate || 0,
+					members,
+					hereCount,
+					keyUses: config.securityCodeUsed || 0,
+					now: Date.now(),
+					locale: lang.stats_locale,
+					flags: discordLocales,
+					lang
+				})
+				.catch((err) => {
+					logger.err(err as Error);
+					return null;
+				});
 		};
 
 		const tabRow = () =>
@@ -212,7 +214,9 @@ export const subCommand: SubCommand = {
 
 		const card = (interactive: boolean): ContainerBuilder => {
 			const container = new ContainerBuilder()
-				.setAccentColor(AUTHRESTORE_ACCENT)
+				.setAccentColor(
+					client.func.authRestoreHelper.AUTHRESTORE_ACCENT
+				)
 				.addTextDisplayComponents(
 					text(
 						`## ${emojis.AuthRestore_Shield} ${lang.rc_card_title}\n-# ${escapeMarkdown(guildName)}`
@@ -237,7 +241,13 @@ export const subCommand: SubCommand = {
 								.setDisabled(page === 0),
 							new ButtonBuilder()
 								.setCustomId("ar_page")
-								.setLabel(pageLabel(lang, page, pages))
+								.setLabel(
+									client.modules.uiCard.pageLabel(
+										lang,
+										page,
+										pages
+									)
+								)
 								.setStyle(ButtonStyle.Secondary)
 								.setDisabled(true),
 							new ButtonBuilder()

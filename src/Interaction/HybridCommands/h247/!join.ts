@@ -29,14 +29,6 @@ import {
 import logger from "../../../core/logger.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
-import {
-	getH247Data,
-	setH247Data,
-	joinH247VoiceChannel
-} from "../../../core/modules/h247Manager.js";
-import { getTTSData } from "../../../core/modules/ttsManager.js";
-import { musicInUse } from "../../../core/modules/audioNode.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -58,10 +50,10 @@ export const subCommand: SubCommand = {
 		const channel = await opts.voiceChannel("channel", 0);
 
 		if (!channel || channel.type !== ChannelType.GuildVoice) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"danger",
 					lang.h247_join_invalid_channel.replace(
 						"${emoji_No}",
@@ -72,13 +64,16 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const existing = await getH247Data(client, interaction.guild.id);
+		const existing = await client.modules.h247Manager.getH247Data(
+			client,
+			interaction.guild.id
+		);
 
 		if (existing?.enabled && existing.voiceChannelId === channel.id) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"danger",
 					lang.h247_join_already_active
 						.replace("${voiceChannel}", channel.toString())
@@ -91,11 +86,11 @@ export const subCommand: SubCommand = {
 		const player = client.player.getPlayer(interaction.guild.id);
 
 		// Paused music still holds the voice channel.
-		if (musicInUse(player)) {
-			await sendCard(
+		if (client.modules.audioNode.musicInUse(player)) {
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"danger",
 					lang.h247_join_music_playing.replace(
 						"${emoji_No}",
@@ -106,13 +101,16 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const ttsData = await getTTSData(client, interaction.guild.id);
+		const ttsData = await client.modules.ttsManager.getTTSData(
+			client,
+			interaction.guild.id
+		);
 
 		if (ttsData?.enabled && ttsData.voiceChannelId !== channel.id) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"danger",
 					lang.h247_join_tts_active.replace(
 						"${emoji_No}",
@@ -132,16 +130,17 @@ export const subCommand: SubCommand = {
 				await player.destroy().catch(() => {});
 			}
 
-			const joined = await joinH247VoiceChannel(
-				interaction.guild,
-				channel.id
-			);
+			const joined =
+				await client.modules.h247Manager.joinH247VoiceChannel(
+					interaction.guild,
+					channel.id
+				);
 
 			if (!joined) {
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"danger",
 						lang.h247_join_error.replace(
 							"${emoji_No}",
@@ -152,15 +151,19 @@ export const subCommand: SubCommand = {
 				return;
 			}
 
-			await setH247Data(client, interaction.guild.id, {
-				enabled: true,
-				voiceChannelId: channel.id
-			});
+			await client.modules.h247Manager.setH247Data(
+				client,
+				interaction.guild.id,
+				{
+					enabled: true,
+					voiceChannelId: channel.id
+				}
+			);
 
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"success",
 					lang.h247_joined
 						.replace("${voiceChannel}", channel.toString())
@@ -171,10 +174,10 @@ export const subCommand: SubCommand = {
 			logger.err(
 				`H247 join error in guild ${interaction.guild.id}: ${error}`
 			);
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"danger",
 					lang.h247_join_error.replace(
 						"${emoji_No}",

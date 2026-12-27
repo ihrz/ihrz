@@ -21,12 +21,7 @@
 
 import { Client } from "discord.js";
 
-import { Client_Functions } from "../../../types/client_functions.js";
 import { ExportedFiles } from "../modules/exportsManifest.js";
-
-export type FunctionModule = {
-	[K in keyof typeof Client_Functions]: (typeof Client_Functions)[K];
-};
 
 // Export keys are file names: "name.ts" registers as "name".
 const baseName = (file: string) => file.slice(0, -".ts".length);
@@ -41,10 +36,26 @@ export default async (client: Client) => {
 	const { default: functions } = await import("../../exports/functions.ts");
 
 	for (const [file, module] of Object.entries(functions as ExportedFiles)) {
-		const functionName = baseName(file) as keyof typeof Client_Functions;
+		// A file with a default export is exposed AS that default (so it stays
+		// callable: client.func.<file>(...)), with its NAMED exports merged onto
+		// it too, so client.func.<file>.<name> also works. Files without a default
+		// expose the whole namespace. Mirrors the DiDefault<> type in the typator.
+		const value =
+			module.default != null
+				? Object.assign(module.default as object, module)
+				: module;
+		(client.func as unknown as Record<string, unknown>)[baseName(file)] =
+			value;
+	}
 
-		(client.func as FunctionModule)[functionName] =
-			module.default || module;
+	const { default: modules } = await import("../../exports/modules.ts");
+
+	// Read-only DI surface: every top-level core/modules file is reachable at
+	// client.modules.<file>.<export>. Commands/events use this instead of
+	// importing functions from files (see guide/HOT_RELOAD_ROLLING_DEPLOY.md).
+	for (const [file, module] of Object.entries(modules as ExportedFiles)) {
+		(client.modules as unknown as Record<string, unknown>)[baseName(file)] =
+			module;
 	}
 
 	const { default: selectMenus } =

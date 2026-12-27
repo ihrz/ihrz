@@ -19,8 +19,6 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import getLanguageDataByCode from "../../core/functions/getLanguageDataByCode.js";
-import { languageForLocale } from "../../core/functions/getLanguageData.js";
 import {
 	ActionRowBuilder,
 	ButtonBuilder,
@@ -97,8 +95,10 @@ export const event: BotEvent = {
 			!resolved.command?.integration_types?.includes(1)
 		) {
 			// No server, no server language: the user's Discord language.
-			const dmLang = await getLanguageDataByCode(
-				languageForLocale(interaction.locale)
+			const dmLang = await client.func.getLanguageDataByCode(
+				client.func.getLanguageData.languageForLocale(
+					interaction.locale
+				)
 			);
 			return await interaction.reply({
 				embeds: [

@@ -22,7 +22,6 @@
 import { ChannelType, Client, Message, PermissionFlagsBits } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 const binaryExtensions: string[] = [
 	"exe",
@@ -87,9 +86,10 @@ export const event: BotEvent = {
 			return;
 		}
 
-		const config = (await getCachedGuildValue(
-			`${message.guildId}.UTILS.antiExe`
-		)) as DatabaseStructure.UtilsData["antiExe"];
+		const config =
+			(await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guildId}.UTILS.antiExe`
+			)) as DatabaseStructure.UtilsData["antiExe"];
 		if (config !== "on") return;
 
 		const toDelete = [...message.attachments.values()].some((atc) =>

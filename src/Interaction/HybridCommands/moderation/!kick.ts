@@ -29,13 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import { kickMember } from "../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -63,7 +56,7 @@ export const subCommand: SubCommand = {
 
 		if (!member) return;
 
-		const result = await kickMember(
+		const result = await client.modules.moderationOps.kickMember(
 			interaction.member as GuildMember,
 			member,
 			reason,
@@ -96,11 +89,11 @@ export const subCommand: SubCommand = {
 		}
 
 		const e = client.iHorizon_Emojis;
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.danger,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.danger,
 				emoji: e.Ban_Hammer,
 				title: lang.kick_card_title,
 				thumbnail: member.displayAvatarURL({ size: 128 }),
@@ -121,7 +114,10 @@ export const subCommand: SubCommand = {
 						value: reason || lang.var_no_set
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

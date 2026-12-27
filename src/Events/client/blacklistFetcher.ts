@@ -23,13 +23,12 @@ import { Client, GuildMember, PermissionFlagsBits } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
 import { blacklistTable } from "./ready.js";
-import { holdArrival, markRejected } from "../../core/modules/memberArrival.js";
 
 export const event: BotEvent = {
 	name: "guildMemberAdd",
 	run: async (client: Client, member: GuildMember) => {
 		// The welcome side waits for this check (`memberArrival`).
-		const release = holdArrival(member);
+		const release = client.modules.memberArrival.holdArrival(member);
 		try {
 			if (
 				member.guild.members.me?.permissions.has(
@@ -41,7 +40,8 @@ export const event: BotEvent = {
 				const data = await blacklistTable.get(`${member.user.id}`);
 
 				if (data?.blacklisted === true) {
-					if (member.bannable) markRejected(member);
+					if (member.bannable)
+						client.modules.memberArrival.markRejected(member);
 					await member
 						.send({
 							content: lang.global_blacklist_msg_to_send.replace(
@@ -68,7 +68,8 @@ export const event: BotEvent = {
 				);
 
 				if (data2?.blacklisted === true) {
-					if (member.bannable) markRejected(member);
+					if (member.bannable)
+						client.modules.memberArrival.markRejected(member);
 					await member
 						.send({
 							content: lang.server_blacklist_msg_to_send.replace(

@@ -40,7 +40,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
 
 import { SubCommand } from "../../../../types/command.js";
 
@@ -306,24 +305,25 @@ export const subCommand: SubCommand = {
 					}
 				}
 
-				const response2 = await iHorizonModalResolve(
-					{
-						title: lang.ranks_config_add_modal_title,
-						customId: "level_input_modal",
-						deferUpdate: false,
-						fields: [
-							{
-								customId: "level_input",
-								label: lang.ranks_config_add_modal_fields1_placeholder,
-								style: TextInputStyle.Short,
-								required: true,
-								minLength: 1,
-								maxLength: 4
-							}
-						]
-					},
-					response1
-				);
+				const response2 =
+					await client.func.modalHelper.iHorizonModalResolve(
+						{
+							title: lang.ranks_config_add_modal_title,
+							customId: "level_input_modal",
+							deferUpdate: false,
+							fields: [
+								{
+									customId: "level_input",
+									label: lang.ranks_config_add_modal_fields1_placeholder,
+									style: TextInputStyle.Short,
+									required: true,
+									minLength: 1,
+									maxLength: 4
+								}
+							]
+						},
+						response1
+					);
 
 				const levelInput =
 					response2?.fields.getTextInputValue("level_input") || "";

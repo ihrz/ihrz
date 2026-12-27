@@ -21,17 +21,9 @@
 
 import { ChatInputCommandInteraction, Client, Message, User } from "discord.js";
 
-import { axios } from "../../../core/functions/axios.js";
-import * as apiUrlParser from "../../../core/functions/apiUrlParser.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -44,24 +36,27 @@ export const subCommand: SubCommand = {
 		const slap = (await opts.user("user", 0)) as User;
 		const user = client.func.method.authorOf(interaction);
 
-		const url = apiUrlParser.assetsFinder(client.assets, "slap");
+		const url = client.func.apiUrlParser.assetsFinder(
+			client.assets,
+			"slap"
+		);
 
-		axios
+		client.func.axios.axios
 			.get(url)
 			.then(async () => {
 				// hug, kiss and slap share one look: same card, own words and gif.
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					buildCard({
-						accent: ACCENT.neutral,
+					client.modules.uiCard.buildCard({
+						accent: client.modules.uiCard.ACCENT.neutral,
 						emoji: client.iHorizon_Emojis.Grimacing,
 						title: lang.slap_card_title,
 						description: lang.slap_card_desc
 							.replace("${author}", `<@${user.id}>`)
 							.replace("${target}", `<@${slap?.id as string}>`),
 						images: [url],
-						signature: await botSignature(
+						signature: await client.modules.uiCard.botSignature(
 							client,
 							interaction.guildId
 						)

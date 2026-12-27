@@ -24,8 +24,6 @@ import { Client, ChatInputCommandInteraction, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { sendCard } from "../../../core/modules/uiCard.js";
-import { roleListCard } from "../../../core/modules/economyCards.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -53,13 +51,19 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			await roleListCard(client, interaction.guildId!, roleData, lang, {
-				title: lang.economy_role_list_embed_title,
-				description: lang.economy_role_list_embed_desc
-			})
+			await client.modules.economyCards.roleListCard(
+				client,
+				interaction.guildId!,
+				roleData,
+				lang,
+				{
+					title: lang.economy_role_list_embed_title,
+					description: lang.economy_role_list_embed_desc
+				}
+			)
 		);
 	}
 };

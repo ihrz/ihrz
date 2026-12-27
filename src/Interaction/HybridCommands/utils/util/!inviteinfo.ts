@@ -30,13 +30,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { isValidDiscordInvite } from "../../../../core/functions/method.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -57,7 +50,7 @@ export const subCommand: SubCommand = {
 		const opts = client.func.method.options(interaction, args);
 		const invite = opts.string("discord_invite", 0)!;
 
-		if (!isValidDiscordInvite(invite)) {
+		if (!client.func.method.isValidDiscordInvite(invite)) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_inviteinfo_not_valid_invite
 			});
@@ -92,8 +85,8 @@ export const subCommand: SubCommand = {
 		const splash = guild?.splashURL({ size: 1024 });
 
 		// Everything on one card: the two embed pages it replaces fit easily.
-		const container = buildCard({
-			accent: ACCENT.info,
+		const container = client.modules.uiCard.buildCard({
+			accent: client.modules.uiCard.ACCENT.info,
 			emoji: e.Link_Icon,
 			title: guild?.name || lang.var_unknown_guild_name,
 			description: guild?.description || lang.profil_not_description_set,
@@ -136,7 +129,10 @@ export const subCommand: SubCommand = {
 				guild && `-# ${lang.serverinfo_label_id} \`${guild.id}\``
 			],
 			images: [banner, splash],
-			signature: await botSignature(client, interaction.guildId)
+			signature: await client.modules.uiCard.botSignature(
+				client,
+				interaction.guildId
+			)
 		});
 
 		const buttons: ButtonBuilder[] = [];
@@ -158,6 +154,6 @@ export const subCommand: SubCommand = {
 			);
 		}
 
-		await sendCard(client, interaction, container);
+		await client.modules.uiCard.sendCard(client, interaction, container);
 	}
 };

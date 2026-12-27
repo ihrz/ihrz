@@ -20,10 +20,9 @@
 */
 
 import { ButtonInteraction } from "discord.js";
-import { runTempVoiceBlock } from "../../../core/modules/tempVoiceBlock.js";
 
 export default async function (interaction: ButtonInteraction<"cached">) {
-	return await runTempVoiceBlock(
+	return await interaction.client.modules.tempVoiceBlock.runTempVoiceBlock(
 		interaction,
 		"temporary_voice_block_button_menu_placeholder"
 	);

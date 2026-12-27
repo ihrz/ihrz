@@ -23,7 +23,6 @@ import { BaseGuildTextChannel, Client, Message } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 // Discord allows two topic changes per ten minutes and per channel
 const TOPIC_UPDATE_INTERVAL_MS = 5 * 60_000;
@@ -59,7 +58,7 @@ export const event: BotEvent = {
 
 		// Config first (cached): only the counter channel reads the count.
 		const baseData =
-			await getCachedGuildValue<DatabaseStructure.CounterSchema>(
+			await client.modules.guildConfigCache.getCachedGuildValue<DatabaseStructure.CounterSchema>(
 				`${message.guild.id}.COUNTER`
 			);
 		if (

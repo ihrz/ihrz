@@ -29,15 +29,8 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	getTTSData,
-	startTTSSession,
-	cleanupTTS
-} from "../../../core/modules/ttsManager.js";
-import { getH247Data } from "../../../core/modules/h247Manager.js";
 
 import logger from "../../../core/logger.js";
-import { musicInUse } from "../../../core/modules/audioNode.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -76,7 +69,10 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const existingTTS = await getTTSData(client, interaction.guild.id);
+		const existingTTS = await client.modules.ttsManager.getTTSData(
+			client,
+			interaction.guild.id
+		);
 		if (existingTTS && existingTTS.enabled) {
 			const existingPlayer = client.player.getPlayer(
 				interaction.guild.id
@@ -91,12 +87,15 @@ export const subCommand: SubCommand = {
 				return;
 			}
 
-			await cleanupTTS(client, interaction.guild.id);
+			await client.modules.ttsManager.cleanupTTS(
+				client,
+				interaction.guild.id
+			);
 		}
 
 		const musicPlayer = client.player.getPlayer(interaction.guild.id);
 		// Paused music still holds the voice channel.
-		if (musicInUse(musicPlayer)) {
+		if (client.modules.audioNode.musicInUse(musicPlayer)) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tts_join_music_playing.replace(
 					"${emoji_No}",
@@ -106,7 +105,10 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const h247Data = await getH247Data(client, interaction.guild.id);
+		const h247Data = await client.modules.h247Manager.getH247Data(
+			client,
+			interaction.guild.id
+		);
 
 		if (h247Data?.enabled && voiceChannel.id !== h247Data.voiceChannelId) {
 			await client.func.method.interactionSend(interaction, {
@@ -121,7 +123,7 @@ export const subCommand: SubCommand = {
 		const ttsLang = lang.tts_join_lang_fallback || "en-US";
 
 		try {
-			await startTTSSession(
+			await client.modules.ttsManager.startTTSSession(
 				client,
 				interaction.guild,
 				voiceChannel as VoiceChannel,

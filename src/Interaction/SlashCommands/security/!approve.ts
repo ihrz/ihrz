@@ -22,12 +22,6 @@
 import { ChatInputCommandInteraction, Client } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { getVerifyConfig } from "../../../core/modules/verification.js";
-import {
-	decideHeld,
-	decideRefusalText
-} from "../../../core/modules/verificationDecisions.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 // /verify approve: a held member (shared networks included) or a stored
 // alternate account, through the same decision as the cards' buttons.
@@ -38,7 +32,7 @@ export const subCommand: SubCommand = {
 		lang: LanguageData
 	) => {
 		const user = interaction.options.getUser("member", true);
-		const result = await decideHeld(
+		const result = await client.modules.verificationDecisions.decideHeld(
 			interaction.guild,
 			interaction.member,
 			user.id,
@@ -46,10 +40,10 @@ export const subCommand: SubCommand = {
 			"command"
 		);
 		if (result.ok)
-			return sendCard(
+			return client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"success",
 					lang.verify_approve_done.replace(
 						"${member}",
@@ -57,15 +51,22 @@ export const subCommand: SubCommand = {
 					)
 				)
 			);
-		const config = await getVerifyConfig(client, interaction.guildId);
-		return sendCard(
+		const config = await client.modules.verification.getVerifyConfig(
+			client,
+			interaction.guildId
+		);
+		return client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"danger",
 				result.code === "not_held"
 					? lang.verify_approve_unknown
-					: decideRefusalText(lang, result, config?.roleId)
+					: client.modules.verificationDecisions.decideRefusalText(
+							lang,
+							result,
+							config?.roleId
+						)
 			)
 		);
 	}

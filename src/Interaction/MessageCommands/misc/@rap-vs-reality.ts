@@ -22,16 +22,10 @@
 import { ApplicationCommandOptionType, Message, Client } from "discord.js";
 
 import path from "path";
-import { resourcePath } from "../../../core/modules/resources.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 
-import {
-	convertToPng,
-	resizeImage,
-	tempDir
-} from "../../../core/functions/mediaManipulation.js";
 import { unlink } from "fs/promises";
 
 export const command: Command = {
@@ -144,35 +138,43 @@ export const command: Command = {
 			}
 
 			const beforeSucksResizedPath = path.join(
-				tempDir,
+				client.func.mediaManipulation.tempDir,
 				`beforeSucksResized-${interaction.id}.png`
 			);
 			const bigSucksResizedPath = path.join(
-				tempDir,
+				client.func.mediaManipulation.tempDir,
 				`bigSucksResized-${interaction.id}.png`
 			);
 
-			await resizeImage(
-				await convertToPng(beforeSucksImage),
+			await client.func.mediaManipulation.resizeImage(
+				await client.func.mediaManipulation.convertToPng(
+					beforeSucksImage
+				),
 				beforeSucksResizedPath,
 				1920,
 				1080
 			);
-			await resizeImage(
-				await convertToPng(bigSucksImage),
+			await client.func.mediaManipulation.resizeImage(
+				await client.func.mediaManipulation.convertToPng(bigSucksImage),
 				bigSucksResizedPath,
 				1920,
 				1080
 			);
 
-			const rapRealityPath = resourcePath("assets", "rap-vs-reality");
+			const rapRealityPath = client.modules.resources.resourcePath(
+				"assets",
+				"rap-vs-reality"
+			);
 
 			let data = await client.kdenlive.open(
 				path.join(rapRealityPath, "meme1.kdenlive")
 			);
 
 			data = data
-				.replace("{rap-vs-reality_var}", tempDir)
+				.replace(
+					"{rap-vs-reality_var}",
+					client.func.mediaManipulation.tempDir
+				)
 				.replaceAll("part1.mp4", path.join(rapRealityPath, "part1.mp4"))
 				.replaceAll("part2.mp4", path.join(rapRealityPath, "part2.mp4"))
 				.replaceAll("part3.mp4", path.join(rapRealityPath, "part3.mp4"))

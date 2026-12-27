@@ -23,10 +23,6 @@ import { ButtonInteraction } from "discord.js";
 
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import {
-	isSuggestionClosed,
-	suggestionComponents
-} from "../../../core/modules/suggestionManager.js";
 
 export default async function (
 	interaction: ButtonInteraction<"cached">,
@@ -42,7 +38,10 @@ export default async function (
 		path
 	)) as DatabaseStructure.Suggestion | null;
 
-	if (!data || isSuggestionClosed(data)) {
+	if (
+		!data ||
+		interaction.client.modules.suggestionManager.isSuggestionClosed(data)
+	) {
 		await interaction.deferUpdate().catch(() => {});
 		return;
 	}
@@ -63,6 +62,11 @@ export default async function (
 		{}) as NonNullable<DatabaseStructure.Suggestion["votes"]>;
 
 	await interaction.update({
-		components: suggestionComponents(lang, code, { ...data, votes })
+		components:
+			interaction.client.modules.suggestionManager.suggestionComponents(
+				lang,
+				code,
+				{ ...data, votes }
+			)
 	});
 }

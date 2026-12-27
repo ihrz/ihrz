@@ -22,7 +22,6 @@
 import { Client, ChatInputCommandInteraction, User } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { notice, sendCard } from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -70,10 +69,10 @@ export const subCommand: SubCommand = {
 				`${interaction.guildId}.UTILS.USER_PERMS.${user.id}`
 			);
 
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"success",
 					lang.perm_set_deleted.replace("${user}", user.toString())
 				)
@@ -104,10 +103,10 @@ export const subCommand: SubCommand = {
 				parseInt(perm)
 			);
 
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"success",
 					lang.perm_set_ok
 						.replace("${user}", user.toString())

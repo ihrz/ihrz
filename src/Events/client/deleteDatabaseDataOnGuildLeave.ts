@@ -23,11 +23,6 @@ import { Client, EmbedBuilder, Guild } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
 import logger from "../../core/logger.js";
-import { Expressions } from "../../core/functions/randomExpression.js";
-import { deleteGuildTranscripts } from "../../core/modules/ticketTranscripts.js";
-import { deleteGuildForms } from "../../core/modules/googleForms.js";
-import { deleteGuildVerify } from "../../core/modules/verification.js";
-import { clearMusicCheckpoint } from "../../core/modules/musicResume.js";
 
 const GUILD_DELETE_DELAY = 10 * 60 * 60 * 1000;
 const GUILD_DELETE_QUEUE_KEY = "GUILD_DELETE_QUEUE_KEY";
@@ -82,13 +77,19 @@ async function clearGuildData(client: Client, guildId: string) {
 	if (client.guilds.cache.has(guildId)) return;
 
 	// Before the guild document goes: the links of GUILD.GOOGLE_FORMS name the keys.
-	await deleteGuildForms(client, guildId).catch(() => null);
+	await client.modules.googleForms
+		.deleteGuildForms(client, guildId)
+		.catch(() => null);
 	await client.db.delete(`${guildId}`);
 	await client.backup.removeSchedule(guildId);
-	await deleteGuildTranscripts(guildId).catch(() => null);
-	await deleteGuildVerify(guildId).catch(() => null);
+	await client.modules.ticketTranscripts
+		.deleteGuildTranscripts(guildId)
+		.catch(() => null);
+	await client.modules.verification
+		.deleteGuildVerify(guildId)
+		.catch(() => null);
 	// The music resume checkpoint lives in its own table (music_resume).
-	clearMusicCheckpoint(guildId);
+	client.modules.musicResume.clearMusicCheckpoint(guildId);
 	await updatePendingGuildDeletionQueue(client, (queue) => {
 		if (!(guildId in queue)) return { changed: false, result: undefined };
 		delete queue[guildId];
@@ -156,7 +157,7 @@ async function notifyOwnerFromAnotherGuild(
 				.replace("${deleteAt}", `<t:${Math.floor(deleteAt / 1000)}:F>`)
 		)
 		.setTimestamp()
-		.setThumbnail(Expressions.Sob)
+		.setThumbnail(client.func.randomExpression.Expressions.Sob)
 		.setFooter(await client.func.displayBotName.footerBuilder(guild.id));
 
 	await owner
@@ -206,7 +207,7 @@ export async function cancelPendingGuildDataDeletion(
 			)
 		)
 		.setTimestamp()
-		.setThumbnail(Expressions.Wink)
+		.setThumbnail(client.func.randomExpression.Expressions.Wink)
 		.setFooter(await client.func.displayBotName.footerBuilder(guild.id));
 
 	await owner

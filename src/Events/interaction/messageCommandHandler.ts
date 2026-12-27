@@ -34,10 +34,6 @@ import {
 	preExecutionCooldown,
 	runCommand
 } from "../../core/commandExecutor.js";
-import {
-	answerMention,
-	mentionQuestion
-} from "../../core/modules/mentionAssistant.js";
 
 type MessageCommandResponse = {
 	success: boolean;
@@ -185,7 +181,12 @@ export async function routeMessage(
 	return {
 		result,
 		command,
-		question: command ? null : await mentionQuestion(client, message)
+		question: command
+			? null
+			: await client.modules.mentionAssistant.mentionQuestion(
+					client,
+					message
+				)
 	};
 }
 
@@ -219,7 +220,13 @@ export const event: BotEvent = {
 		const lang = await client.func.getLanguageData(message.guildId);
 
 		if (!command) {
-			if (question) await answerMention(client, message, question, lang);
+			if (question)
+				await client.modules.mentionAssistant.answerMention(
+					client,
+					message,
+					question,
+					lang
+				);
 			return;
 		}
 

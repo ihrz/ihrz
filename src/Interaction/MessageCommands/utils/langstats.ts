@@ -23,7 +23,6 @@ import { Client, EmbedBuilder, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
-import { AvailableLanguage } from "../../../core/functions/getLanguageData.js";
 
 export const command: Command = {
 	name: "langstats",
@@ -84,8 +83,9 @@ export const command: Command = {
 		Object.entries(allLangsStats).forEach(([code, count]) => {
 			embed.addFields({
 				name:
-					(AvailableLanguage.find((x) => x.code === code)?.flag ??
-						"❔") + ` (${code})`,
+					(client.func.getLanguageData.AvailableLanguage.find(
+						(x) => x.code === code
+					)?.flag ?? "❔") + ` (${code})`,
 				value: `${count} guilds`,
 				inline: true
 			});

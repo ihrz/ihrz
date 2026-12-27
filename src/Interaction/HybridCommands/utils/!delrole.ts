@@ -29,8 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
-import { checkRoleChange } from "../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -61,7 +59,12 @@ export const subCommand: SubCommand = {
 		}
 
 		const check = role
-			? await checkRoleChange(author, user, role, false)
+			? await client.modules.moderationOps.checkRoleChange(
+					author,
+					user,
+					role,
+					false
+				)
 			: null;
 
 		if (check && !check.ok) {
@@ -92,10 +95,10 @@ export const subCommand: SubCommand = {
 			`[DelRole] Author: ${author.id}`
 		);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"success",
 				`${client.iHorizon_Emojis.Yes} ${lang.utils_delrole_command_ok
 					.replace("${author}", author.toString())

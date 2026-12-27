@@ -15,6 +15,7 @@
 		"config:env": "bun run tools/Config_To_Env.ts",
 		"build:binary": "bun run tools/Standalone_Build.ts",
 		"check:lang": "bun run tools/LangsChecker-Tools.ts",
+		"check:client-imports": "bun run tools/client-imports.ts --check",
 		"check:licence": "bun run tools/Licence_Workspace_Checker.ts",
 		"check:lines": "bun run tools/Lines_Count.ts",
 		"check:lc": "bun run check:lines",
@@ -69,6 +70,7 @@
 		"jiti": "^2.7.0",
 		"prettier": "^3.10.1",
 		"puppeteer": "^24.43.1",
+		"ts-morph": "^29.1.1",
 		"tslib": "^2.9.1",
 		"typescript": "^5.9.3"
 	}

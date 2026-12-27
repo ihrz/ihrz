@@ -27,19 +27,6 @@ import {
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
-import {
-	AUTHRESTORE_ACCENT,
-	authRestoreKeyInForce,
-	createAuthRestore,
-	createOauth2LinkWithGuild,
-	sendKeyByDm,
-	setVerifyButton
-} from "../../../core/functions/authRestoreHelper.js";
-import {
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 import { authRestoreTable } from "../../../Events/client/ready.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 
@@ -79,7 +66,7 @@ export const subCommand: SubCommand = {
 		const record: DatabaseStructure.AuthRestoreSchema | null =
 			await client.db.get(`${interaction.guildId}.GUILD.RESTORECORD`);
 		if (
-			authRestoreKeyInForce(
+			client.func.authRestoreHelper.authRestoreKeyInForce(
 				record,
 				await authRestoreTable.get(interaction.guildId)
 			)
@@ -103,18 +90,20 @@ export const subCommand: SubCommand = {
 					);
 				}
 
-				const buttonLink = createOauth2LinkWithGuild({
-					guildId: interaction.guildId,
-					clientId: client.user.id,
-					scope: "identify+guilds+guilds.join"
-				});
+				const buttonLink =
+					client.func.authRestoreHelper.createOauth2LinkWithGuild({
+						guildId: interaction.guildId,
+						clientId: client.user.id,
+						scope: "identify+guilds+guilds.join"
+					});
 
-				createAuthRestore({
-					guildId: interaction.guildId,
-					apiToken: client.config.api.apiToken,
-					roleId: role?.id,
-					author: interaction.user
-				})
+				client.func.authRestoreHelper
+					.createAuthRestore({
+						guildId: interaction.guildId,
+						apiToken: client.config.api.apiToken,
+						roleId: role?.id,
+						author: interaction.user
+					})
 					.then(async (res) => {
 						// A refused config has no key: never show "undefined".
 						if (res?.status !== "OK" || !res.secretCode) {
@@ -126,21 +115,24 @@ export const subCommand: SubCommand = {
 						}
 						const secretCode = res.secretCode;
 						const emojis = client.iHorizon_Emojis;
-						await setVerifyButton(msg, {
-							clientId: client.user!.id,
-							link: buttonLink,
-							label: lang.rc_verify,
-							emoji: emojis.AuthRestore_Verified
-						}).catch((err) => logger.err(err as Error));
+						await client.func.authRestoreHelper
+							.setVerifyButton(msg, {
+								clientId: client.user!.id,
+								link: buttonLink,
+								label: lang.rc_verify,
+								emoji: emojis.AuthRestore_Verified
+							})
+							.catch((err) => logger.err(err as Error));
 
 						const msgLink = `https://discord.com/channels/${interaction.guildId}/${channel?.id}/${messagei}`;
 
 						// Deferred privately (`ephemeral` in the command): the key never shows in public.
 						await client.func.method.interactionSend(
 							interaction,
-							cardPayload(
-								buildCard({
-									accent: AUTHRESTORE_ACCENT,
+							client.modules.uiCard.cardPayload(
+								client.modules.uiCard.buildCard({
+									accent: client.func.authRestoreHelper
+										.AUTHRESTORE_ACCENT,
 									emoji: emojis.AuthRestore_Shield,
 									title: lang.rc_card_ready_title,
 									description: lang.rc_card_ready_text
@@ -150,15 +142,16 @@ export const subCommand: SubCommand = {
 									blocks: [
 										`${emojis.AuthRestore_Key} ${lang.rc_card_key.replace("${secretCode}", secretCode)}\n-# ${emojis.AuthRestore_Lock} ${lang.rc_card_key_note}`
 									],
-									signature: await botSignature(
-										client,
-										interaction.guildId
-									)
+									signature:
+										await client.modules.uiCard.botSignature(
+											client,
+											interaction.guildId
+										)
 								})
 							) as never
 						);
 
-						await sendKeyByDm(
+						await client.func.authRestoreHelper.sendKeyByDm(
 							() =>
 								interaction.user.send(
 									lang.rc_command_ok_dm

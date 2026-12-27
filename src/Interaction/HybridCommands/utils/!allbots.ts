@@ -24,16 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	pageLabel,
-	sendCard,
-	sendPaginatedCard
-} from "../../../core/modules/uiCard.js";
-import { guildBots } from "../../../core/modules/serverAudit.js";
 
 const PER_PAGE = 10;
 
@@ -54,28 +44,34 @@ export const subCommand: SubCommand = {
 
 		const guild = interaction.guild;
 		const e = client.iHorizon_Emojis;
-		const bots = guildBots(guild);
+		const bots = client.modules.serverAudit.guildBots(guild);
 
 		if (bots.length === 0) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice("info", `${e.No} ${lang.all_bots_none}`)
+				client.modules.uiCard.notice(
+					"info",
+					`${e.No} ${lang.all_bots_none}`
+				)
 			);
 			return;
 		}
 
 		const pages = Math.ceil(bots.length / PER_PAGE);
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 
-		await sendPaginatedCard({
+		await client.modules.uiCard.sendPaginatedCard({
 			client,
 			interaction,
 			lang,
 			pages,
 			render: (page) =>
-				buildCard({
-					accent: ACCENT.neutral,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.neutral,
 					emoji: e.Slash_Bot_Badge,
 					title: lang.all_bots_card_title.replace(
 						"${guild}",
@@ -99,7 +95,7 @@ export const subCommand: SubCommand = {
 							})
 							.join("\n")
 					],
-					footer: pageLabel(lang, page, pages),
+					footer: client.modules.uiCard.pageLabel(lang, page, pages),
 					signature
 				})
 		});

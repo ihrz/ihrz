@@ -22,7 +22,6 @@
 import { Client, PartialUser, User } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { onSupportTagChange } from "../../core/modules/supportRole.js";
 
 // A member puts the server tag on, takes it off or hides it: Discord sends a
 // member update, which discord.js turns into `userUpdate` for a user it knew
@@ -30,6 +29,10 @@ import { onSupportTagChange } from "../../core/modules/supportRole.js";
 export const event: BotEvent = {
 	name: "userUpdate",
 	run: async (client: Client, oldUser: User | PartialUser, newUser: User) => {
-		await onSupportTagChange(client, oldUser, newUser);
+		await client.modules.supportRole.onSupportTagChange(
+			client,
+			oldUser,
+			newUser
+		);
 	}
 };

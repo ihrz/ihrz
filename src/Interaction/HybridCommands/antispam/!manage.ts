@@ -34,17 +34,9 @@ import {
 	StringSelectMenuOptionBuilder,
 	TextInputStyle
 } from "discord.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { AntiSpam } from "../../../../types/antispam.js";
-import { invalidateAntiSpamConfig } from "../../../core/modules/antiSpamEngine.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 
 type AntiSpamOptionKey = keyof AntiSpam.AntiSpamOptions;
 type PresetKeys = "chill" | "guard" | "extreme";
@@ -120,7 +112,10 @@ export const subCommand: SubCommand = {
 		};
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const guildIcon = interaction.guild.iconURL({ size: 256 });
 
 		const choices: {
@@ -321,8 +316,8 @@ export const subCommand: SubCommand = {
 		let mode: "main" | "preset" | StringSelectMenuBuilder = "main";
 
 		function render(): ContainerBuilder {
-			const card = buildCard({
-				accent: ACCENT.info,
+			const card = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: e.AutoMod_Spam,
 				title: lang.antispam_manage_embed_title,
 				thumbnail: guildIcon,
@@ -349,12 +344,12 @@ export const subCommand: SubCommand = {
 		// Every edit sends the whole card again with the Components V2 flag.
 		const refresh = () =>
 			originalResponse
-				.edit(cardPayload(render()) as never)
+				.edit(client.modules.uiCard.cardPayload(render()) as never)
 				.catch(() => undefined);
 
 		const originalResponse = await client.func.method.interactionSend(
 			interaction,
-			cardPayload(render()) as never
+			client.modules.uiCard.cardPayload(render()) as never
 		);
 
 		const collector = originalResponse.createMessageComponentCollector({
@@ -385,7 +380,9 @@ export const subCommand: SubCommand = {
 						`${interaction.guildId}.GUILD.ANTISPAM`,
 						baseData
 					);
-					invalidateAntiSpamConfig(interaction.guildId!);
+					client.modules.antiSpamEngine.invalidateAntiSpamConfig(
+						interaction.guildId!
+					);
 					await i.deferUpdate();
 
 					collector.stop();
@@ -456,24 +453,28 @@ export const subCommand: SubCommand = {
 				const choicesGet = choices.find((x) => x.value === value);
 
 				if (choicesGet?.componentType === "modal") {
-					const result = await iHorizonModalResolve(
-						{
-							customId: "antispam-modal-config",
-							title: lang.antispam_manage_modal_title,
-							deferUpdate: false,
-							fields: [
-								{
-									customId: value,
-									style: TextInputStyle.Short,
-									required: true,
-									label: choicesGet.label.substring(0, 44),
-									placeHolder: choicesGet.description,
-									minLength: 1
-								}
-							]
-						},
-						i
-					);
+					const result =
+						await client.func.modalHelper.iHorizonModalResolve(
+							{
+								customId: "antispam-modal-config",
+								title: lang.antispam_manage_modal_title,
+								deferUpdate: false,
+								fields: [
+									{
+										customId: value,
+										style: TextInputStyle.Short,
+										required: true,
+										label: choicesGet.label.substring(
+											0,
+											44
+										),
+										placeHolder: choicesGet.description,
+										minLength: 1
+									}
+								]
+							},
+							i
+						);
 
 					if (!result) return;
 

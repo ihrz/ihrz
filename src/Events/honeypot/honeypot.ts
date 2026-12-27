@@ -24,9 +24,6 @@ import { Client, Message, PermissionFlagsBits } from "discord.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
 import { BotEvent } from "../../../types/event.js";
 
-import { scheduleHoneypotTrigger } from "../../core/modules/honeypotManager.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
-
 export const event: BotEvent = {
 	name: "messageCreate",
 	run: async (client: Client, message: Message) => {
@@ -52,7 +49,7 @@ export const event: BotEvent = {
 		}
 
 		const config =
-			await getCachedGuildValue<DatabaseStructure.HoneypotSchema>(
+			await client.modules.guildConfigCache.getCachedGuildValue<DatabaseStructure.HoneypotSchema>(
 				`${message.guildId}.GUILD.HONEYPOT`
 			);
 		if (
@@ -63,6 +60,6 @@ export const event: BotEvent = {
 			return;
 		}
 
-		scheduleHoneypotTrigger(client, message);
+		client.modules.honeypotManager.scheduleHoneypotTrigger(client, message);
 	}
 };

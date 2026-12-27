@@ -22,7 +22,6 @@
 import { Client, VoiceState } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { sendLogCard } from "../../core/modules/logCard.js";
 
 export const event: BotEvent = {
 	name: "voiceStateUpdate",
@@ -61,7 +60,7 @@ export const event: BotEvent = {
 			text: string,
 			channelId: string | null
 		) =>
-			sendLogCard(Msgchannel, {
+			client.modules.logCard.sendLogCard(Msgchannel, {
 				kind,
 				emoji: client.iHorizon_Emojis.Voice_Channel,
 				title: data.logs_voice_title,

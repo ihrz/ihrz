@@ -31,7 +31,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
 
 /**
  * The ihorizon-logs channel is hidden from @everyone; without its own overwrite a bot that is not an administrator
@@ -101,8 +100,8 @@ export const subCommand: SubCommand = {
 			}
 
 			await interaction.editReply(
-				cardPayload(
-					notice(
+				client.modules.uiCard.cardPayload(
+					client.modules.uiCard.notice(
 						"success",
 						lang.setup_command_work.replace(
 							"${emoji_Yes}",

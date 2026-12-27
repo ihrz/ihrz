@@ -30,12 +30,6 @@ import {
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const fontStyles = {
 	Original: [
@@ -157,10 +151,13 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const intro = () =>
-			buildCard({
-				accent: ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: client.iHorizon_Emojis.Sparkles,
 				title: lang.caracteres_card_title,
 				description: lang.fun_caracteres_embed_desc.replace(
@@ -192,7 +189,7 @@ export const subCommand: SubCommand = {
 				selectMenu
 			);
 
-		const response = await sendCard(
+		const response = await client.modules.uiCard.sendCard(
 			client,
 			interaction,
 			intro().addActionRowComponents(row)
@@ -222,8 +219,8 @@ export const subCommand: SubCommand = {
 			picked = true;
 			await selectInteraction.update({
 				components: [
-					buildCard({
-						accent: ACCENT.success,
+					client.modules.uiCard.buildCard({
+						accent: client.modules.uiCard.ACCENT.success,
 						emoji: client.iHorizon_Emojis.Sparkles,
 						title: lang.caracteres_card_result_title.replace(
 							"${style}",

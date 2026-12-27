@@ -29,12 +29,6 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 import { SubCommand } from "../../../../types/command.js";
 
 export const subCommand: SubCommand = {
@@ -174,11 +168,11 @@ export const subCommand: SubCommand = {
 		);
 
 		const e = client.iHorizon_Emojis;
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.success,
 				emoji: e.Ticket_Role,
 				title: lang.temprole_card_title,
 				thumbnail: memberToAdd.displayAvatarURL({ size: 128 }),
@@ -222,7 +216,10 @@ export const subCommand: SubCommand = {
 							)
 						: null
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 

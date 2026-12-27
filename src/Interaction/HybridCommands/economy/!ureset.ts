@@ -22,9 +22,6 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
-import promptYesOrNo from "../../../core/functions/awaitingResponse.js";
-import { resetMemberSection } from "../../../core/modules/memberToolsManager.js";
-
 import { SubCommand } from "../../../../types/command.js";
 
 export const subCommand: SubCommand = {
@@ -46,7 +43,7 @@ export const subCommand: SubCommand = {
 		const opts = client.func.method.options(interaction, args);
 		const user = opts.member("user", 0) || interaction.member;
 
-		const response = await promptYesOrNo(interaction, {
+		const response = await client.func.awaitingResponse(interaction, {
 			content: lang.reset_ueconomy_are_you_sure,
 			noButton: lang.resetallinvites_no_button,
 			yesButton: lang.resetallinvites_yes_button,
@@ -54,7 +51,7 @@ export const subCommand: SubCommand = {
 		});
 
 		if (response) {
-			await resetMemberSection(
+			await client.modules.memberToolsManager.resetMemberSection(
 				client,
 				interaction.guild.id,
 				user.id,

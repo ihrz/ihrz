@@ -23,12 +23,6 @@ import { ButtonInteraction, TextInputStyle } from "discord.js";
 
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import {
-	canManageSuggestions,
-	suggestionOutcomeText,
-	updateSuggestion
-} from "../../../core/modules/suggestionManager.js";
 
 const STATUS_BY_ACTION = { accept: "accepted", deny: "denied" } as const;
 
@@ -45,7 +39,12 @@ export default async function (
 		`${interaction.guildId}.SUGGEST`
 	)) as DatabaseStructure.SuggestSchema | null;
 
-	if (!canManageSuggestions(interaction.member, config)) {
+	if (
+		!interaction.client.modules.suggestionManager.canManageSuggestions(
+			interaction.member,
+			config
+		)
+	) {
 		await interaction.reply({
 			content: lang.suggest_not_staff,
 			flags: [1 << 6]
@@ -53,47 +52,51 @@ export default async function (
 		return;
 	}
 
-	const submit = await iHorizonModalResolve(
-		{
-			customId: "selection_modal",
-			title: lang.suggest_modal_title,
-			deferUpdate: true,
-			fields: [
-				{
-					customId: "reason",
-					label: lang.suggest_modal_label,
-					style: TextInputStyle.Paragraph,
-					required: true,
-					maxLength: 1000,
-					minLength: 1
-				}
-			]
-		},
-		interaction
-	);
+	const submit =
+		await interaction.client.func.modalHelper.iHorizonModalResolve(
+			{
+				customId: "selection_modal",
+				title: lang.suggest_modal_title,
+				deferUpdate: true,
+				fields: [
+					{
+						customId: "reason",
+						label: lang.suggest_modal_label,
+						style: TextInputStyle.Paragraph,
+						required: true,
+						maxLength: 1000,
+						minLength: 1
+					}
+				]
+			},
+			interaction
+		);
 	if (!submit) return;
 
-	const result = await updateSuggestion(
-		interaction.client,
-		interaction.guild,
-		code,
-		{
-			status: action === "reply" ? undefined : STATUS_BY_ACTION[action],
-			reason: submit.fields.getTextInputValue("reason"),
-			moderator: interaction.user
-		},
-		lang
-	);
+	const result =
+		await interaction.client.modules.suggestionManager.updateSuggestion(
+			interaction.client,
+			interaction.guild,
+			code,
+			{
+				status:
+					action === "reply" ? undefined : STATUS_BY_ACTION[action],
+				reason: submit.fields.getTextInputValue("reason"),
+				moderator: interaction.user
+			},
+			lang
+		);
 
 	await submit
 		.followUp({
-			content: suggestionOutcomeText(
-				lang,
-				interaction.guildId,
-				interaction.channelId,
-				action,
-				result
-			),
+			content:
+				interaction.client.modules.suggestionManager.suggestionOutcomeText(
+					lang,
+					interaction.guildId,
+					interaction.channelId,
+					action,
+					result
+				),
 			flags: [1 << 6]
 		})
 		.catch(() => {});

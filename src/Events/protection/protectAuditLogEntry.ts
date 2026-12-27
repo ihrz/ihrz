@@ -21,11 +21,13 @@
 
 import { Client, Guild, GuildAuditLogsEntry } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { handleProtectionEntry } from "../../core/modules/protectionEngine.js";
 
 export const event: BotEvent = {
 	name: "guildAuditLogEntryCreate",
 	run: async (client: Client, entry: GuildAuditLogsEntry, guild: Guild) => {
-		await handleProtectionEntry(entry, guild);
+		await client.modules.protectionEngine.handleProtectionEntry(
+			entry,
+			guild
+		);
 	}
 };

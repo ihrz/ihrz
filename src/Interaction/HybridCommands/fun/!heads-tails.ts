@@ -23,12 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -42,17 +36,20 @@ export const subCommand: SubCommand = {
 			? lang.fun_coinflip_result_heads
 			: lang.fun_coinflip_result_tails;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.neutral,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: client.iHorizon_Emojis.Coin,
 				title: lang.fun_card_coinflip_title,
 				fields: [
 					{ label: lang.fun_label_result, value: `**${result}**` }
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

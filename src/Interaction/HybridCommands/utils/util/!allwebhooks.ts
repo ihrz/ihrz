@@ -33,14 +33,6 @@ import {
 } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	pageLabel,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 const PER_PAGE = 10;
 
@@ -67,7 +59,10 @@ export const subCommand: SubCommand = {
 		}
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const pages = Math.ceil(webhookArray.length / PER_PAGE);
 		let currentPage = 0;
 
@@ -89,13 +84,17 @@ export const subCommand: SubCommand = {
 				})
 				.join("\n");
 
-			const container = buildCard({
-				accent: ACCENT.info,
+			const container = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: e.Link_Icon,
 				title: lang.util_allwebhooks_embed_title,
 				description: `-# ${lang.allwebhooks_card_count.replace("${count}", String(webhookArray.length))}`,
 				blocks: [list],
-				footer: pageLabel(lang, currentPage, pages),
+				footer: client.modules.uiCard.pageLabel(
+					lang,
+					currentPage,
+					pages
+				),
 				signature
 			});
 
@@ -125,7 +124,11 @@ export const subCommand: SubCommand = {
 			return container.addActionRowComponents(row);
 		};
 
-		const message = await sendCard(client, interaction, render(false));
+		const message = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render(false)
+		);
 
 		const collector = message.createMessageComponentCollector({
 			time: 60_000 * 15,
@@ -151,7 +154,7 @@ export const subCommand: SubCommand = {
 				collector.stop("deleted");
 				await i.update({
 					components: [
-						notice(
+						client.modules.uiCard.notice(
 							"info",
 							`${e.Discord_Loading} ${lang.util_allwebhooks_deleting}`
 						)
@@ -172,7 +175,7 @@ export const subCommand: SubCommand = {
 				await message
 					.edit({
 						components: [
-							notice(
+							client.modules.uiCard.notice(
 								"success",
 								`${e.Yes} ${lang.util_allwebhooks_deleted.replace("${u}", String(u))}`
 							)

@@ -24,13 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	pageLabel,
-	sendPaginatedCard
-} from "../../../../core/modules/uiCard.js";
 
 const PER_PAGE = 10;
 
@@ -70,17 +63,20 @@ export const subCommand: SubCommand = {
 
 		const e = client.iHorizon_Emojis;
 		const pages = Math.ceil(roles_members.length / PER_PAGE);
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
-		await sendPaginatedCard({
+		await client.modules.uiCard.sendPaginatedCard({
 			client,
 			interaction,
 			lang,
 			pages,
 			timeoutMs: 1_60_000,
 			render: (page) =>
-				buildCard({
-					accent: role.color || ACCENT.info,
+				client.modules.uiCard.buildCard({
+					accent: role.color || client.modules.uiCard.ACCENT.info,
 					emoji: e.Ticket_Role,
 					title: lang.role_members_card_title.replace(
 						"${role}",
@@ -101,7 +97,7 @@ export const subCommand: SubCommand = {
 							})
 							.join("\n")
 					],
-					footer: pageLabel(lang, page, pages),
+					footer: client.modules.uiCard.pageLabel(lang, page, pages),
 					signature
 				})
 		});

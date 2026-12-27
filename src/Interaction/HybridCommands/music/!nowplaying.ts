@@ -23,8 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { openNowPlayingPanel } from "../../../core/modules/nowPlayingPanel.js";
-import { musicInUse } from "../../../core/modules/audioNode.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -43,14 +41,17 @@ export const subCommand: SubCommand = {
 
 		const player = client.player.getPlayer(interaction.guild.id);
 		// Paused counts: the panel resumes it.
-		if (!musicInUse(player) || !player?.queue.current) {
+		if (
+			!client.modules.audioNode.musicInUse(player) ||
+			!player?.queue.current
+		) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.nowplaying_no_queue
 			});
 			return;
 		}
 
-		await openNowPlayingPanel({
+		await client.modules.nowPlayingPanel.openNowPlayingPanel({
 			client,
 			lang,
 			guildId: interaction.guild.id,

@@ -34,24 +34,6 @@ import {
 	normalizeComponents,
 	type BackupComponent
 } from "../../../core/backup/src/components.js";
-import {
-	BACKUP_PANEL_TIMEOUT,
-	backupLoadRefusalText,
-	componentsLine,
-	componentsSelect,
-	isAuthor,
-	prepareBackupLoad,
-	runBackupLoad,
-	showCard
-} from "../../../core/modules/backupPanels.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 const SELECT = "backup-load-select";
 const CONFIRM = "backup-load-confirm";
@@ -77,44 +59,67 @@ export const subCommand: SubCommand = {
 		const authorId = interaction.member.user.id;
 		const emojis = client.iHorizon_Emojis;
 		const refuse = (content: string) =>
-			sendCard(client, interaction, notice("danger", content));
+			client.modules.uiCard.sendCard(
+				client,
+				interaction,
+				client.modules.uiCard.notice("danger", content)
+			);
 
 		const opts = client.func.method.options(interaction, args);
 		const backupID = opts.string("backup-id", 0);
 
-		const prepared = await prepareBackupLoad(
+		const prepared = await client.modules.backupPanels.prepareBackupLoad(
 			client,
 			guild,
 			authorId,
 			backupID
 		);
 		if (!prepared.ok) {
-			await refuse(backupLoadRefusalText(lang, prepared.reason));
+			await refuse(
+				client.modules.backupPanels.backupLoadRefusalText(
+					lang,
+					prepared.reason
+				)
+			);
 			return;
 		}
 		const { backup, available } = prepared;
 		let selected: BackupComponent[] = [...available];
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 
 		const render = () =>
-			buildCard({
-				accent: ACCENT.danger,
-				emoji: emojis.Backup_Restore,
-				title: lang.backup_load_title,
-				description: lang.backup_load_desc
-					.replace("${guildName}", backup.data.name)
-					.replace(
-						"${date}",
-						`<t:${Math.floor(backup.data.createdTimestamp / 1000)}:f>`
-					),
-				blocks: [
-					componentsLine(client, lang, selected),
-					lang.backup_load_warning
-				],
-				signature
-			})
+			client.modules.uiCard
+				.buildCard({
+					accent: client.modules.uiCard.ACCENT.danger,
+					emoji: emojis.Backup_Restore,
+					title: lang.backup_load_title,
+					description: lang.backup_load_desc
+						.replace("${guildName}", backup.data.name)
+						.replace(
+							"${date}",
+							`<t:${Math.floor(backup.data.createdTimestamp / 1000)}:f>`
+						),
+					blocks: [
+						client.modules.backupPanels.componentsLine(
+							client,
+							lang,
+							selected
+						),
+						lang.backup_load_warning
+					],
+					signature
+				})
 				.addActionRowComponents(
-					componentsSelect(client, lang, SELECT, selected, available)
+					client.modules.backupPanels.componentsSelect(
+						client,
+						lang,
+						SELECT,
+						selected,
+						available
+					)
 				)
 				.addActionRowComponents(
 					new ActionRowBuilder<ButtonBuilder>().addComponents(
@@ -130,14 +135,21 @@ export const subCommand: SubCommand = {
 					)
 				);
 
-		const message = await sendCard(client, interaction, render());
+		const message = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render()
+		);
 		const collector = message.createMessageComponentCollector({
-			time: BACKUP_PANEL_TIMEOUT
+			time: client.modules.backupPanels.BACKUP_PANEL_TIMEOUT
 		});
 		let settled = false;
 
 		collector.on("collect", async (i) => {
-			if (!(await isAuthor(i, authorId, lang))) return;
+			if (
+				!(await client.modules.backupPanels.isAuthor(i, authorId, lang))
+			)
+				return;
 
 			if (i.isStringSelectMenu() && i.customId === SELECT) {
 				selected = normalizeComponents(i.values);
@@ -150,14 +162,19 @@ export const subCommand: SubCommand = {
 
 			if (i.customId === CANCEL) {
 				await i.update({
-					components: [notice("info", lang.backup_not_load)]
+					components: [
+						client.modules.uiCard.notice(
+							"info",
+							lang.backup_not_load
+						)
+					]
 				});
 				return;
 			}
 
 			await i.update({
 				components: [
-					notice(
+					client.modules.uiCard.notice(
 						"info",
 						lang.backup_load_progress.replace(
 							"${emoji}",
@@ -168,21 +185,23 @@ export const subCommand: SubCommand = {
 			});
 
 			// Restoring channels deletes this one: the result goes by DM then.
-			const finish = async (card: ReturnType<typeof notice>) => {
+			const finish = async (
+				card: ReturnType<typeof client.modules.uiCard.notice>
+			) => {
 				if (message.channel && !selected.includes("channels")) {
-					await showCard(message, card);
+					await client.modules.backupPanels.showCard(message, card);
 					return;
 				}
 				const user = await client.users
 					.fetch(authorId)
 					.catch(() => null);
 				await user
-					?.send(cardPayload(card) as never)
+					?.send(client.modules.uiCard.cardPayload(card) as never)
 					.catch(() => undefined);
 			};
 
 			await finish(
-				await runBackupLoad(
+				await client.modules.backupPanels.runBackupLoad(
 					client,
 					lang,
 					guild,
@@ -196,9 +215,12 @@ export const subCommand: SubCommand = {
 
 		collector.on("end", async () => {
 			if (settled) return;
-			await showCard(
+			await client.modules.backupPanels.showCard(
 				message,
-				notice("warning", lang.backup_panel_expired)
+				client.modules.uiCard.notice(
+					"warning",
+					lang.backup_panel_expired
+				)
 			);
 		});
 	}

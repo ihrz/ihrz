@@ -29,16 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { SubCommand } from "../../../../types/command.js";
-import formatNumber from "../../../core/functions/numberBeautifuer.js";
-import { renderPodium } from "../../../core/modules/podiumCard.js";
-import { fetchAvatar } from "../../../core/modules/statsPage.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	pageLabel
-} from "../../../core/modules/uiCard.js";
-import { sendPaginatedCardWithFiles } from "../../../core/modules/economyCards.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -99,10 +89,13 @@ export const subCommand: SubCommand = {
 						.replace("${count}", String(array.length))
 						.replace(
 							"${wealth}",
-							`${formatNumber(array[userRank].totalWealth)}${e.Coin}`
+							`${client.func.numberBeautifuer(array[userRank].totalWealth)}${e.Coin}`
 						)
 				: lang.economy_leaderboard_not_ranked;
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 
 		const render = (page: number) => {
 			const startIndex = page * itemsPerPage;
@@ -111,8 +104,8 @@ export const subCommand: SubCommand = {
 				startIndex + itemsPerPage
 			);
 
-			return buildCard({
-				accent: ACCENT.warning,
+			return client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.warning,
 				emoji: e.Crown,
 				title: lang.economy_leaderboard_embed_title.replace(
 					"${guildName}",
@@ -136,12 +129,12 @@ export const subCommand: SubCommand = {
 											? "🥉"
 											: "💰";
 
-							return `${medal} \`#${globalIndex + 1}\` ${entry.user.toString()} · ${lang.var_total} **${formatNumber(entry.totalWealth)}**${e.Coin}\n-# ${lang.balance_embed_fields1_name} \`${formatNumber(entry.bank)}\` · ${lang.balance_embed_fields2_name} \`${formatNumber(entry.money)}\``;
+							return `${medal} \`#${globalIndex + 1}\` ${entry.user.toString()} · ${lang.var_total} **${client.func.numberBeautifuer(entry.totalWealth)}**${e.Coin}\n-# ${lang.balance_embed_fields1_name} \`${client.func.numberBeautifuer(entry.bank)}\` · ${lang.balance_embed_fields2_name} \`${client.func.numberBeautifuer(entry.money)}\``;
 						})
 						.join("\n"),
 					`${e.Stats} ${userRankText}`
 				],
-				footer: pageLabel(lang, page, totalPages),
+				footer: client.modules.uiCard.pageLabel(lang, page, totalPages),
 				signature
 			});
 		};
@@ -151,7 +144,7 @@ export const subCommand: SubCommand = {
 		const coinId = client.iHorizon_Emojis.Coin.match(/:(\d+)>$/)?.[1];
 		const podium = array.slice(0, 3);
 		const [badgeIcon, entries] = await Promise.all([
-			fetchAvatar(
+			client.modules.statsPage.fetchAvatar(
 				coinId
 					? `https://cdn.discordapp.com/emojis/${coinId}.png?size=64`
 					: null
@@ -159,17 +152,17 @@ export const subCommand: SubCommand = {
 			Promise.all(
 				podium.map(async (entry) => ({
 					name: entry.user.username || lang.profil_unknown,
-					avatar: await fetchAvatar(
+					avatar: await client.modules.statsPage.fetchAvatar(
 						entry.user.displayAvatarURL({
 							extension: "png",
 							size: 128
 						})
 					),
-					badge: formatNumber(entry.totalWealth || 0)
+					badge: client.func.numberBeautifuer(entry.totalWealth || 0)
 				}))
 			)
 		]);
-		const image = await renderPodium({
+		const image = await client.modules.podiumCard.renderPodium({
 			title: lang.economy_leaderboard_embed_title.replace(
 				"`${guildName}`",
 				interaction.guild.name + " "
@@ -181,7 +174,7 @@ export const subCommand: SubCommand = {
 
 		const attachment = new AttachmentBuilder(image, { name: "image.png" });
 
-		await sendPaginatedCardWithFiles({
+		await client.modules.economyCards.sendPaginatedCardWithFiles({
 			client,
 			interaction,
 			lang,

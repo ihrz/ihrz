@@ -38,12 +38,6 @@ import { LanguageData } from "../../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../../types/database_structure.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -73,7 +67,10 @@ export const subCommand: SubCommand = {
 		};
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
 		const channelSelectMenu = new ChannelSelectMenuBuilder()
 			.setCustomId("utils-autopublish-channel-selecter")
@@ -119,8 +116,10 @@ export const subCommand: SubCommand = {
 				)
 				.setEmoji(config.enabled ? e.No : e.Yes);
 
-			const container = buildCard({
-				accent: config.enabled ? ACCENT.success : ACCENT.info,
+			const container = client.modules.uiCard.buildCard({
+				accent: config.enabled
+					? client.modules.uiCard.ACCENT.success
+					: client.modules.uiCard.ACCENT.info,
 				emoji: e.News,
 				title: lang.autopublish_card_title,
 				description: lang.autopublish_card_desc,
@@ -155,7 +154,11 @@ export const subCommand: SubCommand = {
 		const refresh = () =>
 			og_response.edit({ components: [render()] }).catch(() => undefined);
 
-		const og_response = await sendCard(client, interaction, render());
+		const og_response = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render()
+		);
 
 		const collector = og_response.createMessageComponentCollector({
 			componentType: ComponentType.ChannelSelect,

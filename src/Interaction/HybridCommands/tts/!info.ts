@@ -28,7 +28,6 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { getTTSData } from "../../../core/modules/ttsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -44,7 +43,10 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const ttsData = await getTTSData(client, interaction.guild.id);
+		const ttsData = await client.modules.ttsManager.getTTSData(
+			client,
+			interaction.guild.id
+		);
 		const isActive = ttsData && ttsData.enabled;
 
 		const embed = new EmbedBuilder()

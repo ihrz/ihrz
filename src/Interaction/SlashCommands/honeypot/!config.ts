@@ -37,13 +37,6 @@ import {
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	HONEYPOT_CREDIT_URL,
-	HONEYPOT_EMBED_COLOR,
-	buildTrapMessage,
-	saveHoneypotConfig,
-	sendTrapEmbed
-} from "../../../core/modules/honeypotManager.js";
 
 function getDefaultHoneypotConfig(
 	guild: Guild
@@ -100,7 +93,7 @@ async function buildConfigEmbed(
 			: lang.var_none;
 
 	return new EmbedBuilder()
-		.setColor(HONEYPOT_EMBED_COLOR)
+		.setColor(client.modules.honeypotManager.HONEYPOT_EMBED_COLOR)
 		.setTitle(lang.honeypot_config_embed_title)
 		.setDescription(lang.honeypot_config_embed_desc)
 		.setThumbnail(
@@ -150,7 +143,7 @@ async function buildConfigEmbed(
 				name: lang.honeypot_config_embed_field_credit,
 				value: lang.honeypot_config_credit_value.replace(
 					"${url}",
-					HONEYPOT_CREDIT_URL
+					client.modules.honeypotManager.HONEYPOT_CREDIT_URL
 				),
 				inline: false
 			}
@@ -307,7 +300,11 @@ export const subCommand: SubCommand = {
 				}
 
 				config.createdBy = interaction.user.id;
-				await saveHoneypotConfig(client, interaction.guildId, config);
+				await client.modules.honeypotManager.saveHoneypotConfig(
+					client,
+					interaction.guildId,
+					config
+				);
 				await renderPanel();
 				return;
 			}
@@ -320,7 +317,11 @@ export const subCommand: SubCommand = {
 				config.action = i
 					.values[0] as DatabaseStructure.HoneypotSchema["action"];
 				config.createdBy = interaction.user.id;
-				await saveHoneypotConfig(client, interaction.guildId, config);
+				await client.modules.honeypotManager.saveHoneypotConfig(
+					client,
+					interaction.guildId,
+					config
+				);
 				await renderPanel();
 				return;
 			}
@@ -328,7 +329,7 @@ export const subCommand: SubCommand = {
 			if (!i.isButton()) return;
 
 			if (i.customId === "honeypot-config-preview") {
-				const preview = buildTrapMessage(
+				const preview = client.modules.honeypotManager.buildTrapMessage(
 					lang,
 					client.iHorizon_Emojis,
 					config.caughtCount ?? 0
@@ -341,11 +342,12 @@ export const subCommand: SubCommand = {
 			}
 
 			if (i.customId === "honeypot-config-send") {
-				const channel = await sendTrapEmbed(
-					interaction.guild,
-					config,
-					lang
-				);
+				const channel =
+					await client.modules.honeypotManager.sendTrapEmbed(
+						interaction.guild,
+						config,
+						lang
+					);
 
 				if (!channel) {
 					await i.reply({
@@ -356,7 +358,11 @@ export const subCommand: SubCommand = {
 				}
 
 				config.createdBy = interaction.user.id;
-				await saveHoneypotConfig(client, interaction.guildId, config);
+				await client.modules.honeypotManager.saveHoneypotConfig(
+					client,
+					interaction.guildId,
+					config
+				);
 				await renderPanel();
 				await i.reply({
 					content: lang.honeypot_config_send_success.replace(
@@ -372,7 +378,7 @@ export const subCommand: SubCommand = {
 				if (config.enabled) {
 					config.enabled = false;
 					config.createdBy = interaction.user.id;
-					await saveHoneypotConfig(
+					await client.modules.honeypotManager.saveHoneypotConfig(
 						client,
 						interaction.guildId,
 						config
@@ -393,11 +399,12 @@ export const subCommand: SubCommand = {
 					return;
 				}
 
-				const trapChannel = await sendTrapEmbed(
-					interaction.guild,
-					config,
-					lang
-				);
+				const trapChannel =
+					await client.modules.honeypotManager.sendTrapEmbed(
+						interaction.guild,
+						config,
+						lang
+					);
 
 				if (!trapChannel) {
 					await i.reply({
@@ -409,7 +416,11 @@ export const subCommand: SubCommand = {
 
 				config.enabled = true;
 				config.createdBy = interaction.user.id;
-				await saveHoneypotConfig(client, interaction.guildId, config);
+				await client.modules.honeypotManager.saveHoneypotConfig(
+					client,
+					interaction.guildId,
+					config
+				);
 				await renderPanel();
 				await i.reply({
 					content: lang.honeypot_config_enable_success.replace(

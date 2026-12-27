@@ -45,23 +45,6 @@ import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 import logger from "../../../core/logger.js";
-import { getDangerousPermissions } from "../../../core/functions/method/moderation.js";
-import { botSignature, fieldLines } from "../../../core/modules/uiCard.js";
-import {
-	altActionOf,
-	authRestoreReady,
-	evasionActionOf,
-	getVerifyConfig,
-	logChannelState,
-	refreshVerifyPanel,
-	retentionDays,
-	roleProblem,
-	roleProblemText,
-	sendVerifyPanel,
-	VERIFY_ACCENT,
-	verifyUrl,
-	vpnActionOf
-} from "../../../core/modules/verification.js";
 
 const COLLECTOR_MS = 10 * 60 * 1000;
 const ACCENT_OFF = 0x4f545c;
@@ -126,12 +109,18 @@ export const subCommand: SubCommand = {
 		const guild = interaction.guild;
 		const emojis = client.iHorizon_Emojis;
 		const path = `${guild.id}.GUILD.VERIFY`;
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 		const no = (text: string) =>
 			text.startsWith(emojis.No) ? text : `${emojis.No} ${text}`;
 		const yes = (text: string) => `${emojis.Yes} ${text}`;
 		const load = async (): Promise<Config> =>
-			(await getVerifyConfig(client, guild.id)) ?? {};
+			(await client.modules.verification.getVerifyConfig(
+				client,
+				guild.id
+			)) ?? {};
 
 		let flash: string | null = null;
 		let setting: Setting = "role";
@@ -145,7 +134,8 @@ export const subCommand: SubCommand = {
 				? `<@&${config.roleId}>`
 				: lang.verify_cfg_role_none;
 			const broken =
-				!!config.roleId && !!roleProblem(guild, config.roleId);
+				!!config.roleId &&
+				!!client.modules.verification.roleProblem(guild, config.roleId);
 			return {
 				role: broken ? `${role} ${emojis.No}` : role,
 				remove_role: config.removeRoleId
@@ -157,10 +147,19 @@ export const subCommand: SubCommand = {
 				panel: config.panel
 					? `<#${config.panel.channelId}>`
 					: lang.verify_panel_missing,
-				alt: lang[`verify_action_${altActionOf(config)}`],
-				evasion: lang[`verify_action_${evasionActionOf(config)}`],
-				vpn: lang[`verify_action_${vpnActionOf(config)}`],
-				retention: days(retentionDays(config)),
+				alt: lang[
+					`verify_action_${client.modules.verification.altActionOf(config)}`
+				],
+				evasion:
+					lang[
+						`verify_action_${client.modules.verification.evasionActionOf(config)}`
+					],
+				vpn: lang[
+					`verify_action_${client.modules.verification.vpnActionOf(config)}`
+				],
+				retention: days(
+					client.modules.verification.retentionDays(config)
+				),
 				dm: onOff(config.notifyMember !== false),
 				authrestore: !config.authRestore
 					? lang.var_no
@@ -212,7 +211,7 @@ export const subCommand: SubCommand = {
 					}))
 				);
 			if (setting === "retention") {
-				const now = retentionDays(config);
+				const now = client.modules.verification.retentionDays(config);
 				return options(
 					[...new Set([...RETENTION_CHOICES, now])]
 						.sort((a, b) => a - b)
@@ -234,9 +233,9 @@ export const subCommand: SubCommand = {
 				);
 			}
 			const now = {
-				alt: altActionOf,
-				evasion: evasionActionOf,
-				vpn: vpnActionOf
+				alt: client.modules.verification.altActionOf,
+				evasion: client.modules.verification.evasionActionOf,
+				vpn: client.modules.verification.vpnActionOf
 			}[setting](config);
 			return options(
 				ACTIONS[setting].map((a) => [a, lang[`verify_action_${a}`]]),
@@ -246,11 +245,13 @@ export const subCommand: SubCommand = {
 
 		const build = async (ended = false): Promise<ContainerBuilder> => {
 			const config = await load();
-			const ready = await authRestoreReady(guild.id);
+			const ready = await client.modules.verification.authRestoreReady(
+				guild.id
+			);
 			const on = !!config.enabled && !!config.roleId;
 			const values = valueOf(config, ready);
 			const container = new ContainerBuilder().setAccentColor(
-				on ? VERIFY_ACCENT : ACCENT_OFF
+				on ? client.modules.verification.VERIFY_ACCENT : ACCENT_OFF
 			);
 			const say = (text: string) =>
 				container.addTextDisplayComponents(
@@ -272,7 +273,7 @@ export const subCommand: SubCommand = {
 			);
 			line();
 			say(
-				fieldLines(
+				client.modules.uiCard.fieldLines(
 					SETTINGS.map((s) => ({
 						label: lang[`verify_field_${s}`],
 						value: values[s]
@@ -281,7 +282,12 @@ export const subCommand: SubCommand = {
 			);
 			// Held members wait in /verify pending either way, but nobody is
 			// alerted without a log channel the bot can post in.
-			const log = on ? await logChannelState(guild, config) : undefined;
+			const log = on
+				? await client.modules.verification.logChannelState(
+						guild,
+						config
+					)
+				: undefined;
 			if (log === null) {
 				line();
 				say(lang.verify_setup_no_log);
@@ -341,7 +347,7 @@ export const subCommand: SubCommand = {
 					.setStyle(ButtonStyle.Secondary)
 					.setDisabled(!config.panel)
 			];
-			const url = verifyUrl(client, guild.id);
+			const url = client.modules.verification.verifyUrl(client, guild.id);
 			if (url)
 				buttons.push(
 					new ButtonBuilder()
@@ -390,12 +396,21 @@ export const subCommand: SubCommand = {
 
 		/** Why a role can't be chosen, with the permissions that make it unsafe. */
 		const refuseRole = (roleId: string, given: boolean) => {
-			const problem = roleProblem(guild, roleId, given);
+			const problem = client.modules.verification.roleProblem(
+				guild,
+				roleId,
+				given
+			);
 			if (!problem) return null;
-			const text = roleProblemText(lang, problem, roleId);
+			const text = client.modules.verification.roleProblemText(
+				lang,
+				problem,
+				roleId
+			);
 			if (problem !== "dangerous") return no(text);
 			const role = guild.roles.cache.get(roleId)!;
-			const names = getDangerousPermissions(lang)
+			const names = client.func.method
+				.getDangerousPermissions(lang)
 				.filter((p) => role.permissions.has(p.flag, false))
 				.map((p) => p.name);
 			return no(`${text}\n-# ${names.join(", ")}`);
@@ -430,7 +445,7 @@ export const subCommand: SubCommand = {
 				return false;
 			}
 			try {
-				const panel = await sendVerifyPanel(
+				const panel = await client.modules.verification.sendVerifyPanel(
 					client,
 					guild,
 					channelId,
@@ -498,7 +513,11 @@ export const subCommand: SubCommand = {
 			if (setting === "retention") {
 				await save("retentionDays", Number(value));
 				// The posted message says how long prints are kept.
-				await refreshVerifyPanel(client, guild, lang);
+				await client.modules.verification.refreshVerifyPanel(
+					client,
+					guild,
+					lang
+				);
 				return true;
 			}
 			if (setting === "dm" || setting === "authrestore") {
@@ -506,7 +525,9 @@ export const subCommand: SubCommand = {
 				if (
 					setting === "authrestore" &&
 					value === "on" &&
-					!(await authRestoreReady(guild.id))
+					!(await client.modules.verification.authRestoreReady(
+						guild.id
+					))
 				)
 					flash = no(lang.verify_setup_authrestore_missing);
 				return true;

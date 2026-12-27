@@ -19,11 +19,12 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { CreateTicketChannelV2 } from "../../../core/modules/ticketsManager.js";
 import { ButtonInteraction } from "discord.js";
 
 // Button of a simple-mode ticket panel (see /ticket panel). A deleted panel is
 // answered there (CreateTicketChannelV2).
 export default async function (interaction: ButtonInteraction<"cached">) {
-	await CreateTicketChannelV2(interaction);
+	await interaction.client.modules.ticketsManager.CreateTicketChannelV2(
+		interaction
+	);
 }

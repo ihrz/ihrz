@@ -27,14 +27,7 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 import { SubCommand } from "../../../../types/command.js";
-import { unmuteAll } from "../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -50,7 +43,10 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const result = await unmuteAll(interaction.member as GuildMember, lang);
+		const result = await client.modules.moderationOps.unmuteAll(
+			interaction.member as GuildMember,
+			lang
+		);
 
 		if (!result.ok) {
 			await client.func.method.interactionSend(interaction, {
@@ -66,11 +62,11 @@ export const subCommand: SubCommand = {
 		}
 
 		const e = client.iHorizon_Emojis;
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.success,
 				emoji: e.Unlock,
 				title: lang.mutelist_card_cleared_title,
 				description: lang.mutelist_card_cleared_desc.replace(
@@ -84,7 +80,10 @@ export const subCommand: SubCommand = {
 						value: interaction.member.toString()
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

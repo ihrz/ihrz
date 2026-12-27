@@ -29,10 +29,7 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import logger from "../../../core/logger.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	setMusicLoop,
-	RepeatMode
-} from "../../../core/modules/musicControls.js";
+import { RepeatMode } from "../../../core/modules/musicControls.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -54,7 +51,7 @@ export const subCommand: SubCommand = {
 		const mode = opts.string("mode", 0) as RepeatMode;
 
 		try {
-			const result = await setMusicLoop(
+			const result = await client.modules.musicControls.setMusicLoop(
 				client,
 				interaction.member as GuildMember,
 				mode

@@ -23,12 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -57,11 +51,11 @@ export const subCommand: SubCommand = {
 				client.func.random.secureRandomInt(0, reponses.length - 1)
 			];
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: client.iHorizon_Emojis.Thinking,
 				title: lang.question_card_title.replace(
 					"${author}",
@@ -71,7 +65,10 @@ export const subCommand: SubCommand = {
 					{ label: lang.question_label_question, value: question },
 					{ label: lang.question_label_answer, value: answer }
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

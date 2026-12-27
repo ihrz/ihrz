@@ -23,8 +23,6 @@ import { Client, ChatInputCommandInteraction, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { releaseLeash } from "../../../core/modules/memberToolsManager.js";
-
 import { SubCommand } from "../../../../types/command.js";
 
 export const subCommand: SubCommand = {
@@ -46,7 +44,7 @@ export const subCommand: SubCommand = {
 		const opts = client.func.method.options(interaction, args);
 		const user = opts.member("member", 0)!;
 
-		const released = await releaseLeash(
+		const released = await client.modules.memberToolsManager.releaseLeash(
 			client,
 			interaction.guild.id,
 			interaction.member.user.id,

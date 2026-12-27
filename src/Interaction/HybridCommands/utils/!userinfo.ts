@@ -31,18 +31,8 @@ import {
 	GuildMember
 } from "discord.js";
 
-import { axios } from "../../../core/functions/axios.js";
 import { SubCommand } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { createOauth2LinkWithoutGuild } from "../../../core/functions/authRestoreHelper.js";
-import * as apiUrlParser from "../../../core/functions/apiUrlParser.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -208,7 +198,7 @@ export const subCommand: SubCommand = {
 		}
 
 		async function getVencordDonator(userId: string): Promise<boolean> {
-			const result = await axios
+			const result = await client.func.axios.axios
 				.get("https://badges.vencord.dev/badges.json", { timeout: 833 })
 				.catch(() => null);
 			if (result?.status !== 200) return false;
@@ -217,7 +207,7 @@ export const subCommand: SubCommand = {
 
 		async function getEquiboAndOthersData(userId: string): Promise<string> {
 			const badges = new Set<string>();
-			const result = await axios
+			const result = await client.func.axios.axios
 				.get(`https://badges.equicord.org/${userId}`, { timeout: 833 })
 				.catch(() => null);
 			if (result?.status !== 200) return "";
@@ -263,10 +253,10 @@ export const subCommand: SubCommand = {
 		}
 
 		// A V2 placeholder, so the final card can replace it with components only.
-		const originalInteraction = await sendCard(
+		const originalInteraction = await client.modules.uiCard.sendCard(
 			client,
 			interaction as ChatInputCommandInteraction<"cached">,
-			notice(
+			client.modules.uiCard.notice(
 				"info",
 				`${client.iHorizon_Emojis.Discord_Loading} ${lang.userinfo_card_loading}`
 			)
@@ -274,7 +264,7 @@ export const subCommand: SubCommand = {
 
 		async function sendMessage(user: User) {
 			const user_1 = (
-				await axios.get(
+				await client.func.axios.axios.get(
 					`https://discord.com/api/v10/users/${user?.id}`,
 					{
 						headers: {
@@ -322,7 +312,7 @@ export const subCommand: SubCommand = {
 			const nitroValue =
 				nitro.type ||
 				(client.config.api.HorizonGateway?.startsWith("http")
-					? `[${lang.userinfo_var_notfound}](${createOauth2LinkWithoutGuild(
+					? `[${lang.userinfo_var_notfound}](${client.func.authRestoreHelper.createOauth2LinkWithoutGuild(
 							{
 								clientId: client.user?.id,
 								scope: "identify"
@@ -338,8 +328,9 @@ export const subCommand: SubCommand = {
 					.slice(0, 37)
 					.join(" ") || lang.var_none;
 
-			const container = buildCard({
-				accent: user_1.accent_color ?? ACCENT.info,
+			const container = client.modules.uiCard.buildCard({
+				accent:
+					user_1.accent_color ?? client.modules.uiCard.ACCENT.info,
 				emoji: e.Ticket_User,
 				title: user.displayName || user.username,
 				description: `${user}`,
@@ -386,7 +377,10 @@ export const subCommand: SubCommand = {
 							)
 						: null
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			});
 			container.addActionRowComponents(
 				new ActionRowBuilder<ButtonBuilder>().addComponents(
@@ -412,9 +406,9 @@ export const subCommand: SubCommand = {
 			try {
 				let input: number | undefined;
 				if (client.config.api.HorizonGateway?.startsWith("http")) {
-					const result = await axios.post(
-						apiUrlParser.HorizonGatewayInternal(
-							apiUrlParser.GatewayMethod.UserInfo
+					const result = await client.func.axios.axios.post(
+						client.func.apiUrlParser.HorizonGatewayInternal(
+							client.func.apiUrlParser.GatewayMethod.UserInfo
 						),
 						{
 							userId: member.id,

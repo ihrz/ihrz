@@ -26,7 +26,6 @@ import {
 	Message
 } from "discord.js";
 
-import { TicketTranscript } from "../../../core/modules/ticketsManager.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
@@ -56,6 +55,6 @@ export const subCommand: SubCommand = {
 			});
 			return;
 		}
-		await TicketTranscript(interaction);
+		await client.modules.ticketsManager.TicketTranscript(interaction);
 	}
 };

@@ -22,8 +22,6 @@
 import { Client, Message } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { getTTSData, speakTTS } from "../../core/modules/ttsManager.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 const DETECTORS: Array<{ regex: RegExp; locale: string }> = [
 	{ regex: /[а-яА-ЯёЁ]/g, locale: "ru-RU" },
@@ -50,9 +48,10 @@ async function getServerLocale(
 	client: Client,
 	guildId: string
 ): Promise<string | null> {
-	const serverLang = (await getCachedGuildValue(
-		`${guildId}.GUILD.LANG.lang`
-	)) as string | null;
+	const serverLang =
+		(await client.modules.guildConfigCache.getCachedGuildValue(
+			`${guildId}.GUILD.LANG.lang`
+		)) as string | null;
 	return serverLang || null;
 }
 
@@ -70,7 +69,10 @@ export const event: BotEvent = {
 	run: async (client: Client, message: Message) => {
 		if (!message.guild || message.author.bot) return;
 
-		const ttsData = await getTTSData(client, message.guild.id);
+		const ttsData = await client.modules.ttsManager.getTTSData(
+			client,
+			message.guild.id
+		);
 		if (!ttsData || !ttsData.enabled) return;
 
 		if (message.channel.id !== ttsData.textChannelId) return;
@@ -98,7 +100,12 @@ export const event: BotEvent = {
 			detectedLocale || ttsData.lang || serverLocale || "en-US";
 
 		if (!isUrl(message.content)) {
-			await speakTTS(client, message.guild.id, text, locale);
+			await client.modules.ttsManager.speakTTS(
+				client,
+				message.guild.id,
+				text,
+				locale
+			);
 		}
 	}
 };

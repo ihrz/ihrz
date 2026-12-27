@@ -42,7 +42,6 @@ import {
 
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
 
 const PANEL_ACCENT = 0xed8bbe;
 const PANEL_COLLECTOR_TIME = 1_250_000 * 2;
@@ -357,7 +356,7 @@ export async function tempvoiceConfigPanel(
 	}
 
 	async function askName(i: StringSelectMenuInteraction) {
-		const modal = await iHorizonModalResolve(
+		const modal = await client.func.modalHelper.iHorizonModalResolve(
 			{
 				customId: "tempvoice_cfg_name_modal",
 				title: lang.tempvoice_cfg_modal_title,

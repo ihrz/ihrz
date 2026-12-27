@@ -27,14 +27,7 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 import { SubCommand } from "../../../../types/command.js";
-import { tempmuteMember } from "../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -84,7 +77,7 @@ export const subCommand: SubCommand = {
 			lang
 		);
 
-		const result = await tempmuteMember(
+		const result = await client.modules.moderationOps.tempmuteMember(
 			interaction.member as GuildMember,
 			tomute,
 			mutetimeMS,
@@ -124,11 +117,11 @@ export const subCommand: SubCommand = {
 
 		const mutedUntil = result.mutedUntil;
 		const e = client.iHorizon_Emojis;
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.danger,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.danger,
 				emoji: e.Mute,
 				title: lang.tempmute_card_title,
 				thumbnail: tomute.displayAvatarURL({ size: 128 }),
@@ -169,7 +162,10 @@ export const subCommand: SubCommand = {
 							)
 						: null
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 

@@ -23,7 +23,6 @@ import { ChatInputCommandInteraction, Client } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -85,8 +84,8 @@ export const subCommand: SubCommand = {
 			);
 
 			await interaction.editReply(
-				cardPayload(
-					notice(
+				client.modules.uiCard.cardPayload(
+					client.modules.uiCard.notice(
 						"success",
 						lang.too_new_account_logEmbed_desc_on_enable
 							.replace("${author}", interaction.user.toString())
@@ -121,8 +120,8 @@ export const subCommand: SubCommand = {
 			);
 
 			await interaction.editReply(
-				cardPayload(
-					notice(
+				client.modules.uiCard.cardPayload(
+					client.modules.uiCard.notice(
 						"success",
 						lang.too_new_account_command_work_on_disable.replace(
 							"${author}",

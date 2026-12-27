@@ -23,7 +23,6 @@ import { ApplicationCommandOptionType, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
-import * as apiUrlParser from "../../../core/functions/apiUrlParser.js";
 import { apiTable } from "../../../Events/client/ready.js";
 
 // One entry of `api/WH_SEC` (written by the gateway's securewebhook route).
@@ -176,8 +175,8 @@ export const command: Command = {
 			}
 
 			const req = await fetch(
-				apiUrlParser.HorizonGatewayInternal(
-					apiUrlParser.GatewayMethod.SecureWebhook
+				client.func.apiUrlParser.HorizonGatewayInternal(
+					client.func.apiUrlParser.GatewayMethod.SecureWebhook
 				),
 				{
 					method: "POST",
@@ -235,8 +234,8 @@ export const command: Command = {
 			}
 
 			const req = await fetch(
-				apiUrlParser.HorizonGatewayInternal(
-					apiUrlParser.GatewayMethod.SecureWebhook
+				client.func.apiUrlParser.HorizonGatewayInternal(
+					client.func.apiUrlParser.GatewayMethod.SecureWebhook
 				),
 				{
 					method: "POST",

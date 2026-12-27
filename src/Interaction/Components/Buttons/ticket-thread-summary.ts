@@ -21,9 +21,6 @@
 
 import { ButtonInteraction, ChannelType, MessageFlags } from "discord.js";
 
-import { isModuleDisabled } from "../../../core/functions/moduleToggle.js";
-import { threadTicketSummary } from "../../../core/modules/ticketThreads.js";
-
 // The hub of a threads' channel: the tickets the member can see, privately.
 export default async function (interaction: ButtonInteraction<"cached">) {
 	const channel = interaction.channel;
@@ -32,7 +29,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		interaction.guildId
 	);
 	if (
-		await isModuleDisabled(
+		await interaction.client.func.moduleToggle.isModuleDisabled(
 			interaction.client,
 			interaction.guildId,
 			"ticket"
@@ -46,6 +43,10 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 	}
 	await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 	await interaction.editReply(
-		await threadTicketSummary(interaction.member, channel, lang)
+		await interaction.client.modules.ticketThreads.threadTicketSummary(
+			interaction.member,
+			channel,
+			lang
+		)
 	);
 }

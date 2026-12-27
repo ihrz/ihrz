@@ -30,13 +30,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import { banUser } from "../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -69,7 +62,7 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const result = await banUser(
+		const result = await client.modules.moderationOps.banUser(
 			interaction.member as GuildMember,
 			member,
 			reason,
@@ -102,33 +95,38 @@ export const subCommand: SubCommand = {
 		}
 
 		const e = client.iHorizon_Emojis;
-		await sendCard(
-			client,
-			interaction,
-			buildCard({
-				accent: ACCENT.danger,
-				emoji: e.Ban_Hammer,
-				title: lang.ban_card_title,
-				thumbnail: member.displayAvatarURL({ size: 128 }),
-				fields: [
-					{
-						emoji: e.Ticket_User,
-						label: lang.utils_label_member,
-						value: `${member} (\`${member.id}\`)`
-					},
-					{
-						emoji: e.Security,
-						label: lang.mod_label_moderator,
-						value: interaction.member!.toString()
-					},
-					{
-						emoji: e.Paper,
-						label: lang.var_reason,
-						value: reason || lang.var_no_set
-					}
-				],
-				signature: await botSignature(client, interaction.guildId)
-			})
-		).catch(() => {});
+		await client.modules.uiCard
+			.sendCard(
+				client,
+				interaction,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.danger,
+					emoji: e.Ban_Hammer,
+					title: lang.ban_card_title,
+					thumbnail: member.displayAvatarURL({ size: 128 }),
+					fields: [
+						{
+							emoji: e.Ticket_User,
+							label: lang.utils_label_member,
+							value: `${member} (\`${member.id}\`)`
+						},
+						{
+							emoji: e.Security,
+							label: lang.mod_label_moderator,
+							value: interaction.member!.toString()
+						},
+						{
+							emoji: e.Paper,
+							label: lang.var_reason,
+							value: reason || lang.var_no_set
+						}
+					],
+					signature: await client.modules.uiCard.botSignature(
+						client,
+						interaction.guildId
+					)
+				})
+			)
+			.catch(() => {});
 	}
 };

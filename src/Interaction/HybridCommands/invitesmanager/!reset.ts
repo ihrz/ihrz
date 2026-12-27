@@ -30,16 +30,6 @@ import {
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { resetGuildInvites } from "../../../core/modules/memberToolsManager.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-
 import { SubCommand } from "../../../../types/command.js";
 
 export const subCommand: SubCommand = {
@@ -60,31 +50,40 @@ export const subCommand: SubCommand = {
 		const e = client.iHorizon_Emojis;
 		// Same prompt as promptYesOrNo (same buttons, no timeout), as a card:
 		// the answer replaces it, and a Components V2 message stays V2.
-		const prompt = buildCard({
-			accent: ACCENT.danger,
-			emoji: e.Warning_Icon,
-			title: lang.invites_reset_title,
-			description: lang.resetallinvites_warning_msg,
-			signature: await botSignature(client, interaction.guildId)
-		}).addActionRowComponents(
-			new ActionRowBuilder<ButtonBuilder>().addComponents(
-				new ButtonBuilder()
-					.setCustomId("yes")
-					.setStyle(ButtonStyle.Danger)
-					.setLabel(lang.resetallinvites_yes_button),
-				new ButtonBuilder()
-					.setCustomId("blank1")
-					.setStyle(ButtonStyle.Secondary)
-					.setLabel("<   >")
-					.setDisabled(true),
-				new ButtonBuilder()
-					.setCustomId("no")
-					.setStyle(ButtonStyle.Success)
-					.setLabel(lang.resetallinvites_no_button)
-			)
-		);
+		const prompt = client.modules.uiCard
+			.buildCard({
+				accent: client.modules.uiCard.ACCENT.danger,
+				emoji: e.Warning_Icon,
+				title: lang.invites_reset_title,
+				description: lang.resetallinvites_warning_msg,
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
+			})
+			.addActionRowComponents(
+				new ActionRowBuilder<ButtonBuilder>().addComponents(
+					new ButtonBuilder()
+						.setCustomId("yes")
+						.setStyle(ButtonStyle.Danger)
+						.setLabel(lang.resetallinvites_yes_button),
+					new ButtonBuilder()
+						.setCustomId("blank1")
+						.setStyle(ButtonStyle.Secondary)
+						.setLabel("<   >")
+						.setDisabled(true),
+					new ButtonBuilder()
+						.setCustomId("no")
+						.setStyle(ButtonStyle.Success)
+						.setLabel(lang.resetallinvites_no_button)
+				)
+			);
 
-		const sent = await sendCard(client, interaction, prompt);
+		const sent = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			prompt
+		);
 		const choice = await sent.awaitMessageComponent({
 			componentType: ComponentType.Button,
 			filter: (x) => x.user.id === interaction.member?.user.id
@@ -93,10 +92,13 @@ export const subCommand: SubCommand = {
 		await choice.deferUpdate();
 
 		if (choice.customId === "yes") {
-			await resetGuildInvites(client, interaction.guild.id);
+			await client.modules.memberToolsManager.resetGuildInvites(
+				client,
+				interaction.guild.id
+			);
 			await choice.editReply(
-				cardPayload(
-					notice(
+				client.modules.uiCard.cardPayload(
+					client.modules.uiCard.notice(
 						"success",
 						`${e.Yes} ${lang.resetallinvites_succes_on_delete}`
 					)
@@ -112,8 +114,8 @@ export const subCommand: SubCommand = {
 			});
 		} else {
 			await choice.editReply(
-				cardPayload(
-					notice(
+				client.modules.uiCard.cardPayload(
+					client.modules.uiCard.notice(
 						"info",
 						`${e.No} ${lang.setjoinroles_action_canceled}`
 					)

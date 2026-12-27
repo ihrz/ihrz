@@ -23,8 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
-import { editMemberMoney } from "../../../core/modules/memberToolsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -46,10 +44,10 @@ export const subCommand: SubCommand = {
 		const amount = opts.number("amount", 0) as number;
 		const user = await opts.user("member", 1);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"success",
 				`${client.iHorizon_Emojis.Yes} ${lang.addmoney_command_work
 					.replace("${userId}", user?.id as string)
@@ -57,7 +55,7 @@ export const subCommand: SubCommand = {
 			)
 		);
 
-		await editMemberMoney(
+		await client.modules.memberToolsManager.editMemberMoney(
 			client,
 			interaction.guild.id,
 			user?.id as string,

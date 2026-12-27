@@ -22,7 +22,6 @@
 import { Client, DMChannel, NonThreadGuildBasedChannel } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { handleH247ChannelDelete } from "../../core/modules/h247Manager.js";
 
 export const event: BotEvent = {
 	name: "channelDelete",
@@ -32,6 +31,10 @@ export const event: BotEvent = {
 	) => {
 		if (channel.isDMBased()) return;
 
-		await handleH247ChannelDelete(client, channel.guild.id, channel.id);
+		await client.modules.h247Manager.handleH247ChannelDelete(
+			client,
+			channel.guild.id,
+			channel.id
+		);
 	}
 };

@@ -23,12 +23,7 @@ import { ChatInputCommandInteraction, Client } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	LASTFM_PERIODS,
-	LastFMPeriod,
-	lastfmOverviewCard
-} from "../../../core/modules/lastfmCards.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
+import { LastFMPeriod } from "../../../core/modules/lastfmCards.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -38,15 +33,18 @@ export const subCommand: SubCommand = {
 	) => {
 		const target = interaction.options.getUser("user") ?? interaction.user;
 		const raw = interaction.options.getString("period");
-		const period: LastFMPeriod = LASTFM_PERIODS.includes(
-			raw as LastFMPeriod
-		)
-			? (raw as LastFMPeriod)
-			: "7day";
+		const period: LastFMPeriod =
+			client.modules.lastfmCards.LASTFM_PERIODS.includes(
+				raw as LastFMPeriod
+			)
+				? (raw as LastFMPeriod)
+				: "7day";
 		const reply = (content: string) =>
 			client.func.method.interactionSend(
 				interaction,
-				cardPayload(notice("warning", content)) as never
+				client.modules.uiCard.cardPayload(
+					client.modules.uiCard.notice("warning", content)
+				) as never
 			);
 
 		if (!client.lastFMScrobbler.isConfigured()) {
@@ -65,7 +63,7 @@ export const subCommand: SubCommand = {
 				)
 			);
 		}
-		const card = await lastfmOverviewCard(
+		const card = await client.modules.lastfmCards.lastfmOverviewCard(
 			settings.username,
 			target.toString(),
 			period,
@@ -74,7 +72,7 @@ export const subCommand: SubCommand = {
 		if (!card) return reply(lang.lastfm_overview_unavailable);
 		await client.func.method.interactionSend(
 			interaction,
-			cardPayload(card) as never
+			client.modules.uiCard.cardPayload(card) as never
 		);
 	}
 };

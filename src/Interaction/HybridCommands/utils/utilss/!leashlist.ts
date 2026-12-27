@@ -22,20 +22,8 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../../types/languageData.js";
-import {
-	activeLeashes as filterActiveLeashes,
-	getLeashConfig,
-	getLeashes
-} from "../../../../core/modules/memberToolsManager.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	pageLabel,
-	sendPaginatedCard
-} from "../../../../core/modules/uiCard.js";
 
 const PER_PAGE = 10;
 
@@ -54,12 +42,19 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const { maxLeashTime } = await getLeashConfig(
+		const { maxLeashTime } =
+			await client.modules.memberToolsManager.getLeashConfig(
+				client,
+				interaction.guild.id
+			);
+		const fetchedData = await client.modules.memberToolsManager.getLeashes(
 			client,
 			interaction.guild.id
 		);
-		const fetchedData = await getLeashes(client, interaction.guild.id);
-		const activeLeashes = filterActiveLeashes(fetchedData, maxLeashTime);
+		const activeLeashes = client.modules.memberToolsManager.activeLeashes(
+			fetchedData,
+			maxLeashTime
+		);
 
 		if (activeLeashes.length !== fetchedData.length) {
 			await client.db.set(
@@ -80,17 +75,20 @@ export const subCommand: SubCommand = {
 
 		const e = client.iHorizon_Emojis;
 		const pages = Math.ceil(activeLeashes.length / PER_PAGE);
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
-		await sendPaginatedCard({
+		await client.modules.uiCard.sendPaginatedCard({
 			client,
 			interaction,
 			lang,
 			pages,
 			timeoutMs: 60_000 * 15,
 			render: (page) =>
-				buildCard({
-					accent: ACCENT.info,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.info,
 					emoji: e.Link_Icon,
 					title: lang.util_leashlist_embed_title,
 					description: `-# ${lang.util_leashlist_card_count.replace("${count}", String(activeLeashes.length))}`,
@@ -105,7 +103,7 @@ export const subCommand: SubCommand = {
 							})
 							.join("\n")
 					],
-					footer: pageLabel(lang, page, pages),
+					footer: client.modules.uiCard.pageLabel(lang, page, pages),
 					signature
 				})
 		});

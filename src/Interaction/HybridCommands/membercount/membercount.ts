@@ -50,13 +50,7 @@ import {
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { Command } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { botSignature, fieldLines } from "../../../core/modules/uiCard.js";
-import {
-	COUNTERS,
-	counterName,
-	guildCounts,
-	type CounterKey
-} from "../../../core/modules/memberCountManager.js";
+import { type CounterKey } from "../../../core/modules/memberCountManager.js";
 
 const COLLECTOR_MS = 10 * 60 * 1000;
 const MODAL_MS = 5 * 60 * 1000;
@@ -124,7 +118,10 @@ export const command: Command = {
 		const emojis = client.iHorizon_Emojis;
 		const authorId = client.func.method.authorOf(interaction).id;
 		const path = `${guild.id}.GUILD.MCOUNT`;
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 		const yes = (text: string) => `${emojis.Yes} ${text}`;
 		const load = async (): Promise<Counters> =>
 			((await client.db.get(path)) as Counters | null) ?? {};
@@ -134,7 +131,9 @@ export const command: Command = {
 
 		const label = (key: CounterKey) => lang[`membercount_counter_${key}`];
 		const placeholderOf = (key: CounterKey) =>
-			COUNTERS.find((c) => c.key === key)!.placeholder;
+			client.modules.memberCountManager.COUNTERS.find(
+				(c) => c.key === key
+			)!.placeholder;
 		const templateOf = (key: CounterKey, data?: Counter) =>
 			data?.name || lang[`membercount_default_${key}`];
 		const channelOf = (data?: Counter) =>
@@ -150,15 +149,20 @@ export const command: Command = {
 			if (!data?.channel) return lang.membercount_value_off;
 			if (!channelOf(data))
 				return `${emojis.No} ${lang.membercount_value_gone}`;
-			const name = counterName(templateOf(key, data), counts[key]);
+			const name = client.modules.memberCountManager.counterName(
+				templateOf(key, data),
+				counts[key]
+			);
 			return `<#${data.channel}> · \`${name.replaceAll("`", "'")}\`${data.enable ? "" : ` · ${lang.membercount_value_paused}`}`;
 		};
 
 		const build = async (ended = false): Promise<ContainerBuilder> => {
 			const counters = await load();
 			// Once per card: counting walks the member cache.
-			const counts = guildCounts(guild);
-			const on = COUNTERS.filter(({ key }) => isOn(counters[key])).length;
+			const counts = client.modules.memberCountManager.guildCounts(guild);
+			const on = client.modules.memberCountManager.COUNTERS.filter(
+				({ key }) => isOn(counters[key])
+			).length;
 			const data = counters[counter];
 			const container = new ContainerBuilder().setAccentColor(
 				on ? ACCENT_ON : ACCENT_OFF
@@ -188,11 +192,13 @@ export const command: Command = {
 			);
 			line();
 			say(
-				fieldLines(
-					COUNTERS.map(({ key }) => ({
-						label: label(key),
-						value: valueOf(key, counters[key], counts)
-					}))
+				client.modules.uiCard.fieldLines(
+					client.modules.memberCountManager.COUNTERS.map(
+						({ key }) => ({
+							label: label(key),
+							value: valueOf(key, counters[key], counts)
+						})
+					)
 				)
 			);
 			if (ended) {
@@ -206,14 +212,16 @@ export const command: Command = {
 					new StringSelectMenuBuilder()
 						.setCustomId(ID.counter)
 						.addOptions(
-							COUNTERS.map(({ key }) => ({
-								value: key,
-								label: label(key),
-								description: isOn(counters[key])
-									? lang.var_yes
-									: lang.membercount_value_off,
-								default: key === counter
-							}))
+							client.modules.memberCountManager.COUNTERS.map(
+								({ key }) => ({
+									value: key,
+									label: label(key),
+									description: isOn(counters[key])
+										? lang.var_yes
+										: lang.membercount_value_off,
+									default: key === counter
+								})
+							)
 						)
 				)
 			);
@@ -315,7 +323,7 @@ export const command: Command = {
 			channel: GuildBasedChannel,
 			counters: Counters
 		) => {
-			const other = COUNTERS.find(
+			const other = client.modules.memberCountManager.COUNTERS.find(
 				({ key }) =>
 					key !== counter && counters[key]?.channel === channel.id
 			);
@@ -339,7 +347,10 @@ export const command: Command = {
 
 		/** A voice channel nobody can join, at the top of the server. */
 		const create = async (template: string) => {
-			const name = counterName(template, guildCounts(guild)[counter]);
+			const name = client.modules.memberCountManager.counterName(
+				template,
+				client.modules.memberCountManager.guildCounts(guild)[counter]
+			);
 			const me = client.user!.id;
 			const locked = [
 				{

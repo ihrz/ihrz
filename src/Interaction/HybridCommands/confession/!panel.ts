@@ -52,26 +52,7 @@ import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { SubCommand } from "../../../../types/command.js";
 import logger from "../../../core/logger.js";
 import { metasTable } from "../../../Events/client/ready.js";
-import { readSavedEmbed } from "../../../core/functions/embedHelper.js";
-import {
-	CONFESSION_BUTTON_STYLES,
-	CONFESSION_EMOJI_MAX,
-	CONFESSION_LABEL_MAX,
-	ConfessionButtonStyle,
-	botCanUseEmoji,
-	deleteConfessionPanelMessage,
-	emojiText,
-	isValidButtonEmoji,
-	normalizeConfessionButton,
-	parseCustomEmoji,
-	refreshConfessionPanel,
-	sendConfessionPanel
-} from "../../../core/modules/confessionManager.js";
-import {
-	ACCENT,
-	botSignature,
-	fieldLines
-} from "../../../core/modules/uiCard.js";
+import { ConfessionButtonStyle } from "../../../core/modules/confessionManager.js";
 
 // How long the card answers, and how long a modal may stay open.
 const COLLECTOR_MS = 10 * 60 * 1000;
@@ -129,7 +110,10 @@ export const subCommand: SubCommand = {
 		const emojis = client.iHorizon_Emojis;
 		const path = `${guild.id}.GUILD.CONFESSION`;
 		const authorId = client.func.method.authorOf(interaction).id;
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 		const no = (text: string) => `${emojis.No} ${text}`;
 		const yes = (text: string) => `${emojis.Yes} ${text}`;
 		const styleName = (style: ConfessionButtonStyle) =>
@@ -143,9 +127,9 @@ export const subCommand: SubCommand = {
 		const embedLine = async (config: Config): Promise<string> => {
 			if (!config.embedId) return lang.confession_panel_embed_default;
 			const code = config.embedId.replace(/`/g, "");
-			const saved = await readSavedEmbed(config.embedId, (key) =>
-				metasTable.get(key)
-			).catch(() => null);
+			const saved = await client.func.embedHelper
+				.readSavedEmbed(config.embedId, (key) => metasTable.get(key))
+				.catch(() => null);
 			return saved
 				? `\`${code}\``
 				: lang.confession_panel_embed_missing.replace("${code}", code);
@@ -157,21 +141,27 @@ export const subCommand: SubCommand = {
 		): Promise<ContainerBuilder> => {
 			const enabled = !config.disable;
 			const threads = config.thread === "yes";
-			const look = normalizeConfessionButton(
-				config.button,
-				lang.confession_panel_button_default_label,
-				(id) => botCanUseEmoji(client, guild, id),
-				emojis.Confession_Letter
-			);
+			const look =
+				client.modules.confessionManager.normalizeConfessionButton(
+					config.button,
+					lang.confession_panel_button_default_label,
+					(id) =>
+						client.modules.confessionManager.botCanUseEmoji(
+							client,
+							guild,
+							id
+						),
+					emojis.Confession_Letter
+				);
 			const preview = `${STYLE_SWATCH[look.style]} **[ ${[
-				emojiText(look.emoji),
+				client.modules.confessionManager.emojiText(look.emoji),
 				escapeMarkdown(look.label)
 			]
 				.filter(Boolean)
 				.join(" ")} ]** · ${styleName(look.style)}`;
 
 			const container = new ContainerBuilder().setAccentColor(
-				enabled ? ACCENT.info : ACCENT_OFF
+				enabled ? client.modules.uiCard.ACCENT.info : ACCENT_OFF
 			);
 			const head = [
 				`## ${emojis.Guilty} ${lang.confession_panel_title}`,
@@ -186,7 +176,7 @@ export const subCommand: SubCommand = {
 			);
 			container.addTextDisplayComponents(
 				new TextDisplayBuilder().setContent(
-					fieldLines([
+					client.modules.uiCard.fieldLines([
 						{
 							emoji: emojis.Ticket_Hash,
 							label: lang.confession_panel_field_channel,
@@ -290,12 +280,14 @@ export const subCommand: SubCommand = {
 						.setCustomId(ID.style)
 						.setPlaceholder(lang.confession_panel_style_placeholder)
 						.addOptions(
-							CONFESSION_BUTTON_STYLES.map((style) => ({
-								label: styleName(style),
-								value: style,
-								emoji: STYLE_SWATCH[style],
-								default: style === look.style
-							}))
+							client.modules.confessionManager.CONFESSION_BUTTON_STYLES.map(
+								(style) => ({
+									label: styleName(style),
+									value: style,
+									emoji: STYLE_SWATCH[style],
+									default: style === look.style
+								})
+							)
 						)
 				)
 			);
@@ -399,7 +391,11 @@ export const subCommand: SubCommand = {
 
 		// After a change of the panel's look: edit the posted panel at once.
 		const appearanceSaved = async () => {
-			const refreshed = await refreshConfessionPanel(client, guild);
+			const refreshed =
+				await client.modules.confessionManager.refreshConfessionPanel(
+					client,
+					guild
+				);
 			const config = await load();
 			flash = yes(
 				refreshed
@@ -442,12 +438,9 @@ export const subCommand: SubCommand = {
 			}
 
 			const config = await load();
-			const posted = await sendConfessionPanel(
-				client,
-				channel,
-				lang,
-				config
-			).catch(() => null);
+			const posted = await client.modules.confessionManager
+				.sendConfessionPanel(client, channel, lang, config)
+				.catch(() => null);
 			if (!posted) {
 				flash = no(
 					lang.confession_panel_send_failed.replace(
@@ -457,7 +450,11 @@ export const subCommand: SubCommand = {
 				);
 				return;
 			}
-			await deleteConfessionPanelMessage(client, guild, config.panel);
+			await client.modules.confessionManager.deleteConfessionPanelMessage(
+				client,
+				guild,
+				config.panel
+			);
 			await client.db.set(`${path}.panel`, {
 				channelId: posted.channelId,
 				messageId: posted.id
@@ -508,7 +505,10 @@ export const subCommand: SubCommand = {
 						} else {
 							await client.db.set(`${path}.cooldown`, time);
 							// The panel's card shows the cooldown.
-							await refreshConfessionPanel(client, guild);
+							await client.modules.confessionManager.refreshConfessionPanel(
+								client,
+								guild
+							);
 							const pretty =
 								client.timeCalculator.to_beautiful_string(
 									time,
@@ -542,7 +542,8 @@ export const subCommand: SubCommand = {
 										),
 									value: config.button?.label,
 									required: false,
-									max: CONFESSION_LABEL_MAX
+									max: client.modules.confessionManager
+										.CONFESSION_LABEL_MAX
 								},
 								{
 									id: ID.fieldEmoji,
@@ -551,7 +552,8 @@ export const subCommand: SubCommand = {
 										lang.confession_panel_modal_emoji_desc,
 									value: config.button?.emoji,
 									required: false,
-									max: CONFESSION_EMOJI_MAX
+									max: client.modules.confessionManager
+										.CONFESSION_EMOJI_MAX
 								}
 							]
 						);
@@ -559,16 +561,32 @@ export const subCommand: SubCommand = {
 						const label = submit.fields
 							.getTextInputValue(ID.fieldLabel)
 							.trim()
-							.slice(0, CONFESSION_LABEL_MAX);
+							.slice(
+								0,
+								client.modules.confessionManager
+									.CONFESSION_LABEL_MAX
+							);
 						const emoji = submit.fields
 							.getTextInputValue(ID.fieldEmoji)
 							.trim();
-						const custom = parseCustomEmoji(emoji);
-						if (emoji && !isValidButtonEmoji(emoji)) {
+						const custom =
+							client.modules.confessionManager.parseCustomEmoji(
+								emoji
+							);
+						if (
+							emoji &&
+							!client.modules.confessionManager.isValidButtonEmoji(
+								emoji
+							)
+						) {
 							flash = no(lang.confession_panel_emoji_invalid);
 						} else if (
 							custom &&
-							!botCanUseEmoji(client, guild, custom.id)
+							!client.modules.confessionManager.botCanUseEmoji(
+								client,
+								guild,
+								custom.id
+							)
 						) {
 							flash = no(lang.confession_panel_emoji_unusable);
 						} else {
@@ -608,9 +626,11 @@ export const subCommand: SubCommand = {
 							await client.db.delete(`${path}.embedId`);
 							await appearanceSaved();
 						} else if (
-							!(await readSavedEmbed(code, (key) =>
-								metasTable.get(key)
-							).catch(() => null))
+							!(await client.func.embedHelper
+								.readSavedEmbed(code, (key) =>
+									metasTable.get(key)
+								)
+								.catch(() => null))
 						) {
 							flash = no(
 								lang.confession_panel_embed_not_found.replace(
@@ -635,7 +655,11 @@ export const subCommand: SubCommand = {
 				await postPanel(i);
 			} else if (i.isStringSelectMenu() && i.customId === ID.style) {
 				const style = i.values[0] as ConfessionButtonStyle;
-				if (CONFESSION_BUTTON_STYLES.includes(style)) {
+				if (
+					client.modules.confessionManager.CONFESSION_BUTTON_STYLES.includes(
+						style
+					)
+				) {
 					await client.db.set(`${path}.button`, {
 						...config.button,
 						style
@@ -648,7 +672,10 @@ export const subCommand: SubCommand = {
 						const disable = !config.disable;
 						await client.db.set(`${path}.disable`, disable);
 						// The panel says so and greys its button out.
-						await refreshConfessionPanel(client, guild);
+						await client.modules.confessionManager.refreshConfessionPanel(
+							client,
+							guild
+						);
 						flash = yes(
 							disable
 								? lang.confession_disable_command_work_off
@@ -666,7 +693,10 @@ export const subCommand: SubCommand = {
 					case ID.threads: {
 						const thread = config.thread === "yes" ? "no" : "yes";
 						await client.db.set(`${path}.thread`, thread);
-						await refreshConfessionPanel(client, guild);
+						await client.modules.confessionManager.refreshConfessionPanel(
+							client,
+							guild
+						);
 						flash = yes(
 							thread === "yes"
 								? lang.confession_thread_enabled

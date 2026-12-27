@@ -35,9 +35,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { SubCommand } from "../../../../types/command.js";
-import formatNumber from "../../../core/functions/numberBeautifuer.js";
-import { renderPodium } from "../../../core/modules/podiumCard.js";
-import { fetchAvatar } from "../../../core/modules/statsPage.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -133,7 +130,7 @@ export const subCommand: SubCommand = {
 		};
 
 		const podium = array.slice(0, 3);
-		const image = await renderPodium({
+		const image = await client.modules.podiumCard.renderPodium({
 			title: lang.ranks_leaderboard_embed_title.replace(
 				"${guildName}",
 				interaction.guild.name
@@ -146,13 +143,13 @@ export const subCommand: SubCommand = {
 						"{level}",
 						entry.level.toString()
 					),
-					avatar: await fetchAvatar(
+					avatar: await client.modules.statsPage.fetchAvatar(
 						entry.user.displayAvatarURL({
 							extension: "png",
 							size: 128
 						})
 					),
-					badge: `${formatNumber(entry.xptotal)} XP`
+					badge: `${client.func.numberBeautifuer(entry.xptotal)} XP`
 				}))
 			)
 		});

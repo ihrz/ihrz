@@ -49,6 +49,7 @@ import { Client } from "discord.js";
 import type { LavalinkNode, Player } from "lavalink-client";
 
 import logger from "../logger.js";
+import { isDeployRestart } from "../deployFlag.js";
 import { applyGuildApo } from "./musicApo.js";
 import { resyncNextTrack } from "./nextTrackSync.js";
 import { getTTSData } from "./ttsManager.js";
@@ -164,6 +165,9 @@ function endResumingOnExit(client: Client): void {
 	if (exitHooked) return;
 	exitHooked = true;
 	const end = () => {
+		// A rolling deploy keeps the session resuming (RESUME_SECONDS) so the
+		// fresh shard restores the players; only a real shutdown drops them.
+		if (isDeployRestart()) return;
 		for (const node of client.player?.nodeManager?.nodes.values() ?? []) {
 			if (!node.connected || !node.sessionId) continue;
 			node.options.sessionId = undefined;

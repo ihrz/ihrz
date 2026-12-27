@@ -29,18 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	massMoveSourceChannels,
-	membersOfChannels,
-	moveMembers
-} from "../../../core/modules/memberToolsManager.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -58,7 +46,10 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const allChannel = massMoveSourceChannels(interaction.guild);
+		const allChannel =
+			client.modules.memberToolsManager.massMoveSourceChannels(
+				interaction.guild
+			);
 
 		const opts = client.func.method.options(interaction, args);
 		const fromChannel = await opts.voiceChannel("from", 0);
@@ -66,23 +57,32 @@ export const subCommand: SubCommand = {
 
 		if (toChannel === null) return;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice("info", client.iHorizon_Emojis.Discord_Loading)
+			client.modules.uiCard.notice(
+				"info",
+				client.iHorizon_Emojis.Discord_Loading
+			)
 		);
 
-		const { moved: movedCount, failed: errorCount } = await moveMembers(
-			membersOfChannels(fromChannel ? [fromChannel] : allChannel),
-			() => toChannel as VoiceChannel
-		);
+		const { moved: movedCount, failed: errorCount } =
+			await client.modules.memberToolsManager.moveMembers(
+				client.modules.memberToolsManager.membersOfChannels(
+					fromChannel ? [fromChannel] : allChannel
+				),
+				() => toChannel as VoiceChannel
+			);
 
 		const emojis = client.iHorizon_Emojis;
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: errorCount > 0 ? ACCENT.warning : ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent:
+					errorCount > 0
+						? client.modules.uiCard.ACCENT.warning
+						: client.modules.uiCard.ACCENT.success,
 				emoji: emojis.Voice_Channel,
 				title: lang.massmove_card_title,
 				thumbnail: interaction.guild.iconURL(),
@@ -115,7 +115,10 @@ export const subCommand: SubCommand = {
 						value: interaction.member.toString()
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

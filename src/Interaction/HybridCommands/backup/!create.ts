@@ -37,22 +37,6 @@ import {
 	normalizeComponents,
 	type BackupComponent
 } from "../../../core/backup/src/components.js";
-import {
-	BACKUP_PANEL_TIMEOUT,
-	canUseBackups,
-	componentsLine,
-	componentsSelect,
-	createBackupLogged,
-	isAuthor,
-	showCard
-} from "../../../core/modules/backupPanels.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 const SELECT = "backup-create-select";
 const ALL = "backup-create-all";
@@ -79,11 +63,20 @@ export const subCommand: SubCommand = {
 		const max = String(MAX_BACKUPS_PER_USER);
 		const emojis = client.iHorizon_Emojis;
 
-		if (!(await canUseBackups(client, guild, authorId))) {
-			await sendCard(
+		if (
+			!(await client.modules.backupPanels.canUseBackups(
+				client,
+				guild,
+				authorId
+			))
+		) {
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice("danger", lang.backup_use_not_allowed)
+				client.modules.uiCard.notice(
+					"danger",
+					lang.backup_use_not_allowed
+				)
 			);
 			return;
 		}
@@ -92,10 +85,10 @@ export const subCommand: SubCommand = {
 			await client.backup.getUserBackups(authorId)
 		).length;
 		if (used >= MAX_BACKUPS_PER_USER) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"warning",
 					lang.backup_limit_reached.replace("${max}", max)
 				)
@@ -103,26 +96,41 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 		let selected: BackupComponent[] = [...DEFAULT_BACKUP_COMPONENTS];
 
 		const render = () =>
-			buildCard({
-				accent: ACCENT.neutral,
-				emoji: emojis.Backup_Main,
-				title: lang.backup_create_title,
-				description: lang.backup_create_desc.replace(
-					"${guildName}",
-					guild.name
-				),
-				blocks: [componentsLine(client, lang, selected)],
-				footer: lang.backup_usage
-					.replace("${count}", String(used))
-					.replace("${max}", max),
-				signature
-			})
+			client.modules.uiCard
+				.buildCard({
+					accent: client.modules.uiCard.ACCENT.neutral,
+					emoji: emojis.Backup_Main,
+					title: lang.backup_create_title,
+					description: lang.backup_create_desc.replace(
+						"${guildName}",
+						guild.name
+					),
+					blocks: [
+						client.modules.backupPanels.componentsLine(
+							client,
+							lang,
+							selected
+						)
+					],
+					footer: lang.backup_usage
+						.replace("${count}", String(used))
+						.replace("${max}", max),
+					signature
+				})
 				.addActionRowComponents(
-					componentsSelect(client, lang, SELECT, selected)
+					client.modules.backupPanels.componentsSelect(
+						client,
+						lang,
+						SELECT,
+						selected
+					)
 				)
 				.addActionRowComponents(
 					new ActionRowBuilder<ButtonBuilder>().addComponents(
@@ -142,14 +150,21 @@ export const subCommand: SubCommand = {
 					)
 				);
 
-		const message = await sendCard(client, interaction, render());
+		const message = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render()
+		);
 		const collector = message.createMessageComponentCollector({
-			time: BACKUP_PANEL_TIMEOUT
+			time: client.modules.backupPanels.BACKUP_PANEL_TIMEOUT
 		});
 		let settled = false;
 
 		collector.on("collect", async (i) => {
-			if (!(await isAuthor(i, authorId, lang))) return;
+			if (
+				!(await client.modules.backupPanels.isAuthor(i, authorId, lang))
+			)
+				return;
 
 			if (i.isStringSelectMenu() && i.customId === SELECT) {
 				selected = normalizeComponents(i.values);
@@ -167,14 +182,19 @@ export const subCommand: SubCommand = {
 
 			if (i.customId === CANCEL) {
 				await i.update({
-					components: [notice("info", lang.backup_create_cancelled)]
+					components: [
+						client.modules.uiCard.notice(
+							"info",
+							lang.backup_create_cancelled
+						)
+					]
 				});
 				return;
 			}
 
 			await i.update({
 				components: [
-					notice(
+					client.modules.uiCard.notice(
 						"info",
 						lang.backup_create_progress.replace(
 							"${emoji}",
@@ -185,19 +205,20 @@ export const subCommand: SubCommand = {
 			});
 
 			try {
-				const { data, count } = await createBackupLogged(
-					client,
-					guild,
-					authorId,
-					selected,
-					lang
-				);
-				await showCard(
+				const { data, count } =
+					await client.modules.backupPanels.createBackupLogged(
+						client,
+						guild,
+						authorId,
+						selected,
+						lang
+					);
+				await client.modules.backupPanels.showCard(
 					message,
-					buildCard({
+					client.modules.uiCard.buildCard({
 						accent: data.incomplete?.length
-							? ACCENT.warning
-							: ACCENT.success,
+							? client.modules.uiCard.ACCENT.warning
+							: client.modules.uiCard.ACCENT.success,
 						emoji: emojis.Backup_Done,
 						title: lang.backup_created_title,
 						description: lang.backup_created_desc.replace(
@@ -205,11 +226,15 @@ export const subCommand: SubCommand = {
 							data.id
 						),
 						blocks: [
-							componentsLine(client, lang, data.components ?? []),
+							client.modules.backupPanels.componentsLine(
+								client,
+								lang,
+								data.components ?? []
+							),
 							!!data.incomplete?.length &&
 								lang.backup_created_partial.replace(
 									"${parts}",
-									componentsLine(
+									client.modules.backupPanels.componentsLine(
 										client,
 										lang,
 										data.incomplete
@@ -246,15 +271,21 @@ export const subCommand: SubCommand = {
 				) {
 					logger.err(`Backup creation failed: ${error}`);
 				}
-				await showCard(message, notice("danger", text));
+				await client.modules.backupPanels.showCard(
+					message,
+					client.modules.uiCard.notice("danger", text)
+				);
 			}
 		});
 
 		collector.on("end", async () => {
 			if (settled) return;
-			await showCard(
+			await client.modules.backupPanels.showCard(
 				message,
-				notice("warning", lang.backup_panel_expired)
+				client.modules.uiCard.notice(
+					"warning",
+					lang.backup_panel_expired
+				)
 			);
 		});
 	}

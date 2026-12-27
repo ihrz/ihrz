@@ -23,11 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	addPollVotes,
-	buildPollCard
-} from "../../../core/modules/communityMessages.js";
-import { sendCard } from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -40,10 +35,10 @@ export const subCommand: SubCommand = {
 		const pollMessage = opts.longString("message", 0);
 		const user = client.func.method.authorOf(interaction);
 
-		const msg = await sendCard(
+		const msg = await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			await buildPollCard(
+			await client.modules.communityMessages.buildPollCard(
 				client,
 				lang,
 				interaction.guildId,
@@ -52,7 +47,7 @@ export const subCommand: SubCommand = {
 			)
 		);
 
-		await addPollVotes(client, msg);
+		await client.modules.communityMessages.addPollVotes(client, msg);
 
 		return;
 	}

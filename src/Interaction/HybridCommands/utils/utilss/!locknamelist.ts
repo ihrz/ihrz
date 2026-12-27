@@ -28,14 +28,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { listLockNames } from "../../../../core/modules/memberToolsManager.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	pageLabel,
-	sendPaginatedCard
-} from "../../../../core/modules/uiCard.js";
 
 const PER_PAGE = 10;
 
@@ -54,7 +46,10 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const entries = await listLockNames(client, interaction.guild.id);
+		const entries = await client.modules.memberToolsManager.listLockNames(
+			client,
+			interaction.guild.id
+		);
 
 		if (entries.length === 0) {
 			await client.func.method.interactionSend(interaction, {
@@ -90,16 +85,19 @@ export const subCommand: SubCommand = {
 		});
 
 		const pages = Math.ceil(lines.length / PER_PAGE);
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
-		await sendPaginatedCard({
+		await client.modules.uiCard.sendPaginatedCard({
 			client,
 			interaction,
 			lang,
 			pages,
 			render: (page) =>
-				buildCard({
-					accent: ACCENT.info,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.info,
 					emoji: client.iHorizon_Emojis.Lock,
 					title: lang.util_locknamelist_embed_title,
 					description: `-# ${lang.util_locknamelist_card_count.replace("${count}", String(entries.length))}`,
@@ -108,7 +106,7 @@ export const subCommand: SubCommand = {
 							.slice(page * PER_PAGE, (page + 1) * PER_PAGE)
 							.join("\n")
 					],
-					footer: pageLabel(lang, page, pages),
+					footer: client.modules.uiCard.pageLabel(lang, page, pages),
 					signature
 				})
 		});

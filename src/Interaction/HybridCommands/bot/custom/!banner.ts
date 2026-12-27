@@ -23,11 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { axios } from "../../../../core/functions/axios.js";
-import {
-	bannerDataUri,
-	resetGuildBotBanner
-} from "../../../../core/functions/customProfileHelper.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -54,7 +49,9 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.custom_banner_reset
 			});
-			await resetGuildBotBanner(interaction.guild);
+			await client.func.customProfileHelper.resetGuildBotBanner(
+				interaction.guild
+			);
 
 			return;
 		} else if (banner && client.func.validImageType(banner.contentType)) {
@@ -70,11 +67,15 @@ export const subCommand: SubCommand = {
 				return;
 			}
 			const fileBuffer = (
-				await axios.get(banner.url!, { responseType: "arrayBuffer" })
+				await client.func.axios.axios.get(banner.url!, {
+					responseType: "arrayBuffer"
+				})
 			).data;
 			await client.func.customProfileHelper.changeGuildBotBanner(
 				interaction.guild,
-				bannerDataUri(Buffer.from(fileBuffer))
+				client.func.customProfileHelper.bannerDataUri(
+					Buffer.from(fileBuffer)
+				)
 			);
 
 			const x = await client.func.bannerURL(

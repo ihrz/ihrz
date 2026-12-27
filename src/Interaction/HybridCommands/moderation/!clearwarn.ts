@@ -28,15 +28,6 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { clearWarns } from "../../../core/modules/moderationOps.js";
-import { sendWarnsClearedLog } from "../../../core/modules/warnSystem.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-
 import { SubCommand } from "../../../../types/command.js";
 
 export const subCommand: SubCommand = {
@@ -59,7 +50,10 @@ export const subCommand: SubCommand = {
 		const member = opts.member("member", 0) as GuildMember | null;
 
 		const result = member
-			? await clearWarns(interaction.guild, member.id)
+			? await client.modules.moderationOps.clearWarns(
+					interaction.guild,
+					member.id
+				)
 			: ({ ok: false, code: "no_warns" } as const);
 
 		if (!result.ok) {
@@ -72,11 +66,11 @@ export const subCommand: SubCommand = {
 		}
 
 		const e = client.iHorizon_Emojis;
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.success,
 				emoji: e.Yes,
 				title: lang.clearwarn_card_title,
 				description: lang.clearwarn_card_desc
@@ -90,11 +84,14 @@ export const subCommand: SubCommand = {
 						value: interaction.member.toString()
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 
-		await sendWarnsClearedLog(
+		await client.modules.warnSystem.sendWarnsClearedLog(
 			interaction.guild,
 			interaction.member.toString(),
 			{ count: result.count, member: member!.toString() },

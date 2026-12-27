@@ -23,11 +23,6 @@ import { Client, GuildMember } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import {
-	boostChange,
-	buildBoostPayload,
-	deliverBoostMessage
-} from "../../core/modules/boostMessage.js";
 
 /**
  * Boost message (`GUILD.BOOST_MESSAGE`, `/guildconfig set boost-message`):
@@ -41,7 +36,10 @@ export const event: BotEvent = {
 		oldMember: GuildMember,
 		newMember: GuildMember
 	) => {
-		const kind = boostChange(oldMember, newMember);
+		const kind = client.modules.boostMessage.boostChange(
+			oldMember,
+			newMember
+		);
 		if (!kind) return;
 
 		try {
@@ -55,16 +53,21 @@ export const event: BotEvent = {
 				client.db.get(`${newMember.guild.id}.GUILD.LANG.lang`)
 			]);
 
-			const { payload, plan } = await buildBoostPayload(
-				newMember,
-				kind,
-				side,
-				lang,
-				(guildLocal as string | null) || "en-US"
-			);
+			const { payload, plan } =
+				await client.modules.boostMessage.buildBoostPayload(
+					newMember,
+					kind,
+					side,
+					lang,
+					(guildLocal as string | null) || "en-US"
+				);
 			if (!payload) return;
 
-			await deliverBoostMessage(newMember, payload, plan);
+			await client.modules.boostMessage.deliverBoostMessage(
+				newMember,
+				payload,
+				plan
+			);
 		} catch (error) {
 			logger.err(error);
 		}

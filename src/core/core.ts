@@ -49,6 +49,7 @@ import { MemberCountModule } from "./modules/memberCountManager.js";
 import { GatewayLink } from "./modules/gatewayLink.js";
 import { AutoRenew } from "./modules/autorenewManager.js";
 import { Client_Functions } from "../../types/client_functions.js";
+import { Client_Modules } from "../../types/client_modules.js";
 import { AnotherCommand } from "../../types/anotherCommand.js";
 import {
 	EmojisManager,
@@ -114,7 +115,8 @@ export async function main(client: Client) {
 	client.kdenlive = new KdenLive();
 	client.selectmenu = new Collection<string, SelectMenuComponentHandler>();
 	client.buttons = new Collection<string, ButtonComponentHandler>();
-	client.func = {} as typeof Client_Functions;
+	client.func = {} as Client_Functions;
+	client.modules = {} as Client_Modules;
 	client.svgfiles = {};
 	client.applicationsCommands = new Collection<string, AnotherCommand>();
 	client.emojisManager = new EmojisManager();

@@ -135,6 +135,16 @@ const EXPORT_SPECS: ExportSpec[] = [
 			isTopLevel(relativePath) && relativePath.endsWith(".ts")
 	},
 	{
+		// Exposed on `client.modules.*` (read-only DI; see
+		// guide/HOT_RELOAD_ROLLING_DEPLOY.md, Part 1). Top-level files only,
+		// like `functions`.
+		name: "modules",
+		root: "core/modules",
+		kind: "module",
+		include: (relativePath) =>
+			isTopLevel(relativePath) && relativePath.endsWith(".ts")
+	},
+	{
 		name: "lang",
 		root: "lang",
 		kind: "lazy",

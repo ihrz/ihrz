@@ -22,14 +22,9 @@
 import { ButtonInteraction, MessageFlags } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import logger from "../../../core/logger.js";
-import { logCardPayload } from "../../../core/modules/logCard.js";
-import { getVerifyConfig } from "../../../core/modules/verification.js";
 import {
-	cardWithoutDecisionButtons,
 	type DecideAction,
-	type DecideResult,
-	decideHeld,
-	decideRefusalText
+	type DecideResult
 } from "../../../core/modules/verificationDecisions.js";
 
 // The staff's buttons on a held member's card (the log card, or the one
@@ -58,14 +53,15 @@ export default async function (
 		);
 	let result: DecideResult;
 	try {
-		result = await decideHeld(
-			guild,
-			interaction.member,
-			userId,
-			decision as DecideAction,
-			"button",
-			{ skipMessageId: interaction.message.id }
-		);
+		result =
+			await interaction.client.modules.verificationDecisions.decideHeld(
+				guild,
+				interaction.member,
+				userId,
+				decision as DecideAction,
+				"button",
+				{ skipMessageId: interaction.message.id }
+			);
 	} catch (err) {
 		// Before anything was done (reading the hold, the record, the config).
 		logger.err(`[Verify] decision on ${userId} (${guild.id}) failed:`, err);
@@ -78,7 +74,7 @@ export default async function (
 		// logCardPayload carries the Components V2 flag.
 		await interaction
 			.editReply(
-				logCardPayload(
+				interaction.client.modules.logCard.logCardPayload(
 					{
 						...result.card,
 						timestamp: interaction.message.createdTimestamp
@@ -93,14 +89,23 @@ export default async function (
 	// nothing is left to decide, this card loses its buttons too.
 	if (result.code === "already_decided" || result.code === "left")
 		await interaction
-			.editReply(cardWithoutDecisionButtons(interaction.message) as never)
+			.editReply(
+				interaction.client.modules.verificationDecisions.cardWithoutDecisionButtons(
+					interaction.message
+				) as never
+			)
 			.catch(failed("buttons not taken off"));
-	const config = await getVerifyConfig(interaction.client, guild.id).catch(
-		() => null
-	);
+	const config = await interaction.client.modules.verification
+		.getVerifyConfig(interaction.client, guild.id)
+		.catch(() => null);
 	await interaction
 		.followUp({
-			content: decideRefusalText(lang, result, config?.roleId),
+			content:
+				interaction.client.modules.verificationDecisions.decideRefusalText(
+					lang,
+					result,
+					config?.roleId
+				),
 			flags: MessageFlags.Ephemeral
 		})
 		.catch(failed("refusal not told"));

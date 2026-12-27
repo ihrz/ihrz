@@ -29,12 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { sendCard } from "../../../core/modules/uiCard.js";
-import {
-	issueWarn,
-	warnCard,
-	warnRefusal
-} from "../../../core/modules/warnSystem.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -69,7 +63,7 @@ export const subCommand: SubCommand = {
 			return;
 		}
 		// A warn can sanction automatically: the same guards as a sanction.
-		const code = warnRefusal(author, member);
+		const code = client.modules.warnSystem.warnRefusal(author, member);
 		const refusal = code
 			? {
 					self: lang.warn_err_self,
@@ -85,11 +79,22 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const issued = await issueWarn(author, member, reason, lang, note);
-		await sendCard(
+		const issued = await client.modules.warnSystem.issueWarn(
+			author,
+			member,
+			reason,
+			lang,
+			note
+		);
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			await warnCard(author, member, issued, lang)
+			await client.modules.warnSystem.warnCard(
+				author,
+				member,
+				issued,
+				lang
+			)
 		);
 	}
 };

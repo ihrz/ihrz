@@ -24,12 +24,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 import logger from "../../../core/logger.js";
 import { SubCommand } from "../../../../types/command.js";
 import { love } from "../../../core/images.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCardWithFiles
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -70,12 +64,12 @@ export const subCommand: SubCommand = {
 				randomNumber = client.func.random.secureRandomInt(0, 100);
 			}
 
-			await sendCardWithFiles(
+			await client.modules.uiCard.sendCardWithFiles(
 				client,
 				interaction,
 				[{ attachment: loveResult, name: "love.png" }],
-				buildCard({
-					accent: ACCENT.neutral,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.neutral,
 					emoji: client.iHorizon_Emojis.Blushed,
 					title: lang.love_card_title,
 					description: lang.love_card_desc
@@ -83,7 +77,10 @@ export const subCommand: SubCommand = {
 						.replace("${user2}", user2.username)
 						.replace("${percent}", randomNumber.toString()),
 					images: ["attachment://love.png"],
-					signature: await botSignature(client, interaction.guildId)
+					signature: await client.modules.uiCard.botSignature(
+						client,
+						interaction.guildId
+					)
 				})
 			);
 		} catch (error) {

@@ -22,15 +22,8 @@
 import { ChatInputCommandInteraction, Client, Message, User } from "discord.js";
 
 import { LanguageData } from "../../../../../types/languageData.js";
-import { axios } from "../../../../core/functions/axios.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -60,7 +53,7 @@ export const subCommand: SubCommand = {
 		};
 
 		const user_1 = (
-			await axios.get(
+			await client.func.axios.axios.get(
 				`https://discord.com/api/v10/users/${user?.id}`,
 				config
 			)
@@ -83,11 +76,12 @@ export const subCommand: SubCommand = {
 			animated ? `[GIF](${url("gif")})` : null
 		].filter(Boolean);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: user_1?.accent_color ?? ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent:
+					user_1?.accent_color ?? client.modules.uiCard.ACCENT.info,
 				emoji: client.iHorizon_Emojis.Camera,
 				title: lang.banner_card_user_title.replace(
 					"${user}",
@@ -98,7 +92,10 @@ export const subCommand: SubCommand = {
 				images: [
 					`https://cdn.discordapp.com/banners/${user_1?.id}/${banner}.${animated ? "gif" : "png"}?size=1024`
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

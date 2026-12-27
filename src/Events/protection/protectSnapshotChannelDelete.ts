@@ -21,7 +21,6 @@
 
 import { Client, DMChannel, NonThreadGuildBasedChannel } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { rememberDeletedChannel } from "../../core/modules/protectionEngine.js";
 
 export const event: BotEvent = {
 	name: "channelDelete",
@@ -30,6 +29,6 @@ export const event: BotEvent = {
 		channel: DMChannel | NonThreadGuildBasedChannel
 	) => {
 		if (channel.isDMBased()) return;
-		rememberDeletedChannel(channel);
+		client.modules.protectionEngine.rememberDeletedChannel(channel);
 	}
 };

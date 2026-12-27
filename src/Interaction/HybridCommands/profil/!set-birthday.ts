@@ -35,7 +35,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
 import { profilTable } from "../../../Events/client/ready.js";
 
 export const subCommand: SubCommand = {
@@ -199,7 +198,7 @@ export const subCommand: SubCommand = {
 
 		async function set_year(buttonInteraction: ButtonInteraction) {
 			// create a modal to get the year
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					title: lang.profil_birthday_modal1_title,
 					customId: "set_year",
@@ -268,7 +267,7 @@ export const subCommand: SubCommand = {
 
 		async function set_month(buttonInteraction: ButtonInteraction) {
 			// create a modal to get the month
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					title: lang.profil_birthday_modal2_title,
 					customId: "set_month",
@@ -341,7 +340,7 @@ export const subCommand: SubCommand = {
 
 		async function set_day(buttonInteraction: ButtonInteraction) {
 			// create a modal to get the day
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					title: lang.profil_birthday_modal3_title,
 					customId: "set_day",

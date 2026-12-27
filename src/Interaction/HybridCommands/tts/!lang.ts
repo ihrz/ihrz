@@ -23,7 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { getTTSData, setTTSData } from "../../../core/modules/ttsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -45,7 +44,10 @@ export const subCommand: SubCommand = {
 				.options(interaction, args)
 				.string("language", 0) || "en-US";
 
-		const ttsData = await getTTSData(client, interaction.guild.id);
+		const ttsData = await client.modules.ttsManager.getTTSData(
+			client,
+			interaction.guild.id
+		);
 
 		if (!ttsData || !ttsData.enabled) {
 			await client.func.method.interactionSend(interaction, {
@@ -58,7 +60,11 @@ export const subCommand: SubCommand = {
 		}
 
 		ttsData.lang = languageChoice;
-		await setTTSData(client, interaction.guild.id, ttsData);
+		await client.modules.ttsManager.setTTSData(
+			client,
+			interaction.guild.id,
+			ttsData
+		);
 
 		await client.func.method.interactionSend(interaction, {
 			content: lang.tts_lang_set

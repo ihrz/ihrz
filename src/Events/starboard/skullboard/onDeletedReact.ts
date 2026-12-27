@@ -21,10 +21,9 @@
 
 import { Client, MessageReaction, User } from "discord.js";
 import { BotEvent } from "../../../../types/event.js";
-import { skullboard } from "../../../core/modules/reactionBoard.js";
 
 export const event: BotEvent = {
 	name: "messageReactionRemove",
 	run: (client: Client, reaction: MessageReaction, user: User) =>
-		skullboard.onRemove(client, reaction, user)
+		client.modules.reactionBoard.skullboard.onRemove(client, reaction, user)
 };

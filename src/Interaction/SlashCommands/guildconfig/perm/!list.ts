@@ -29,13 +29,6 @@ import {
 import { LanguageData } from "../../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../../types/database_structure.js";
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	pageLabel
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -74,7 +67,10 @@ export const subCommand: SubCommand = {
 			Math.ceil(allUsers.length / itemsPerPage)
 		);
 
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
 		const generateEmbed = async (page: number) => {
 			const startIndex = page * itemsPerPage;
@@ -104,14 +100,14 @@ export const subCommand: SubCommand = {
 					`**${lang.guildconfig_perm_level.replace("${level}", group)}**\n${users.join("\n") || lang.perm_list_no_user}`
 			);
 
-			const container = buildCard({
-				accent: ACCENT.neutral,
+			const container = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: client.iHorizon_Emojis.Crown,
 				title: lang.perm_list_embed_title,
 				description: blocks.length ? null : lang.perm_list_no_user,
 				blocks,
 				signature,
-				footer: pageLabel(lang, page, totalPages)
+				footer: client.modules.uiCard.pageLabel(lang, page, totalPages)
 			});
 			container.addActionRowComponents(generateButtons(page));
 			return container;
@@ -133,7 +129,9 @@ export const subCommand: SubCommand = {
 		};
 
 		const message = await client.func.method.interactionSend(interaction, {
-			...cardPayload(await generateEmbed(currentPage)),
+			...client.modules.uiCard.cardPayload(
+				await generateEmbed(currentPage)
+			),
 			withResponse: true
 		} as never);
 
@@ -149,7 +147,9 @@ export const subCommand: SubCommand = {
 			}
 
 			await i.update(
-				cardPayload(await generateEmbed(currentPage)) as never
+				client.modules.uiCard.cardPayload(
+					await generateEmbed(currentPage)
+				) as never
 			);
 		});
 
@@ -158,7 +158,7 @@ export const subCommand: SubCommand = {
 			const container = await generateEmbed(currentPage);
 			container.spliceComponents(-1, 1);
 			await message
-				.edit(cardPayload(container) as never)
+				.edit(client.modules.uiCard.cardPayload(container) as never)
 				.catch(() => null);
 		});
 	}

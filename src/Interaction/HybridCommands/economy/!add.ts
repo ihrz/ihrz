@@ -28,11 +28,8 @@ import {
 	Role
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import promptYesOrNo from "../../../core/functions/awaitingResponse.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { cardPayload, sendCard } from "../../../core/modules/uiCard.js";
-import { roleListCard } from "../../../core/modules/economyCards.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -88,7 +85,7 @@ export const subCommand: SubCommand = {
 				.map((x) => "`" + x + "`")
 				.join(", ");
 
-			const response = await promptYesOrNo(interaction, {
+			const response = await client.func.awaitingResponse(interaction, {
 				content: lang.economy_role_add_prompt_dangerous.replace(
 					"${stringDangerousPermissions}",
 					stringDangerousPermissions
@@ -122,7 +119,7 @@ export const subCommand: SubCommand = {
 			roleData
 		);
 
-		const card = await roleListCard(
+		const card = await client.modules.economyCards.roleListCard(
 			client,
 			interaction.guildId!,
 			roleData,
@@ -135,9 +132,9 @@ export const subCommand: SubCommand = {
 		// The confirmation prompt is a plain message, which can't become a
 		// Components V2 card on edit: the card follows it instead.
 		if (prompted && client.func.method.isSlash(interaction)) {
-			await interaction.followUp(cardPayload(card));
+			await interaction.followUp(client.modules.uiCard.cardPayload(card));
 		} else {
-			await sendCard(client, interaction, card);
+			await client.modules.uiCard.sendCard(client, interaction, card);
 		}
 
 		await client.func.economyLogs.roleAdd(

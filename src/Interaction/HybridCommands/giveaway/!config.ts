@@ -38,19 +38,11 @@ import {
 	TextInputStyle
 } from "discord.js";
 
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import { readSavedEmbed } from "../../../core/functions/embedHelper.js";
 import { metasTable } from "../../../core/database/tables.js";
 import {
-	GIVEAWAY_STYLES,
-	GIVEAWAY_VARS,
 	GiveawayPhase,
-	GiveawayStyle,
-	normalizeLook,
-	readGiveawayLook,
-	renderGiveaway
+	GiveawayStyle
 } from "../../../core/modules/giveawayLook.js";
-import { cardPayload } from "../../../core/modules/uiCard.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 
@@ -96,7 +88,10 @@ export const subCommand: SubCommand = {
 
 		const guild = interaction.guild;
 		const authorId = interaction.member.user.id;
-		const draft = await readGiveawayLook(client, guild.id);
+		const draft = await client.modules.giveawayLook.readGiveawayLook(
+			client,
+			guild.id
+		);
 
 		const save = () =>
 			client.db.set(`${guild.id}.GUILD.GIVEAWAY_CONFIG`, draft);
@@ -118,15 +113,16 @@ export const subCommand: SubCommand = {
 						.setCustomId("gw_config_style")
 						.setDisabled(disabled)
 						.addOptions(
-							GIVEAWAY_STYLES.map((style) =>
-								new StringSelectMenuOptionBuilder()
-									.setLabel(styleLabel(lang, style))
-									.setDescription(
-										styleDescription(lang, style)
-									)
-									.setValue(style)
-									.setEmoji(emojis[STYLE_EMOJI[style]])
-									.setDefault(style === draft.style)
+							client.modules.giveawayLook.GIVEAWAY_STYLES.map(
+								(style) =>
+									new StringSelectMenuOptionBuilder()
+										.setLabel(styleLabel(lang, style))
+										.setDescription(
+											styleDescription(lang, style)
+										)
+										.setValue(style)
+										.setEmoji(emojis[STYLE_EMOJI[style]])
+										.setDefault(style === draft.style)
 							)
 						)
 				)
@@ -154,7 +150,7 @@ export const subCommand: SubCommand = {
 					)
 					.addTextDisplayComponents(
 						new TextDisplayBuilder().setContent(
-							`### ${lang.gw_config_variables}\n${GIVEAWAY_VARS.map((v) => `\`${v}\``).join(" · ")}\n-# ${lang.gw_config_variables_help}`
+							`### ${lang.gw_config_variables}\n${client.modules.giveawayLook.GIVEAWAY_VARS.map((v) => `\`${v}\``).join(" · ")}\n-# ${lang.gw_config_variables_help}`
 						)
 					);
 			}
@@ -201,7 +197,7 @@ export const subCommand: SubCommand = {
 				maxLength: 64,
 				value: typeof value === "string" ? value : undefined
 			});
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					customId: "gw_config_embeds_modal",
 					title: lang.gw_config_modal_title,
@@ -230,7 +226,9 @@ export const subCommand: SubCommand = {
 			for (const code of [running, ended]) {
 				if (
 					!code ||
-					(await readSavedEmbed(code, (key) => metasTable.get(key)))
+					(await client.func.embedHelper.readSavedEmbed(code, (key) =>
+						metasTable.get(key)
+					))
 				)
 					continue;
 				await modal.reply({
@@ -257,29 +255,30 @@ export const subCommand: SubCommand = {
 			phase: GiveawayPhase
 		): Promise<void> {
 			await source.deferReply({ flags: [MessageFlags.Ephemeral] });
-			const { payload, footerIcon } = await renderGiveaway(
-				client,
-				guild,
-				lang,
-				{
-					giveaway: {
-						prize: lang.gw_config_sample_prize,
-						hostedBy: authorId,
-						winnerCount: 1,
-						expireIn: new Date(
-							Date.now() +
-								(phase === "running" ? 86_400_000 : -60_000)
-						),
-						embedImageURL: null,
-						requirement: { type: "none", value: null },
-						look: draft
+			const { payload, footerIcon } =
+				await client.modules.giveawayLook.renderGiveaway(
+					client,
+					guild,
+					lang,
+					{
+						giveaway: {
+							prize: lang.gw_config_sample_prize,
+							hostedBy: authorId,
+							winnerCount: 1,
+							expireIn: new Date(
+								Date.now() +
+									(phase === "running" ? 86_400_000 : -60_000)
+							),
+							embedImageURL: null,
+							requirement: { type: "none", value: null },
+							look: draft
+						},
+						phase,
+						entryCount: 42,
+						winners: phase === "running" ? [] : [authorId]
 					},
-					phase,
-					entryCount: 42,
-					winners: phase === "running" ? [] : [authorId]
-				},
-				client.giveawaysManager.options.config
-			);
+					client.giveawaysManager.options.config
+				);
 			await source.editReply({
 				...payload,
 				files: footerIcon
@@ -294,7 +293,7 @@ export const subCommand: SubCommand = {
 
 		const panel = (await client.func.method.interactionSend(
 			interaction,
-			cardPayload(build(false)) as never
+			client.modules.uiCard.cardPayload(build(false)) as never
 		)) as Message;
 
 		const collector = panel.createMessageComponentCollector({
@@ -316,7 +315,7 @@ export const subCommand: SubCommand = {
 				let changed = false;
 				if (collected.isStringSelectMenu()) {
 					await collected.deferUpdate();
-					draft.style = normalizeLook({
+					draft.style = client.modules.giveawayLook.normalizeLook({
 						style: collected.values[0] as GiveawayStyle
 					}).style;
 					await save();
@@ -331,7 +330,9 @@ export const subCommand: SubCommand = {
 						await preview(source, "ended");
 				}
 				if (changed)
-					await panel.edit(cardPayload(build(false)) as never);
+					await panel.edit(
+						client.modules.uiCard.cardPayload(build(false)) as never
+					);
 			} catch (error) {
 				logger.err(error);
 			}
@@ -339,7 +340,7 @@ export const subCommand: SubCommand = {
 
 		collector.on("end", async () => {
 			await panel
-				.edit(cardPayload(build(true)) as never)
+				.edit(client.modules.uiCard.cardPayload(build(true)) as never)
 				.catch(() => null);
 		});
 	}

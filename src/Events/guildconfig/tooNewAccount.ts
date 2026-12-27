@@ -23,14 +23,12 @@ import { Client, GuildMember } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { holdArrival, markRejected } from "../../core/modules/memberArrival.js";
-import { notifyAppeal } from "../../core/modules/appealServer.js";
 
 export const event: BotEvent = {
 	name: "guildMemberAdd",
 	run: async (client: Client, member: GuildMember) => {
 		// The welcome side waits for this check (`memberArrival`).
-		const release = holdArrival(member);
+		const release = client.modules.memberArrival.holdArrival(member);
 		try {
 			if (!member.guild || member.user.bot) return;
 
@@ -62,10 +60,13 @@ export const event: BotEvent = {
 
 			const ban = !!baseData.maxJoin && joinCount >= baseData.maxJoin;
 			// Not welcomed, unless iHorizon can't remove them (then they stay).
-			if (ban ? member.bannable : member.kickable) markRejected(member);
+			if (ban ? member.bannable : member.kickable)
+				client.modules.memberArrival.markRejected(member);
 			if (ban) {
 				const lang = await client.func.getLanguageData(member.guild.id);
-				await notifyAppeal(member.guild, member.id, lang).catch(() => {});
+				await client.modules.appealServer
+					.notifyAppeal(member.guild, member.id, lang)
+					.catch(() => {});
 				member
 					.ban({ reason: "[TooNewAccount] User join too much." })
 					.catch(() => {})

@@ -29,7 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import logger from "../../../core/logger.js";
 import { SubCommand } from "../../../../types/command.js";
-import { skipMusic } from "../../../core/modules/musicControls.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -47,7 +46,7 @@ export const subCommand: SubCommand = {
 			return;
 
 		try {
-			const result = await skipMusic(
+			const result = await client.modules.musicControls.skipMusic(
 				client,
 				interaction.member as GuildMember,
 				lang,

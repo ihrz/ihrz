@@ -22,14 +22,6 @@
 import { Client, VoiceState } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { markPaused } from "../../core/modules/trackClock.js";
-import { musicChanged } from "../../core/modules/musicChanges.js";
-import { refreshNowPlayingPanel } from "../../core/modules/nowPlayingPanel.js";
-import {
-	markAutoPaused,
-	wasAutoPaused,
-	clearAutoPause
-} from "../../core/modules/autoPause.js";
 
 /*
  * Pause the music when iHorizon is left ALONE in its voice channel, and resume
@@ -68,21 +60,26 @@ export const event: BotEvent = {
 				// set stays, we only take ownership of one WE make).
 				if (player.playing && !player.paused) {
 					await player.pause();
-					markPaused(player, true);
-					markAutoPaused(guild.id);
-					musicChanged(client, guild.id);
-					refreshNowPlayingPanel(guild.id);
+					client.modules.trackClock.markPaused(player, true);
+					client.modules.autoPause.markAutoPaused(guild.id);
+					client.modules.musicChanges.musicChanged(client, guild.id);
+					client.modules.nowPlayingPanel.refreshNowPlayingPanel(
+						guild.id
+					);
 				}
-			} else if (player.paused && wasAutoPaused(guild.id)) {
+			} else if (
+				player.paused &&
+				client.modules.autoPause.wasAutoPaused(guild.id)
+			) {
 				// A human is back and this is the pause WE made: resume.
 				await player.resume();
-				markPaused(player, false);
-				clearAutoPause(guild.id);
-				musicChanged(client, guild.id);
-				refreshNowPlayingPanel(guild.id);
+				client.modules.trackClock.markPaused(player, false);
+				client.modules.autoPause.clearAutoPause(guild.id);
+				client.modules.musicChanges.musicChanged(client, guild.id);
+				client.modules.nowPlayingPanel.refreshNowPlayingPanel(guild.id);
 			}
 		} catch (error) {
-			clearAutoPause(guild.id);
+			client.modules.autoPause.clearAutoPause(guild.id);
 			logger.err(
 				`Alone auto-pause failed for guild ${guild.id}: ${error}`
 			);

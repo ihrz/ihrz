@@ -19,11 +19,12 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { TicketAddMember_2 } from "../../../core/modules/ticketsManager.js";
 import { UserSelectMenuInteraction } from "discord.js";
 
 export default async function (
 	interaction: UserSelectMenuInteraction<"cached">
 ) {
-	await TicketAddMember_2(interaction);
+	await interaction.client.modules.ticketsManager.TicketAddMember_2(
+		interaction
+	);
 }

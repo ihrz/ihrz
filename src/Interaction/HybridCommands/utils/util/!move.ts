@@ -22,8 +22,6 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { notice, sendCard } from "../../../../core/modules/uiCard.js";
-import { canMoveMember } from "../../../../core/modules/memberToolsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -54,7 +52,12 @@ export const subCommand: SubCommand = {
 		}
 
 		// Check if the member is an admin
-		if (!canMoveMember(interaction.member, member)) {
+		if (
+			!client.modules.memberToolsManager.canMoveMember(
+				interaction.member,
+				member
+			)
+		) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_move_impossible_to_move_admin
 			});
@@ -63,10 +66,10 @@ export const subCommand: SubCommand = {
 
 		await member?.voice.setChannel(channel.id);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"success",
 				`${client.iHorizon_Emojis.Yes} ${lang.util_move_command_ok
 					.replace("${member}", member?.toString() as string)

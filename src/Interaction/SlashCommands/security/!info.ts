@@ -22,13 +22,6 @@
 import { ChatInputCommandInteraction, Client } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	readHold,
-	readMember,
-	VERIFY_ACCENT
-} from "../../../core/modules/verification.js";
-import { holdReasonText } from "../../../core/modules/verificationDecisions.js";
-import { buildCard, notice, sendCard } from "../../../core/modules/uiCard.js";
 
 const SHOWN = 20;
 
@@ -39,14 +32,20 @@ export const subCommand: SubCommand = {
 		lang: LanguageData
 	) => {
 		const user = interaction.options.getUser("member", true);
-		const member = await readMember(interaction.guildId, user.id);
+		const member = await client.modules.verification.readMember(
+			interaction.guildId,
+			user.id
+		);
 		// A shared network keeps no record, only the hold.
-		const hold = await readHold(interaction.guildId, user.id);
+		const hold = await client.modules.verification.readHold(
+			interaction.guildId,
+			user.id
+		);
 		if (!member && !hold)
-			return sendCard(
+			return client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"info",
 					lang.verify_info_none.replace("${member}", user.toString())
 				)
@@ -60,11 +59,11 @@ export const subCommand: SubCommand = {
 					String(ids.length - SHOWN)
 				)
 			);
-		return sendCard(
+		return client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: VERIFY_ACCENT,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.verification.VERIFY_ACCENT,
 				emoji: client.iHorizon_Emojis.AuthRestore_Shield,
 				title: lang.verify_info_title.replace(
 					"${username}",
@@ -88,7 +87,13 @@ export const subCommand: SubCommand = {
 					hold && {
 						label: lang.verify_info_held,
 						value: lang.verify_info_held_value
-							.replace("${reason}", holdReasonText(lang, hold))
+							.replace(
+								"${reason}",
+								client.modules.verificationDecisions.holdReasonText(
+									lang,
+									hold
+								)
+							)
 							.replace(
 								"${time}",
 								`<t:${Math.floor(hold.at / 1000)}:R>`

@@ -23,7 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { axios } from "../../../../core/functions/axios.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -53,7 +52,7 @@ export const subCommand: SubCommand = {
 			});
 
 			const fileBuffer = (
-				await axios.get(
+				await client.func.axios.axios.get(
 					client.user.avatarURL({ size: 4096, extension: "png" })!,
 					{ responseType: "arrayBuffer" }
 				)
@@ -79,7 +78,9 @@ export const subCommand: SubCommand = {
 				return;
 			}
 			const fileBuffer = (
-				await axios.get(avatar.url!, { responseType: "arrayBuffer" })
+				await client.func.axios.axios.get(avatar.url!, {
+					responseType: "arrayBuffer"
+				})
 			).data;
 			const buffer = Buffer.from(fileBuffer);
 			const base64String = buffer.toString("base64");

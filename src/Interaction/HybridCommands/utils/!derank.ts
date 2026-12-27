@@ -29,14 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import { derankPlan, derankRun } from "../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -68,7 +60,10 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const plan = derankPlan(interaction.member as GuildMember, member);
+		const plan = client.modules.moderationOps.derankPlan(
+			interaction.member as GuildMember,
+			member
+		);
 
 		if (!plan.ok) {
 			await client.func.method.interactionSend(interaction, {
@@ -85,10 +80,10 @@ export const subCommand: SubCommand = {
 		const rolesToRemove = plan.roles;
 
 		// Send immediate response
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"info",
 				`${client.iHorizon_Emojis.Discord_Loading} ${lang.derank_card_progress
 					.replace("${count}", rolesToRemove.length.toString())
@@ -98,15 +93,19 @@ export const subCommand: SubCommand = {
 
 		// Process role removal in batches asynchronously
 		setImmediate(() =>
-			derankRun(member, rolesToRemove).then(
-				async ({ removed: good, failed: bad }) => {
+			client.modules.moderationOps
+				.derankRun(member, rolesToRemove)
+				.then(async ({ removed: good, failed: bad }) => {
 					// Send final result when processing is complete
 					const emojis = client.iHorizon_Emojis;
-					await sendCard(
+					await client.modules.uiCard.sendCard(
 						client,
 						interaction,
-						buildCard({
-							accent: bad > 0 ? ACCENT.warning : ACCENT.success,
+						client.modules.uiCard.buildCard({
+							accent:
+								bad > 0
+									? client.modules.uiCard.ACCENT.warning
+									: client.modules.uiCard.ACCENT.success,
 							emoji: emojis.Minus,
 							title: lang.derank_card_title,
 							thumbnail: member.displayAvatarURL({ size: 256 }),
@@ -132,14 +131,13 @@ export const subCommand: SubCommand = {
 									value: interaction.member!.toString()
 								}
 							],
-							signature: await botSignature(
+							signature: await client.modules.uiCard.botSignature(
 								client,
 								interaction.guildId
 							)
 						})
 					);
-				}
-			)
+				})
 		);
 	}
 };

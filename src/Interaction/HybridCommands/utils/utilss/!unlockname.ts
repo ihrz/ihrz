@@ -28,7 +28,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { unlockMemberName } from "../../../../core/modules/memberToolsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -59,7 +58,7 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const result = await unlockMemberName(
+		const result = await client.modules.memberToolsManager.unlockMemberName(
 			client,
 			interaction.guild,
 			interaction.member as GuildMember,

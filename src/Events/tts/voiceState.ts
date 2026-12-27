@@ -28,7 +28,6 @@ import {
 } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { getTTSData, cleanupTTS } from "../../core/modules/ttsManager.js";
 
 async function isMemberlessChannel(
 	channel: VoiceBasedChannel | null | undefined
@@ -49,7 +48,10 @@ export const event: BotEvent = {
 
 		if (newState.channelId === oldState.channelId) return;
 
-		const ttsData = await getTTSData(client, oldState.guild.id);
+		const ttsData = await client.modules.ttsManager.getTTSData(
+			client,
+			oldState.guild.id
+		);
 		if (!ttsData || !ttsData.enabled) return;
 
 		if (oldState.channelId !== ttsData.voiceChannelId) return;
@@ -61,7 +63,10 @@ export const event: BotEvent = {
 			return;
 
 		if (await isMemberlessChannel(voiceChannel as VoiceBasedChannel)) {
-			await cleanupTTS(client, oldState.guild.id);
+			await client.modules.ttsManager.cleanupTTS(
+				client,
+				oldState.guild.id
+			);
 		}
 	}
 };

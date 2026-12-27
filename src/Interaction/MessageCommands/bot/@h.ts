@@ -40,7 +40,6 @@ import {
 } from "../../../../types/command.js";
 import { BotContent } from "../../../../types/botContent.js";
 import { CategoryData } from "../../../../types/category.js";
-import { guildPrefix } from "../../../core/functions/prefix.js";
 
 type HelpRow =
 	ActionRowBuilder<StringSelectMenuBuilder> | ActionRowBuilder<ButtonBuilder>;
@@ -345,7 +344,12 @@ export const command: Command = {
 		const skidBot = {
 			color: "#1519f0",
 			footer: `© iHorizon ${new Date().getFullYear()}`,
-			botPrefix: (await guildPrefix(client, interaction.guildId!)).string,
+			botPrefix: (
+				await client.func.prefix.guildPrefix(
+					client,
+					interaction.guildId!
+				)
+			).string,
 			lang:
 				(await client.db.get(
 					`${interaction.guildId}.GUILD.LANG.lang`

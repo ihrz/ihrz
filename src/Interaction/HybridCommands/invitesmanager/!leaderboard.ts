@@ -24,15 +24,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	pageLabel,
-	sendCard,
-	sendPaginatedCard
-} from "../../../core/modules/uiCard.js";
 
 const PER_PAGE = 10;
 
@@ -83,10 +74,13 @@ export const subCommand: SubCommand = {
 		const guild = interaction.guild;
 
 		if (arr.length === 0) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice("info", `${e.No} ${lang.leaderboard_card_empty}`)
+				client.modules.uiCard.notice(
+					"info",
+					`${e.No} ${lang.leaderboard_card_empty}`
+				)
 			);
 			return;
 		}
@@ -106,9 +100,12 @@ export const subCommand: SubCommand = {
 		);
 
 		const pages = Math.ceil(arr.length / PER_PAGE);
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 
-		await sendPaginatedCard({
+		await client.modules.uiCard.sendPaginatedCard({
 			client,
 			interaction,
 			lang,
@@ -116,8 +113,8 @@ export const subCommand: SubCommand = {
 			// As before: the pages stay usable for 15 minutes.
 			timeoutMs: 15 * 60_000,
 			render: (page) =>
-				buildCard({
-					accent: ACCENT.neutral,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.neutral,
 					emoji: e.Crown,
 					title: lang.leaderboard_card_title,
 					description: `-# ${lang.leaderboard_card_count
@@ -140,7 +137,7 @@ export const subCommand: SubCommand = {
 							.join("\n"),
 						`${e.Stats} ${userRankText}`
 					],
-					footer: `${pageLabel(lang, page, pages)} · ${generated}`,
+					footer: `${client.modules.uiCard.pageLabel(lang, page, pages)} · ${generated}`,
 					signature
 				})
 		});

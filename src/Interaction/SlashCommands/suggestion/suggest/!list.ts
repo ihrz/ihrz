@@ -24,10 +24,6 @@ import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
 import { DatabaseStructure } from "../../../../../types/database_structure.js";
-import {
-	statusLabel,
-	suggestionRows
-} from "../../../../core/modules/suggestionManager.js";
 
 const MAX_LISTED = 15;
 
@@ -50,7 +46,10 @@ export const subCommand: SubCommand = {
 			`${interaction.guildId}.SUGGESTION`
 		)) ?? {}) as DatabaseStructure.SuggestionData;
 
-		const rows = suggestionRows(all, filter);
+		const rows = client.modules.suggestionManager.suggestionRows(
+			all,
+			filter
+		);
 
 		if (rows.length === 0) {
 			await interaction.editReply({ content: lang.suggest_list_empty });
@@ -61,7 +60,7 @@ export const subCommand: SubCommand = {
 			.slice(0, MAX_LISTED)
 			.map(
 				({ code, data, up, down }) =>
-					`[#${code}](https://discord.com/channels/${interaction.guildId}/${channelId}/${data.msgId}) · **${statusLabel(lang, data.status ?? "pending")}** · +${up} / -${down} · <@${data.author}>`
+					`[#${code}](https://discord.com/channels/${interaction.guildId}/${channelId}/${data.msgId}) · **${client.modules.suggestionManager.statusLabel(lang, data.status ?? "pending")}** · +${up} / -${down} · <@${data.author}>`
 			);
 
 		const embed = new EmbedBuilder()

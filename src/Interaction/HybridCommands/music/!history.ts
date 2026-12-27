@@ -45,21 +45,7 @@ import {
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { loadArtwork } from "../../../core/modules/musicCards.js";
-import {
-	StoredHistory,
-	exportText,
-	formatListeningTime,
-	formatTrackDuration,
-	newestFirst,
-	pageCount,
-	pageOf,
-	pruneHistory,
-	recentArtworks,
-	safeHttpUrl,
-	summarize
-} from "../../../core/modules/musicHistoryView.js";
-import { SOURCES } from "../../../core/modules/nowPlayingPanel.js";
+import { StoredHistory } from "../../../core/modules/musicHistoryView.js";
 
 type Track = DatabaseStructure.MusicHistoryTrack;
 type View = "list" | "confirm" | "ended";
@@ -110,10 +96,13 @@ export const subCommand: SubCommand = {
 		const path = `${guild.id}.MUSIC_HISTORY`;
 
 		const stored = (await client.db.get(path)) as StoredHistory | null;
-		const { history, changed } = pruneHistory(stored, Date.now());
+		const { history, changed } =
+			client.modules.musicHistoryView.pruneHistory(stored, Date.now());
 		if (changed) await client.db.set(path, history);
 
-		const tracks: Track[] = newestFirst(history.tracks ?? []);
+		const tracks: Track[] = client.modules.musicHistoryView.newestFirst(
+			history.tracks ?? []
+		);
 		const legacy = [...(history.embed ?? [])].reverse();
 		if (tracks.length === 0 && legacy.length === 0) {
 			await client.func.method.interactionSend(interaction, {
@@ -122,16 +111,21 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const summary = summarize(tracks);
+		const summary = client.modules.musicHistoryView.summarize(tracks);
 		const pages =
 			tracks.length > 0
-				? pageCount(tracks.length)
-				: pageCount(legacy.length, LEGACY_PAGE_SIZE);
-		const artworks = recentArtworks(tracks);
+				? client.modules.musicHistoryView.pageCount(tracks.length)
+				: client.modules.musicHistoryView.pageCount(
+						legacy.length,
+						LEGACY_PAGE_SIZE
+					);
+		const artworks = client.modules.musicHistoryView.recentArtworks(tracks);
 
 		// The card takes the colour of the latest artwork, like the player.
 		let accent = DEFAULT_ACCENT;
-		const latestArt = await loadArtwork(artworks[0]).catch(() => null);
+		const latestArt = await client.modules.musicCards
+			.loadArtwork(artworks[0])
+			.catch(() => null);
 		if (latestArt) {
 			const colors = await client.func
 				.image_dominant_color(latestArt)
@@ -144,7 +138,9 @@ export const subCommand: SubCommand = {
 
 		const sourceLabel = (key: string | null): string | null => {
 			if (!key) return null;
-			const source = SOURCES[key.toLowerCase()] ?? {
+			const source = client.modules.nowPlayingPanel.SOURCES[
+				key.toLowerCase()
+			] ?? {
 				name: key.charAt(0).toUpperCase() + key.slice(1)
 			};
 			const emoji = source.emoji ? emojis[source.emoji] : undefined;
@@ -152,10 +148,11 @@ export const subCommand: SubCommand = {
 		};
 
 		const entry = (t: Track): SectionBuilder | TextDisplayBuilder => {
-			const url = safeHttpUrl(t.uri);
+			const url = client.modules.musicHistoryView.safeHttpUrl(t.uri);
 			const title = linkLabel(t.title || "?");
 			const heading = url ? `**[${title}](${url})**` : `**${title}**`;
-			const duration = formatTrackDuration(t.duration);
+			const duration =
+				client.modules.musicHistoryView.formatTrackDuration(t.duration);
 			const second = [
 				t.author ? escapeMarkdown(t.author) : null,
 				duration ? `\`${duration}\`` : lang.nowplaying_live
@@ -174,7 +171,9 @@ export const subCommand: SubCommand = {
 			const text = new TextDisplayBuilder().setContent(
 				`${heading}\n${second}\n-# ${meta}`
 			);
-			const art = safeHttpUrl(t.artworkUrl);
+			const art = client.modules.musicHistoryView.safeHttpUrl(
+				t.artworkUrl
+			);
 			return art
 				? new SectionBuilder()
 						.addTextDisplayComponents(text)
@@ -201,7 +200,9 @@ export const subCommand: SubCommand = {
 						.replace("${count}", String(summary.count))
 						.replace(
 							"${duration}",
-							formatListeningTime(summary.totalMs)
+							client.modules.musicHistoryView.formatListeningTime(
+								summary.totalMs
+							)
 						)}`
 				);
 				if (summary.topArtist) {
@@ -262,7 +263,10 @@ export const subCommand: SubCommand = {
 			);
 
 			if (tracks.length > 0) {
-				for (const t of pageOf(tracks, page)) {
+				for (const t of client.modules.musicHistoryView.pageOf(
+					tracks,
+					page
+				)) {
 					const part = entry(t);
 					if (
 						client.func.typeGuards.isComponentBuilder(
@@ -278,7 +282,11 @@ export const subCommand: SubCommand = {
 					}
 				}
 			} else {
-				const lines = pageOf(legacy, page, LEGACY_PAGE_SIZE);
+				const lines = client.modules.musicHistoryView.pageOf(
+					legacy,
+					page,
+					LEGACY_PAGE_SIZE
+				);
 				container.addTextDisplayComponents(
 					new TextDisplayBuilder().setContent(
 						`-# ${lang.history_legacy_note}\n${lines.join("\n")}`
@@ -400,7 +408,7 @@ export const subCommand: SubCommand = {
 				case ID.export: {
 					const text =
 						tracks.length > 0
-							? exportText(
+							? client.modules.musicHistoryView.exportText(
 									guild.name,
 									tracks,
 									(id) =>

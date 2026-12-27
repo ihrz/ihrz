@@ -32,13 +32,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	pageLabel
-} from "../../../core/modules/uiCard.js";
 export const command: Command = {
 	name: "list-react",
 	aliases: ["react-list", "listreact", "reactlist"],
@@ -91,15 +84,22 @@ export const command: Command = {
 			return;
 		}
 
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const createEmbed = async () => {
-			const container = buildCard({
-				accent: ACCENT.info,
+			const container = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: client.iHorizon_Emojis.Sparkles,
 				title: lang.guildconfig_list_react_title,
 				description: pages[currentPage],
 				signature,
-				footer: pageLabel(lang, currentPage, pages.length)
+				footer: client.modules.uiCard.pageLabel(
+					lang,
+					currentPage,
+					pages.length
+				)
 			});
 			container.addActionRowComponents(
 				row as ActionRowBuilder<ButtonBuilder>
@@ -119,7 +119,7 @@ export const command: Command = {
 		);
 
 		const messageEmbed = await interaction.reply({
-			...cardPayload(await createEmbed()),
+			...client.modules.uiCard.cardPayload(await createEmbed()),
 			allowedMentions: { parse: [], repliedUser: false }
 		} as never);
 
@@ -139,7 +139,11 @@ export const command: Command = {
 			}
 
 			messageEmbed
-				.edit(cardPayload(await createEmbed()) as never)
+				.edit(
+					client.modules.uiCard.cardPayload(
+						await createEmbed()
+					) as never
+				)
 				.catch(() => null);
 		});
 
@@ -156,7 +160,9 @@ export const command: Command = {
 			});
 			(async () =>
 				messageEmbed.edit(
-					cardPayload(await createEmbed()) as never
+					client.modules.uiCard.cardPayload(
+						await createEmbed()
+					) as never
 				))().catch(() => null);
 		});
 	}

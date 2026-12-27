@@ -26,7 +26,6 @@ import {
 	Message
 } from "discord.js";
 
-import { CloseTicket } from "../../../core/modules/ticketsManager.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
@@ -51,7 +50,7 @@ export const subCommand: SubCommand = {
 				interaction.channel as BaseGuildTextChannel
 			)
 		) {
-			await CloseTicket(interaction);
+			await client.modules.ticketsManager.CloseTicket(interaction);
 		} else {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.close_not_in_ticket

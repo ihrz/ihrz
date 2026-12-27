@@ -22,10 +22,6 @@
 import { Client, VoiceState } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import {
-	activeLeashes,
-	getLeashConfig
-} from "../../core/modules/memberToolsManager.js";
 
 // A leashed member follows the one who holds the leash: when the holder
 // changes voice channel, the members they hold are moved there; a held
@@ -41,11 +37,15 @@ export const event: BotEvent = {
 		)) as DatabaseStructure.UtilsData["LEASH"];
 		if (!baseData?.length) return;
 
-		const { maxLeashTime } = await getLeashConfig(
-			client,
-			newState.guild.id
+		const { maxLeashTime } =
+			await client.modules.memberToolsManager.getLeashConfig(
+				client,
+				newState.guild.id
+			);
+		const validEntries = client.modules.memberToolsManager.activeLeashes(
+			baseData,
+			maxLeashTime
 		);
-		const validEntries = activeLeashes(baseData, maxLeashTime);
 
 		if (validEntries.length !== baseData.length) {
 			await client.db.set(

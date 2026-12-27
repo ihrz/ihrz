@@ -28,7 +28,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { lockMemberName } from "../../../../core/modules/memberToolsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -60,7 +59,7 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const result = await lockMemberName(
+		const result = await client.modules.memberToolsManager.lockMemberName(
 			client,
 			interaction.guild,
 			interaction.member as GuildMember,

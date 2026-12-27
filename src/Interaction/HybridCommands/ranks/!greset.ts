@@ -22,9 +22,6 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { resetGuildSection } from "../../../core/modules/memberToolsManager.js";
-import promptYesOrNo from "../../../core/functions/awaitingResponse.js";
-
 import { SubCommand } from "../../../../types/command.js";
 
 export const subCommand: SubCommand = {
@@ -42,7 +39,7 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const response = await promptYesOrNo(interaction, {
+		const response = await client.func.awaitingResponse(interaction, {
 			content: lang.reset_uranks_are_you_sure,
 			noButton: lang.resetallinvites_no_button,
 			yesButton: lang.resetallinvites_yes_button,
@@ -50,7 +47,7 @@ export const subCommand: SubCommand = {
 		});
 
 		if (response) {
-			await resetGuildSection(
+			await client.modules.memberToolsManager.resetGuildSection(
 				client,
 				interaction.guild.id,
 				"XP_LEVELING"

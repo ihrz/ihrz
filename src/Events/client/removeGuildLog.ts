@@ -19,13 +19,11 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { guildLeftMail } from "../../core/modules/mailTemplates.js";
 import { Client, Guild, EmbedBuilder } from "discord.js";
 
 import logger from "../../core/logger.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { getShardStats } from "../../core/functions/shard_helper.js";
 
 export const event: BotEvent = {
 	name: "guildDelete",
@@ -39,7 +37,7 @@ export const event: BotEvent = {
 				i = "discord.gg/" + guild.vanityURLCode;
 			}
 
-			const stats = await getShardStats(client);
+			const stats = await client.func.shard_helper.getShardStats(client);
 
 			const embed = new EmbedBuilder()
 				.setColor("#ff0505")
@@ -96,7 +94,7 @@ export const event: BotEvent = {
 			if (client.email.connected && client.email.notifyNewGuild) {
 				client.email.sendMail(
 					client.email.ownerMail,
-					guildLeftMail({
+					client.modules.mailTemplates.guildLeftMail({
 						name: guild.name,
 						id: guild.id,
 						memberCount: guild.memberCount,

@@ -22,7 +22,6 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import { confessionList } from "../../../core/modules/confessionManager.js";
 
 import { SubCommand } from "../../../../types/command.js";
 
@@ -48,9 +47,9 @@ export const subCommand: SubCommand = {
 			`${interaction.guildId}.GUILD.CONFESSION`
 		)) as DatabaseStructure.ConfessionSchema | null;
 
-		const confession = confessionList(config?.ALL_CONFESSIONS).find(
-			(entry) => entry.code === code
-		);
+		const confession = client.modules.confessionManager
+			.confessionList(config?.ALL_CONFESSIONS)
+			.find((entry) => entry.code === code);
 
 		if (!confession) {
 			await client.func.method.interactionSend(interaction, {
@@ -74,9 +73,9 @@ export const subCommand: SubCommand = {
 
 		await client.db.set(
 			`${interaction.guildId}.GUILD.CONFESSION.ALL_CONFESSIONS`,
-			confessionList(config?.ALL_CONFESSIONS).filter(
-				(entry) => entry.code !== code
-			)
+			client.modules.confessionManager
+				.confessionList(config?.ALL_CONFESSIONS)
+				.filter((entry) => entry.code !== code)
 		);
 
 		await client.func.method.interactionSend(interaction, {

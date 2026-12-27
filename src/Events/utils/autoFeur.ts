@@ -21,8 +21,6 @@
 
 import { ChannelType, Client, Message } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { guildPrefix } from "../../core/functions/prefix.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 export const auto_respond: Record<string, string> = {
 	feur: "tgl",
 	quoi: "feur",
@@ -78,15 +76,17 @@ export const event: BotEvent = {
 			message.author.bot ||
 			message.channel.type === ChannelType.DM ||
 			message.author.id === client.user?.id ||
-			(await getCachedGuildValue(`${message.guildId}.UTILS.autoFeur`)) ===
-				false
+			(await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guildId}.UTILS.autoFeur`
+			)) === false
 		) {
 			return;
 		}
 
-		const guildLang = await getCachedGuildValue(
-			`${message.guild?.id}.GUILD.LANG.lang`
-		);
+		const guildLang =
+			await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guild?.id}.GUILD.LANG.lang`
+			);
 
 		if (guildLang === "fr-ME") {
 			const messageContent = message.content.toLowerCase().trim();
@@ -132,7 +132,7 @@ export const event: BotEvent = {
 					)) &&
 					client.func.random.secureRandomInt(0, 7) === 0
 				) {
-					msg += `\n-# ${client.iHorizon_Emojis.VC_OpenChat} Jte pète les couilles ? fait \`${(await guildPrefix(client, message.guildId!)).string}autorespond\` pour me faire fermer ma gueule pétasse!`;
+					msg += `\n-# ${client.iHorizon_Emojis.VC_OpenChat} Jte pète les couilles ? fait \`${(await client.func.prefix.guildPrefix(client, message.guildId!)).string}autorespond\` pour me faire fermer ma gueule pétasse!`;
 				}
 
 				message.reply({ content: msg });

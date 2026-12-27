@@ -26,16 +26,10 @@ import {
 	Message
 } from "discord.js";
 
-import { AxiosResponse, axios } from "../../../core/functions/axios.js";
+import { AxiosResponse } from "../../../core/functions/axios.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCardWithFiles
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -51,25 +45,31 @@ export const subCommand: SubCommand = {
 
 		const link = `https://some-random-api.com/canvas/misc/transgender?avatar=${encodeURIComponent(member1.displayAvatarURL({ extension: "png", size: 1024 }))}`;
 
-		const response: AxiosResponse = await axios.get(link, {
-			responseType: "arrayBuffer"
-		});
+		const response: AxiosResponse = await client.func.axios.axios.get(
+			link,
+			{
+				responseType: "arrayBuffer"
+			}
+		);
 		const imgs = new AttachmentBuilder(
 			Buffer.from(response.data, "base64"),
 			{ name: "transgender.png" }
 		);
 
-		await sendCardWithFiles(
+		await client.modules.uiCard.sendCardWithFiles(
 			client,
 			interaction,
 			[imgs],
-			buildCard({
-				accent: ACCENT.neutral,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: client.iHorizon_Emojis.Sparkles,
 				title: lang.fun_card_transgender_title,
 				description: member1.toString(),
 				images: ["attachment://transgender.png"],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

@@ -24,10 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	MAX_CUSTOM_BIO_LENGTH,
-	resetGuildBotBio
-} from "../../../../core/functions/customProfileHelper.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -54,10 +50,15 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.custom_desc_reset
 			});
-			await resetGuildBotBio(interaction.guild);
+			await client.func.customProfileHelper.resetGuildBotBio(
+				interaction.guild
+			);
 			return;
 		} else if (desc) {
-			if (desc.length > MAX_CUSTOM_BIO_LENGTH)
+			if (
+				desc.length >
+				client.func.customProfileHelper.MAX_CUSTOM_BIO_LENGTH
+			)
 				return await client.func.method.interactionSend(interaction, {
 					content:
 						lang.guildconfig_setbot_footername_footer_too_long_msg

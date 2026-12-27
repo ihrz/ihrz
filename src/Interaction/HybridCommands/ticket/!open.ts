@@ -26,7 +26,6 @@ import {
 	Message
 } from "discord.js";
 
-import { TicketReOpen } from "../../../core/modules/ticketsManager.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
@@ -51,7 +50,7 @@ export const subCommand: SubCommand = {
 				interaction.channel as BaseGuildTextChannel
 			)
 		) {
-			await TicketReOpen(interaction, lang);
+			await client.modules.ticketsManager.TicketReOpen(interaction, lang);
 		} else {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.open_not_in_ticket

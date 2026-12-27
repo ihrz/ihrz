@@ -27,7 +27,6 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import * as apiUrlParser from "../../../core/functions/apiUrlParser.js";
 
 async function VanityCodeAlreadyExist(
 	AllVanityGuild: Record<string, { vanity?: string } | null | undefined>,
@@ -99,8 +98,8 @@ export const subCommand: SubCommand = {
 		);
 
 		const req = await fetch(
-			apiUrlParser.HorizonGatewayInternal(
-				apiUrlParser.GatewayMethod.CreateCustomVanity
+			client.func.apiUrlParser.HorizonGatewayInternal(
+				client.func.apiUrlParser.GatewayMethod.CreateCustomVanity
 			),
 			{
 				method: "POST",

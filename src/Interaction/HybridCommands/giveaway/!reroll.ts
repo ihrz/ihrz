@@ -29,7 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { getGuildGiveaway } from "../../../core/modules/giveawaysManager.js";
 import { formatPermissionName } from "../../../core/commandExecutor.js";
 
 export const subCommand: SubCommand = {
@@ -51,7 +50,7 @@ export const subCommand: SubCommand = {
 		const opts = client.func.method.options(interaction, args);
 		const inputData = opts.string("giveaway-id", 0);
 
-		const giveaway = await getGuildGiveaway(
+		const giveaway = await client.modules.giveawaysManager.getGuildGiveaway(
 			client,
 			interaction.guildId!,
 			inputData as string

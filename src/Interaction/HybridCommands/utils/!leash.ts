@@ -23,13 +23,7 @@ import { Client, ChatInputCommandInteraction, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { isInVoiceChannel } from "../../../core/functions/leashModuleHelper.js";
-import promptYesOrNo from "../../../core/functions/awaitingResponse.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import {
-	activeLeashes,
-	getLeashConfig
-} from "../../../core/modules/memberToolsManager.js";
 
 import { SubCommand } from "../../../../types/command.js";
 
@@ -52,9 +46,12 @@ export const subCommand: SubCommand = {
 		const opts = client.func.method.options(interaction, args);
 		const user = opts.member("member", 0)!;
 
-		const baseData = await getLeashConfig(client, interaction.guild.id);
+		const baseData = await client.modules.memberToolsManager.getLeashConfig(
+			client,
+			interaction.guild.id
+		);
 		// Expired leashes no longer count (nor stay stored).
-		const fetchedData = activeLeashes(
+		const fetchedData = client.modules.memberToolsManager.activeLeashes(
 			((await client.db.get(`${interaction.guildId}.UTILS.LEASH`)) ||
 				[]) as DatabaseStructure.LeashData[],
 			baseData.maxLeashTime
@@ -81,8 +78,8 @@ export const subCommand: SubCommand = {
 		}
 
 		// The prompt warns that the member isn't in voice: only ask then.
-		if (!isInVoiceChannel(user)) {
-			const response = await promptYesOrNo(interaction, {
+		if (!client.func.leashModuleHelper.isInVoiceChannel(user)) {
+			const response = await client.func.awaitingResponse(interaction, {
 				content: lang.util_leash_confirm_message
 					.replace(
 						"${emoji_Warning_Icon}",

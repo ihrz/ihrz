@@ -24,12 +24,6 @@
 // applicant. The card's buttons are replaced by the decision (googleForms.decideReview).
 import { ButtonInteraction, TextInputStyle } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import {
-	decideReview,
-	getLink,
-	isReviewer
-} from "../../../core/modules/googleForms.js";
 
 const EPHEMERAL = [1 << 6] as const;
 
@@ -39,7 +33,11 @@ export default async function (
 ) {
 	const [, action, linkId, reviewId] = interaction.customId.split("%");
 	const link = linkId
-		? await getLink(interaction.client, interaction.guildId, linkId)
+		? await interaction.client.modules.googleForms.getLink(
+				interaction.client,
+				interaction.guildId,
+				linkId
+			)
 		: null;
 	if (!link || !reviewId || (action !== "accept" && action !== "refuse")) {
 		await interaction.reply({
@@ -48,7 +46,12 @@ export default async function (
 		});
 		return;
 	}
-	if (!isReviewer(interaction.member, link)) {
+	if (
+		!interaction.client.modules.googleForms.isReviewer(
+			interaction.member,
+			link
+		)
+	) {
 		await interaction.reply({
 			content: lang.gforms_review_not_reviewer,
 			flags: EPHEMERAL
@@ -58,23 +61,24 @@ export default async function (
 
 	let reason: string | null = null;
 	if (action === "refuse") {
-		const submit = await iHorizonModalResolve(
-			{
-				customId: "gform_refuse_modal",
-				title: lang.gforms_review_modal_title,
-				deferUpdate: true,
-				fields: [
-					{
-						customId: "reason",
-						label: lang.gforms_review_modal_reason,
-						style: TextInputStyle.Paragraph,
-						required: false,
-						maxLength: 1000
-					}
-				]
-			},
-			interaction
-		);
+		const submit =
+			await interaction.client.func.modalHelper.iHorizonModalResolve(
+				{
+					customId: "gform_refuse_modal",
+					title: lang.gforms_review_modal_title,
+					deferUpdate: true,
+					fields: [
+						{
+							customId: "reason",
+							label: lang.gforms_review_modal_reason,
+							style: TextInputStyle.Paragraph,
+							required: false,
+							maxLength: 1000
+						}
+					]
+				},
+				interaction
+			);
 		if (!submit) return;
 		reason = submit.fields.getTextInputValue("reason") || null;
 	} else {
@@ -82,14 +86,17 @@ export default async function (
 	}
 
 	try {
-		await decideReview(interaction.client, {
-			guild: interaction.guild,
-			link,
-			reviewId,
-			actor: interaction.member,
-			decision: action,
-			reason
-		});
+		await interaction.client.modules.googleForms.decideReview(
+			interaction.client,
+			{
+				guild: interaction.guild,
+				link,
+				reviewId,
+				actor: interaction.member,
+				decision: action,
+				reason
+			}
+		);
 	} catch (error) {
 		const content =
 			error === "already decided"

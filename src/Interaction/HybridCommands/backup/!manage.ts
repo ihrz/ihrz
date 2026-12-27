@@ -23,7 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -45,10 +44,13 @@ export const subCommand: SubCommand = {
 		const only_guild_owner = opts.string("only_guild_owner", 1, true);
 
 		if (interaction.member.user.id !== interaction.guild.ownerId) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice("danger", lang.backup_manage_nique_tes_mort)
+				client.modules.uiCard.notice(
+					"danger",
+					lang.backup_manage_nique_tes_mort
+				)
 			);
 			return;
 		}
@@ -69,10 +71,10 @@ export const subCommand: SubCommand = {
 			? lang.backup_manage_owner
 			: lang.backup_manage_admin;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"success",
 				lang.backup_manage_command_ok.replace(
 					"${allowed_user_string}",

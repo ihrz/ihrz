@@ -26,7 +26,6 @@ import {
 	Message
 } from "discord.js";
 
-import { TicketRemoveMember } from "../../../core/modules/ticketsManager.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
@@ -60,6 +59,9 @@ export const subCommand: SubCommand = {
 			});
 			return;
 		}
-		await TicketRemoveMember(interaction, member);
+		await client.modules.ticketsManager.TicketRemoveMember(
+			interaction,
+			member
+		);
 	}
 };

@@ -30,8 +30,6 @@ import {
 } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { guildPrefix } from "../../core/functions/prefix.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 export const event: BotEvent = {
 	name: "messageCreate",
@@ -56,10 +54,13 @@ export const event: BotEvent = {
 		)
 			return;
 
-		const dbGet = (await getCachedGuildValue(
-			`${message.guild.id}.GUILD.RANK_ROLES`
-		)) as DatabaseStructure.DbGuildObject["RANK_ROLES"];
-		const prefix = (await guildPrefix(client, message.guildId!)).string;
+		const dbGet =
+			(await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guild.id}.GUILD.RANK_ROLES`
+			)) as DatabaseStructure.DbGuildObject["RANK_ROLES"];
+		const prefix = (
+			await client.func.prefix.guildPrefix(client, message.guildId!)
+		).string;
 		let text = lang.ping_bot_show_info_msg
 			.replace("${prefix}", prefix)
 			.replace("${messageAuthor}", message.author.toString())

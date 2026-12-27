@@ -29,15 +29,7 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { sanitizing } from "../../../core/functions/sanitizer.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCardWithFiles
-} from "../../../core/modules/uiCard.js";
-import { renderYoutubeComment } from "../../../core/modules/socialCards.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -68,13 +60,13 @@ export const subCommand: SubCommand = {
 
 		const random = client.func.random.secureRandomInt(1, 90_000);
 
-		const img = await renderYoutubeComment({
-			displayName: sanitizing(username),
+		const img = await client.modules.socialCards.renderYoutubeComment({
+			displayName: client.func.sanitizer.sanitizing(username),
 			avatar:
 				(await client.func.image64.image64(
 					user.displayAvatarURL({ extension: "png", size: 128 })
 				)) ?? null,
-			content: sanitizing(messageArgs.join(" ")),
+			content: client.func.sanitizer.sanitizing(messageArgs.join(" ")),
 			ago: "2 hours ago",
 			likes: client.func.numberBeautifuer(random),
 			reply: "REPLY"
@@ -82,16 +74,19 @@ export const subCommand: SubCommand = {
 
 		const imgs = new AttachmentBuilder(img, { name: "youtube.png" });
 
-		await sendCardWithFiles(
+		await client.modules.uiCard.sendCardWithFiles(
 			client,
 			interaction,
 			[imgs],
-			buildCard({
-				accent: ACCENT.neutral,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: client.iHorizon_Emojis.Grin,
 				title: lang.youtube_card_title.replace("${user}", username),
 				images: ["attachment://youtube.png"],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

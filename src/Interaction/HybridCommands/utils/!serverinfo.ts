@@ -30,12 +30,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -67,11 +61,11 @@ export const subCommand: SubCommand = {
 				: "";
 		const joinedAt = (interaction.member as GuildMember).joinedAt;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.neutral,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: e.Server_Stats,
 				title: guild.name,
 				description: guild.description,
@@ -114,7 +108,10 @@ export const subCommand: SubCommand = {
 					`-# ${lang.serverinfo_label_id} \`${guild.id}\``
 				],
 				images: [guild.bannerURL({ size: 1024 })],
-				signature: await botSignature(client, guild.id)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					guild.id
+				)
 			})
 		);
 	}

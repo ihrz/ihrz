@@ -28,8 +28,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
-import { editMemberInvites } from "../../../core/modules/memberToolsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -51,7 +49,7 @@ export const subCommand: SubCommand = {
 		const user = opts.member("member", 0) as GuildMember;
 		const amount = opts.number("amount", 1)!;
 
-		const total = await editMemberInvites(
+		const total = await client.modules.memberToolsManager.editMemberInvites(
 			client,
 			interaction.guild.id,
 			user.id,
@@ -59,10 +57,10 @@ export const subCommand: SubCommand = {
 			amount
 		);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"success",
 				`${client.iHorizon_Emojis.Yes} ${lang.addinvites_confirmation_embed_description
 					.replaceAll("${amount}", amount.toString())

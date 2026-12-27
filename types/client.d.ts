@@ -53,6 +53,7 @@ import { KdenLive } from "../src/core/functions/kdenliveManipulator.js";
 import { MemberCountModule } from "../src/core/modules/memberCountManager.js";
 import { GatewayLink } from "../src/core/modules/gatewayLink.js";
 import type { Client_Functions } from "./client_functions.d.ts";
+import type { Client_Modules } from "./client_modules.d.ts";
 import { AutoRenew } from "../src/core/modules/autorenewManager.js";
 import { EmojisManager } from "../src/core/modules/emojisManager.ts";
 import { InfrastructureMonitoring } from "../src/core/modules/infrastructureMonitoringManager.ts";
@@ -84,7 +85,8 @@ export type SelectMenuComponentHandler = (
 
 declare module "discord.js" {
 	export interface Client {
-		func: typeof Client_Functions;
+		func: Client_Functions;
+		modules: Client_Modules;
 		commands: Collection<string, Command>;
 		subCommands: Collection<string, Command>;
 		category: Category[];

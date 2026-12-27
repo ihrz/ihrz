@@ -45,11 +45,6 @@ import {
 	time
 } from "discord.js";
 
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import {
-	readGiveawayLook,
-	readUploadedImage
-} from "../../../core/modules/giveawayLook.js";
 import { GiveawayImageFile } from "../../../../types/giveaways.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
@@ -99,7 +94,10 @@ export const subCommand: SubCommand = {
 			imageUrl: null,
 			imageFile: null
 		};
-		const look = await readGiveawayLook(client, interaction.guild.id);
+		const look = await client.modules.giveawayLook.readGiveawayLook(
+			client,
+			interaction.guild.id
+		);
 		// The file the panel's message holds now: sent again only when it changes.
 		let shownFile: GiveawayImageFile | null = null;
 
@@ -324,7 +322,7 @@ export const subCommand: SubCommand = {
 			panelMessage: Message,
 			selectInteraction: StringSelectMenuInteraction<CacheType>
 		) {
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					customId: "gw_go_modal_prize",
 					title: lang.gw_go_modal_prize,
@@ -354,7 +352,7 @@ export const subCommand: SubCommand = {
 			panelMessage: Message,
 			selectInteraction: StringSelectMenuInteraction<CacheType>
 		) {
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					customId: "gw_go_modal_duration",
 					title: lang.gw_go_modal_duration,
@@ -410,7 +408,7 @@ export const subCommand: SubCommand = {
 			panelMessage: Message,
 			selectInteraction: StringSelectMenuInteraction<CacheType>
 		) {
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					customId: "gw_go_modal_winners",
 					title: lang.gw_go_modal_winners,
@@ -453,7 +451,7 @@ export const subCommand: SubCommand = {
 			panelMessage: Message,
 			selectInteraction: StringSelectMenuInteraction<CacheType>
 		) {
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					customId: "gw_go_modal_requirement",
 					title: lang.gw_go_modal_req_title,
@@ -523,7 +521,7 @@ export const subCommand: SubCommand = {
 			panelMessage: Message,
 			selectInteraction: StringSelectMenuInteraction<CacheType>
 		) {
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					customId: "gw_go_modal_image",
 					title: lang.gw_go_modal_image,
@@ -568,7 +566,8 @@ export const subCommand: SubCommand = {
 				state.imageUrl = imageUrl;
 				state.imageFile = null;
 			} else if (upload) {
-				const imageFile = await readUploadedImage(upload);
+				const imageFile =
+					await client.modules.giveawayLook.readUploadedImage(upload);
 				if (imageFile) {
 					state.imageUrl = null;
 					state.imageFile = imageFile;

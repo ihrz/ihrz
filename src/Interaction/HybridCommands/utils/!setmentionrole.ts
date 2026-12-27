@@ -25,13 +25,6 @@ import logger from "../../../core/logger.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -100,11 +93,13 @@ export const subCommand: SubCommand = {
 				);
 
 				const emojis = client.iHorizon_Emojis;
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					buildCard({
-						accent: argsid.color || ACCENT.success,
+					client.modules.uiCard.buildCard({
+						accent:
+							argsid.color ||
+							client.modules.uiCard.ACCENT.success,
 						emoji: emojis.Ticket_Role,
 						title: lang.setmentionrole_card_title,
 						description: lang.setmentionrole_card_desc,
@@ -128,7 +123,7 @@ export const subCommand: SubCommand = {
 						blocks: [
 							nickname && `-# ${lang.setmentionrole_card_note}`
 						],
-						signature: await botSignature(
+						signature: await client.modules.uiCard.botSignature(
 							client,
 							interaction.guildId
 						)
@@ -160,10 +155,10 @@ export const subCommand: SubCommand = {
 					`${interaction.guildId}.GUILD.RANK_ROLES`
 				);
 
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"success",
 						`${client.iHorizon_Emojis.Yes} ${lang.setrankroles_command_work_disable.replaceAll(
 							"${authorId}",

@@ -28,7 +28,6 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { getTTSData, cleanupTTS } from "../../../core/modules/ttsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -44,7 +43,10 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const ttsData = await getTTSData(client, interaction.guild.id);
+		const ttsData = await client.modules.ttsManager.getTTSData(
+			client,
+			interaction.guild.id
+		);
 
 		if (!ttsData || !ttsData.enabled) {
 			await client.func.method.interactionSend(interaction, {
@@ -69,7 +71,10 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		await cleanupTTS(client, interaction.guild.id);
+		await client.modules.ttsManager.cleanupTTS(
+			client,
+			interaction.guild.id
+		);
 
 		await client.func.method.interactionSend(interaction, {
 			content: lang.tts_leave_disabled.replace(

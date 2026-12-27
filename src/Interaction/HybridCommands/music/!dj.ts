@@ -34,12 +34,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import type { MusicDjAction } from "../../../core/modules/musicControls.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 
 const TOGGLE_PREFIX = "musicdj-toggle-";
 const ROLE_SELECT = "musicdj-role";
@@ -75,7 +69,10 @@ export const subCommand: SubCommand = {
 
 		const key = `${interaction.guildId}.GUILD.MUSIC.dj`;
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const guildIcon = interaction.guild.iconURL({ size: 256 });
 
 		const stored = (await client.db.get(
@@ -143,8 +140,10 @@ export const subCommand: SubCommand = {
 
 		function render(ended = false): ContainerBuilder {
 			const enabled = ACTION_KEYS.filter((a) => actions[a]);
-			const container = buildCard({
-				accent: roleId ? ACCENT.success : ACCENT.warning,
+			const container = client.modules.uiCard.buildCard({
+				accent: roleId
+					? client.modules.uiCard.ACCENT.success
+					: client.modules.uiCard.ACCENT.warning,
 				emoji: e.Headphone,
 				title: lang.music_dj_panel_title,
 				description: lang.music_dj_panel_desc,
@@ -183,7 +182,7 @@ export const subCommand: SubCommand = {
 
 		const message = await client.func.method.interactionSend(
 			interaction,
-			cardPayload(render()) as never
+			client.modules.uiCard.cardPayload(render()) as never
 		);
 
 		const persist = () =>
@@ -222,7 +221,9 @@ export const subCommand: SubCommand = {
 			}
 			actions[action] = !actions[action];
 			await persist();
-			await i.update(cardPayload(render()) as never);
+			await i.update(
+				client.modules.uiCard.cardPayload(render()) as never
+			);
 		});
 
 		roles.on("collect", async (i) => {
@@ -236,12 +237,14 @@ export const subCommand: SubCommand = {
 			roleId = i.values[0] ?? null;
 			roleSelect.setDefaultRoles(roleId ? [roleId] : []);
 			await persist();
-			await i.update(cardPayload(render()) as never);
+			await i.update(
+				client.modules.uiCard.cardPayload(render()) as never
+			);
 		});
 
 		buttons.on("end", async () => {
 			await message
-				.edit(cardPayload(render(true)) as never)
+				.edit(client.modules.uiCard.cardPayload(render(true)) as never)
 				.catch(() => undefined);
 		});
 	}

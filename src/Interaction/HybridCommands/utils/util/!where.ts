@@ -23,12 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -61,11 +55,12 @@ export const subCommand: SubCommand = {
 		const yesNo = (value: boolean | null) =>
 			value ? `${e.Yes} ${lang.var_yes}` : `${e.No} ${lang.var_no}`;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: member.displayColor || ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent:
+					member.displayColor || client.modules.uiCard.ACCENT.success,
 				emoji: e.Voice_Channel,
 				title: lang.where_card_title.replace(
 					"${member}",
@@ -95,7 +90,10 @@ export const subCommand: SubCommand = {
 						`${e.Deaf} **${lang.where_label_deaf}** : ${yesNo(voice.selfDeaf)}`
 					].join("\n")
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

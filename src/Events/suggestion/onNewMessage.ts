@@ -20,11 +20,8 @@
 */
 
 import { Client, EmbedBuilder, Message } from "discord.js";
-import { generatePassword } from "../../core/functions/random.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
-import { suggestionComponents } from "../../core/modules/suggestionManager.js";
 
 export const event: BotEvent = {
 	name: "messageCreate",
@@ -39,9 +36,10 @@ export const event: BotEvent = {
 
 		const data = await client.func.getLanguageData(message.guild.id);
 
-		const baseData = await getCachedGuildValue(
-			`${message.guildId}.SUGGEST`
-		);
+		const baseData =
+			await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guildId}.SUGGEST`
+			);
 
 		if (
 			!baseData ||
@@ -68,7 +66,7 @@ export const event: BotEvent = {
 		}
 
 		const suggestionContent = "```" + message.content + "```";
-		const suggestCode = generatePassword({ length: 12 });
+		const suggestCode = client.func.random.generatePassword({ length: 12 });
 
 		const suggestionEmbed = new EmbedBuilder()
 			.setColor("#4000ff")
@@ -92,9 +90,13 @@ export const event: BotEvent = {
 		const suggestionBody = {
 			content: message.author.toString(),
 			embeds: [suggestionEmbed],
-			components: suggestionComponents(data, suggestCode, {
-				status: "pending"
-			})
+			components: client.modules.suggestionManager.suggestionComponents(
+				data,
+				suggestCode,
+				{
+					status: "pending"
+				}
+			)
 		};
 
 		// Attachments are re-uploaded, so the original must outlive the send.

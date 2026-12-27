@@ -22,8 +22,6 @@
 import { Client, GuildMember } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { sendLogCard } from "../../core/modules/logCard.js";
-import { boostChange } from "../../core/modules/boostMessage.js";
 
 export const event: BotEvent = {
 	name: "guildMemberUpdate",
@@ -32,7 +30,10 @@ export const event: BotEvent = {
 		oldMember: GuildMember,
 		newMember: GuildMember
 	) => {
-		const change = boostChange(oldMember, newMember);
+		const change = client.modules.boostMessage.boostChange(
+			oldMember,
+			newMember
+		);
 		if (!change) return;
 
 		const data = await client.func.getLanguageData(newMember.guild.id);
@@ -63,7 +64,7 @@ export const event: BotEvent = {
 				);
 
 		if (change === "boost") {
-			await sendLogCard(Msgchannel, {
+			await client.modules.logCard.sendLogCard(Msgchannel, {
 				...card,
 				title: data.logs_boost_add_title,
 				description: description(data.event_boostlog_add)
@@ -71,7 +72,7 @@ export const event: BotEvent = {
 			return;
 		}
 		if (change === "unboost") {
-			await sendLogCard(Msgchannel, {
+			await client.modules.logCard.sendLogCard(Msgchannel, {
 				...card,
 				title: data.logs_boost_remove_title,
 				description: description(data.event_boostlog_sub)
