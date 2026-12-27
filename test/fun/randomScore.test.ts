@@ -25,6 +25,7 @@ import { subCommand as gay } from "../../src/Interaction/HybridCommands/fun/!gay
 import { subCommand as stench } from "../../src/Interaction/HybridCommands/fun/!stench.ts";
 import { subCommand as trans } from "../../src/Interaction/HybridCommands/fun/!trans.ts";
 import { authorOf } from "../../src/core/functions/method/source.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const user = (id: string) => ({ id, toString: () => `<@${id}>` });
 const ME = user("200000000000000000");
@@ -40,7 +41,8 @@ async function card(
 	const client = {
 		iHorizon_Emojis: {},
 		func: {
-			random: { secureRandomInt: () => 42 },
+            ...clientFunc(),
+            random: { secureRandomInt: () => 42 },
 			displayBotName: {
 				footerBuilder: async () => ({ text: "iHorizon" })
 			},
@@ -56,8 +58,9 @@ async function card(
 					);
 				}
 			}
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	const lang = new Proxy({}, { get: (_, key) => String(key) });
 	await command.run(client as never, source as never, lang as never, []);
 	return sent;

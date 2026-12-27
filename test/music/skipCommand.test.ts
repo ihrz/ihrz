@@ -26,6 +26,7 @@ import { afterAll, expect, spyOn, test } from "bun:test";
 
 import * as controls from "../../src/core/modules/musicControls.ts";
 import { subCommand } from "../../src/Interaction/HybridCommands/music/!skip.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 // A spy, not mock.module: a module mock would leak into the other test files.
 const skip = spyOn(controls, "skipMusic").mockResolvedValue({
@@ -41,7 +42,8 @@ test("the reply names the skipped track, not the next one", async () => {
 		user: { id: "1" },
 		iHorizon_Emojis: new Proxy({}, { get: () => "" }),
 		func: {
-			method: {
+            ...clientFunc(),
+            method: {
 				interactionSend: async (
 					_: unknown,
 					payload: { content?: string }
@@ -49,8 +51,9 @@ test("the reply names the skipped track, not the next one", async () => {
 					sent.push(payload);
 				}
 			}
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	const interaction = {
 		member: {},
 		guild: {},

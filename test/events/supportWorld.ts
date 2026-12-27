@@ -39,6 +39,7 @@ import {
 import type { BotEvent } from "../../types/event.js";
 import type { DatabaseStructure } from "../../types/database_structure.js";
 import { invalidateGuildValue } from "../../src/core/modules/guildConfigCache.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 export const BOT = "900000000000000000";
 /** The server with the supporter role. */
@@ -144,6 +145,8 @@ export function world(o: WorldOptions) {
 	});
 	const anyClient = client as unknown as Record<string, unknown>;
 	anyClient.user = cached(client.users)._add(userPayload(BOT, null, true));
+	anyClient.modules = clientModules();
+	anyClient.func = clientFunc();
 
 	// What Discord knows, which the cache only follows through events.
 	const discord = new Map(

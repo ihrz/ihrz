@@ -28,6 +28,7 @@ import type { ChatInputCommandInteraction, Client } from "discord.js";
 
 import enUS from "../../src/lang/en-US.ts";
 import type { LanguageData } from "../../types/languageData.js";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const prompts: string[] = [];
 mock.module("../../src/core/functions/awaitingResponse.js", () => ({
@@ -65,7 +66,8 @@ function run(
 		timeCalculator: { to_ms: () => 30 * MIN },
 		iHorizon_Emojis: { Yes: "Y", No: "N", Warning_Icon: "W" },
 		func: {
-			method: {
+            ...clientFunc(),
+            method: {
 				options: () => ({ member: () => target }),
 				interactionSend: async (
 					_i: unknown,
@@ -74,8 +76,9 @@ function run(
 					sent.push(p.content);
 				}
 			}
-		}
-	} as unknown as Client;
+		},
+        modules: clientModules()
+    } as unknown as Client;
 	const interaction = {
 		guildId: "g",
 		guild: { id: "g" },

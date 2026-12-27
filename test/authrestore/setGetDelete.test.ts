@@ -22,6 +22,7 @@
 import { readyTables } from "../readyTables.ts";
 import { beforeEach, expect, mock, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 mock.module("../../src/Events/client/ready.js", () => readyTables());
 
@@ -72,14 +73,16 @@ function fixture(options: {
 			set: async () => undefined
 		},
 		func: {
-			method: {
+            ...clientFunc(),
+            method: {
 				interactionSend: async (
 					_i: unknown,
 					payload: { content?: string; flags?: unknown }
 				) => void sent.push(payload)
 			}
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	const interaction = {
 		member: {},
 		user: { id: "1", toString: () => "<@1>" },

@@ -22,6 +22,7 @@
 import { expect, mock, test } from "bun:test";
 
 import { readyTables } from "../readyTables.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const globalList: Record<string, unknown> = {};
 
@@ -54,9 +55,10 @@ function setup(serverList: Record<string, unknown>) {
 		server_blacklist_reason: "server ban ${data2Reason}"
 	};
 	const client = {
-		func: { getLanguageData: async () => lang },
-		db: { get: async (key: string) => serverList[key] ?? null }
-	};
+		func: { ...clientFunc(), getLanguageData: async () => lang },
+		db: { get: async (key: string) => serverList[key] ?? null },
+        modules: clientModules()
+    };
 	const member = {
 		id: USER,
 		user: { id: USER },

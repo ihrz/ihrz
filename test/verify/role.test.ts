@@ -29,6 +29,7 @@ import {
 	roleProblem,
 	verifyLogOptions
 } from "../../src/core/modules/verification.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 // The verified role can't always be given (its place, a permission, a deleted
 // role): the member, the staff and the log must never be told that it was.
@@ -98,8 +99,9 @@ function setup(
 				removeRoleId: opts.remove
 			})
 		},
-		func: { getLanguageData: async () => enUS }
-	};
+		func: { ...clientFunc(), getLanguageData: async () => enUS },
+        modules: clientModules()
+    };
 	const submit = () =>
 		handleVerifySubmitted(client as never, {
 			op: "event",

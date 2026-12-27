@@ -27,6 +27,7 @@ import {
 	PermissionFlagsBits,
 	PermissionsBitField
 } from "discord.js";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 mock.module("../../src/Events/client/ready.js", () => readyTables());
 
@@ -68,7 +69,8 @@ function source(dmOpen: boolean) {
 		user: { id: "1", displayAvatarURL: () => "https://example.org/a.png" },
 		db: { get: async (key: string) => db[key] ?? null },
 		func: {
-			getLanguageData: async () => lang,
+            ...clientFunc(),
+            getLanguageData: async () => lang,
 			method: { interactionSend }
 		},
 		transcripts: {
@@ -76,8 +78,9 @@ function source(dmOpen: boolean) {
 				new AttachmentBuilder(Buffer.from("<html></html>"), {
 					name: "transcript.html"
 				})
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	return {
 		dms,
 		user,

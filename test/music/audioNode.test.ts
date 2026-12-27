@@ -26,6 +26,7 @@ import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test";
 import type { Client, GuildMember } from "discord.js";
 import type { Player } from "lavalink-client";
 import type { LanguageData } from "../../types/languageData.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 // What the module sends to the node (`updatePlayer`), fields checked here.
 type NodeUpdate = {
@@ -127,11 +128,13 @@ function makeClient(node: FakeNode, players: FakePlayer[]) {
 	Object.assign(manager, {
 		nodeManager,
 		players: map,
-		getPlayer: (id: string) => map.get(id)
-	});
+		getPlayer: (id: string) => map.get(id),
+        modules: clientModules(),
+        func: clientFunc()
+    });
 	for (const p of players)
 		(p as { LavalinkManager?: unknown }).LavalinkManager = manager;
-	return { player: manager } as unknown as FakeClient;
+	return { player: manager, modules: clientModules(), func: clientFunc() } as unknown as FakeClient;
 }
 
 // The module state is shared with the other test files of the run.
@@ -148,7 +151,7 @@ let saved: unknown;
 beforeEach(() => {
 	reset();
 	saved = g.client;
-	g.client = { db: { get: async () => null } };
+	g.client = { db: { get: async () => null }, modules: clientModules(), func: clientFunc() };
 });
 afterEach(() => {
 	reset();
@@ -350,7 +353,7 @@ describe("music controls while the node is away", () => {
 				channel: { id: player.voiceChannelId }
 			}
 		} as unknown as GuildMember;
-		return { client, player, member };
+		return { client, player, member, modules: clientModules(), func: clientFunc() };
 	};
 
 	test("pause, skip and volume say the server is restarting, not 'nothing is playing'", async () => {
@@ -416,7 +419,7 @@ describe("music controls while paused", () => {
 				channel: { id: player.voiceChannelId, members: new Map() }
 			}
 		} as unknown as GuildMember;
-		return { client, player, member, skips };
+		return { client, player, member, skips, modules: clientModules(), func: clientFunc() };
 	};
 
 	test("skip works from pause and plays the next track", async () => {

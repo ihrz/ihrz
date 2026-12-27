@@ -56,6 +56,7 @@ import {
 	world,
 	type WorldOptions
 } from "./supportWorld.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const TAG: DatabaseStructure.SupportSchema = {
 	type: "tag",
@@ -352,7 +353,8 @@ describe("a role the bot can't give", () => {
 				}
 			},
 			func: {
-				method: {
+                ...clientFunc(),
+                method: {
 					options: () => ({
 						string: (name: string) =>
 							name === "action" ? "on" : "tag",
@@ -363,8 +365,9 @@ describe("a role the bot can't give", () => {
 						sent.push(JSON.stringify(p));
 					}
 				}
-			}
-		} as unknown as Client;
+			},
+            modules: clientModules()
+        } as unknown as Client;
 		const interaction = {
 			guildId: G,
 			guild: w.g,

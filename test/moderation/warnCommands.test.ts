@@ -27,6 +27,7 @@ import { describe, expect, mock, test } from "bun:test";
 import enUS from "../../src/lang/en-US.ts";
 import type { LanguageData } from "../../types/languageData.ts";
 import emojis from "../../src/files/emojis.json";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 // The confirmation of clear-all-warns: always "yes" here (no test imports it).
 mock.module("../../src/core/functions/awaitingResponse.js", () => ({
@@ -109,7 +110,8 @@ function server() {
 		iHorizon_Emojis: emojis,
 		db,
 		func: {
-			hasIhorizonLogs: () => false,
+            ...clientFunc(),
+            hasIhorizonLogs: () => false,
 			ihorizon_logs: async () => {},
 			displayBotName: {
 				footerBuilder: async () => ({ text: "iHorizon", iconURL: "" })
@@ -117,8 +119,9 @@ function server() {
 			method: {
 				interactionSend: async (_i: unknown, p: Card) => replies.push(p)
 			} as Record<string, unknown>
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	const staff = {
 		id: "C1",
 		name: "mods",

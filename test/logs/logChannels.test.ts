@@ -31,6 +31,7 @@ import {
 	ihorizonLogsOverwrites,
 	subCommand as setup
 } from "../../src/Interaction/SlashCommands/guildconfig/!setup.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const BOT = "100";
 const lang = {
@@ -67,8 +68,10 @@ function setupInteraction(
 	} as never;
 	const client = {
 		user: { id: BOT },
-		iHorizon_Emojis: { Yes: "✅" }
-	} as never;
+		iHorizon_Emojis: { Yes: "✅" },
+        modules: clientModules(),
+        func: clientFunc()
+    } as never;
 	return { interaction, client, replies, guild };
 }
 

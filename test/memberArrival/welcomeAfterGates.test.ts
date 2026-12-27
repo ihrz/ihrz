@@ -24,6 +24,7 @@ import { beforeEach, describe, expect, mock, test } from "bun:test";
 import { Collection, type Client, type GuildMember } from "discord.js";
 
 import { readyTables } from "../readyTables.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 mock.module("../../src/Events/client/ready.js", () => readyTables());
 
@@ -49,7 +50,10 @@ function newMember(id = "200000000000000010") {
 	} as unknown as GuildMember;
 }
 
-const client = {} as Client;
+const client = {
+	modules: clientModules(),
+	func: clientFunc()
+} as unknown as Client;
 let calls: { step: string; ctx: unknown }[];
 
 beforeEach(() => {
@@ -306,14 +310,17 @@ describe("leave message", () => {
 		};
 		m.client = {
 			func: {
-				welcomerMessage: async () => {
+                ...clientFunc(),
+                welcomerMessage: async () => {
 					sent.push("goodbye");
 				}
-			}
-		};
+			},
+            modules: clientModules()
+        };
 		const fake = {
 			func: {
-				getLanguageData: async () => ({
+                ...clientFunc(),
+                getLanguageData: async () => ({
 					event_goodbye_default: "bye",
 					event_goodbye_inviter: "bye"
 				}),
@@ -323,8 +330,9 @@ describe("leave message", () => {
 				get: async (key: string) =>
 					key.endsWith("GUILD_CONFIG.leave") ? "chan" : null
 			},
-			users: { cache: new Collection() }
-		} as unknown as Client;
+			users: { cache: new Collection() },
+            modules: clientModules()
+        } as unknown as Client;
 		return { sent, fake };
 	}
 

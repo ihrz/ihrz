@@ -24,6 +24,7 @@ import { Collector } from "discord.js";
 
 import en from "../../src/lang/en-US.ts";
 import { subCommand } from "../../src/Interaction/HybridCommands/giveaway/!go.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const HOST = "900000000000000004";
 const CHANNEL = "900000000000000002";
@@ -80,7 +81,8 @@ const client = {
 		) => void created.push(data)
 	},
 	func: {
-		ihorizon_logs: async () => undefined,
+        ...clientFunc(),
+        ihorizon_logs: async () => undefined,
 		method: {
 			isMessage: () => true,
 			number: () => 0,
@@ -88,7 +90,8 @@ const client = {
 			isNumber: (v: string) => /^\d+$/.test(v),
 			interactionSend: async () => message
 		}
-	}
+	},
+    modules: clientModules()
 };
 
 const tick = async () => {

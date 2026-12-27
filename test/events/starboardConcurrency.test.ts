@@ -24,6 +24,7 @@ import { expect, test } from "bun:test";
 import { ChannelType, Client, TextChannel } from "discord.js";
 
 import { event } from "../../src/Events/starboard/onNewReact.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 test("concurrent stars give one post, and its count ends up right", async () => {
 	const store = new Map<string, unknown>([
@@ -86,7 +87,8 @@ test("concurrent stars give one post, and its count ends up right", async () => 
 			}
 		},
 		func: {
-			getLanguageData: async () => new Proxy({}, { get: () => "x" }),
+            ...clientFunc(),
+            getLanguageData: async () => new Proxy({}, { get: () => "x" }),
 			getMessageURL: () => "https://discord.com/channels/g/c/m",
 			displayBotName: {
 				footerBuilder: async () => ({ text: "bot" }),
@@ -95,8 +97,9 @@ test("concurrent stars give one post, and its count ends up right", async () => 
 					name: "f.png"
 				})
 			}
-		}
-	} as unknown as Client;
+		},
+        modules: clientModules()
+    } as unknown as Client;
 	const user = { bot: false };
 
 	const first = event.run(client, reaction, user);

@@ -21,6 +21,7 @@
 
 import { PermissionFlagsBits, PermissionsBitField } from "discord.js";
 import enUS from "../../src/lang/en-US.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 // A small server for the verification tests: a verified role, a log channel
 // that keeps what is posted and edited, members with a place in the role
@@ -147,7 +148,8 @@ export function world(opts: WorldOptions = {}) {
 			}
 		},
 		func: {
-			getLanguageData: async () => enUS,
+            ...clientFunc(),
+            getLanguageData: async () => enUS,
 			displayBotName: { footerBuilder },
 			ihorizon_logs: async (
 				_: unknown,
@@ -155,8 +157,9 @@ export function world(opts: WorldOptions = {}) {
 			) => {
 				logs.push(entry);
 			}
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	const logChannel = {
 		id: LOG,
 		guildId: G,
