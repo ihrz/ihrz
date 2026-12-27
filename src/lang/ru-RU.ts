@@ -1199,7 +1199,8 @@ export default {
 	profil_embed_fields_gender: "👤 ・ __Пол__",
 	profil_embed_fields_pronouns: "📌 ・ __Местоимение__",
 	profil_embed_fields_birthdate: "🎂 ・ __Дата дня рождения__",
-	profil_public_card_title: "${emoji_Sparkles} Ваша публичная карточка профиля",
+	profil_public_card_title:
+		"${emoji_Sparkles} Ваша публичная карточка профиля",
 	profil_public_card_description:
 		"Превратите свой профиль в карточку, которой можно поделиться, на **discord.wf/@you** — ваше описание, ваши ссылки и ваша статистика iHorizon на одной странице.\n\n**[Оформите свою в панели управления →](https://dash.ihorizon.org/settings/profile)**",
 
