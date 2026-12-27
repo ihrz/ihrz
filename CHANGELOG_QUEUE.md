@@ -54,6 +54,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 - **Ticket panels on the dashboard — fixed and clearer** — **New panel** now saves a draft right away (it no longer vanishes on reload), **Save** and **Send** are two clearly separate steps (Send stays locked until the panel is saved, so it can't publish an empty or stale panel), empty questions or placeholders are flagged with a precise message instead of a generic "Save failed", and creating/editing/sending panels is clearly reserved for administrators (server managers can still view them)
 - **Music pauses when iHorizon is left alone** — when the last person leaves its voice channel the music pauses on its own, and resumes the moment someone comes back (a 24/7 session stays connected, it just pauses). The web dashboard, the Discord Activity and the now-playing panel button now reflect pause/resume live, including on phones
 - **`/help` autocompletes commands** — typing in `/help` now suggests matching commands as you go, shown with `/` for slash commands and your server's prefix for prefix-only commands
+- **`/profil`** — looking up your own profile now shows a small card inviting you to claim your shareable **public profile card** at `discord.wf/@you` (your bio, your links and your stats), set up on the dashboard
 
 ---
 

@@ -1190,6 +1190,9 @@ export default {
 	profil_embed_fields_gender: "👤 ・ __性別__",
 	profil_embed_fields_pronouns: "📌 ・ __代名詞__",
 	profil_embed_fields_birthdate: "🎂 ・ __誕生日の日付__",
+	profil_public_card_title: "${emoji_Sparkles} あなたの公開プロフィールカード",
+	profil_public_card_description:
+		"あなたのプロフィールを **discord.wf/@you** で共有できるカードに — 自己紹介、リンク、iHorizon の統計をすべて1ページにまとめます。\n\n**[ダッシュボードで作成する →](https://dash.ihorizon.org/settings/profile)**",
 
 	// /プロフィール 誕生日設定
 	profil_birthday_month_button_label: "月を設定",

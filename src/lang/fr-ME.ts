@@ -1244,6 +1244,9 @@ export default {
 	profil_embed_fields_gender: "👤 ・ __C'que t'a entre les jambes__",
 	profil_embed_fields_pronouns: "📌 ・ __Pronom__",
 	profil_embed_fields_birthdate: "🎂 ・ __Date d'anniversaire__",
+	profil_public_card_title: "${emoji_Sparkles} Ta carte de profil publique",
+	profil_public_card_description:
+		"Balance ton profil en carte à frimer sur **discord.wf/@you** — ta bio, tes liens et tes stats iHorizon, tout sur une seule page, frérot.\n\n**[Choper la tienne sur le dashboard →](https://dash.ihorizon.org/settings/profile)**",
 
 	// /profil définir-anniversaire
 	profil_birthday_month_button_label: "Définir le mois",
