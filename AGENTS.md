@@ -367,6 +367,7 @@ Rules: `categoryName` is lowercase, single glued word. `description` / `placehol
 
 - Access via `client.db.get()` / `client.db.set()`.
 - Schemas MUST be declared in `types/database_structure.d.ts`. When you `.get()` JSON, type it with that file. Never invent an untyped schema.
+- The bot also opens the gateway-owned `dashboard` table READ-ONLY as `dashboardTable` (`src/core/database/tables.ts`): read only, never write (it belongs to the gateway). Used by `/profil` (`profil/!show.ts`), which reads `PUBLIC_PROFILE.{userId}` — present once a user has set up their public card — to skip the "claim your public card" nudge for people who already have one, and to show the viewer's own username in the link. The key and shape are the gateway's (`public_profile.rs`); a change there only makes the nudge over- or under-show (a soft failure, inside a try/catch that falls back to showing it).
 
 ## Dependencies (Bun-first)
 

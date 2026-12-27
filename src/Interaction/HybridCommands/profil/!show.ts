@@ -29,7 +29,7 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { profilTable } from "../../../Events/client/ready.js";
+import { profilTable, dashboardTable } from "../../../Events/client/ready.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -147,15 +147,34 @@ export const subCommand: SubCommand = {
 		const embeds = [profil];
 
 		// Nudge toward the public profile card, but only on the viewer's own
-		// profile: it invites them to claim THEIR shareable card, so it would
-		// make no sense when looking someone else up.
+		// profile (it invites them to claim THEIR shareable card) AND only when
+		// they don't already have one. The card lives on the dashboard; its state
+		// is in the gateway-owned `dashboard` table, where PUBLIC_PROFILE.{userId}
+		// exists once the user has set up their card (read-only here). A read
+		// error falls back to showing the nudge (the original behaviour).
 		if (member.id === client.func.method.authorOf(interaction).id) {
-			const publicCard = new EmbedBuilder()
-				.setColor("#8b5cf6")
-				.setTitle(lang.profil_public_card_title)
-				.setDescription(lang.profil_public_card_description);
+			let hasPublicCard = false;
+			try {
+				hasPublicCard = Boolean(
+					await dashboardTable.get(`PUBLIC_PROFILE.${member.id}`)
+				);
+			} catch {
+				hasPublicCard = false;
+			}
 
-			embeds.push(publicCard);
+			if (!hasPublicCard) {
+				const publicCard = new EmbedBuilder()
+					.setColor("#8b5cf6")
+					.setTitle(lang.profil_public_card_title)
+					.setDescription(
+						lang.profil_public_card_description.replaceAll(
+							"${username}",
+							member.username
+						)
+					);
+
+				embeds.push(publicCard);
+			}
 		}
 
 		await client.func.method.interactionSend(interaction, {

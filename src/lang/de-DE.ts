@@ -1231,7 +1231,7 @@ export default {
 	profil_embed_fields_birthdate: "🎂 ・ __Geburtstagsdatum__",
 	profil_public_card_title: "${emoji_Sparkles} Deine öffentliche Profilkarte",
 	profil_public_card_description:
-		"Mach aus deinem Profil eine Karte zum Teilen auf **discord.wf/@you** — deine Bio, deine Links und deine iHorizon-Statistiken auf einer Seite.\n\n**[Hol dir deine im Dashboard →](https://dash.ihorizon.org/settings/profile)**",
+		"Mach aus deinem Profil eine Karte zum Teilen auf **discord.wf/@${username}** — deine Bio, deine Links und deine iHorizon-Statistiken auf einer Seite.\n\n**[Hol dir deine im Dashboard →](https://dash.ihorizon.org/settings/profile)**",
 
 	// /profil-geburtstag-einstellen
 	profil_birthday_month_button_label: "Monat einstellen",

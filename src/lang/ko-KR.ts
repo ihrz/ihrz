@@ -1157,7 +1157,7 @@ export default {
 	profil_embed_fields_birthdate: "🎂 ・ __생일__",
 	profil_public_card_title: "${emoji_Sparkles} 나만의 공개 프로필 카드",
 	profil_public_card_description:
-		"프로필을 **discord.wf/@you** 에서 공유할 수 있는 카드로 만들어 보세요 — 소개, 링크, iHorizon 통계를 한 페이지에 담습니다.\n\n**[대시보드에서 만들기 →](https://dash.ihorizon.org/settings/profile)**",
+		"프로필을 **discord.wf/@${username}** 에서 공유할 수 있는 카드로 만들어 보세요 — 소개, 링크, iHorizon 통계를 한 페이지에 담습니다.\n\n**[대시보드에서 만들기 →](https://dash.ihorizon.org/settings/profile)**",
 
 	// /profil set-birthday
 	profil_birthday_month_button_label: "월 설정",

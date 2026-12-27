@@ -971,7 +971,7 @@ export default {
 	profil_embed_fields_birthdate: "🎂 ・ __Дата народження__",
 	profil_public_card_title: "${emoji_Sparkles} Ваша публічна картка профілю",
 	profil_public_card_description:
-		"Перетворіть свій профіль на картку, якою можна поділитися, на **discord.wf/@you** — ваш опис, ваші посилання та ваша статистика iHorizon на одній сторінці.\n\n**[Отримайте свою на панелі керування →](https://dash.ihorizon.org/settings/profile)**",
+		"Перетворіть свій профіль на картку, якою можна поділитися, на **discord.wf/@${username}** — ваш опис, ваші посилання та ваша статистика iHorizon на одній сторінці.\n\n**[Отримайте свою на панелі керування →](https://dash.ihorizon.org/settings/profile)**",
 	profil_birthday_month_button_label: "Вказати місяць",
 	profil_birthday_day_button_label: "Вказати день",
 	profil_birthday_year_button_label: "Вказати рік",

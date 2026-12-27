@@ -40,7 +40,10 @@ const TABLE_NAMES = {
 	musicSearchTable: "music_search",
 	googleFormsTable: "google_forms",
 	verifyTable: "verify",
-	musicResumeTable: "music_resume"
+	musicResumeTable: "music_resume",
+	// Gateway-owned table, opened READ-ONLY by the bot. The /profil public-card
+	// nudge reads PUBLIC_PROFILE.{userId} to skip users who already set up a card.
+	dashboardTable: "dashboard"
 } as const;
 
 type TableKey = keyof typeof TABLE_NAMES;
@@ -92,6 +95,7 @@ export const musicSearchTable = lazyTable("musicSearchTable");
 export const googleFormsTable = lazyTable("googleFormsTable");
 export const verifyTable = lazyTable("verifyTable");
 export const musicResumeTable = lazyTable("musicResumeTable");
+export const dashboardTable = lazyTable("dashboardTable");
 
 /**
  * Opens the given tables, in the given order, and makes them usable through

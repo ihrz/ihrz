@@ -86,7 +86,8 @@ export {
 	metasTable,
 	giveawaysTable,
 	backupsTable,
-	backupSchedulesTable
+	backupSchedulesTable,
+	dashboardTable
 } from "../../core/database/tables.js";
 
 /** Discord's error code of a failed REST call (10013 unknown user, 50007 DMs closed…), if any. */
@@ -127,7 +128,8 @@ export const event: BotEvent = {
 			"backupSchedulesTable",
 			"musicLibraryTable",
 			"musicSearchTable",
-			"musicResumeTable"
+			"musicResumeTable",
+			"dashboardTable"
 		]);
 
 		// The emojis were created before the start (ShardingManager, or core.ts
