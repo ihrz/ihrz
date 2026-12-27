@@ -764,9 +764,6 @@ export default {
 	andru_message:
 		'Andru es un colaborador y desarrollador. "El todoterreno", gestiona el marketing, la comunidad...',
 
-	// /ether
-	ether_message:
-		"${emoji_Sparkles} Ether fue colaborador y miembro del equipo del proyecto iHorizon. Creó la documentación de iHorizon y el script de instalación de iHorizon, y gestionaba las traducciones del bot para hacerlas (casi) perfectas. Se fue el <t:1785567600:f>.",
 
 	// /Irisweb
 	irisweb_message:

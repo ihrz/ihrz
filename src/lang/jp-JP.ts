@@ -740,9 +740,6 @@ export default {
 	andru_message:
 		'Andruはコラボレーターであり開発者です。"何でも屋"として、マーケティング、コミュニティを管理しています...',
 
-	// /ether
-	ether_message:
-		"${emoji_Sparkles} EtherはiHorizonプロジェクトのコントリビューターであり、チームメンバーでした。iHorizonのドキュメントとiHorizonインストールスクリプトを制作し、ボットの翻訳を（ほぼ）完璧にするために管理していました！<t:1785567600:f> に去りました。",
 
 	// /Irisweb
 	irisweb_message:
@@ -1190,7 +1187,8 @@ export default {
 	profil_embed_fields_gender: "👤 ・ __性別__",
 	profil_embed_fields_pronouns: "📌 ・ __代名詞__",
 	profil_embed_fields_birthdate: "🎂 ・ __誕生日の日付__",
-	profil_public_card_title: "${emoji_Sparkles} あなたの公開プロフィールカード",
+	profil_public_card_title:
+		"${emoji_Sparkles} あなたの公開プロフィールカード",
 	profil_public_card_description:
 		"あなたのプロフィールを **discord.wf/@you** で共有できるカードに — 自己紹介、リンク、iHorizon の統計をすべて1ページにまとめます。\n\n**[ダッシュボードで作成する →](https://dash.ihorizon.org/settings/profile)**",
 

@@ -645,8 +645,6 @@ export default {
 		"${emoji_Sparkles} Kisakay jest zarówno moją twórczynią, jak i deweloperką. To dzięki niej i jej klawiaturze powstałem. Jestem jej głęboko wdzięczny!✨ ❤️❤️",
 	andru_message:
 		'Andru jest współpracownikiem i deweloperem. „Złota rączka", zajmuje się marketingiem, społecznością...',
-	ether_message:
-		"${emoji_Sparkles} Ether był współtwórcą i członkiem zespołu projektu iHorizon. Stworzył dokumentację iHorizon oraz skrypt instalacyjny iHorizon, a także zajmował się tłumaczeniami bota, aby były (prawie) idealne! Odszedł <t:1785567600:f>.",
 	irisweb_message:
 		"😼 IrisWeb jest moim drugim deweloperem/współtwórcą, IrisWeb x Kisakay ❤️",
 	help_mod_fields: "Moderacja",

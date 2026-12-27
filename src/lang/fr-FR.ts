@@ -769,9 +769,6 @@ export default {
 	andru_message:
 		'Andru est un collaborateur et développeur. "L\'homme à tout faire", il gère le marketing, la communauté...',
 
-	// /ether
-	ether_message:
-		"${emoji_Sparkles} Ether était un contributeur et un membre de l'équipe du projet iHorizon. Il a créé la ✨ documentation d'iHorizon ✨ et le script d'installation d'iHorizon, et il gérait les traductions du bot pour les rendre (presque) parfaites ! Il est parti le <t:1785567600:f>.",
 
 	// /Irisweb
 	irisweb_message:
@@ -1230,7 +1227,8 @@ export default {
 	profil_embed_fields_gender: "👤 ・ __Genre__",
 	profil_embed_fields_pronouns: "📌 ・ __Pronom__",
 	profil_embed_fields_birthdate: "🎂 ・ __Date d'anniversaire__",
-	profil_public_card_title: "${emoji_Sparkles} Votre carte de profil publique",
+	profil_public_card_title:
+		"${emoji_Sparkles} Votre carte de profil publique",
 	profil_public_card_description:
 		"Transformez votre profil en une carte à partager sur **discord.wf/@you** — votre bio, vos liens et vos stats iHorizon, le tout sur une seule page.\n\n**[Réclamez la vôtre sur le dashboard →](https://dash.ihorizon.org/settings/profile)**",
 

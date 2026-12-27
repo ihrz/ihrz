@@ -378,13 +378,6 @@ Past developers and contributors who have helped make iHorizon what it is today.
 			<sub>She/Her</sub><br />
 			<a href="https://github.com/irisihrz">GitHub</a>
 		</td>
-		<td align="center" width="25%">
-    		<img src="https://github.com/veryuhq.png" width="100px" style="border-radius:50%"/><br/>
-    		<b>Ether</b><br/>
-    		<i>Former contributor</i><br/>
-    		<sub>He/Him</sub><br/>
-    		<a href="https://gitlab.com/veryuhq">GitLab</a> / <a href="https://github.com/veryuhq">GitHub</a>
-  		</td>
         <td align="center" width="25%">
     		<img src="https://github.com/Mxi1n.png" width="100px" style="border-radius:50%"/><br/>
     		<b>Maxine</b><br/>
