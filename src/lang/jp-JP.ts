@@ -740,9 +740,6 @@ export default {
 	andru_message:
 		'Andruはコラボレーターであり開発者です。"何でも屋"として、マーケティング、コミュニティを管理しています...',
 
-	// /ether
-	ether_message:
-		"${emoji_Sparkles} EtherはiHorizonプロジェクトのコントリビューターであり、チームメンバーでした。iHorizonのドキュメントとiHorizonインストールスクリプトを制作し、ボットの翻訳を（ほぼ）完璧にするために管理していました！<t:1785567600:f> に去りました。",
 
 	// /Irisweb
 	irisweb_message:

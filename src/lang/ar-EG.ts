@@ -708,9 +708,6 @@ export default {
 	andru_message:
 		'أندرو هو متعاون ومطور. "الرجل المتعدد المهام"، يدير التسويق والمجتمع...',
 
-	// /ether
-	ether_message:
-		"${emoji_Sparkles} Ether كان مساهمًا وعضوًا في فريق مشروع iHorizon. أنشأ وثائق iHorizon وسكربت تثبيت iHorizon، وأدار ترجمات البوت لجعلها (شبه) مثالية! غادر في <t:1785567600:f>.",
 
 	// /Irisweb
 	irisweb_message: "😼 IrisWeb هو مطور/مساهم الثاني لي، IrisWeb x Kisakay ❤️",

@@ -778,9 +778,6 @@ export default {
 	andru_message:
 		'Andru est un collaborateur et développeur. "L\'homme à tout faire", il gère le marketing, la communauté...',
 
-	// /ether
-	ether_message:
-		"${emoji_Sparkles} mmh ether...comment le décrire ce mec... ct lui la doc d'ihorizon, le script d'install, et c lui qui gérait les trads pour quelles soient (presque) parfaites...c un mec bien ether, il s'est barré le <t:1785567600:f>",
 
 	// /Irisweb
 	irisweb_message:

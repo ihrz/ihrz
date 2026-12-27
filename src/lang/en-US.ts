@@ -732,9 +732,6 @@ const enUS = {
 	andru_message:
 		'Andru is a collaborator and developer. "The jack of all trades," he manages the marketing, the community...',
 
-	// /ether
-	ether_message:
-		"${emoji_Sparkles} Ether was a contributor and team member of the iHorizon project. He created the iHorizon documentation and the iHorizon Installation Script, and he managed the bot's translations to make them (almost) perfect! He left on <t:1785567600:f>.",
 
 	// /Irisweb
 	irisweb_message:

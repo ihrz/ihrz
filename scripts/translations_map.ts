@@ -1054,12 +1054,6 @@ const translations: Record<
 		ru: "Получить ненужную информацию о разработчице Iris",
 		"es-ES": "Obtener información innecesaria sobre mi desarrolladora Iris"
 	},
-	"Get unnecessary information about my former contributor Ether": {
-		ja: "元貢献者Etherの不要な情報を取得",
-		ru: "Получить ненужную информацию о бывшем участнике Ether",
-		"es-ES":
-			"Obtener información innecesaria sobre mi antiguo contribuidor Ether"
-	},
 	"Get your own vanity URL in discord.wf format!": {
 		ja: "discord.wf形式で自分のバニティURLを取得！",
 		ru: "Получить вашу персональную ссылку в формате discord.wf!",

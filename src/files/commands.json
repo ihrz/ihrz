@@ -3635,24 +3635,6 @@
         "thinking": false
     },
     {
-        "name": "ether",
-        "description": "Get unnecessary information about my former contributor Ether",
-        "description_translated": {
-            "fr": "Obtenir des informations non nécessaires sur mon ancien contributeur Ether!",
-            "ja": "元貢献者Etherの不要な情報を取得",
-            "ru": "Получить ненужную информацию о бывшем участнике Ether",
-            "es-ES": "Obtener información innecesaria sobre mi antiguo contribuidor Ether",
-            "ko": "제 전 기여자 Ether에 대한 쓸데없는 정보",
-            "uk": "Отримати непотрібну інформацію про мого колишнього учасника розробки Ether",
-            "de": "Unnötige Infos zu meinem ehemaligen Mitwirkenden Ether",
-            "it": "Informazioni inutili sul mio ex collaboratore Ether",
-            "pt-BR": "Informações desnecessárias sobre meu ex-colaborador Ether",
-            "pl": "Niepotrzebne informacje o moim byłym współtwórcy Ether"
-        },
-        "category": "bot",
-        "thinking": false
-    },
-    {
         "name": "eval",
         "description": "Run Javascript program (only for developers)!",
         "description_translated": {
