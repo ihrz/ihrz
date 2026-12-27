@@ -45,8 +45,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { loadArtwork } from "../../../core/modules/musicCards.js";
-import { formatDuration } from "../../../core/modules/queuePanel.js";
 
 const LYRICS_MAX_LENGTH = 3000;
 const DEFAULT_ACCENT = 0x6fa8dc;
@@ -127,7 +125,9 @@ export const subCommand: SubCommand = {
 		// Artwork through the bot's public-only fetcher; a missing or
 		// unreadable image only drops the thumbnail and the accent colour.
 		const [artwork, lyrics] = await Promise.all([
-			loadArtwork(info.artworkUrl).catch(() => null),
+			client.modules.musicCards
+				.loadArtwork(info.artworkUrl)
+				.catch(() => null),
 			client.func.searchLyrics(track).catch(() => null)
 		]);
 		const colors = artwork
@@ -143,7 +143,7 @@ export const subCommand: SubCommand = {
 		const meta = [
 			info.isStream || !info.duration
 				? lang.nowplaying_live
-				: formatDuration(info.duration),
+				: client.modules.queuePanel.formatDuration(info.duration),
 			info.sourceName ? `${lang.var_source}${info.sourceName}` : null,
 			requester
 				? lang.nowplaying_requested_by.replace(

@@ -29,7 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 import { is_safe_key_segment } from "../../../core/database/lodash.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
 export const command: Command = {
 	name: "remove-react",
 	aliases: ["react-remove", "removereact", "reactremove"],
@@ -79,8 +78,8 @@ export const command: Command = {
 		}
 
 		await interaction.reply({
-			...cardPayload(
-				notice(
+			...client.modules.uiCard.cardPayload(
+				client.modules.uiCard.notice(
 					"success",
 					lang.remove_react_command_work
 						.replace("${authorId}", String(interaction.member?.id))

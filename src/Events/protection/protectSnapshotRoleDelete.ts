@@ -21,11 +21,10 @@
 
 import { Client, Role } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { rememberDeletedRole } from "../../core/modules/protectionEngine.js";
 
 export const event: BotEvent = {
 	name: "roleDelete",
 	run: async (client: Client, role: Role) => {
-		rememberDeletedRole(role);
+		client.modules.protectionEngine.rememberDeletedRole(role);
 	}
 };

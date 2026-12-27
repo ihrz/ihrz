@@ -32,8 +32,6 @@ import {
 	ComponentType
 } from "discord.js";
 
-import { format } from "../../../core/functions/date_and_time.js";
-
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 import { blacklistTable } from "../../../Events/client/ready.js";
@@ -220,7 +218,7 @@ export async function run_for_bot_owner(
 			const pageUsers = blacklistedUsers.slice(i, i + usersPerPage);
 			const pageContent = pageUsers
 				.map((userObj) => {
-					return `<@${userObj.id}>\n├─ ${userObj.value.createdAt !== undefined ? format(new Date(userObj.value.createdAt), "MMM DD YYYY") : lang.profil_unknown}\n├─ \`${userObj.value.reason || lang.blacklist_var_no_reason}\`\n├─ By ${userObj.value.owner || lang.profil_unknown}`;
+					return `<@${userObj.id}>\n├─ ${userObj.value.createdAt !== undefined ? client.func.date_and_time.format(new Date(userObj.value.createdAt), "MMM DD YYYY") : lang.profil_unknown}\n├─ \`${userObj.value.reason || lang.blacklist_var_no_reason}\`\n├─ By ${userObj.value.owner || lang.profil_unknown}`;
 				})
 				.join("\n");
 
@@ -580,7 +578,7 @@ export async function run_for_guild_owner(
 			const pageUsers = blacklistedUsersArray.slice(i, i + usersPerPage);
 			const pageContent = pageUsers
 				.map((userObj) => {
-					return `<@${userObj.id}>\n├─ ${userObj.value.createdAt !== undefined ? format(new Date(userObj.value.createdAt), "MMM DD YYYY") : lang.profil_unknown}\n├─ \`${userObj.value.reason || lang.blacklist_var_no_reason}\`\n├─ By ${userObj.value.owner || lang.profil_unknown}`;
+					return `<@${userObj.id}>\n├─ ${userObj.value.createdAt !== undefined ? client.func.date_and_time.format(new Date(userObj.value.createdAt), "MMM DD YYYY") : lang.profil_unknown}\n├─ \`${userObj.value.reason || lang.blacklist_var_no_reason}\`\n├─ By ${userObj.value.owner || lang.profil_unknown}`;
 				})
 				.join("\n");
 

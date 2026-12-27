@@ -23,13 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { acquireEconomyLock } from "../../../core/modules/economyLock.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -47,7 +40,7 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const releaseLock = acquireEconomyLock(
+		const releaseLock = client.modules.economyLock.acquireEconomyLock(
 			interaction.guildId!,
 			interaction.member.user.id
 		);
@@ -108,11 +101,11 @@ export const subCommand: SubCommand = {
 			const newBank = await client.db.get(
 				`${interaction.guildId}.USER.${interaction.member.user.id}.ECONOMY.bank`
 			);
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				buildCard({
-					accent: ACCENT.success,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.success,
 					emoji: e.Wallet,
 					title: lang.deposit_embed_title,
 					description: lang.deposit_embed_desc
@@ -132,7 +125,10 @@ export const subCommand: SubCommand = {
 							value: `${newBank}${e.Coin}`
 						}
 					],
-					signature: await botSignature(client, interaction.guildId)
+					signature: await client.modules.uiCard.botSignature(
+						client,
+						interaction.guildId
+					)
 				})
 			);
 			await client.func.economyLogs.deposit(

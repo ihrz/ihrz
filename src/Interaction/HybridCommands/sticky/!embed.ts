@@ -32,12 +32,6 @@ import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { SubCommand } from "../../../../types/command.js";
 import { metasTable } from "../../../Events/client/ready.js";
 
-import {
-	getStickyChannelConfig,
-	getStickyChannelPath,
-	queueStickyChannelRefresh
-} from "../../../core/modules/stickyMessageManager.js";
-
 export const subCommand: SubCommand = {
 	run: async (
 		client: Client,
@@ -89,11 +83,12 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const previousConfig = await getStickyChannelConfig(
-			client,
-			interaction.guildId!,
-			channel.id
-		);
+		const previousConfig =
+			await client.modules.stickyMessageManager.getStickyChannelConfig(
+				client,
+				interaction.guildId!,
+				channel.id
+			);
 
 		const stickyData: DatabaseStructure.StickyChannelConfig = {
 			channelId: channel.id,
@@ -104,10 +99,16 @@ export const subCommand: SubCommand = {
 		};
 
 		await client.db.set(
-			getStickyChannelPath(interaction.guildId!, channel.id),
+			client.modules.stickyMessageManager.getStickyChannelPath(
+				interaction.guildId!,
+				channel.id
+			),
 			stickyData
 		);
-		await queueStickyChannelRefresh(client, channel);
+		await client.modules.stickyMessageManager.queueStickyChannelRefresh(
+			client,
+			channel
+		);
 
 		await client.func.method.interactionSend(interaction, {
 			content: lang.sticky_embed_command_work

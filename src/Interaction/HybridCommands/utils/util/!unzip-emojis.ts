@@ -28,11 +28,6 @@ import {
 import JSZip from "jszip";
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	createGuildEmoji,
-	emojiNameTaken,
-	MAX_EMOJI_BYTES
-} from "../../../../core/modules/emojiImport.js";
 
 const MAX_ZIP_BYTES = 8 * 1024 * 1024;
 const MAX_EMOJIS = 50;
@@ -158,7 +153,7 @@ export const subCommand: SubCommand = {
 				)._data?.uncompressedSize;
 				if (
 					typeof declaredSize !== "number" ||
-					declaredSize > MAX_EMOJI_BYTES
+					declaredSize > client.modules.emojiImport.MAX_EMOJI_BYTES
 				)
 					return false;
 
@@ -171,7 +166,13 @@ export const subCommand: SubCommand = {
 					.replace(/[^\w\s]/g, "")
 					.slice(0, 32);
 
-				if (emojiNameTaken(interaction.guild!, emojiName)) return false;
+				if (
+					client.modules.emojiImport.emojiNameTaken(
+						interaction.guild!,
+						emojiName
+					)
+				)
+					return false;
 				emojis.push([emojiName, file]);
 				return true;
 			});
@@ -182,11 +183,11 @@ export const subCommand: SubCommand = {
 			for (const [emojiName, file] of emojis) {
 				const fileBuffer = await readZipEntryCapped(
 					file,
-					MAX_EMOJI_BYTES
+					client.modules.emojiImport.MAX_EMOJI_BYTES
 				);
 				if (!fileBuffer) continue;
 
-				const emoji = await createGuildEmoji(
+				const emoji = await client.modules.emojiImport.createGuildEmoji(
 					interaction.guild!,
 					emojiName,
 					fileBuffer

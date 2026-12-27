@@ -24,7 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { openQueuePanel } from "../../../core/modules/queuePanel.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -52,7 +51,7 @@ export const subCommand: SubCommand = {
 
 		// Reading the queue is open to everyone; its playback controls
 		// (shuffle, skip to) check the voice channel themselves.
-		const panel = await openQueuePanel({
+		const panel = await client.modules.queuePanel.openQueuePanel({
 			client,
 			lang,
 			guildId: interaction.guild.id,

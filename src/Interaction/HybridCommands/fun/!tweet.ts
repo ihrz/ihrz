@@ -29,15 +29,7 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { sanitizing } from "../../../core/functions/sanitizer.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCardWithFiles
-} from "../../../core/modules/uiCard.js";
-import { renderTweet } from "../../../core/modules/socialCards.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -71,14 +63,14 @@ export const subCommand: SubCommand = {
 		const randomReplies = client.func.random.secureRandomInt(1, 10_000);
 		const randomViews = client.func.random.secureRandomInt(1_000, 500_000);
 
-		const img = await renderTweet({
-			displayName: sanitizing(username),
-			handle: `@${sanitizing(user.username)}`,
+		const img = await client.modules.socialCards.renderTweet({
+			displayName: client.func.sanitizer.sanitizing(username),
+			handle: `@${client.func.sanitizer.sanitizing(user.username)}`,
 			avatar:
 				(await client.func.image64.image64(
 					user.displayAvatarURL({ extension: "png", size: 128 })
 				)) ?? null,
-			content: sanitizing(messageArgs.join(" ")),
+			content: client.func.sanitizer.sanitizing(messageArgs.join(" ")),
 			ago: "2h",
 			replies: client.func.numberBeautifuer(randomReplies),
 			retweets: client.func.numberBeautifuer(randomRetweets),
@@ -88,16 +80,19 @@ export const subCommand: SubCommand = {
 
 		const imgs = new AttachmentBuilder(img, { name: "twitter.png" });
 
-		await sendCardWithFiles(
+		await client.modules.uiCard.sendCardWithFiles(
 			client,
 			interaction,
 			[imgs],
-			buildCard({
-				accent: ACCENT.neutral,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: client.iHorizon_Emojis.Sparkles,
 				title: lang.tweet_card_title.replace("${user}", username),
 				images: ["attachment://twitter.png"],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

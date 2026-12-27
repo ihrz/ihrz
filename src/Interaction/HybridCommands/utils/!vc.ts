@@ -30,12 +30,6 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 
 interface StatEntry {
 	emoji: string;
@@ -88,7 +82,7 @@ export const subCommand = {
 			memberStats.dnd + memberStats.online + memberStats.idle;
 
 		// The icon's dominant colour, as before; the default accent otherwise.
-		let accent: number = ACCENT.info;
+		let accent: number = client.modules.uiCard.ACCENT.info;
 		try {
 			const color = (
 				await client.func.image_dominant_color(
@@ -141,7 +135,7 @@ export const subCommand = {
 			}
 		];
 
-		const container = buildCard({
+		const container = client.modules.uiCard.buildCard({
 			accent,
 			emoji: client.iHorizon_Emojis.Voice_Channel,
 			title: lang.vc_card_title,
@@ -154,11 +148,14 @@ export const subCommand = {
 					label: stat.label,
 					value: `\`${stat.value}\``
 				})),
-			signature: await botSignature(client, guild.id)
+			signature: await client.modules.uiCard.botSignature(
+				client,
+				guild.id
+			)
 		});
 
 		await (interaction.channel as BaseGuildTextChannel).send(
-			cardPayload(container)
+			client.modules.uiCard.cardPayload(container)
 		);
 
 		if (client.func.method.isSlash(interaction)) {

@@ -22,7 +22,6 @@
 import { PermissionsBitField, Client, GuildMember } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { noteDeparture } from "../../core/modules/memberArrival.js";
 
 export const event: BotEvent = {
 	name: "guildMemberRemove",
@@ -30,7 +29,7 @@ export const event: BotEvent = {
 		// Turned away or gone before the welcome side (which gives the saved
 		// roles back): their previous note stays, not the captcha's Pending
 		// role they leave with.
-		if (!noteDeparture(member)) return;
+		if (!client.modules.memberArrival.noteDeparture(member)) return;
 		if (
 			await client.db.get(
 				`${member.guild.id}.GUILD.GUILD_CONFIG.rolesaver.enable`

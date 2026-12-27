@@ -32,12 +32,6 @@ import { Command } from "../../../../types/command.js";
 import { Option } from "../../../../types/option.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import {
-	ACCENT,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 function getCommandChoices(client: Client): string[] {
 	const choices: string[] = [];
@@ -108,8 +102,8 @@ function buildListEmbed(
 	lang: LanguageData,
 	entries: [string, DatabaseStructure.CommandRateLimit][]
 ) {
-	return buildCard({
-		accent: ACCENT.info,
+	return client.modules.uiCard.buildCard({
+		accent: client.modules.uiCard.ACCENT.info,
 		emoji: client.iHorizon_Emojis.Timer,
 		title: lang.commandlimit_list_title,
 		description: entries
@@ -299,7 +293,7 @@ export const command: Command = {
 			const entries = Object.entries(limits).sort((a, b) =>
 				a[0].localeCompare(b[0])
 			);
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
 				buildListEmbed(client, lang, entries)
@@ -339,10 +333,10 @@ export const command: Command = {
 			await client.db.delete(
 				`${interaction.guildId}.UTILS.COMMAND_LIMITS.${requestedCommand}`
 			);
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"success",
 					lang.commandlimit_reset_success.replace(
 						"${command}",
@@ -376,10 +370,10 @@ export const command: Command = {
 			payload
 		);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"success",
 				lang.commandlimit_set_success
 					.replace("${command}", requestedCommand)

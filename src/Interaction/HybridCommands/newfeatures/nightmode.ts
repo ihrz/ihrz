@@ -43,10 +43,7 @@ import {
 import { Command } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
 import { utcTimezones } from "../../../core/locales.js";
-import { utcSelectMenus } from "../../../core/functions/utcSelect.js";
-import { saveNightModeSettings } from "../../../core/modules/nightModeManager.js";
 
 export const command: Command = {
 	name: "nightmode",
@@ -280,7 +277,7 @@ export const command: Command = {
 		// Only the settings this panel edits: the night state (current phase,
 		// roles to give back) may have moved since the panel was opened.
 		async function saveSettings() {
-			await saveNightModeSettings(
+			await client.modules.nightModeManager.saveNightModeSettings(
 				client.db,
 				interaction.guildId!,
 				baseData
@@ -321,7 +318,7 @@ export const command: Command = {
 			fieldsNumber: number
 		) {
 			// Two menus: 26 zones don't fit in one (25 options at most).
-			const menus = utcSelectMenus(
+			const menus = client.func.utcSelect.utcSelectMenus(
 				lang.nightmode_change_timezone_question,
 				baseData.utc
 			);
@@ -382,7 +379,7 @@ export const command: Command = {
 			i: StringSelectMenuInteraction<CacheType>,
 			fieldsNumber: number
 		) {
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					customId: "night-mode",
 					deferUpdate: true,

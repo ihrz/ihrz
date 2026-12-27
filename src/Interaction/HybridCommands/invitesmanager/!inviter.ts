@@ -29,12 +29,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 // How many invitees are listed in the card before the remainder is summed up.
 const INVITEES_SHOWN = 15;
@@ -105,11 +99,11 @@ export const subCommand: SubCommand = {
 				`${shown}${more}`;
 		}
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: user.accentColor ?? ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: user.accentColor ?? client.modules.uiCard.ACCENT.info,
 				emoji: e.Ticket_User,
 				title: lang.invites_inviter_card_title,
 				description: `${member}\n-# \`${member.user.username}\` · \`${member.id}\``,
@@ -137,7 +131,10 @@ export const subCommand: SubCommand = {
 					}
 				],
 				blocks: [invitedByLine, invitedBlock],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

@@ -35,27 +35,10 @@ import {
 	TextInputStyle
 } from "discord.js";
 
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	notice,
-	pageLabel
-} from "../../../core/modules/uiCard.js";
-import {
-	fence,
-	scheduleBlock,
-	scheduleDate,
-	ScheduleEntry
-} from "../../../core/modules/scheduleCards.js";
+import { ScheduleEntry } from "../../../core/modules/scheduleCards.js";
 
 import { Command } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { format } from "../../../core/functions/date_and_time.js";
-import { authorOf } from "../../../core/functions/method/source.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import { generatePassword } from "../../../core/functions/random.js";
 import { scheduleTable } from "../../../Events/client/ready.js";
 
 // /schedule works in servers, in DMs and as a user-installed app: every step
@@ -114,16 +97,19 @@ export const command: Command = {
 		if (!client.user) return;
 
 		const e = client.iHorizon_Emojis;
-		const user = authorOf(interaction);
-		const signature = await botSignature(client, interaction.guildId);
+		const user = client.func.method.authorOf(interaction);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const avatar = user.displayAvatarURL({ extension: "png", size: 512 });
 
 		const reminders = async () =>
 			((await scheduleTable.get(user.id)) as Reminders | null) ?? {};
 
 		const home = () =>
-			buildCard({
-				accent: ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: e.Schedule,
 				title: lang.schedule_modal_title,
 				description: lang.schedule_menu_placeholder,
@@ -141,8 +127,8 @@ export const command: Command = {
 		let ended = false;
 
 		const listCard = () =>
-			buildCard({
-				accent: ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: e.Ticket_List,
 				title: lang.schedule_list_title_embed,
 				description: lang.schedule_list_content_message,
@@ -150,7 +136,11 @@ export const command: Command = {
 				blocks: listPages[listPage] ?? [],
 				footer:
 					listPages.length > 1
-						? pageLabel(lang, listPage, listPages.length)
+						? client.modules.uiCard.pageLabel(
+								lang,
+								listPage,
+								listPages.length
+							)
 						: null,
 				signature
 			});
@@ -201,7 +191,7 @@ export const command: Command = {
 											)
 										)
 										.setDescription(
-											`#${code} · ${format(new Date(entry.expired), "YYYY/MM/DD HH:mm")}`
+											`#${code} · ${client.func.date_and_time.format(new Date(entry.expired), "YYYY/MM/DD HH:mm")}`
 										)
 										.setValue(code)
 								)
@@ -253,54 +243,56 @@ export const command: Command = {
 
 		const message = await client.func.method.interactionSend(
 			interaction,
-			cardPayload(render()) as never
+			client.modules.uiCard.cardPayload(render()) as never
 		);
 		// A slash reply is edited through its interaction: the bot may not
 		// see the channel (DMs, user-installed app).
 		const editPanel = () => {
-			const payload = cardPayload(render());
+			const payload = client.modules.uiCard.cardPayload(render());
 			return interaction instanceof Message
 				? message.edit(payload as never)
 				: interaction.editReply(payload as never);
 		};
 
 		async function create(i: StringSelectMenuInteraction) {
-			const modal = await iHorizonModalResolve(
-				{
-					customId: ID.modal,
-					title: lang.schedule_modal_title,
-					deferUpdate: true,
-					fields: [
-						{
-							customId: "name",
-							label: lang.schedule_modal_fields_1_label,
-							style: TextInputStyle.Short,
-							required: true,
-							maxLength: 30,
-							minLength: 1
-						},
-						{
-							customId: "desc",
-							label: lang.schedule_modal_fields_2_label,
-							style: TextInputStyle.Paragraph,
-							required: true,
-							maxLength: 400,
-							minLength: 1
-						},
-						{
-							customId: "when",
-							label: lang.schedule_modal_fields_3_label,
-							placeHolder:
-								lang.schedule_modal_fields_3_placeholder,
-							style: TextInputStyle.Short,
-							required: true,
-							maxLength: 20,
-							minLength: 1
-						}
-					]
-				},
-				i
-			).catch(() => undefined);
+			const modal = await client.func.modalHelper
+				.iHorizonModalResolve(
+					{
+						customId: ID.modal,
+						title: lang.schedule_modal_title,
+						deferUpdate: true,
+						fields: [
+							{
+								customId: "name",
+								label: lang.schedule_modal_fields_1_label,
+								style: TextInputStyle.Short,
+								required: true,
+								maxLength: 30,
+								minLength: 1
+							},
+							{
+								customId: "desc",
+								label: lang.schedule_modal_fields_2_label,
+								style: TextInputStyle.Paragraph,
+								required: true,
+								maxLength: 400,
+								minLength: 1
+							},
+							{
+								customId: "when",
+								label: lang.schedule_modal_fields_3_label,
+								placeHolder:
+									lang.schedule_modal_fields_3_placeholder,
+								style: TextInputStyle.Short,
+								required: true,
+								maxLength: 20,
+								minLength: 1
+							}
+						]
+					},
+					i
+				)
+				.catch(() => undefined);
 			if (!modal || ended) return;
 
 			const name = modal.fields.getTextInputValue("name");
@@ -315,7 +307,7 @@ export const command: Command = {
 				delay > MAX_SCHEDULE_DELAY_MS
 			) {
 				showOnly(() =>
-					notice(
+					client.modules.uiCard.notice(
 						"danger",
 						`${e.No} ${lang.schedule_create_not_number_time.replace(
 							"${author}",
@@ -327,7 +319,7 @@ export const command: Command = {
 				Object.keys(await reminders()).length >= MAX_SCHEDULES_PER_USER
 			) {
 				showOnly(() =>
-					notice(
+					client.modules.uiCard.notice(
 						"danger",
 						`${e.No} ${lang.schedule_create_limit_reached
 							.replace("${author}", user.toString())
@@ -335,7 +327,9 @@ export const command: Command = {
 					)
 				);
 			} else {
-				const code = generatePassword({ length: 16 });
+				const code = client.func.random.generatePassword({
+					length: 16
+				});
 				const expired = Date.now() + delay;
 				await scheduleTable.set(`${user.id}.${code}`, {
 					title: name,
@@ -343,8 +337,8 @@ export const command: Command = {
 					expired
 				});
 				showOnly(() =>
-					buildCard({
-						accent: ACCENT.success,
+					client.modules.uiCard.buildCard({
+						accent: client.modules.uiCard.ACCENT.success,
 						emoji: e.Schedule,
 						title: lang.schedule_create_embed_title_confirm.replace(
 							"${scheduleCode}",
@@ -358,27 +352,42 @@ export const command: Command = {
 							{
 								emoji: e.Timer,
 								label: lang.schedule_create_embed_fields_name_confirm,
-								value: scheduleDate(expired)
+								value: client.modules.scheduleCards.scheduleDate(
+									expired
+								)
 							}
 						],
-						blocks: [`${fence(name)}\n${fence(description)}`],
+						blocks: [
+							`${client.modules.scheduleCards.fence(name)}\n${client.modules.scheduleCards.fence(description)}`
+						],
 						signature
 					})
 				);
 			}
-			await modal.editReply(cardPayload(render()) as never);
+			await modal.editReply(
+				client.modules.uiCard.cardPayload(render()) as never
+			);
 		}
 
 		async function list() {
 			const all = await reminders();
 			if (Object.keys(all).length === 0) {
-				showOnly(() => notice("info", lang.schedule_list_not_schedule));
+				showOnly(() =>
+					client.modules.uiCard.notice(
+						"info",
+						lang.schedule_list_not_schedule
+					)
+				);
 				return;
 			}
 			listPages = [];
 			let size = 0;
 			for (const code in all) {
-				const block = scheduleBlock(client, code, all[code]!);
+				const block = client.modules.scheduleCards.scheduleBlock(
+					client,
+					code,
+					all[code]!
+				);
 				const last = listPages[listPages.length - 1];
 				if (
 					!last ||
@@ -401,12 +410,17 @@ export const command: Command = {
 				.sort(([, a], [, b]) => a.expired - b.expired)
 				.slice(0, MAX_SCHEDULES_PER_USER);
 			if (all.length === 0) {
-				showOnly(() => notice("info", lang.schedule_list_not_schedule));
+				showOnly(() =>
+					client.modules.uiCard.notice(
+						"info",
+						lang.schedule_list_not_schedule
+					)
+				);
 				return;
 			}
 			showOnly(() =>
-				buildCard({
-					accent: ACCENT.warning,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.warning,
 					emoji: e.Ticket_Trash,
 					title: lang.schedule_menu_choice_1,
 					description: lang.schedule_delete_pick,
@@ -420,7 +434,7 @@ export const command: Command = {
 		async function remove(code: string) {
 			if (!(await reminders())[code]) {
 				showOnly(() =>
-					notice(
+					client.modules.uiCard.notice(
 						"danger",
 						`${e.No} ${lang.schedule_delete_not_found.replace("${arg0}", code)}`
 					)
@@ -429,8 +443,8 @@ export const command: Command = {
 			}
 			await scheduleTable.delete(`${user.id}.${code}`);
 			showOnly(() =>
-				buildCard({
-					accent: ACCENT.danger,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.danger,
 					emoji: e.Ticket_Trash,
 					title: lang.schedule_delete_title_embed.replace(
 						"${arg0}",
@@ -445,8 +459,8 @@ export const command: Command = {
 
 		function askDeleteAll() {
 			showOnly(() =>
-				buildCard({
-					accent: ACCENT.danger,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.danger,
 					emoji: e.Warning_Icon,
 					title: lang.schedule_deleteall_title_embed,
 					description: lang.schedule_deleteall_ask,
@@ -460,8 +474,8 @@ export const command: Command = {
 		async function removeAll() {
 			await scheduleTable.delete(user.id);
 			showOnly(() =>
-				buildCard({
-					accent: ACCENT.danger,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.danger,
 					emoji: e.Ticket_Trash,
 					title: lang.schedule_deleteall_title_embed,
 					description: `${e.Yes} ${lang.schedule_deleteall_desc_embed}`,
@@ -496,7 +510,12 @@ export const command: Command = {
 			} else if (i.isButton() && i.customId === ID.deleteAllYes) {
 				await removeAll();
 			} else if (i.isButton() && i.customId === ID.deleteAllNo) {
-				showOnly(() => notice("info", lang.schedule_deleteall_cancel));
+				showOnly(() =>
+					client.modules.uiCard.notice(
+						"info",
+						lang.schedule_deleteall_cancel
+					)
+				);
 			} else if (i.isButton() && current === listCard) {
 				const pages = listPages.length;
 				if (i.customId === ID.previous)
@@ -506,7 +525,9 @@ export const command: Command = {
 			} else {
 				return i.deferUpdate();
 			}
-			await i.update(cardPayload(render()) as never);
+			await i.update(
+				client.modules.uiCard.cardPayload(render()) as never
+			);
 		});
 		collector.on("end", () => {
 			ended = true;

@@ -21,7 +21,6 @@
 
 import { Client, GuildChannel } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { rememberOrphan } from "../../core/modules/protectionEngine.js";
 
 // Deleting a category moves its channels out of it: remember where they came
 // from so a restored category gets its channels back.
@@ -33,6 +32,10 @@ export const event: BotEvent = {
 		newChannel: GuildChannel
 	) => {
 		if (!oldChannel.parentId || newChannel.parentId) return;
-		rememberOrphan(newChannel.guild.id, oldChannel.parentId, newChannel.id);
+		client.modules.protectionEngine.rememberOrphan(
+			newChannel.guild.id,
+			oldChannel.parentId,
+			newChannel.id
+		);
 	}
 };

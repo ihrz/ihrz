@@ -29,17 +29,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	categoryVoiceChannels,
-	moveMembers
-} from "../../../../core/modules/memberToolsManager.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -79,7 +68,8 @@ export const subCommand: SubCommand = {
 		}
 
 		// Get all voice channels in the target category
-		const targetVoiceChannels = categoryVoiceChannels(category);
+		const targetVoiceChannels =
+			client.modules.memberToolsManager.categoryVoiceChannels(category);
 
 		if (targetVoiceChannels.length === 0) {
 			return await client.func.method.interactionSend(interaction, {
@@ -95,10 +85,13 @@ export const subCommand: SubCommand = {
 			});
 		}
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice("info", client.iHorizon_Emojis.Discord_Loading)
+			client.modules.uiCard.notice(
+				"info",
+				client.iHorizon_Emojis.Discord_Loading
+			)
 		);
 
 		// Shuffle members randomly
@@ -107,17 +100,21 @@ export const subCommand: SubCommand = {
 		);
 
 		// Distribute members across voice channels
-		const { moved: movedCount, failed: errorCount } = await moveMembers(
-			shuffledMembers,
-			(i) => targetVoiceChannels[i % targetVoiceChannels.length]
-		);
+		const { moved: movedCount, failed: errorCount } =
+			await client.modules.memberToolsManager.moveMembers(
+				shuffledMembers,
+				(i) => targetVoiceChannels[i % targetVoiceChannels.length]
+			);
 
 		const emojis = client.iHorizon_Emojis;
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: errorCount > 0 ? ACCENT.warning : ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent:
+					errorCount > 0
+						? client.modules.uiCard.ACCENT.warning
+						: client.modules.uiCard.ACCENT.success,
 				emoji: emojis.Voice_Channel,
 				title: lang.bringall_card_title,
 				thumbnail: interaction.guild.iconURL(),
@@ -153,7 +150,10 @@ export const subCommand: SubCommand = {
 						value: interaction.member.toString()
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

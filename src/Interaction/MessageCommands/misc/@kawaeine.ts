@@ -22,16 +22,10 @@
 import { ApplicationCommandOptionType, Message, Client } from "discord.js";
 
 import path from "path";
-import { resourcePath } from "../../../core/modules/resources.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 
-import {
-	convertToPng,
-	resizeImage,
-	tempDir
-} from "../../../core/functions/mediaManipulation.js";
 import { unlink } from "fs/promises";
 
 export const command: Command = {
@@ -113,25 +107,33 @@ export const command: Command = {
 			}
 
 			const beforeSucksResizedPath = path.join(
-				tempDir,
+				client.func.mediaManipulation.tempDir,
 				`beforeSucksResized-${interaction.id}.png`
 			);
 
-			await resizeImage(
-				await convertToPng(beforeSucksImage),
+			await client.func.mediaManipulation.resizeImage(
+				await client.func.mediaManipulation.convertToPng(
+					beforeSucksImage
+				),
 				beforeSucksResizedPath,
 				1920,
 				1080
 			);
 
-			const rapRealityPath = resourcePath("assets", "kawaeine");
+			const rapRealityPath = client.modules.resources.resourcePath(
+				"assets",
+				"kawaeine"
+			);
 
 			let data = await client.kdenlive.open(
 				path.join(rapRealityPath, "meme3.kdenlive")
 			);
 
 			data = data
-				.replace("{kawaeine_var}", tempDir)
+				.replace(
+					"{kawaeine_var}",
+					client.func.mediaManipulation.tempDir
+				)
 				.replaceAll(
 					"before.mp4",
 					path.join(rapRealityPath, "before.mp4")

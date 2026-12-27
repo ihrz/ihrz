@@ -29,7 +29,6 @@ import {
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import { syncDerogation } from "../../../../core/modules/voiceModes.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -67,7 +66,7 @@ export const subCommand: SubCommand = {
 			}
 		);
 
-		const result = await syncDerogation(
+		const result = await client.modules.voiceModes.syncDerogation(
 			interaction.guild,
 			interaction.member.user.tag
 		);

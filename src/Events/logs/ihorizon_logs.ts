@@ -22,7 +22,6 @@
 import { Client, GuildChannel } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { sendLogCard } from "../../core/modules/logCard.js";
 
 export const event: BotEvent = {
 	name: "channelCreate",
@@ -31,7 +30,7 @@ export const event: BotEvent = {
 
 		const data = await client.func.getLanguageData(channel.guild.id);
 
-		await sendLogCard(channel, {
+		await client.modules.logCard.sendLogCard(channel, {
 			kind: "info",
 			emoji: client.iHorizon_Emojis.Logs,
 			title: data.event_channel_create_message_embed_title,

@@ -21,7 +21,6 @@
 
 import { BaseGuildTextChannel, Client, Message, ChannelType } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 export const event: BotEvent = {
 	name: "messageCreate",
@@ -37,7 +36,7 @@ export const event: BotEvent = {
 		// Handles all messages and checks whether they contain a resolvable link
 		if (
 			message.author.bot ||
-			(await getCachedGuildValue(
+			(await client.modules.guildConfigCache.getCachedGuildValue(
 				`${message.guildId}.UTILS.git_lines`
 			)) === false
 		) {

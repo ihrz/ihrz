@@ -25,12 +25,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
 import { sleep } from "bun";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -100,21 +94,28 @@ export const subCommand: SubCommand = {
 			}
 		}
 
-		await sendCard(
-			client,
-			interaction,
-			buildCard({
-				accent: cnt ? ACCENT.success : ACCENT.warning,
-				emoji: client.iHorizon_Emojis.Sparkles,
-				title: lang.emoji_card_title,
-				description: `-# ${lang.emoji_card_count
-					.replace("${count}", cnt.toString())
-					.replace("${guild}", interaction.guild.name)}`,
-				thumbnail: interaction.guild.iconURL({ size: 128 }),
-				blocks: [nemj],
-				signature: await botSignature(client, interaction.guildId)
-			})
-		).catch(() => undefined);
+		await client.modules.uiCard
+			.sendCard(
+				client,
+				interaction,
+				client.modules.uiCard.buildCard({
+					accent: cnt
+						? client.modules.uiCard.ACCENT.success
+						: client.modules.uiCard.ACCENT.warning,
+					emoji: client.iHorizon_Emojis.Sparkles,
+					title: lang.emoji_card_title,
+					description: `-# ${lang.emoji_card_count
+						.replace("${count}", cnt.toString())
+						.replace("${guild}", interaction.guild.name)}`,
+					thumbnail: interaction.guild.iconURL({ size: 128 }),
+					blocks: [nemj],
+					signature: await client.modules.uiCard.botSignature(
+						client,
+						interaction.guildId
+					)
+				})
+			)
+			.catch(() => undefined);
 		return;
 	}
 };

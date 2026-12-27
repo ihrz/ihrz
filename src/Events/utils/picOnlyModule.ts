@@ -22,7 +22,6 @@
 import { Client, GuildMember, Message, PermissionFlagsBits } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 const warnings = new Map<string, number[]>();
 
@@ -48,12 +47,14 @@ export const event: BotEvent = {
 		if (message.author.bot || message.webhookId) return;
 		if (!message.inGuild()) return;
 
-		const picOnlyChannels = (await getCachedGuildValue(
-			`${message.guildId}.UTILS.picOnly`
-		)) as DatabaseStructure.UtilsData["picOnly"];
-		const picOnlyConfig = (await getCachedGuildValue(
-			`${message.guildId}.UTILS.picOnlyConfig`
-		)) as DatabaseStructure.PicOnlyConfig;
+		const picOnlyChannels =
+			(await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guildId}.UTILS.picOnly`
+			)) as DatabaseStructure.UtilsData["picOnly"];
+		const picOnlyConfig =
+			(await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guildId}.UTILS.picOnlyConfig`
+			)) as DatabaseStructure.PicOnlyConfig;
 
 		if (picOnlyChannels?.includes(message.channelId)) {
 			const hasValidMediaAttachment = Array.from(

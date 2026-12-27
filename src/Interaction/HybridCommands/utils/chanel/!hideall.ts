@@ -24,7 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import { setAllChannelsHidden } from "../../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -52,11 +51,12 @@ export const subCommand: SubCommand = {
 		});
 
 		try {
-			const { changed, errors } = await setAllChannelsHidden(
-				interaction.guild,
-				role_to_edit,
-				true
-			);
+			const { changed, errors } =
+				await client.modules.moderationOps.setAllChannelsHidden(
+					interaction.guild,
+					role_to_edit,
+					true
+				);
 
 			await client.func.method.interactionSend(interaction, {
 				content: lang.channel_hideall_success

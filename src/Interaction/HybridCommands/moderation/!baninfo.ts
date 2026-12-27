@@ -22,13 +22,6 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import { getBanInfo } from "../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -48,7 +41,10 @@ export const subCommand: SubCommand = {
 		}
 
 		const info = interaction.guild
-			? await getBanInfo(interaction.guild, user.id)
+			? await client.modules.moderationOps.getBanInfo(
+					interaction.guild,
+					user.id
+				)
 			: null;
 
 		if (!info) {
@@ -65,11 +61,11 @@ export const subCommand: SubCommand = {
 			: null;
 		const executor = info.executor;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.danger,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.danger,
 				emoji: e.Ban_Hammer,
 				title: lang.baninfo_card_title.replace(
 					"${user}",
@@ -105,7 +101,10 @@ export const subCommand: SubCommand = {
 						value: ban_info.reason || lang.blacklist_var_no_reason
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

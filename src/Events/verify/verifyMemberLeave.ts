@@ -21,7 +21,6 @@
 
 import { Client, GuildMember, PartialGuildMember } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { dropHold } from "../../core/modules/verification.js";
 
 // A held member who leaves no longer waits for the staff: their hold goes
 // (src/core/modules/verification.ts). Their log cards answer "already
@@ -29,6 +28,8 @@ import { dropHold } from "../../core/modules/verification.js";
 export const event: BotEvent = {
 	name: "guildMemberRemove",
 	run: async (client: Client, member: GuildMember | PartialGuildMember) => {
-		await dropHold(member.guild.id, member.id).catch(() => null);
+		await client.modules.verification
+			.dropHold(member.guild.id, member.id)
+			.catch(() => null);
 	}
 };

@@ -28,7 +28,6 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
 
 export const command: Command = {
 	name: "toggle-react",
@@ -72,8 +71,8 @@ export const command: Command = {
 			: lang.toggle_react_doesnt_react;
 
 		await interaction.reply({
-			...cardPayload(
-				notice(
+			...client.modules.uiCard.cardPayload(
+				client.modules.uiCard.notice(
 					"success",
 					lang.toggle_react_command_work
 						.replace("{activeMsg}", activeMsg)

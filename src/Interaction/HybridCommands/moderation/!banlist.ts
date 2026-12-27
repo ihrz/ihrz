@@ -22,13 +22,6 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	pageLabel,
-	sendPaginatedCard
-} from "../../../core/modules/uiCard.js";
 
 const PER_PAGE = 10;
 const REASON_MAX = 80;
@@ -51,17 +44,20 @@ export const subCommand: SubCommand = {
 
 		const e = client.iHorizon_Emojis;
 		const pages = Math.ceil(bansArray.length / PER_PAGE);
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
-		await sendPaginatedCard({
+		await client.modules.uiCard.sendPaginatedCard({
 			client,
 			interaction,
 			lang,
 			pages,
 			timeoutMs: 60_000 * 15,
 			render: (page) =>
-				buildCard({
-					accent: ACCENT.danger,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.danger,
 					emoji: e.Ban_Hammer,
 					title: lang.banlist_card_title,
 					description: `-# ${lang.banlist_card_count.replace("${count}", String(bansArray.length))}`,
@@ -77,7 +73,7 @@ export const subCommand: SubCommand = {
 							})
 							.join("\n")
 					],
-					footer: pageLabel(lang, page, pages),
+					footer: client.modules.uiCard.pageLabel(lang, page, pages),
 					signature
 				})
 		});

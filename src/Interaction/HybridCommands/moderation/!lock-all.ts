@@ -24,7 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { setAllChannelsLock } from "../../../core/modules/channelLock.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -33,6 +32,12 @@ export const subCommand: SubCommand = {
 		lang: LanguageData,
 		args?: string[]
 	) => {
-		await setAllChannelsLock(client, interaction, lang, args, "lock");
+		await client.modules.channelLock.setAllChannelsLock(
+			client,
+			interaction,
+			lang,
+			args,
+			"lock"
+		);
 	}
 };

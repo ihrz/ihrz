@@ -28,13 +28,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import { editMemberMoney } from "../../../core/modules/memberToolsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -56,7 +49,7 @@ export const subCommand: SubCommand = {
 		const amount = opts.number("amount", 0) as number;
 		const user = opts.member("member", 0) as GuildMember;
 
-		const bal = await editMemberMoney(
+		const bal = await client.modules.memberToolsManager.editMemberMoney(
 			client,
 			interaction.guild.id,
 			user.id,
@@ -65,8 +58,8 @@ export const subCommand: SubCommand = {
 		);
 
 		const e = client.iHorizon_Emojis;
-		const card = buildCard({
-			accent: ACCENT.danger,
+		const card = client.modules.uiCard.buildCard({
+			accent: client.modules.uiCard.ACCENT.danger,
 			emoji: e.Wallet,
 			title: lang.removemoney_embed_title,
 			thumbnail: user.displayAvatarURL({ size: 256 }),
@@ -83,7 +76,10 @@ export const subCommand: SubCommand = {
 					value: `${bal}${e.Coin}`
 				}
 			],
-			signature: await botSignature(client, interaction.guild.id)
+			signature: await client.modules.uiCard.botSignature(
+				client,
+				interaction.guild.id
+			)
 		});
 
 		await client.func.ihorizon_logs(interaction, {
@@ -94,7 +90,7 @@ export const subCommand: SubCommand = {
 				.replaceAll("${userId}", user.id)
 		});
 
-		await sendCard(client, interaction, card);
+		await client.modules.uiCard.sendCard(client, interaction, card);
 
 		client.func.economyLogs.removeMoney(
 			interaction.guild,

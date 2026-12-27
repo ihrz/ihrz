@@ -21,7 +21,6 @@
 
 import { BotEvent } from "../../../types/event.js";
 import { Client } from "discord.js";
-import { handleH247RawVoicePacket } from "../../core/modules/h247Manager.js";
 
 export const event: BotEvent = {
 	name: "raw",
@@ -29,7 +28,7 @@ export const event: BotEvent = {
 		client: Client,
 		data: Parameters<Client["player"]["sendRawData"]>[0]
 	) => {
-		handleH247RawVoicePacket(client, data);
+		client.modules.h247Manager.handleH247RawVoicePacket(client, data);
 		client.player.sendRawData(data);
 	}
 };

@@ -33,17 +33,6 @@ import {
 	TextDisplayBuilder
 } from "discord.js";
 import WebSocket from "ws";
-import {
-	AUTHRESTORE_ACCENT,
-	forceJoinInBatches,
-	getGuildDataPerSecretCode,
-	sendKeyByDm
-} from "../../../core/functions/authRestoreHelper.js";
-import {
-	ACCENT,
-	botSignature,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 
 const text = (content: string) => new TextDisplayBuilder().setContent(content);
 
@@ -67,7 +56,10 @@ export const subCommand: SubCommand = {
 			return;
 
 		const secretCode = interaction.options.getString("key")!;
-		const Data = await getGuildDataPerSecretCode(secretCode);
+		const Data =
+			await client.func.authRestoreHelper.getGuildDataPerSecretCode(
+				secretCode
+			);
 
 		if (!Data)
 			return client.func.method.interactionSend(interaction, {
@@ -82,7 +74,10 @@ export const subCommand: SubCommand = {
 		const hereCount = members.filter((userId) =>
 			interaction.guild.members.cache.has(userId)
 		).length;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
 		type Phase =
 			| { kind: "confirm" }
@@ -100,7 +95,11 @@ export const subCommand: SubCommand = {
 		const card = (buttons: boolean): ContainerBuilder => {
 			const failed = phase.kind === "done" && !phase.ok;
 			const container = new ContainerBuilder()
-				.setAccentColor(failed ? ACCENT.danger : AUTHRESTORE_ACCENT)
+				.setAccentColor(
+					failed
+						? client.modules.uiCard.ACCENT.danger
+						: client.func.authRestoreHelper.AUTHRESTORE_ACCENT
+				)
 				.addTextDisplayComponents(
 					text(
 						phase.kind === "confirm"
@@ -148,7 +147,7 @@ export const subCommand: SubCommand = {
 				.catch(() => undefined);
 
 		const response = await client.func.method.interactionSend(interaction, {
-			...cardPayload(card(true)),
+			...client.modules.uiCard.cardPayload(card(true)),
 			withResponse: true
 		} as never);
 
@@ -203,26 +202,27 @@ export const subCommand: SubCommand = {
 				};
 				progress(lang.rc_card_forcejoin_running, true);
 
-				const result = await forceJoinInBatches({
-					members: forceJoinMembers,
-					apiToken: client.config.api.apiToken,
-					targetGuildId: interaction.guildId,
-					guildId: Data.id,
-					secretCode,
-					openSocket: (url) => {
-						const ws = new WebSocket(url);
-						ws.on("error", (err) => logger.err(err));
-						return ws;
-					},
-					onSize: () =>
-						progress(lang.rc_card_forcejoin_running, true),
-					onStart: () =>
-						progress(lang.rc_card_forcejoin_running, true),
-					onAdd: () => {
-						added++;
-						progress(lang.rc_card_forcejoin_running);
-					}
-				});
+				const result =
+					await client.func.authRestoreHelper.forceJoinInBatches({
+						members: forceJoinMembers,
+						apiToken: client.config.api.apiToken,
+						targetGuildId: interaction.guildId,
+						guildId: Data.id,
+						secretCode,
+						openSocket: (url) => {
+							const ws = new WebSocket(url);
+							ws.on("error", (err) => logger.err(err));
+							return ws;
+						},
+						onSize: () =>
+							progress(lang.rc_card_forcejoin_running, true),
+						onStart: () =>
+							progress(lang.rc_card_forcejoin_running, true),
+						onAdd: () => {
+							added++;
+							progress(lang.rc_card_forcejoin_running);
+						}
+					});
 
 				if (result.error) {
 					logger.err(`AuthRestore force-join: ${result.error}`);
@@ -251,7 +251,7 @@ export const subCommand: SubCommand = {
 				});
 				const keyGuildName =
 					client.guilds.cache.get(Data.id)?.name ?? Data.id;
-				await sendKeyByDm(
+				await client.func.authRestoreHelper.sendKeyByDm(
 					() =>
 						interaction.user.send(
 							lang.rc_command_ok_dm

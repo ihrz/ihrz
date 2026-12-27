@@ -27,11 +27,6 @@ import {
 	Message
 } from "discord.js";
 
-import {
-	checkGiveawayOptions,
-	startGiveaway
-} from "../../../core/modules/giveawaysManager.js";
-
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 
@@ -72,11 +67,15 @@ export const subCommand: SubCommand = {
 			value: giveawayRequirementValue
 		};
 
-		const error = checkGiveawayOptions(client, interaction.guild, {
-			winnerCount: giveawayNumberWinners as number,
-			durationMs: giveawayDurationFormated,
-			requirement
-		});
+		const error = client.modules.giveawaysManager.checkGiveawayOptions(
+			client,
+			interaction.guild,
+			{
+				winnerCount: giveawayNumberWinners as number,
+				durationMs: giveawayDurationFormated,
+				requirement
+			}
+		);
 
 		if (error) {
 			const content =
@@ -97,14 +96,18 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		await startGiveaway(client, giveawayChannel as BaseGuildTextChannel, {
-			winnerCount: giveawayNumberWinners as number,
-			durationMs: giveawayDurationFormated,
-			prize: giveawayPrize,
-			hostedBy: interaction.member.user.id,
-			imageUrl,
-			requirement
-		});
+		await client.modules.giveawaysManager.startGiveaway(
+			client,
+			giveawayChannel as BaseGuildTextChannel,
+			{
+				winnerCount: giveawayNumberWinners as number,
+				durationMs: giveawayDurationFormated,
+				prize: giveawayPrize,
+				hostedBy: interaction.member.user.id,
+				imageUrl,
+				requirement
+			}
+		);
 
 		await client.func.ihorizon_logs(interaction, {
 			title: lang.reroll_logs_embed_title,

@@ -24,12 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import logger from "../../../core/logger.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
-import {
-	getH247Data,
-	deleteH247Data,
-	leaveCurrentVoiceConnection
-} from "../../../core/modules/h247Manager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -46,13 +40,16 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const existing = await getH247Data(client, interaction.guild.id);
+		const existing = await client.modules.h247Manager.getH247Data(
+			client,
+			interaction.guild.id
+		);
 
 		if (!existing?.enabled) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"danger",
 					lang.h247_leave_not_active.replace(
 						"${emoji_No}",
@@ -64,16 +61,21 @@ export const subCommand: SubCommand = {
 		}
 
 		try {
-			await deleteH247Data(client, interaction.guild.id);
+			await client.modules.h247Manager.deleteH247Data(
+				client,
+				interaction.guild.id
+			);
 
 			if (!client.player.getPlayer(interaction.guild.id)) {
-				await leaveCurrentVoiceConnection(interaction.guild);
+				await client.modules.h247Manager.leaveCurrentVoiceConnection(
+					interaction.guild
+				);
 			}
 
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"success",
 					lang.h247_left.replace(
 						"${emoji_Yes}",
@@ -85,10 +87,10 @@ export const subCommand: SubCommand = {
 			logger.err(
 				`H247 leave error in guild ${interaction.guild.id}: ${error}`
 			);
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"danger",
 					lang.h247_leave_error.replace(
 						"${emoji_No}",

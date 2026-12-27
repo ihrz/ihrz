@@ -33,15 +33,8 @@ import {
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { AntiSpam } from "../../../../types/antispam.js";
-import { invalidateAntiSpamConfig } from "../../../core/modules/antiSpamEngine.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -64,7 +57,10 @@ export const subCommand: SubCommand = {
 			)) || ([] as AntiSpam.AntiSpamOptions["BYPASS_CHANNELS"]);
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const guildIcon = interaction.guild.iconURL({ size: 256 });
 
 		// Channel ids shown on the card: the saved list, then the selection.
@@ -107,8 +103,8 @@ export const subCommand: SubCommand = {
 		let closed = false;
 
 		function render(): ContainerBuilder {
-			const card = buildCard({
-				accent: ACCENT.info,
+			const card = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: e.AutoMod_Spam,
 				title: lang.antispam_manage_embed_title,
 				description: lang.antispam_ignorechannels_embed_desc,
@@ -133,7 +129,7 @@ export const subCommand: SubCommand = {
 
 		const originalResponse = await client.func.method.interactionSend(
 			interaction,
-			cardPayload(render()) as never
+			client.modules.uiCard.cardPayload(render()) as never
 		);
 
 		const collector = originalResponse.createMessageComponentCollector({
@@ -164,7 +160,9 @@ export const subCommand: SubCommand = {
 				`${interaction.guildId}.GUILD.ANTISPAM.BYPASS_CHANNELS`,
 				allchannel
 			);
-			invalidateAntiSpamConfig(interaction.guildId!);
+			client.modules.antiSpamEngine.invalidateAntiSpamConfig(
+				interaction.guildId!
+			);
 
 			await i.deferUpdate();
 
@@ -188,14 +186,14 @@ export const subCommand: SubCommand = {
 			// The card is sent again with its menu: keep the new selection in it.
 			select.setDefaultChannels(i.values);
 			await originalResponse
-				.edit(cardPayload(render()) as never)
+				.edit(client.modules.uiCard.cardPayload(render()) as never)
 				.catch(() => undefined);
 		});
 
 		collector.on("end", async () => {
 			closed = true;
 			await originalResponse
-				.edit(cardPayload(render()) as never)
+				.edit(client.modules.uiCard.cardPayload(render()) as never)
 				.catch(() => undefined);
 		});
 	}

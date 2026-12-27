@@ -31,7 +31,6 @@ import {
 import { parseMessageCommand } from "../interaction/messageCommandHandler.js";
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 // Members whose XP is being processed right now: two concurrent messages would
 // both read the same level and level up twice.
@@ -49,9 +48,10 @@ export const event: BotEvent = {
 
 		// Cheapest checks first: cached config, then command parsing, and
 		// only then the per-user read. Language is only needed on level up.
-		const ranksConfig = await getCachedGuildValue<
-			NonNullable<DatabaseStructure.DbGuildObject["XP_LEVELING"]>
-		>(`${message.guild.id}.GUILD.XP_LEVELING`);
+		const ranksConfig =
+			await client.modules.guildConfigCache.getCachedGuildValue<
+				NonNullable<DatabaseStructure.DbGuildObject["XP_LEVELING"]>
+			>(`${message.guild.id}.GUILD.XP_LEVELING`);
 		const xpTurn = ranksConfig?.disable;
 
 		if (
@@ -107,9 +107,11 @@ export const event: BotEvent = {
 						`${message.guild.id}.USER.${message.author.id}.XP_LEVELING.level`
 					),
 					client.func.getLanguageData(message.guild.id),
-					getCachedGuildValue<string>(
-						`${message.guild.id}.GUILD.LANG.lang`
-					).then((code) => code || "en-US")
+					client.modules.guildConfigCache
+						.getCachedGuildValue<string>(
+							`${message.guild.id}.GUILD.LANG.lang`
+						)
+						.then((code) => code || "en-US")
 				]);
 
 				// Check if the rank roles configuration exists

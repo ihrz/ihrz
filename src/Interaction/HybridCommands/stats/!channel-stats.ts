@@ -28,12 +28,6 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	channelViews,
-	sendStatsCard,
-	statsContext
-} from "../../../core/modules/statsCommand.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 // /stats channel-stats [channel]: one text or voice channel (overview, rhythm).
 export const subCommand: SubCommand = {
@@ -68,10 +62,10 @@ export const subCommand: SubCommand = {
 			!("type" in channel) ||
 			!allowed.includes(channel.type)
 		) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"danger",
 					`${client.iHorizon_Emojis.No} ${lang.stats_wrong_channel}`
 				)
@@ -79,20 +73,27 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const ctx = await statsContext(client, interaction, lang);
-		const views = await channelViews(ctx, channel.id);
+		const ctx = await client.modules.statsCommand.statsContext(
+			client,
+			interaction,
+			lang
+		);
+		const views = await client.modules.statsCommand.channelViews(
+			ctx,
+			channel.id
+		);
 		if (!views) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"info",
 					`${client.iHorizon_Emojis.Ticket_Hash} ${lang.stats_card_no_data}`
 				)
 			);
 			return;
 		}
-		await sendStatsCard(ctx, {
+		await client.modules.statsCommand.sendStatsCard(ctx, {
 			title: lang.stats_title_channel.replace(
 				"${channel}",
 				`#${"name" in channel ? channel.name : channel.id}`

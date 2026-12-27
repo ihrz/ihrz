@@ -24,12 +24,6 @@ import { LanguageData } from "../../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../../types/database_structure.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -83,11 +77,11 @@ export const subCommand: SubCommand = {
 				.replace("${channel}", channel.toString())
 		});
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.success,
 				emoji: client.iHorizon_Emojis.Notification_Bell,
 				title: lang.joinghostping_add_ok_embed_title,
 				description: lang.joinghostping_remove_ok_embed_desc,
@@ -100,7 +94,10 @@ export const subCommand: SubCommand = {
 							: lang.var_no_set
 					}`
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

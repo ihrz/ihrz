@@ -21,10 +21,9 @@
 
 import { Client, MessageReaction, User } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { starboard } from "../../core/modules/reactionBoard.js";
 
 export const event: BotEvent = {
 	name: "messageReactionAdd",
 	run: (client: Client, reaction: MessageReaction, user: User) =>
-		starboard.onAdd(client, reaction, user)
+		client.modules.reactionBoard.starboard.onAdd(client, reaction, user)
 };

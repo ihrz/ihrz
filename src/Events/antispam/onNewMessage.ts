@@ -21,11 +21,10 @@
 
 import { Client, Message } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { handleAntiSpamMessage } from "../../core/modules/antiSpamEngine.js";
 
 export const event: BotEvent = {
 	name: "messageCreate",
 	run: async (client: Client, message: Message) => {
-		await handleAntiSpamMessage(message);
+		await client.modules.antiSpamEngine.handleAntiSpamMessage(message);
 	}
 };

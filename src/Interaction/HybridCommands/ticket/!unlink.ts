@@ -28,10 +28,6 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import {
-	denyUnlessTicketStaff,
-	findTicketByChannel
-} from "../../../core/modules/ticketsManager.js";
 
 import { SubCommand } from "../../../../types/command.js";
 
@@ -61,13 +57,13 @@ export const subCommand: SubCommand = {
 			return;
 		}
 		// Staff only: the author can't take their ticket out of the module.
-		const ticket = await findTicketByChannel(
+		const ticket = await client.modules.ticketsManager.findTicketByChannel(
 			client,
 			interaction.guildId!,
 			interaction.channel.id
 		);
 		if (
-			!(await denyUnlessTicketStaff(
+			!(await client.modules.ticketsManager.denyUnlessTicketStaff(
 				interaction,
 				ticket?.data.author,
 				lang,

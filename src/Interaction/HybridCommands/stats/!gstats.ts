@@ -23,12 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	guildViews,
-	sendStatsCard,
-	statsContext
-} from "../../../core/modules/statsCommand.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 // /stats gstats: the whole server's last 30 days (overview, rhythm, channels).
 export const subCommand: SubCommand = {
@@ -45,20 +39,24 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const ctx = await statsContext(client, interaction, lang);
-		const views = await guildViews(ctx);
+		const ctx = await client.modules.statsCommand.statsContext(
+			client,
+			interaction,
+			lang
+		);
+		const views = await client.modules.statsCommand.guildViews(ctx);
 		if (!views) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"info",
 					`${client.iHorizon_Emojis.Server_Stats} ${lang.stats_card_no_data}`
 				)
 			);
 			return;
 		}
-		await sendStatsCard(ctx, {
+		await client.modules.statsCommand.sendStatsCard(ctx, {
 			title: lang.stats_title_guild.replace(
 				"${guild}",
 				interaction.guild.name

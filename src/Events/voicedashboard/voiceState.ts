@@ -39,8 +39,6 @@ import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
 import { LanguageData } from "../../../types/languageData.js";
 import { tempTable } from "../client/ready.js";
-import maskLink from "../../core/functions/maskLink.js";
-import { isTempVoiceCandidate } from "../../core/functions/tempVoiceCandidate.js";
 
 /**
  * Builds the Components V2 control panel sent inside every created temporary
@@ -296,7 +294,7 @@ export const event: BotEvent = {
 		if (
 			newState.channelId === baseData.voice_channel &&
 			ownedChannel &&
-			isTempVoiceCandidate(newState.member)
+			client.func.tempVoiceCandidate.isTempVoiceCandidate(newState.member)
 		) {
 			await newState.member?.voice
 				.setChannel(ownedChannel.id)
@@ -337,7 +335,12 @@ export const event: BotEvent = {
 		}
 
 		// The cleanups above still run for bots; a channel is only ever created for people.
-		if (!isTempVoiceCandidate(newState.member)) return;
+		if (
+			!client.func.tempVoiceCandidate.isTempVoiceCandidate(
+				newState.member
+			)
+		)
+			return;
 
 		const lang = await client.func.getLanguageData(newState.guild.id);
 
@@ -361,7 +364,7 @@ export const event: BotEvent = {
 				.create({
 					name: lang.temporary_voice_channel_name.replace(
 						"{nickname}",
-						maskLink(username!)
+						client.func.maskLink(username!)
 					),
 					parent: result_channel?.parentId,
 					permissionOverwrites:

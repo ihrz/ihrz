@@ -22,16 +22,9 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import { axios } from "../../../core/functions/axios.js";
 import logger from "../../../core/logger.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -39,20 +32,20 @@ export const subCommand: SubCommand = {
 		interaction: ChatInputCommandInteraction<"cached"> | Message,
 		lang: LanguageData
 	) => {
-		axios
+		client.func.axios.axios
 			.get("https://dog.ceo/api/breeds/image/random")
 			.then(async (res) => {
 				// Same look for every animal picture.
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					buildCard({
-						accent: ACCENT.info,
+					client.modules.uiCard.buildCard({
+						accent: client.modules.uiCard.ACCENT.info,
 						emoji: client.iHorizon_Emojis.Camera,
 						title: lang.fun_card_dog_title,
 						description: `-# ${lang.fun_card_animal_hint}`,
 						images: [res.data.message],
-						signature: await botSignature(
+						signature: await client.modules.uiCard.botSignature(
 							client,
 							interaction.guildId
 						)

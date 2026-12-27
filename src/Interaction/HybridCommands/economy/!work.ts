@@ -23,13 +23,6 @@ import { ChatInputCommandInteraction, Client, Message, User } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { acquireEconomyLock } from "../../../core/modules/economyLock.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -46,7 +39,7 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const releaseLock = acquireEconomyLock(
+		const releaseLock = client.modules.economyLock.acquireEconomyLock(
 			interaction.guildId!,
 			interaction.member.user.id
 		);
@@ -92,8 +85,8 @@ export const subCommand: SubCommand = {
 			const name =
 				(interaction.member.user as User).globalName ||
 				interaction.member.user.username;
-			const card = buildCard({
-				accent: ACCENT.success,
+			const card = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.success,
 				emoji: client.iHorizon_Emojis.Coin,
 				title: lang.work_embed_author.replaceAll(
 					"${authorUsername}",
@@ -103,7 +96,10 @@ export const subCommand: SubCommand = {
 					.replaceAll("${authorUsername}", name)
 					.replaceAll("${amount}", amount.toString()),
 				thumbnail: interaction.member.displayAvatarURL({ size: 256 }),
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			});
 
 			await client.db.set(
@@ -115,7 +111,7 @@ export const subCommand: SubCommand = {
 				amount
 			);
 
-			await sendCard(client, interaction, card);
+			await client.modules.uiCard.sendCard(client, interaction, card);
 		} finally {
 			releaseLock();
 		}

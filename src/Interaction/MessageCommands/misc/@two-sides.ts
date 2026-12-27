@@ -22,16 +22,10 @@
 import { ApplicationCommandOptionType, Message, Client } from "discord.js";
 
 import path from "path";
-import { resourcePath } from "../../../core/modules/resources.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 
-import {
-	convertToPng,
-	resizeImage,
-	tempDir
-} from "../../../core/functions/mediaManipulation.js";
 import { unlink } from "fs/promises";
 
 export const command: Command = {
@@ -142,31 +136,39 @@ export const command: Command = {
 			}
 
 			const beforeSucksResizedPath = path.join(
-				tempDir,
+				client.func.mediaManipulation.tempDir,
 				`beforeSucksResized-${interaction.id}.png`
 			);
 			const bigSucksResizedPath = path.join(
-				tempDir,
+				client.func.mediaManipulation.tempDir,
 				`bigSucksResized-${interaction.id}.png`
 			);
 
-			const mt1 = await resizeImage(
-				await convertToPng(beforeSucksImage),
+			const mt1 = await client.func.mediaManipulation.resizeImage(
+				await client.func.mediaManipulation.convertToPng(
+					beforeSucksImage
+				),
 				beforeSucksResizedPath
 			);
-			const mt2 = await resizeImage(
-				await convertToPng(bigSucksImage),
+			const mt2 = await client.func.mediaManipulation.resizeImage(
+				await client.func.mediaManipulation.convertToPng(bigSucksImage),
 				bigSucksResizedPath
 			);
 
-			const twoSidesPath = resourcePath("assets", "two-sides");
+			const twoSidesPath = client.modules.resources.resourcePath(
+				"assets",
+				"two-sides"
+			);
 
 			let data = await client.kdenlive.open(
 				path.join(twoSidesPath, "meme2.kdenlive")
 			);
 
 			data = data
-				.replace("{two-sides_var}", tempDir)
+				.replace(
+					"{two-sides_var}",
+					client.func.mediaManipulation.tempDir
+				)
 				.replaceAll("part1.mp4", path.join(twoSidesPath, "part1.mp4"))
 				.replaceAll("part2.mp4", path.join(twoSidesPath, "part2.mp4"))
 				.replaceAll("part3.mp4", path.join(twoSidesPath, "part3.mp4"))

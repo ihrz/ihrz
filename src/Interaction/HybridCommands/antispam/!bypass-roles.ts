@@ -32,14 +32,7 @@ import {
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { AntiSpam } from "../../../../types/antispam.js";
-import { invalidateAntiSpamConfig } from "../../../core/modules/antiSpamEngine.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -62,7 +55,10 @@ export const subCommand: SubCommand = {
 			)) || ([] as AntiSpam.AntiSpamOptions["BYPASS_ROLES"]);
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const guildIcon = interaction.guild.iconURL({ size: 256 });
 
 		// Role ids shown on the card: the saved list, then the selection.
@@ -93,30 +89,31 @@ export const subCommand: SubCommand = {
 		);
 
 		function render(): ContainerBuilder {
-			return buildCard({
-				accent: ACCENT.info,
-				emoji: e.AutoMod_Spam,
-				title: lang.antispam_manage_embed_title,
-				description: lang.antispan_bypassroles_embed_desc,
-				thumbnail: guildIcon,
-				fields: [
-					{
-						emoji: e.Ticket_Role,
-						label: lang.setjoinroles_help_embed_fields_1_name,
-						value:
-							shown.map((x) => `<@&${x}>`).join(", ") ||
-							lang.setjoinroles_var_none
-					}
-				],
-				signature
-			})
+			return client.modules.uiCard
+				.buildCard({
+					accent: client.modules.uiCard.ACCENT.info,
+					emoji: e.AutoMod_Spam,
+					title: lang.antispam_manage_embed_title,
+					description: lang.antispan_bypassroles_embed_desc,
+					thumbnail: guildIcon,
+					fields: [
+						{
+							emoji: e.Ticket_Role,
+							label: lang.setjoinroles_help_embed_fields_1_name,
+							value:
+								shown.map((x) => `<@&${x}>`).join(", ") ||
+								lang.setjoinroles_var_none
+						}
+					],
+					signature
+				})
 				.addActionRowComponents(selectRow)
 				.addActionRowComponents(buttonRow);
 		}
 
 		const originalResponse = await client.func.method.interactionSend(
 			interaction,
-			cardPayload(render()) as never
+			client.modules.uiCard.cardPayload(render()) as never
 		);
 
 		const collector = originalResponse.createMessageComponentCollector({
@@ -143,7 +140,9 @@ export const subCommand: SubCommand = {
 				`${interaction.guildId}.GUILD.ANTISPAM.BYPASS_ROLES`,
 				all_roles
 			);
-			invalidateAntiSpamConfig(interaction.guildId!);
+			client.modules.antiSpamEngine.invalidateAntiSpamConfig(
+				interaction.guildId!
+			);
 
 			await i.deferUpdate();
 
@@ -167,7 +166,7 @@ export const subCommand: SubCommand = {
 			// The card is sent again with its menu: keep the new selection in it.
 			select.setDefaultRoles(i.values);
 			await originalResponse
-				.edit(cardPayload(render()) as never)
+				.edit(client.modules.uiCard.cardPayload(render()) as never)
 				.catch(() => undefined);
 		});
 
@@ -178,7 +177,7 @@ export const subCommand: SubCommand = {
 				.setEmoji(e.Yes)
 				.setDisabled(true);
 			await originalResponse
-				.edit(cardPayload(render()) as never)
+				.edit(client.modules.uiCard.cardPayload(render()) as never)
 				.catch(() => undefined);
 		});
 	}

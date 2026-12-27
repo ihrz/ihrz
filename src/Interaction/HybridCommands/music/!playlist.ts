@@ -24,7 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { openLibraryPanel } from "../../../core/modules/musicLibraryPanel.js";
 
 // Your playlists and liked tracks (the dashboard's music library).
 export const subCommand: SubCommand = {
@@ -47,7 +46,7 @@ export const subCommand: SubCommand = {
 		const userId = client.func.method.authorOf(interaction).id;
 
 		let sent: Message | null = null;
-		await openLibraryPanel({
+		await client.modules.musicLibraryPanel.openLibraryPanel({
 			client,
 			lang,
 			guild: interaction.guild,

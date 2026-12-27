@@ -22,16 +22,8 @@
 import { Client, ChatInputCommandInteraction, Role, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import { processBatchAsync } from "../../../core/functions/batchProcessor.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -109,10 +101,10 @@ export const subCommand: SubCommand = {
 				s = members.size - membersToProcess.length;
 
 				// Send immediate response
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"info",
 						`${emojis.Discord_Loading} ${(adding
 							? lang.massiverole_card_progress_add
@@ -125,7 +117,7 @@ export const subCommand: SubCommand = {
 				);
 
 				// Process in batches asynchronously
-				processBatchAsync(
+				client.func.batchProcessor.processBatchAsync(
 					membersToProcess,
 					async (member) => {
 						try {
@@ -149,14 +141,16 @@ export const subCommand: SubCommand = {
 					},
 					{ batchSize: 10, delay: 150 },
 					async () => {
-						await sendCard(
+						await client.modules.uiCard.sendCard(
 							client,
 							interaction,
-							buildCard({
+							client.modules.uiCard.buildCard({
 								accent:
 									e > 0
-										? ACCENT.warning
-										: role?.color || ACCENT.success,
+										? client.modules.uiCard.ACCENT.warning
+										: role?.color ||
+											client.modules.uiCard.ACCENT
+												.success,
 								emoji: emojis.Nametag,
 								title: adding
 									? lang.massiverole_card_title_add
@@ -196,10 +190,11 @@ export const subCommand: SubCommand = {
 										value: interaction.member!.toString()
 									}
 								],
-								signature: await botSignature(
-									client,
-									interaction.guildId
-								)
+								signature:
+									await client.modules.uiCard.botSignature(
+										client,
+										interaction.guildId
+									)
 							})
 						);
 					}

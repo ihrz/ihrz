@@ -41,7 +41,6 @@ import {
 import { Command } from "../../../../types/command.js";
 import logger from "../../../core/logger.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { cardPayload, notice, sendCard } from "../../../core/modules/uiCard.js";
 
 // The log events post embeds: the bot needs these in every log channel.
 const LOG_CHANNEL_PERMISSIONS = [
@@ -445,8 +444,8 @@ export const command: Command = {
 				if (target?.type !== ChannelType.GuildForum)
 					await (target as BaseGuildTextChannel)
 						.send(
-							cardPayload(
-								notice(
+							client.modules.uiCard.cardPayload(
+								client.modules.uiCard.notice(
 									"success",
 									lang.setlogschannel_confirmation_message
 										.replace(
@@ -484,10 +483,10 @@ export const command: Command = {
 							: (logKey as LogType)
 					);
 
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"success",
 						lang.setlogschannel_command_work
 							.replace("${argsidId}", channel.id)
@@ -557,8 +556,8 @@ export const command: Command = {
 				if (target?.type !== ChannelType.GuildForum)
 					await (target as BaseGuildTextChannel)
 						.send(
-							cardPayload(
-								notice(
+							client.modules.uiCard.cardPayload(
+								client.modules.uiCard.notice(
 									"success",
 									lang.setlogschannel_confirmation_message
 										.replace(
@@ -580,10 +579,10 @@ export const command: Command = {
 						)
 						.catch(() => null);
 
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"success",
 						lang.setlogschannel_utils_command_work
 							.replace("${argsidId}", `<#${channel.id}>`)
@@ -710,8 +709,8 @@ export const command: Command = {
 
 						await newChannel
 							.send(
-								cardPayload(
-									notice(
+								client.modules.uiCard.cardPayload(
+									client.modules.uiCard.notice(
 										"success",
 										lang.setlogschannel_confirmation_message
 											.replace(
@@ -744,10 +743,10 @@ export const command: Command = {
 						}
 					}
 
-					await sendCard(
+					await client.modules.uiCard.sendCard(
 						client,
 						interaction,
-						notice(
+						client.modules.uiCard.notice(
 							"success",
 							lang.setlogschannel_utils_command_work
 								.replace(
@@ -801,10 +800,10 @@ export const command: Command = {
 							interaction.member.user.id!
 						)
 				});
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"success",
 						lang.setlogschannel_command_work_on_delete.replace(
 							"${guildName}",

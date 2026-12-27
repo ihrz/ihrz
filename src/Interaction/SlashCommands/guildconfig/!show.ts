@@ -35,14 +35,6 @@ import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { AntiSpam } from "../../../../types/antispam.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	notice,
-	pageLabel
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -62,8 +54,11 @@ export const subCommand: SubCommand = {
 
 		// The loading message is already V2: a reply can't become V2 on edit.
 		const originalResponse = await interaction.editReply(
-			cardPayload(
-				notice("info", client.iHorizon_Emojis.Discord_Loading)
+			client.modules.uiCard.cardPayload(
+				client.modules.uiCard.notice(
+					"info",
+					client.iHorizon_Emojis.Discord_Loading
+				)
 			) as never
 		);
 
@@ -71,7 +66,10 @@ export const subCommand: SubCommand = {
 			`${interaction.guildId}`
 		)) as DatabaseStructure.DbInId;
 		const pages: { name: string; value: string }[][] = [];
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
 		const joinDmMessageField = {
 			name: lang.guildprofil_embed_fields_joinDmMessage,
@@ -240,8 +238,8 @@ export const subCommand: SubCommand = {
 
 		// One block per setting: values are multi-line (lists, code blocks).
 		const renderPage = (page: number): ContainerBuilder =>
-			buildCard({
-				accent: ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: client.iHorizon_Emojis.Gear,
 				title: interaction.guild?.name as string,
 				description: lang.guildprofil_embed_description.replaceAll(
@@ -253,7 +251,11 @@ export const subCommand: SubCommand = {
 					(field) => `**${field.name}**\n${field.value}`
 				),
 				signature,
-				footer: pageLabel(lang, page, pages.length)
+				footer: client.modules.uiCard.pageLabel(
+					lang,
+					page,
+					pages.length
+				)
 			});
 
 		generateEmbedForFields([
@@ -298,7 +300,9 @@ export const subCommand: SubCommand = {
 			const row = generateActionRow();
 			if (disabled) row.components.forEach((x) => x.setDisabled(true));
 			container.addActionRowComponents(row);
-			await interaction.editReply(cardPayload(container) as never);
+			await interaction.editReply(
+				client.modules.uiCard.cardPayload(container) as never
+			);
 		};
 
 		const generateActionRow = () => {

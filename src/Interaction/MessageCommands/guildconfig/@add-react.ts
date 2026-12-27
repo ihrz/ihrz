@@ -21,14 +21,9 @@
 
 import { Client, Message, PermissionsBitField } from "discord.js";
 
-import {
-	isDiscordEmoji,
-	isSingleEmoji
-} from "../../../core/functions/emojiChecker.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 import { is_safe_key_segment } from "../../../core/database/lodash.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
 
 export const command: Command = {
 	name: "add-react",
@@ -64,7 +59,10 @@ export const command: Command = {
 
 		const emojiMsg = emoji || lang.var_none;
 
-		if (!isSingleEmoji(emoji) && !isDiscordEmoji(emoji)) {
+		if (
+			!client.func.emojiChecker.isSingleEmoji(emoji) &&
+			!client.func.emojiChecker.isDiscordEmoji(emoji)
+		) {
 			await interaction.reply({
 				content: lang.add_react_command_err_emojis.replace(
 					"{emoji}",
@@ -94,8 +92,8 @@ export const command: Command = {
 		}
 
 		await interaction.reply({
-			...cardPayload(
-				notice(
+			...client.modules.uiCard.cardPayload(
+				client.modules.uiCard.notice(
 					"success",
 					lang.add_react_command_work
 						.replace("${authorId}", String(interaction.member?.id))

@@ -35,15 +35,6 @@ import {
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	pageLabel,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
-import { adminRoles } from "../../../../core/modules/serverAudit.js";
 
 const PER_PAGE = 10;
 
@@ -70,7 +61,7 @@ export const subCommand: SubCommand = {
 
 		const guild = interaction.guild;
 		const e = client.iHorizon_Emojis;
-		const all_admin_roles = adminRoles(guild);
+		const all_admin_roles = client.modules.serverAudit.adminRoles(guild);
 
 		if (all_admin_roles.length == 0) {
 			await client.func.method.interactionSend(interaction, {
@@ -79,7 +70,10 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 		const pages = Math.ceil(all_admin_roles.length / PER_PAGE);
 		let currentPage = 0;
 
@@ -102,14 +96,18 @@ export const subCommand: SubCommand = {
 				})
 				.join("\n");
 
-			const container = buildCard({
-				accent: ACCENT.warning,
+			const container = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.warning,
 				emoji: e.Ticket_Role,
 				title: lang.admin_roles_card_title,
 				description: `-# ${lang.admin_roles_card_count.replace("${count}", String(all_admin_roles.length))}`,
 				thumbnail: guild.iconURL({ size: 128 }),
 				blocks: [list],
-				footer: pageLabel(lang, currentPage, pages),
+				footer: client.modules.uiCard.pageLabel(
+					lang,
+					currentPage,
+					pages
+				),
 				signature
 			});
 
@@ -139,7 +137,11 @@ export const subCommand: SubCommand = {
 			return container.addActionRowComponents(row);
 		};
 
-		const message = await sendCard(client, interaction, render(false));
+		const message = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render(false)
+		);
 
 		const collector = message.createMessageComponentCollector({
 			time: 1_60_000
@@ -170,7 +172,7 @@ export const subCommand: SubCommand = {
 				collector.stop("removed");
 				await interaction_2.update({
 					components: [
-						notice(
+						client.modules.uiCard.notice(
 							"info",
 							`${e.Discord_Loading} ${lang.card_working}`
 						)
@@ -203,8 +205,10 @@ export const subCommand: SubCommand = {
 				await message
 					.edit({
 						components: [
-							buildCard({
-								accent: bad ? ACCENT.warning : ACCENT.success,
+							client.modules.uiCard.buildCard({
+								accent: bad
+									? client.modules.uiCard.ACCENT.warning
+									: client.modules.uiCard.ACCENT.success,
 								emoji: e.Yes,
 								title: lang.admin_roles_card_done_title,
 								thumbnail: guild.iconURL({ size: 128 }),

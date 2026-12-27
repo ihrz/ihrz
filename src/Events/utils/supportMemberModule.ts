@@ -22,7 +22,6 @@
 import { Client, GuildMember, PartialGuildMember } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { checkSupportMember } from "../../core/modules/supportRole.js";
 
 // The same tag change for a user discord.js did not know yet: no `userUpdate`
 // then, only this event with a partial old member. A known member's tag
@@ -36,8 +35,12 @@ export const event: BotEvent = {
 		newMember: GuildMember
 	) => {
 		if (!oldMember.partial) return;
-		await checkSupportMember(newMember.guild, newMember, {
-			tagOnly: true
-		});
+		await client.modules.supportRole.checkSupportMember(
+			newMember.guild,
+			newMember,
+			{
+				tagOnly: true
+			}
+		);
 	}
 };

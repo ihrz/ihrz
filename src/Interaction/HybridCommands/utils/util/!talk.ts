@@ -29,7 +29,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { enableTalkMode } from "../../../../core/modules/voiceModes.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -55,7 +54,7 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const result = await enableTalkMode(
+		const result = await client.modules.voiceModes.enableTalkMode(
 			interaction.guild,
 			voiceChannel,
 			member,

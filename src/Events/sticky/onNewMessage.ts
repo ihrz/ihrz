@@ -24,9 +24,6 @@ import { BaseGuildTextChannel, ChannelType, Client, Message } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
 
-import { scheduleStickyChannelRefresh } from "../../core/modules/stickyMessageManager.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
-
 export const event: BotEvent = {
 	name: "messageCreate",
 	run: async (client: Client, message: Message) => {
@@ -39,13 +36,14 @@ export const event: BotEvent = {
 			return;
 		if (message.channel.type !== ChannelType.GuildText) return;
 
-		const stickyConfig = (await getCachedGuildValue(
-			`${message.guild.id}.STICKY.${message.channelId}`
-		)) as DatabaseStructure.StickyChannelConfig | null;
+		const stickyConfig =
+			(await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guild.id}.STICKY.${message.channelId}`
+			)) as DatabaseStructure.StickyChannelConfig | null;
 
 		if (!stickyConfig?.enabled) return;
 
-		scheduleStickyChannelRefresh(
+		client.modules.stickyMessageManager.scheduleStickyChannelRefresh(
 			client,
 			message.channel as BaseGuildTextChannel
 		);

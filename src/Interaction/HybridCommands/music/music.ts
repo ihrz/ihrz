@@ -26,8 +26,6 @@ import {
 } from "discord.js";
 
 import { Command } from "../../../../types/command.js";
-import { musicTrackAutocomplete } from "../../../core/modules/musicAutocomplete.js";
-import { musicLibraryAutocomplete } from "../../../core/modules/musicLibraryPanel.js";
 
 const VOLUMES = [
 	"10",
@@ -771,9 +769,15 @@ export const command: Command = {
 			(sub === "play" && focused === "title") ||
 			(sub === "lyrics" && focused === "query")
 		) {
-			await musicTrackAutocomplete(client, interaction);
+			await client.modules.musicAutocomplete.musicTrackAutocomplete(
+				client,
+				interaction
+			);
 		} else if (sub === "playlist" && focused === "name") {
-			await musicLibraryAutocomplete(client, interaction);
+			await client.modules.musicLibraryPanel.musicLibraryAutocomplete(
+				client,
+				interaction
+			);
 		}
 	}
 };

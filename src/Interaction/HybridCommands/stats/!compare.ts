@@ -23,12 +23,6 @@ import { ChatInputCommandInteraction, Client, Message, User } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	compareView,
-	sendStatsCard,
-	statsContext
-} from "../../../core/modules/statsCommand.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 // /stats compare user1 user2: two members side by side over 30 days.
 export const subCommand: SubCommand = {
@@ -50,10 +44,10 @@ export const subCommand: SubCommand = {
 		const a: User | null = (await opts.user("user1", 0)) ?? null;
 		const b: User | null = (await opts.user("user2", 1)) ?? null;
 		if (!a || !b || a.id === b.id) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"warning",
 					`${client.iHorizon_Emojis.Warn} ${lang.stats_compare_same}`
 				)
@@ -61,13 +55,21 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const ctx = await statsContext(client, interaction, lang);
-		const views = await compareView(ctx, a.id, b.id);
+		const ctx = await client.modules.statsCommand.statsContext(
+			client,
+			interaction,
+			lang
+		);
+		const views = await client.modules.statsCommand.compareView(
+			ctx,
+			a.id,
+			b.id
+		);
 		if (!views) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"info",
 					`${client.iHorizon_Emojis.Stats} ${lang.stats_card_no_data}`
 				)
@@ -77,7 +79,7 @@ export const subCommand: SubCommand = {
 		const name = (u: User) =>
 			interaction.guild!.members.cache.get(u.id)?.displayName ??
 			u.displayName;
-		await sendStatsCard(ctx, {
+		await client.modules.statsCommand.sendStatsCard(ctx, {
 			title: lang.stats_title_compare
 				.replace("${a}", name(a))
 				.replace("${b}", name(b)),

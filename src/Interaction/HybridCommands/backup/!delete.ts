@@ -30,14 +30,6 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { isAuthor, showCard } from "../../../core/modules/backupPanels.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 const CONFIRM = "backup-delete-confirm";
 const CANCEL = "backup-delete-cancel";
@@ -66,40 +58,51 @@ export const subCommand: SubCommand = {
 		const index = await client.backup.getUserBackups(authorId);
 		const entry = index[backupID];
 		if (!Object.hasOwn(index, backupID)) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice("danger", lang.backup_this_is_not_your_backup)
+				client.modules.uiCard.notice(
+					"danger",
+					lang.backup_this_is_not_your_backup
+				)
 			);
 			return;
 		}
 
-		const message = await sendCard(
+		const message = await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.danger,
-				emoji: emojis.Backup_Delete,
-				title: lang.backup_delete_title,
-				description: lang.backup_delete_desc
-					.replace("${guildName}", entry.guildName)
-					.replace("${id}", backupID)
-					.replace("${categoryCount}", String(entry.categoryCount))
-					.replace("${channelCount}", String(entry.channelCount)),
-				signature: await botSignature(client, interaction.guildId)
-			}).addActionRowComponents(
-				new ActionRowBuilder<ButtonBuilder>().addComponents(
-					new ButtonBuilder()
-						.setCustomId(CONFIRM)
-						.setLabel(lang.backup_confirm_button)
-						.setEmoji(emojis.Backup_Delete)
-						.setStyle(ButtonStyle.Danger),
-					new ButtonBuilder()
-						.setCustomId(CANCEL)
-						.setLabel(lang.backup_cancel_button)
-						.setStyle(ButtonStyle.Secondary)
+			client.modules.uiCard
+				.buildCard({
+					accent: client.modules.uiCard.ACCENT.danger,
+					emoji: emojis.Backup_Delete,
+					title: lang.backup_delete_title,
+					description: lang.backup_delete_desc
+						.replace("${guildName}", entry.guildName)
+						.replace("${id}", backupID)
+						.replace(
+							"${categoryCount}",
+							String(entry.categoryCount)
+						)
+						.replace("${channelCount}", String(entry.channelCount)),
+					signature: await client.modules.uiCard.botSignature(
+						client,
+						interaction.guildId
+					)
+				})
+				.addActionRowComponents(
+					new ActionRowBuilder<ButtonBuilder>().addComponents(
+						new ButtonBuilder()
+							.setCustomId(CONFIRM)
+							.setLabel(lang.backup_confirm_button)
+							.setEmoji(emojis.Backup_Delete)
+							.setStyle(ButtonStyle.Danger),
+						new ButtonBuilder()
+							.setCustomId(CANCEL)
+							.setLabel(lang.backup_cancel_button)
+							.setStyle(ButtonStyle.Secondary)
+					)
 				)
-			)
 		);
 
 		const collector = message.createMessageComponentCollector({
@@ -108,7 +111,10 @@ export const subCommand: SubCommand = {
 		let settled = false;
 
 		collector.on("collect", async (i) => {
-			if (!(await isAuthor(i, authorId, lang))) return;
+			if (
+				!(await client.modules.backupPanels.isAuthor(i, authorId, lang))
+			)
+				return;
 			settled = true;
 			collector.stop();
 
@@ -118,20 +124,33 @@ export const subCommand: SubCommand = {
 			if (i.customId === CONFIRM) {
 				await client.backup.removeForUser(authorId, backupID);
 				await i.editReply({
-					components: [notice("success", lang.backup_delete_done)]
+					components: [
+						client.modules.uiCard.notice(
+							"success",
+							lang.backup_delete_done
+						)
+					]
 				});
 				return;
 			}
 			await i.editReply({
-				components: [notice("info", lang.backup_delete_cancelled)]
+				components: [
+					client.modules.uiCard.notice(
+						"info",
+						lang.backup_delete_cancelled
+					)
+				]
 			});
 		});
 
 		collector.on("end", async () => {
 			if (settled) return;
-			await showCard(
+			await client.modules.backupPanels.showCard(
 				message,
-				notice("warning", lang.backup_panel_expired)
+				client.modules.uiCard.notice(
+					"warning",
+					lang.backup_panel_expired
+				)
 			);
 		});
 	}

@@ -31,8 +31,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 
-import wait from "../../../../core/functions/wait.js";
-
 import { SubCommand } from "../../../../../types/command.js";
 
 export const subCommand: SubCommand = {
@@ -101,7 +99,7 @@ export const subCommand: SubCommand = {
 			if (!user.voice.channelId) return;
 
 			await user.voice.setChannel(channel).catch(() => {});
-			await wait(300);
+			await client.func.wait(300);
 
 			return moveUser();
 		}

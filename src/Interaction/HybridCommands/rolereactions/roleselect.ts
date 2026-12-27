@@ -43,12 +43,6 @@ import {
 import { Command } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import {
-	isDiscordEmoji,
-	isSingleEmoji
-} from "../../../core/functions/emojiChecker.js";
-import { generateSelectMenu } from "../../../core/functions/roleSelectMenu.js";
 
 async function getMessage(channel: GuildTextBasedChannel, messageId: string) {
 	let fetchedMessage = null;
@@ -229,7 +223,11 @@ export const command: Command = {
 			if (data.length > 0) {
 				components.push(
 					new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
-						generateSelectMenu(data, messageId, placeholder)
+						client.func.roleSelectMenu.generateSelectMenu(
+							data,
+							messageId,
+							placeholder
+						)
 					)
 				);
 			}
@@ -287,7 +285,7 @@ export const command: Command = {
 		async function handleAddRoleOption(
 			interaction2: StringSelectMenuInteraction<CacheType>
 		) {
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					title: lang.roleselect_modal1_title,
 					customId: "roleselect_add_fields",
@@ -397,7 +395,11 @@ export const command: Command = {
 					roleId: roleResponse.values[0]
 				};
 
-				if (emoji && (isSingleEmoji(emoji) || isDiscordEmoji(emoji))) {
+				if (
+					emoji &&
+					(client.func.emojiChecker.isSingleEmoji(emoji) ||
+						client.func.emojiChecker.isDiscordEmoji(emoji))
+				) {
 					newRoleOption.emoji = emoji;
 				}
 
@@ -477,7 +479,7 @@ export const command: Command = {
 					fetchedMessage?.edit({
 						components: [
 							new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
-								generateSelectMenu(
+								client.func.roleSelectMenu.generateSelectMenu(
 									baseData,
 									messageId,
 									placeholder
@@ -512,7 +514,7 @@ export const command: Command = {
 		async function handlePlaceholderConfiguration(
 			interaction2: StringSelectMenuInteraction<CacheType>
 		) {
-			const modal2 = await iHorizonModalResolve(
+			const modal2 = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					title: lang.roleselect_modal2_title,
 					customId: "roleselect_placeholder",

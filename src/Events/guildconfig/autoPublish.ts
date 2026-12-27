@@ -30,7 +30,6 @@ import {
 
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 export const event: BotEvent = {
 	name: "messageCreate",
@@ -44,9 +43,10 @@ export const event: BotEvent = {
 		// user content.
 		if (message.webhookId || message.system) return;
 
-		const config = await getCachedGuildValue<
-			NonNullable<DatabaseStructure.DbGuildObject["AUTOPUBLISH"]>
-		>(`${message.guildId}.GUILD.AUTOPUBLISH`);
+		const config =
+			await client.modules.guildConfigCache.getCachedGuildValue<
+				NonNullable<DatabaseStructure.DbGuildObject["AUTOPUBLISH"]>
+			>(`${message.guildId}.GUILD.AUTOPUBLISH`);
 
 		if (
 			!config?.enabled ||

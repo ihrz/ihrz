@@ -33,15 +33,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	pageLabel,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import { getMutedMembers } from "../../../core/modules/moderationOps.js";
 
 const PER_PAGE = 10;
 
@@ -60,7 +51,8 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const char: GuildMember[] = getMutedMembers(interaction.guild);
+		const char: GuildMember[] =
+			client.modules.moderationOps.getMutedMembers(interaction.guild);
 
 		if (char.length == 0) {
 			await client.func.method.interactionSend(interaction, {
@@ -73,13 +65,16 @@ export const subCommand: SubCommand = {
 		const guild = interaction.guild;
 		const authorId = interaction.member.user.id;
 		const pages = Math.ceil(char.length / PER_PAGE);
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 		let currentPage = 0;
 		let cleared: ContainerBuilder | null = null;
 
 		const render = (page: number, disabled: boolean): ContainerBuilder => {
-			const container = buildCard({
-				accent: ACCENT.warning,
+			const container = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.warning,
 				emoji: e.Mute,
 				title: lang.mutelist_card_title,
 				description: `-# ${lang.mutelist_card_count.replace("${count}", String(char.length))}`,
@@ -96,7 +91,7 @@ export const subCommand: SubCommand = {
 						})
 						.join("\n")
 				],
-				footer: pageLabel(lang, page, pages),
+				footer: client.modules.uiCard.pageLabel(lang, page, pages),
 				signature
 			});
 
@@ -126,7 +121,7 @@ export const subCommand: SubCommand = {
 			return container.addActionRowComponents(row);
 		};
 
-		const message = await sendCard(
+		const message = await client.modules.uiCard.sendCard(
 			client,
 			interaction,
 			render(currentPage, false)
@@ -155,8 +150,8 @@ export const subCommand: SubCommand = {
 				for (const member of char) {
 					await member.timeout(null).catch(() => {});
 				}
-				cleared = buildCard({
-					accent: ACCENT.success,
+				cleared = client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.success,
 					emoji: e.Yes,
 					title: lang.mutelist_card_cleared_title,
 					description: lang.mutelist_card_cleared_desc.replace(
@@ -177,7 +172,9 @@ export const subCommand: SubCommand = {
 			if (cleared) return;
 			await message
 				.edit({
-					...cardPayload(render(currentPage, true)),
+					...client.modules.uiCard.cardPayload(
+						render(currentPage, true)
+					),
 					flags: [MessageFlags.IsComponentsV2]
 				} as never)
 				.catch(() => undefined);

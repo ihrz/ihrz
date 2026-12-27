@@ -28,11 +28,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -81,11 +76,11 @@ export const subCommand: SubCommand = {
 
 		if (!target) {
 			const allowed = baseData.allowedUsers ?? [];
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				buildCard({
-					accent: ACCENT.info,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.info,
 					emoji: client.iHorizon_Emojis.Micro,
 					title: lang.util_wlvc_list_title,
 					description: lang.util_wlvc_list_desc.replace(

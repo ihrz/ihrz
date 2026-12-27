@@ -21,11 +21,10 @@
 
 import { Client, Guild, GuildAuditLogsEntry } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { rememberBotAddition } from "../../core/modules/botAdditions.js";
 
 export const event: BotEvent = {
 	name: "guildAuditLogEntryCreate",
 	run: async (client: Client, entry: GuildAuditLogsEntry, guild: Guild) => {
-		rememberBotAddition(entry, guild);
+		client.modules.botAdditions.rememberBotAddition(entry, guild);
 	}
 };

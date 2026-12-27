@@ -30,12 +30,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 
-import {
-	deleteStickyChannelMessage,
-	getStickyChannelConfig,
-	getStickyChannelPath
-} from "../../../core/modules/stickyMessageManager.js";
-
 export const subCommand: SubCommand = {
 	run: async (
 		client: Client,
@@ -69,11 +63,12 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const config = await getStickyChannelConfig(
-			client,
-			interaction.guildId!,
-			channel.id
-		);
+		const config =
+			await client.modules.stickyMessageManager.getStickyChannelConfig(
+				client,
+				interaction.guildId!,
+				channel.id
+			);
 
 		if (!config) {
 			await client.func.method.interactionSend(interaction, {
@@ -84,9 +79,15 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		await deleteStickyChannelMessage(channel, config.lastMessageId);
+		await client.modules.stickyMessageManager.deleteStickyChannelMessage(
+			channel,
+			config.lastMessageId
+		);
 		await client.db.delete(
-			getStickyChannelPath(interaction.guildId!, channel.id)
+			client.modules.stickyMessageManager.getStickyChannelPath(
+				interaction.guildId!,
+				channel.id
+			)
 		);
 
 		await client.func.method.interactionSend(interaction, {

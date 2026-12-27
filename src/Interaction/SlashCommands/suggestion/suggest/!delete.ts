@@ -23,10 +23,6 @@ import { ChatInputCommandInteraction, Client } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	canManageSuggestions,
-	deleteSuggestion
-} from "../../../../core/modules/suggestionManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -48,7 +44,12 @@ export const subCommand: SubCommand = {
 
 		const baseData = await client.db.get(`${interaction.guildId}.SUGGEST`);
 
-		if (!canManageSuggestions(interaction.member, baseData)) {
+		if (
+			!client.modules.suggestionManager.canManageSuggestions(
+				interaction.member,
+				baseData
+			)
+		) {
 			await interaction.editReply({ content: lang.suggest_not_staff });
 			return;
 		}
@@ -69,7 +70,7 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const result = await deleteSuggestion(
+		const result = await client.modules.suggestionManager.deleteSuggestion(
 			client,
 			interaction.guild,
 			baseData.channel,

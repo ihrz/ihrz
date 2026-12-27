@@ -22,7 +22,6 @@
 import { Client, VoiceState } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { handleH247VoiceStateChange } from "../../core/modules/h247Manager.js";
 
 export const event: BotEvent = {
 	name: "voiceStateUpdate",
@@ -43,6 +42,9 @@ export const event: BotEvent = {
 			`H24/7 voice state changed for guild ${oldState.guild.id} (${oldState.channelId} -> ${newState.channelId})`
 		);
 
-		await handleH247VoiceStateChange(client, oldState.guild.id);
+		await client.modules.h247Manager.handleH247VoiceStateChange(
+			client,
+			oldState.guild.id
+		);
 	}
 };

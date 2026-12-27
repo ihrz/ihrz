@@ -27,15 +27,8 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import { axios } from "../../../core/functions/axios.js";
 import { SubCommand } from "../../../../types/command.js";
 import { catsay } from "../../../core/images.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCardWithFiles
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -45,7 +38,7 @@ export const subCommand: SubCommand = {
 		args?: string[]
 	) => {
 		const baseImg = (
-			await axios.get(
+			await client.func.axios.axios.get(
 				"https://api.thecatapi.com/v1/images/search?mime_types=jpg,png"
 			)
 		).data;
@@ -60,16 +53,16 @@ export const subCommand: SubCommand = {
 			imgs = new AttachmentBuilder(image, { name: "catsay.png" });
 
 			if (imgs) {
-				await sendCardWithFiles(
+				await client.modules.uiCard.sendCardWithFiles(
 					client,
 					interaction,
 					[imgs],
-					buildCard({
-						accent: ACCENT.neutral,
+					client.modules.uiCard.buildCard({
+						accent: client.modules.uiCard.ACCENT.neutral,
 						emoji: client.iHorizon_Emojis.Sunglass,
 						title: lang.catsay_card_title,
 						images: ["attachment://catsay.png"],
-						signature: await botSignature(
+						signature: await client.modules.uiCard.botSignature(
 							client,
 							interaction.guildId
 						)

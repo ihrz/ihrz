@@ -34,15 +34,6 @@ import { Command, SubCommand } from "../../../../../types/command.js";
 
 import { DatabaseStructure } from "../../../../../types/database_structure.js";
 import { Option } from "../../../../../types/option.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	notice,
-	pageLabel,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 function normalizePermissionData(
 	permData?: Partial<DatabaseStructure.PermCommandData> | null
@@ -208,15 +199,15 @@ export const subCommand: SubCommand = {
 					`${interaction.guildId}.UTILS.PERMS.${requestedCommand}`
 				);
 
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					buildCard({
-						accent: ACCENT.success,
+					client.modules.uiCard.buildCard({
+						accent: client.modules.uiCard.ACCENT.success,
 						emoji: client.iHorizon_Emojis.Gear,
 						title: `${commandType} : \`${requestedCommand}\``,
 						description: lang.perm_set_command_reset,
-						signature: await botSignature(
+						signature: await client.modules.uiCard.botSignature(
 							client,
 							interaction.guildId
 						)
@@ -233,15 +224,15 @@ export const subCommand: SubCommand = {
 					newPerms
 				);
 
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					buildCard({
-						accent: ACCENT.success,
+					client.modules.uiCard.buildCard({
+						accent: client.modules.uiCard.ACCENT.success,
 						emoji: client.iHorizon_Emojis.Gear,
 						title: `${commandType} : \`${requestedCommand}\``,
 						description: changesSummary,
-						signature: await botSignature(
+						signature: await client.modules.uiCard.botSignature(
 							client,
 							interaction.guildId
 						)
@@ -367,7 +358,10 @@ export const subCommand: SubCommand = {
 			const fieldsPerPage = 8;
 			const pages = Math.ceil(allFields.length / fieldsPerPage);
 			let currentPage = 0;
-			const signature = await botSignature(client, interaction.guildId);
+			const signature = await client.modules.uiCard.botSignature(
+				client,
+				interaction.guildId
+			);
 
 			// Create the card for current page
 			const createEmbed = (page: number) => {
@@ -377,8 +371,8 @@ export const subCommand: SubCommand = {
 					allFields.length
 				);
 
-				return buildCard({
-					accent: ACCENT.neutral,
+				return client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.neutral,
 					emoji: client.iHorizon_Emojis.Crown,
 					title: lang.var_permission,
 					blocks: allFields
@@ -389,7 +383,7 @@ export const subCommand: SubCommand = {
 								: `${field.name}\n${field.value}`
 						),
 					signature,
-					footer: pageLabel(lang, page, pages)
+					footer: client.modules.uiCard.pageLabel(lang, page, pages)
 				});
 			};
 
@@ -415,14 +409,20 @@ export const subCommand: SubCommand = {
 
 			// Only show pagination if there is more than one page
 			if (allFields.length <= fieldsPerPage) {
-				await sendCard(client, interaction, createEmbed(0));
+				await client.modules.uiCard.sendCard(
+					client,
+					interaction,
+					createEmbed(0)
+				);
 				return;
 			}
 
 			// Send initial message with buttons
 			const message = (await client.func.method.interactionSend(
 				interaction,
-				cardPayload(withButtons(currentPage)) as never
+				client.modules.uiCard.cardPayload(
+					withButtons(currentPage)
+				) as never
 			)) as Message;
 
 			// Create button collector
@@ -446,13 +446,21 @@ export const subCommand: SubCommand = {
 					currentPage = Math.min(pages - 1, currentPage + 1);
 				}
 
-				await i.update(cardPayload(withButtons(currentPage)) as never);
+				await i.update(
+					client.modules.uiCard.cardPayload(
+						withButtons(currentPage)
+					) as never
+				);
 			});
 
 			collector.on("end", async () => {
 				// Remove buttons when collector expires
 				await message
-					.edit(cardPayload(createEmbed(currentPage)) as never)
+					.edit(
+						client.modules.uiCard.cardPayload(
+							createEmbed(currentPage)
+						) as never
+					)
 					.catch(() => {});
 			});
 		} else if (choice === "delete") {
@@ -477,10 +485,10 @@ export const subCommand: SubCommand = {
 				await client.db.delete(
 					`${interaction.guildId}.UTILS.PERMS.${commands}`
 				);
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"success",
 						lang.perm_command_delete_command_deleted.replace(
 							"${commands}",
@@ -651,7 +659,11 @@ export const subCommand: SubCommand = {
 					.replace("${changeCount}", changes.length.toString())
 					.replace("${type}", type)
 					.replace("${value}", value);
-				await sendCard(client, interaction, notice("success", msg));
+				await client.modules.uiCard.sendCard(
+					client,
+					interaction,
+					client.modules.uiCard.notice("success", msg)
+				);
 				return;
 			}
 		}

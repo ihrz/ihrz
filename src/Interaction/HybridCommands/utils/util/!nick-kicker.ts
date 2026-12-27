@@ -34,16 +34,9 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../../types/languageData.js";
-import { iHorizonModalResolve } from "../../../../core/functions/modalHelper.js";
 import { DatabaseStructure } from "../../../../../types/database_structure.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -68,7 +61,10 @@ export const subCommand: SubCommand = {
 		}) as DatabaseStructure.NickKickerData;
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
 		const selectMenu = new StringSelectMenuBuilder()
 			.setCustomId("nick-kicker")
@@ -106,37 +102,45 @@ export const subCommand: SubCommand = {
 			actions: ActionRowBuilder<StringSelectMenuBuilder> = row,
 			hint?: string
 		) {
-			return buildCard({
-				accent: baseData.enabled ? ACCENT.success : ACCENT.neutral,
-				emoji: e.Nametag,
-				title: lang.nick_kicker_card_title,
-				description: lang.util_nick_kicker_embed_desc,
-				fields: [
-					{
-						emoji: baseData.enabled ? e.Yes : e.No,
-						label: lang.nick_kicker_label_status,
-						value: baseData.enabled
-							? lang.var_enabled
-							: lang.var_disabled
-					},
-					{
-						emoji: e.Ticket_List,
-						label: lang.nick_kicker_label_words,
-						value:
-							baseData.words.length === 0
-								? lang.var_none
-								: baseData.words
-										.map((w) => `\`${w}\``)
-										.join(", ")
-					}
-				],
-				blocks: [hint && `-# ${hint}`],
-				footer: `${baseData.words.length}/15`,
-				signature
-			}).addActionRowComponents(actions);
+			return client.modules.uiCard
+				.buildCard({
+					accent: baseData.enabled
+						? client.modules.uiCard.ACCENT.success
+						: client.modules.uiCard.ACCENT.neutral,
+					emoji: e.Nametag,
+					title: lang.nick_kicker_card_title,
+					description: lang.util_nick_kicker_embed_desc,
+					fields: [
+						{
+							emoji: baseData.enabled ? e.Yes : e.No,
+							label: lang.nick_kicker_label_status,
+							value: baseData.enabled
+								? lang.var_enabled
+								: lang.var_disabled
+						},
+						{
+							emoji: e.Ticket_List,
+							label: lang.nick_kicker_label_words,
+							value:
+								baseData.words.length === 0
+									? lang.var_none
+									: baseData.words
+											.map((w) => `\`${w}\``)
+											.join(", ")
+						}
+					],
+					blocks: [hint && `-# ${hint}`],
+					footer: `${baseData.words.length}/15`,
+					signature
+				})
+				.addActionRowComponents(actions);
 		}
 
-		const ogInteraction = await sendCard(client, interaction, render());
+		const ogInteraction = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render()
+		);
 
 		const collector = ogInteraction.createMessageComponentCollector({
 			time: 60_000 * 15,
@@ -200,7 +204,7 @@ export const subCommand: SubCommand = {
 				return;
 			}
 
-			const modal = await iHorizonModalResolve(
+			const modal = await client.func.modalHelper.iHorizonModalResolve(
 				{
 					title: lang.util_nick_kicker_add_word,
 					customId: "nick-kicker-add",

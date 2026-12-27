@@ -28,13 +28,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
-import { syncCategory } from "../../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -58,13 +51,18 @@ export const subCommand: SubCommand = {
 			0
 		)) as CategoryChannel | null;
 
-		const changes: string[] = category ? await syncCategory(category) : [];
+		const changes: string[] = category
+			? await client.modules.moderationOps.syncCategory(category)
+			: [];
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: changes.length > 0 ? ACCENT.success : ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent:
+					changes.length > 0
+						? client.modules.uiCard.ACCENT.success
+						: client.modules.uiCard.ACCENT.info,
 				emoji: client.iHorizon_Emojis.Lock,
 				title: lang.sync_card_title,
 				description:
@@ -75,7 +73,10 @@ export const subCommand: SubCommand = {
 							)
 						: lang.util_sync_embed_description_0,
 				blocks: [changes.map((x) => `<#${x}>`).join("\n")],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

@@ -28,7 +28,6 @@ import {
 
 import { AnotherCommand } from "../../../types/anotherCommand.js";
 import { LanguageData } from "../../../types/languageData.js";
-import { handleMusicPlay } from "../../core/functions/musicPlay.js";
 
 const MAX_ATTACHMENT_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
 
@@ -67,7 +66,7 @@ export const command: AnotherCommand = {
 				? msg.attachments.map((attachment) => attachment.url)
 				: [msg.content];
 
-		await handleMusicPlay({
+		await client.func.musicPlay.handleMusicPlay({
 			client,
 			interaction,
 			lang,

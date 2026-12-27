@@ -39,13 +39,6 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -81,7 +74,10 @@ export const subCommand: SubCommand = {
 
 		const e = client.iHorizon_Emojis;
 		const guild = interaction.guild;
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 
 		const roleSelectMenu = new RoleSelectMenuBuilder()
 			.setCustomId("mod-rolepanel-role-select")
@@ -103,37 +99,38 @@ export const subCommand: SubCommand = {
 		);
 
 		const setupCard = (): ContainerBuilder =>
-			buildCard({
-				accent: ACCENT.info,
-				emoji: e.Ticket_Role,
-				title: lang.rolepanel_setup_embed_title,
-				description: lang.rolepanel_setup_embed_desc.replaceAll(
-					"${member}",
-					targetMember.toString()
-				),
-				thumbnail: guild.iconURL({ forceStatic: false }),
-				fields: [
-					{
-						emoji: e.Ticket_Role,
-						label: lang.rolepanel_setup_embed_roles_field,
-						value:
-							selectedRoles.length > 0
-								? selectedRoles
-										.map((role) => role.toString())
-										.join(", ")
-								: lang.var_none
-					}
-				],
-				blocks: [
-					refusedRoles.length > 0 &&
-						`${e.No} **${lang.rolepanel_setup_embed_refused_field}**\n${refusedRoles.join("\n")}`
-				],
-				signature
-			})
+			client.modules.uiCard
+				.buildCard({
+					accent: client.modules.uiCard.ACCENT.info,
+					emoji: e.Ticket_Role,
+					title: lang.rolepanel_setup_embed_title,
+					description: lang.rolepanel_setup_embed_desc.replaceAll(
+						"${member}",
+						targetMember.toString()
+					),
+					thumbnail: guild.iconURL({ forceStatic: false }),
+					fields: [
+						{
+							emoji: e.Ticket_Role,
+							label: lang.rolepanel_setup_embed_roles_field,
+							value:
+								selectedRoles.length > 0
+									? selectedRoles
+											.map((role) => role.toString())
+											.join(", ")
+									: lang.var_none
+						}
+					],
+					blocks: [
+						refusedRoles.length > 0 &&
+							`${e.No} **${lang.rolepanel_setup_embed_refused_field}**\n${refusedRoles.join("\n")}`
+					],
+					signature
+				})
 				.addActionRowComponents(selectRow)
 				.addActionRowComponents(buttonRow);
 
-		const originalResponse = await sendCard(
+		const originalResponse = await client.modules.uiCard.sendCard(
 			client,
 			interaction,
 			setupCard()
@@ -245,11 +242,11 @@ export const subCommand: SubCommand = {
 					addedRoles.push(role.toString());
 				}
 
-				done = buildCard({
+				done = client.modules.uiCard.buildCard({
 					accent:
 						addedRoles.length > 0 || removedRoles.length > 0
-							? ACCENT.success
-							: ACCENT.warning,
+							? client.modules.uiCard.ACCENT.success
+							: client.modules.uiCard.ACCENT.warning,
 					emoji: e.Ticket_Role,
 					title: lang.rolepanel_card_done_title,
 					thumbnail: targetMember.displayAvatarURL({ size: 128 }),
@@ -316,7 +313,7 @@ export const subCommand: SubCommand = {
 			);
 			await originalResponse
 				.edit({
-					...cardPayload(setupCard()),
+					...client.modules.uiCard.cardPayload(setupCard()),
 					flags: [MessageFlags.IsComponentsV2]
 				} as never)
 				.catch(() => undefined);

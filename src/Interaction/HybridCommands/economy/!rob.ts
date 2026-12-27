@@ -28,8 +28,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { acquireEconomyLock } from "../../../core/modules/economyLock.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -47,7 +45,7 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const releaseLock = acquireEconomyLock(
+		const releaseLock = client.modules.economyLock.acquireEconomyLock(
 			interaction.guildId!,
 			interaction.member.user.id
 		);
@@ -74,7 +72,7 @@ export const subCommand: SubCommand = {
 
 			// The other member's balance is checked then changed: lock it too.
 			if (user && user.id !== interaction.member.user.id) {
-				releaseTarget = acquireEconomyLock(
+				releaseTarget = client.modules.economyLock.acquireEconomyLock(
 					interaction.guildId!,
 					user.id
 				);
@@ -128,7 +126,7 @@ export const subCommand: SubCommand = {
 
 			const random = client.func.random.secureRandomInt(1, 200);
 
-			const card = notice(
+			const card = client.modules.uiCard.notice(
 				"success",
 				`${client.iHorizon_Emojis.Wallet} ${lang.rob_embed_description
 					.replaceAll("${authorId}", interaction.member.user.id)
@@ -149,7 +147,7 @@ export const subCommand: SubCommand = {
 				random
 			);
 
-			await sendCard(client, interaction, card);
+			await client.modules.uiCard.sendCard(client, interaction, card);
 			await client.func.economyLogs.rob(
 				interaction.guild,
 				interaction.member.user.id,

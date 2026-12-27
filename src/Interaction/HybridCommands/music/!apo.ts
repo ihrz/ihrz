@@ -47,30 +47,7 @@ import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
 import logger from "../../../core/logger.js";
-import {
-	applyApoFilter,
-	checkApo,
-	loadApoState,
-	saveApoState
-} from "../../../core/modules/musicApo.js";
-import {
-	APO_MAX_BYTES,
-	APO_MAX_CONFIGS,
-	APO_MAX_LINES,
-	APO_NAME_MAX,
-	ApoConfig,
-	ApoState,
-	activeConfig,
-	addConfig,
-	canUnfreeze,
-	checkName,
-	checkText,
-	cleanName,
-	commandLines,
-	removeConfig,
-	updateConfig
-} from "../../../core/modules/musicApoState.js";
-import { ACCENT, botSignature } from "../../../core/modules/uiCard.js";
+import { ApoConfig, ApoState } from "../../../core/modules/musicApoState.js";
 
 // How long the panel answers its buttons, and how long a modal may stay open.
 const COLLECTOR_MS = 10 * 60 * 1000;
@@ -146,8 +123,11 @@ export const subCommand: SubCommand = {
 			text
 				.replace("${emoji}", emojis.No)
 				.replace("${emoji_No}", emojis.No);
-		const kib = String(APO_MAX_BYTES / 1024);
-		const signature = await botSignature(client, guild.id);
+		const kib = String(client.modules.musicApoState.APO_MAX_BYTES / 1024);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 
 		// Download an uploaded file within the limits.
 		const readFile = async (
@@ -155,7 +135,7 @@ export const subCommand: SubCommand = {
 		): Promise<{ text: string } | { error: string }> => {
 			if (!/\.txt$/i.test(file.name))
 				return { error: no(lang.music_apo_not_txt) };
-			if (file.size > APO_MAX_BYTES)
+			if (file.size > client.modules.musicApoState.APO_MAX_BYTES)
 				return {
 					error: no(lang.music_apo_too_big).replace("${kb}", kib)
 				};
@@ -165,7 +145,10 @@ export const subCommand: SubCommand = {
 				});
 				if (!res.ok) throw new Error(`HTTP ${res.status}`);
 				const bytes = await res.arrayBuffer();
-				if (bytes.byteLength > APO_MAX_BYTES) {
+				if (
+					bytes.byteLength >
+					client.modules.musicApoState.APO_MAX_BYTES
+				) {
 					return {
 						error: no(lang.music_apo_too_big).replace("${kb}", kib)
 					};
@@ -180,7 +163,7 @@ export const subCommand: SubCommand = {
 
 		// The panel's limits, then the node's own parser (Wavyzon only).
 		const validate = async (text: string): Promise<Outcome> => {
-			switch (checkText(text)) {
+			switch (client.modules.musicApoState.checkText(text)) {
 				case "empty":
 					return { ok: false, error: no(lang.music_apo_empty_file) };
 				case "too_big":
@@ -193,7 +176,7 @@ export const subCommand: SubCommand = {
 						ok: false,
 						error: no(lang.music_apo_too_many_lines).replace(
 							"${lines}",
-							String(APO_MAX_LINES)
+							String(client.modules.musicApoState.APO_MAX_LINES)
 						)
 					};
 			}
@@ -201,7 +184,11 @@ export const subCommand: SubCommand = {
 				client.player.getPlayer(guild.id)?.node ??
 				client.player.nodeManager.leastUsedNodes("playingPlayers")[0];
 			if (!node) return { ok: false, error: no(lang.music_apo_no_node) };
-			const check = await checkApo(node, text, lang);
+			const check = await client.modules.musicApo.checkApo(
+				node,
+				text,
+				lang
+			);
 			if (check.ok)
 				return {
 					ok: true,
@@ -224,13 +211,17 @@ export const subCommand: SubCommand = {
 			name: string,
 			exceptId?: string
 		): string | null => {
-			switch (checkName(state, name, exceptId)) {
+			switch (
+				client.modules.musicApoState.checkName(state, name, exceptId)
+			) {
 				case "empty":
 					return no(lang.music_apo_name_empty);
 				case "taken":
 					return no(lang.music_apo_name_taken).replace(
 						"${name}",
-						escapeMarkdown(cleanName(name))
+						escapeMarkdown(
+							client.modules.musicApoState.cleanName(name)
+						)
 					);
 			}
 			return null;
@@ -242,7 +233,10 @@ export const subCommand: SubCommand = {
 		): string => {
 			let text = lang.music_apo_saved
 				.replace("${emoji}", emojis.Yes)
-				.replace("${name}", escapeMarkdown(cleanName(name)))
+				.replace(
+					"${name}",
+					escapeMarkdown(client.modules.musicApoState.cleanName(name))
+				)
 				.replace("${stages}", String(outcome.stages));
 			if (outcome.warnings.length) {
 				const shown = outcome.warnings
@@ -257,16 +251,22 @@ export const subCommand: SubCommand = {
 
 		// Save, then bring the playing music in line when the applied text changed.
 		const commit = async (before: ApoState, after: ApoState) => {
-			await saveApoState(guild.id, after);
-			const was = activeConfig(before)?.config ?? null;
-			const now = activeConfig(after)?.config ?? null;
+			await client.modules.musicApo.saveApoState(guild.id, after);
+			const was =
+				client.modules.musicApoState.activeConfig(before)?.config ??
+				null;
+			const now =
+				client.modules.musicApoState.activeConfig(after)?.config ??
+				null;
 			const player = client.player.getPlayer(guild.id);
 			if (player && was !== now) {
-				await applyApoFilter(player, now).catch((e) =>
-					logger.warn(
-						`[music apo] guild ${guild.id}: live apply failed (${(e as Error).message})`
-					)
-				);
+				await client.modules.musicApo
+					.applyApoFilter(player, now)
+					.catch((e) =>
+						logger.warn(
+							`[music apo] guild ${guild.id}: live apply failed (${(e as Error).message})`
+						)
+					);
 			}
 		};
 
@@ -296,9 +296,12 @@ export const subCommand: SubCommand = {
 		let flash: string | null = null;
 
 		const build = (state: ApoState, ended = false): ContainerBuilder => {
-			const applied = activeConfig({ ...state, enabled: true });
+			const applied = client.modules.musicApoState.activeConfig({
+				...state,
+				enabled: true
+			});
 			const container = new ContainerBuilder().setAccentColor(
-				state.enabled ? ACCENT.info : ACCENT_OFF
+				state.enabled ? client.modules.uiCard.ACCENT.info : ACCENT_OFF
 			);
 
 			const head = [
@@ -313,7 +316,10 @@ export const subCommand: SubCommand = {
 				}`,
 				`-# ${lang.music_apo_panel_count
 					.replace("${count}", String(state.configs.length))
-					.replace("${max}", String(APO_MAX_CONFIGS))}`
+					.replace(
+						"${max}",
+						String(client.modules.musicApoState.APO_MAX_CONFIGS)
+					)}`
 			];
 			if (flash) head.push("", flash);
 			container.addTextDisplayComponents(
@@ -347,7 +353,14 @@ export const subCommand: SubCommand = {
 						"${time}",
 						`<t:${Math.floor((config.updatedAt ?? config.at) / 1000)}:R>`
 					)
-					.replace("${lines}", String(commandLines(config.config)))
+					.replace(
+						"${lines}",
+						String(
+							client.modules.musicApoState.commandLines(
+								config.config
+							)
+						)
+					)
 					.replace("${size}", size(config.config));
 				container.addSectionComponents(
 					new SectionBuilder()
@@ -468,7 +481,9 @@ export const subCommand: SubCommand = {
 						lang.music_apo_button_add,
 						emojis.Plus,
 						ButtonStyle.Success,
-						ended || state.configs.length >= APO_MAX_CONFIGS
+						ended ||
+							state.configs.length >=
+								client.modules.musicApoState.APO_MAX_CONFIGS
 					),
 					state.enabled
 						? button(
@@ -500,17 +515,22 @@ export const subCommand: SubCommand = {
 		});
 
 		// Shortcut: a file attached to the command becomes a new config.
-		let state = await loadApoState(guild.id);
+		let state = await client.modules.musicApo.loadApoState(guild.id);
 		const attachment: Attachment | null = client.func.method
 			.options(interaction)
 			.attachment("file");
 		if (attachment) {
-			const name = cleanName(attachment.name);
+			const name = client.modules.musicApoState.cleanName(
+				attachment.name
+			);
 			const read = await readFile(attachment);
-			if (state.configs.length >= APO_MAX_CONFIGS) {
+			if (
+				state.configs.length >=
+				client.modules.musicApoState.APO_MAX_CONFIGS
+			) {
 				flash = no(lang.music_apo_full).replace(
 					"${max}",
-					String(APO_MAX_CONFIGS)
+					String(client.modules.musicApoState.APO_MAX_CONFIGS)
 				);
 			} else if ("error" in read) {
 				flash = read.error;
@@ -520,7 +540,12 @@ export const subCommand: SubCommand = {
 				if (bad) flash = bad;
 				else if (outcome && !outcome.ok) flash = outcome.error;
 				else if (outcome?.ok) {
-					const next = addConfig(state, name, read.text, authorId);
+					const next = client.modules.musicApoState.addConfig(
+						state,
+						name,
+						read.text,
+						authorId
+					);
 					await commit(state, next);
 					state = next;
 					selected = next.configs[next.configs.length - 1].id;
@@ -561,7 +586,7 @@ export const subCommand: SubCommand = {
 					.setStyle(TextInputStyle.Short)
 					.setRequired(true)
 					.setMinLength(1)
-					.setMaxLength(APO_NAME_MAX);
+					.setMaxLength(client.modules.musicApoState.APO_NAME_MAX);
 				if (fields.name) input.setValue(fields.name);
 				modal.addLabelComponents(
 					new LabelBuilder()
@@ -569,7 +594,9 @@ export const subCommand: SubCommand = {
 						.setDescription(
 							lang.music_apo_field_name_desc.replace(
 								"${max}",
-								String(APO_NAME_MAX)
+								String(
+									client.modules.musicApoState.APO_NAME_MAX
+								)
 							)
 						)
 						.setTextInputComponent(input)
@@ -582,7 +609,13 @@ export const subCommand: SubCommand = {
 						.setDescription(
 							lang.music_apo_field_file_desc
 								.replace("${kb}", kib)
-								.replace("${lines}", String(APO_MAX_LINES))
+								.replace(
+									"${lines}",
+									String(
+										client.modules.musicApoState
+											.APO_MAX_LINES
+									)
+								)
 						)
 						.setFileUploadComponent(
 							new FileUploadBuilder()
@@ -630,7 +663,7 @@ export const subCommand: SubCommand = {
 
 		const handle = async (i: ButtonInteraction) => {
 			// Another panel may have changed things: always start from the database.
-			let current = await loadApoState(guild.id);
+			let current = await client.modules.musicApo.loadApoState(guild.id);
 			if (i.customId.startsWith(ID.manage)) {
 				const id = i.customId.slice(ID.manage.length);
 				selected = selected === id ? null : id;
@@ -665,12 +698,17 @@ export const subCommand: SubCommand = {
 					return;
 
 				case ID.add: {
-					if (current.configs.length >= APO_MAX_CONFIGS) {
+					if (
+						current.configs.length >=
+						client.modules.musicApoState.APO_MAX_CONFIGS
+					) {
 						await ephemeral(
 							i,
 							no(lang.music_apo_full).replace(
 								"${max}",
-								String(APO_MAX_CONFIGS)
+								String(
+									client.modules.musicApoState.APO_MAX_CONFIGS
+								)
 							)
 						);
 						return;
@@ -685,13 +723,20 @@ export const subCommand: SubCommand = {
 					const file = submit.fields
 						.getUploadedFiles(ID.fieldFile, true)
 						.first();
-					current = await loadApoState(guild.id);
-					if (current.configs.length >= APO_MAX_CONFIGS) {
+					current = await client.modules.musicApo.loadApoState(
+						guild.id
+					);
+					if (
+						current.configs.length >=
+						client.modules.musicApoState.APO_MAX_CONFIGS
+					) {
 						await ephemeral(
 							submit,
 							no(lang.music_apo_full).replace(
 								"${max}",
-								String(APO_MAX_CONFIGS)
+								String(
+									client.modules.musicApoState.APO_MAX_CONFIGS
+								)
 							)
 						);
 						return;
@@ -715,7 +760,12 @@ export const subCommand: SubCommand = {
 						return;
 					}
 					await change(
-						addConfig(current, name, read.text, i.user.id)
+						client.modules.musicApoState.addConfig(
+							current,
+							name,
+							read.text,
+							i.user.id
+						)
 					);
 					selected = current.configs[current.configs.length - 1].id;
 					confirming = false;
@@ -746,7 +796,7 @@ export const subCommand: SubCommand = {
 
 				case ID.freeze:
 					await change(
-						updateConfig(
+						client.modules.musicApoState.updateConfig(
 							current,
 							config.id,
 							{ frozen: { by: i.user.id, at: Date.now() } },
@@ -758,7 +808,7 @@ export const subCommand: SubCommand = {
 
 				case ID.unfreeze:
 					if (
-						!canUnfreeze(
+						!client.modules.musicApoState.canUnfreeze(
 							config,
 							i.user.id,
 							await isOwner(i.user.id)
@@ -774,7 +824,7 @@ export const subCommand: SubCommand = {
 						return;
 					}
 					await change(
-						updateConfig(
+						client.modules.musicApoState.updateConfig(
 							current,
 							config.id,
 							{ frozen: null },
@@ -805,7 +855,12 @@ export const subCommand: SubCommand = {
 						await ephemeral(i, frozenError(config));
 						return;
 					}
-					await change(removeConfig(current, config.id));
+					await change(
+						client.modules.musicApoState.removeConfig(
+							current,
+							config.id
+						)
+					);
 					selected = null;
 					await refresh(i);
 					return;
@@ -822,7 +877,9 @@ export const subCommand: SubCommand = {
 					);
 					if (!submit) return;
 					const name = submit.fields.getTextInputValue(ID.fieldName);
-					current = await loadApoState(guild.id);
+					current = await client.modules.musicApo.loadApoState(
+						guild.id
+					);
 					const target = current.configs.find(
 						(c) => c.id === config.id
 					);
@@ -838,7 +895,12 @@ export const subCommand: SubCommand = {
 						return;
 					}
 					await change(
-						updateConfig(current, config.id, { name }, i.user.id)
+						client.modules.musicApoState.updateConfig(
+							current,
+							config.id,
+							{ name },
+							i.user.id
+						)
 					);
 					await refresh(submit);
 					return;
@@ -872,7 +934,9 @@ export const subCommand: SubCommand = {
 						await ephemeral(submit, outcome.error);
 						return;
 					}
-					current = await loadApoState(guild.id);
+					current = await client.modules.musicApo.loadApoState(
+						guild.id
+					);
 					const target = current.configs.find(
 						(c) => c.id === config.id
 					);
@@ -883,7 +947,7 @@ export const subCommand: SubCommand = {
 						return;
 					}
 					await change(
-						updateConfig(
+						client.modules.musicApoState.updateConfig(
 							current,
 							config.id,
 							{ config: read.text },
@@ -898,7 +962,9 @@ export const subCommand: SubCommand = {
 		};
 
 		collector.on("end", async () => {
-			const last = await loadApoState(guild.id).catch(() => state);
+			const last = await client.modules.musicApo
+				.loadApoState(guild.id)
+				.catch(() => state);
 			selected = null;
 			confirming = false;
 			await message.edit(payload(last, true)).catch(() => undefined);

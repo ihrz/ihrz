@@ -29,10 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import logger from "../../../core/logger.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	setGuildDefaultVolume,
-	setMusicVolume
-} from "../../../core/modules/musicControls.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -56,7 +52,7 @@ export const subCommand: SubCommand = {
 
 		try {
 			const member = interaction.member as GuildMember;
-			const result = await setMusicVolume(
+			const result = await client.modules.musicControls.setMusicVolume(
 				client,
 				member,
 				sanitizedVolume
@@ -76,11 +72,12 @@ export const subCommand: SubCommand = {
 
 			// Nothing is playing: a manager can still set the server default.
 			if (result.reason === "nothing_playing") {
-				const def = await setGuildDefaultVolume(
-					client,
-					member,
-					sanitizedVolume
-				);
+				const def =
+					await client.modules.musicControls.setGuildDefaultVolume(
+						client,
+						member,
+						sanitizedVolume
+					);
 				if (def.ok) {
 					await client.func.method.interactionSend(interaction, {
 						content: lang.music_volume_default_saved

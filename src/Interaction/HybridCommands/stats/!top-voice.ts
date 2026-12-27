@@ -23,13 +23,7 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	Period,
-	sendStatsCard,
-	statsContext,
-	topView
-} from "../../../core/modules/statsCommand.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
+import { Period } from "../../../core/modules/statsCommand.js";
 
 // /stats top-voice [period] [limit]: the members with the most voice time.
 const PERIODS: Record<string, Period> = {
@@ -63,20 +57,29 @@ export const subCommand: SubCommand = {
 			Math.max(3, Number.isFinite(limit) && limit ? limit : 10)
 		);
 
-		const ctx = await statsContext(client, interaction, lang);
-		const views = await topView(ctx, "voiceMs", period, count);
+		const ctx = await client.modules.statsCommand.statsContext(
+			client,
+			interaction,
+			lang
+		);
+		const views = await client.modules.statsCommand.topView(
+			ctx,
+			"voiceMs",
+			period,
+			count
+		);
 		if (!views) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"info",
 					`${client.iHorizon_Emojis.Stats} ${lang.stats_card_no_data}`
 				)
 			);
 			return;
 		}
-		await sendStatsCard(ctx, {
+		await client.modules.statsCommand.sendStatsCard(ctx, {
 			title: lang.stats_title_top_voice,
 			emoji: client.iHorizon_Emojis.Crown,
 			accent: 0xff8a5b,

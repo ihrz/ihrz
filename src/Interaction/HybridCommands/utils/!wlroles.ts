@@ -42,13 +42,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -70,7 +63,10 @@ export const subCommand: SubCommand = {
 			(await client.db.get(`${interaction.guildId}.UTILS.wlRoles`)) || [];
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
 		const roleSelectMenu = new RoleSelectMenuBuilder()
 			.setCustomId("utils-wlRoles-role-selecter")
@@ -104,8 +100,8 @@ export const subCommand: SubCommand = {
 		let saved = false;
 
 		function render(): ContainerBuilder {
-			const container = buildCard({
-				accent: ACCENT.info,
+			const container = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: e.Ticket_Role,
 				title: lang.wlroles_card_title,
 				description: lang.utils_wlroles_embed_desc,
@@ -131,7 +127,11 @@ export const subCommand: SubCommand = {
 		const refresh = () =>
 			og_response.edit({ components: [render()] }).catch(() => undefined);
 
-		const og_response = await sendCard(client, interaction, render());
+		const og_response = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render()
+		);
 
 		const confirmedDangerousRoles = new Set<string>();
 		const tooHighterRoles = new Set<string>();
@@ -318,24 +318,26 @@ export const subCommand: SubCommand = {
 			const warnCard = (
 				row: ActionRowBuilder<ButtonBuilder>
 			): ContainerBuilder =>
-				buildCard({
-					accent: ACCENT.warning,
-					emoji: e.Warn,
-					title: lang.wlroles_card_warn_title,
-					description: lang.setjoinroles_warn_dangerous_perm,
-					blocks: [
-						dangerous_roles
-							.map(
-								(role) =>
-									`<@&${role.id}> \`${role.id}\`\n-# ${role.permissions.join(", ")}`
-							)
-							.join("\n")
-					],
-					signature
-				}).addActionRowComponents(row);
+				client.modules.uiCard
+					.buildCard({
+						accent: client.modules.uiCard.ACCENT.warning,
+						emoji: e.Warn,
+						title: lang.wlroles_card_warn_title,
+						description: lang.setjoinroles_warn_dangerous_perm,
+						blocks: [
+							dangerous_roles
+								.map(
+									(role) =>
+										`<@&${role.id}> \`${role.id}\`\n-# ${role.permissions.join(", ")}`
+								)
+								.join("\n")
+						],
+						signature
+					})
+					.addActionRowComponents(row);
 
 			const warn_msg = await roleInteraction.reply({
-				...cardPayload(warnCard(confirm_buttons)),
+				...client.modules.uiCard.cardPayload(warnCard(confirm_buttons)),
 				flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral]
 			});
 
@@ -410,8 +412,8 @@ export const subCommand: SubCommand = {
 		) {
 			const myPosition =
 				interaction.guild?.members.me?.roles.highest.position;
-			const card = buildCard({
-				accent: ACCENT.danger,
+			const card = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.danger,
 				emoji: e.Warn,
 				title: lang.wlroles_card_high_title,
 				description: lang.setjoinroles_too_highter_roles,
@@ -427,7 +429,7 @@ export const subCommand: SubCommand = {
 			});
 
 			await roleInteraction.reply({
-				...cardPayload(card),
+				...client.modules.uiCard.cardPayload(card),
 				flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral]
 			});
 		}

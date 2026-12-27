@@ -39,19 +39,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import {
-	isDiscordEmoji,
-	isSingleEmoji
-} from "../../../core/functions/emojiChecker.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	notice,
-	pageLabel
-} from "../../../core/modules/uiCard.js";
 
 export const command: Command = {
 	name: "autoreact",
@@ -123,8 +110,8 @@ export const command: Command = {
 				Math.ceil(channelEntries.length / itemsPerPage)
 			);
 
-			return buildCard({
-				accent: ACCENT.neutral,
+			return client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: client.iHorizon_Emojis.Sparkles,
 				title: lang.autoreact_embed_title,
 				description: lang.autoreact_embed_desc,
@@ -142,14 +129,21 @@ export const command: Command = {
 						: [
 								`**${lang.var_no_set}**\n${lang.autoreact_embed_autofields_none_value}`
 							],
-				signature: await botSignature(client, interaction.guildId),
-				footer: pageLabel(lang, currentPage - 1, totalPage)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				),
+				footer: client.modules.uiCard.pageLabel(
+					lang,
+					currentPage - 1,
+					totalPage
+				)
 			});
 		};
 
 		// The panel: the card with its buttons.
 		const mainPayload = async () =>
-			cardPayload(
+			client.modules.uiCard.cardPayload(
 				(
 					await createRankRolesEmbed(currentPage)
 				).addActionRowComponents(createActionRow())
@@ -164,8 +158,10 @@ export const command: Command = {
 				| StringSelectMenuBuilder
 			>[]
 		) =>
-			cardPayload(
-				notice("info", prompt).addActionRowComponents(...rows)
+			client.modules.uiCard.cardPayload(
+				client.modules.uiCard
+					.notice("info", prompt)
+					.addActionRowComponents(...rows)
 			) as InteractionUpdateOptions;
 
 		const createActionRow = () => {
@@ -288,32 +284,33 @@ export const command: Command = {
 				const selectedChannel = response1.values[0];
 				if (!selectedChannel) return;
 
-				const response2 = await iHorizonModalResolve(
-					{
-						title: lang.autoreact_modal_title,
-						customId: "level_input_modal",
-						deferUpdate: false,
-						fields: [
-							{
-								customId: "reaction_input",
-								label: lang.autoreact_modal_fields1_label,
-								style: TextInputStyle.Short,
-								required: true,
-								minLength: 1,
-								maxLength: 200
-							}
-						]
-					},
-					response1
-				);
+				const response2 =
+					await client.func.modalHelper.iHorizonModalResolve(
+						{
+							title: lang.autoreact_modal_title,
+							customId: "level_input_modal",
+							deferUpdate: false,
+							fields: [
+								{
+									customId: "reaction_input",
+									label: lang.autoreact_modal_fields1_label,
+									style: TextInputStyle.Short,
+									required: true,
+									minLength: 1,
+									maxLength: 200
+								}
+							]
+						},
+						response1
+					);
 
 				const reactInput =
 					response2?.fields.getTextInputValue("reaction_input") || "";
 
 				if (reactInput !== "") {
 					if (
-						!isSingleEmoji(reactInput) &&
-						!isDiscordEmoji(reactInput)
+						!client.func.emojiChecker.isSingleEmoji(reactInput) &&
+						!client.func.emojiChecker.isDiscordEmoji(reactInput)
 					) {
 						await response2?.reply({
 							content: lang.autoreact_invalid_emoji,
@@ -426,7 +423,7 @@ export const command: Command = {
 		collector.on("end", async () => {
 			await message
 				.edit(
-					cardPayload(
+					client.modules.uiCard.cardPayload(
 						await createRankRolesEmbed(currentPage)
 					) as never
 				)

@@ -23,7 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -50,10 +49,10 @@ export const subCommand: SubCommand = {
 			money
 		);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				"success",
 				`${client.iHorizon_Emojis.Yes} ${lang.economy_manage_rewards_set_money
 					.replace("${type}", type)

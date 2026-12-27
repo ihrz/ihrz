@@ -40,15 +40,7 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -78,7 +70,10 @@ export const subCommand: SubCommand = {
 		};
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
 		const channelSelectMenu = new ChannelSelectMenuBuilder()
 			.setCustomId("utils-picOnly-role-selecter")
@@ -132,8 +127,8 @@ export const subCommand: SubCommand = {
 			const channels: string[] = Array.isArray(all_channels)
 				? all_channels
 				: [];
-			const container = buildCard({
-				accent: ACCENT.info,
+			const container = client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: e.Camera,
 				title: lang.media_only_card_title,
 				description: lang.utils_pic_only_emnbed_desc,
@@ -189,7 +184,11 @@ export const subCommand: SubCommand = {
 		const refresh = () =>
 			og_response.edit({ components: [render()] }).catch(() => undefined);
 
-		const og_response = await sendCard(client, interaction, render());
+		const og_response = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render()
+		);
 
 		const collector = og_response.createMessageComponentCollector({
 			componentType: ComponentType.ChannelSelect,
@@ -236,27 +235,28 @@ export const subCommand: SubCommand = {
 				stringInteraction.values[0] ===
 				"utils-picOnly-option-change-time"
 			) {
-				const response = await iHorizonModalResolve(
-					{
-						title: lang.utils_piconly_modal1_title,
-						customId: "pic_only_time_config",
-						deferUpdate: true,
+				const response =
+					await client.func.modalHelper.iHorizonModalResolve(
+						{
+							title: lang.utils_piconly_modal1_title,
+							customId: "pic_only_time_config",
+							deferUpdate: true,
 
-						fields: [
-							{
-								customId: "case_value",
-								placeHolder:
-									lang.utils_piconly_modal1_fields1_placeholder,
-								label: lang.utils_piconly_modal1_fields1_label,
-								style: TextInputStyle.Short,
-								maxLength: 8,
-								minLength: 2,
-								required: true
-							}
-						]
-					},
-					stringInteraction
-				);
+							fields: [
+								{
+									customId: "case_value",
+									placeHolder:
+										lang.utils_piconly_modal1_fields1_placeholder,
+									label: lang.utils_piconly_modal1_fields1_label,
+									style: TextInputStyle.Short,
+									maxLength: 8,
+									minLength: 2,
+									required: true
+								}
+							]
+						},
+						stringInteraction
+					);
 
 				const calculedTime =
 					client.timeCalculator.to_ms(
@@ -277,27 +277,28 @@ export const subCommand: SubCommand = {
 				stringInteraction.values[0] ===
 				"utils-picOnly-option-change-threshold"
 			) {
-				const response = await iHorizonModalResolve(
-					{
-						title: lang.utils_piconly_modal2_title,
-						customId: "pic_only_threshold_config",
-						deferUpdate: true,
+				const response =
+					await client.func.modalHelper.iHorizonModalResolve(
+						{
+							title: lang.utils_piconly_modal2_title,
+							customId: "pic_only_threshold_config",
+							deferUpdate: true,
 
-						fields: [
-							{
-								customId: "case_value",
-								placeHolder:
-									lang.utils_piconly_modal2_fields1_placeholder,
-								label: lang.utils_piconly_modal2_fields1_label,
-								style: TextInputStyle.Short,
-								maxLength: 4,
-								minLength: 1,
-								required: true
-							}
-						]
-					},
-					stringInteraction
-				);
+							fields: [
+								{
+									customId: "case_value",
+									placeHolder:
+										lang.utils_piconly_modal2_fields1_placeholder,
+									label: lang.utils_piconly_modal2_fields1_label,
+									style: TextInputStyle.Short,
+									maxLength: 4,
+									minLength: 1,
+									required: true
+								}
+							]
+						},
+						stringInteraction
+					);
 
 				const threshold = parseInt(
 					response?.fields.getTextInputValue("case_value") as string

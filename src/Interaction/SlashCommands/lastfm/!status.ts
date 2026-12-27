@@ -23,8 +23,6 @@ import { ChatInputCommandInteraction, Client } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { lastfmStatusCard } from "../../../core/modules/lastfmCards.js";
-import { cardPayload } from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -34,8 +32,8 @@ export const subCommand: SubCommand = {
 	) => {
 		await client.func.method.interactionSend(
 			interaction,
-			cardPayload(
-				await lastfmStatusCard(
+			client.modules.uiCard.cardPayload(
+				await client.modules.lastfmCards.lastfmStatusCard(
 					interaction.user,
 					interaction.guildId,
 					lang

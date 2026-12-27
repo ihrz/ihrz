@@ -43,21 +43,6 @@ import {
 	type BackupFrequency,
 	type BackupFrequencyKey
 } from "../../../core/backup/src/components.js";
-import {
-	BACKUP_PANEL_TIMEOUT,
-	componentsLine,
-	componentsSelect,
-	frequencyLabel,
-	isAuthor,
-	showCard
-} from "../../../core/modules/backupPanels.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 const FREQUENCY = "backup-schedule-frequency";
 const COMPONENTS = "backup-schedule-components";
@@ -84,10 +69,13 @@ export const subCommand: SubCommand = {
 		const emojis = client.iHorizon_Emojis;
 
 		if (guild.ownerId !== authorId) {
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice("danger", lang.backup_schedule_owner_only)
+				client.modules.uiCard.notice(
+					"danger",
+					lang.backup_schedule_owner_only
+				)
 			);
 			return;
 		}
@@ -97,7 +85,10 @@ export const subCommand: SubCommand = {
 		let selected: BackupComponent[] = current
 			? normalizeComponents(current.components)
 			: [...DEFAULT_BACKUP_COMPONENTS];
-		const signature = await botSignature(client, guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
 
 		const frequencySelect = () =>
 			new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
@@ -108,7 +99,12 @@ export const subCommand: SubCommand = {
 						Object.entries(BACKUP_FREQUENCIES).map(([key, value]) =>
 							new StringSelectMenuOptionBuilder()
 								.setValue(key)
-								.setLabel(frequencyLabel(lang, value))
+								.setLabel(
+									client.modules.backupPanels.frequencyLabel(
+										lang,
+										value
+									)
+								)
 								.setEmoji(emojis.Backup_Schedule)
 								.setDefault(key === frequencyKey(frequency))
 						)
@@ -118,26 +114,47 @@ export const subCommand: SubCommand = {
 		const render = () => {
 			const status = current
 				? lang.backup_schedule_status_on
-						.replace("${frequency}", frequencyLabel(lang, current))
+						.replace(
+							"${frequency}",
+							client.modules.backupPanels.frequencyLabel(
+								lang,
+								current
+							)
+						)
 						.replace(
 							"${next}",
 							`<t:${Math.floor(current.nextRunAt / 1000)}:R>`
 						)
 				: lang.backup_schedule_status_off;
-			return buildCard({
-				accent: current ? ACCENT.success : ACCENT.neutral,
-				emoji: emojis.Backup_Schedule,
-				title: lang.backup_schedule_title,
-				description: lang.backup_schedule_desc.replace(
-					"${maxAuto}",
-					String(MAX_AUTO_BACKUPS_PER_GUILD)
-				),
-				blocks: [status, componentsLine(client, lang, selected)],
-				signature
-			})
+			return client.modules.uiCard
+				.buildCard({
+					accent: current
+						? client.modules.uiCard.ACCENT.success
+						: client.modules.uiCard.ACCENT.neutral,
+					emoji: emojis.Backup_Schedule,
+					title: lang.backup_schedule_title,
+					description: lang.backup_schedule_desc.replace(
+						"${maxAuto}",
+						String(MAX_AUTO_BACKUPS_PER_GUILD)
+					),
+					blocks: [
+						status,
+						client.modules.backupPanels.componentsLine(
+							client,
+							lang,
+							selected
+						)
+					],
+					signature
+				})
 				.addActionRowComponents(frequencySelect())
 				.addActionRowComponents(
-					componentsSelect(client, lang, COMPONENTS, selected)
+					client.modules.backupPanels.componentsSelect(
+						client,
+						lang,
+						COMPONENTS,
+						selected
+					)
 				)
 				.addActionRowComponents(
 					new ActionRowBuilder<ButtonBuilder>().addComponents(
@@ -155,13 +172,20 @@ export const subCommand: SubCommand = {
 				);
 		};
 
-		const message = await sendCard(client, interaction, render());
+		const message = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			render()
+		);
 		const collector = message.createMessageComponentCollector({
-			time: BACKUP_PANEL_TIMEOUT
+			time: client.modules.backupPanels.BACKUP_PANEL_TIMEOUT
 		});
 
 		collector.on("collect", async (i) => {
-			if (!(await isAuthor(i, authorId, lang))) return;
+			if (
+				!(await client.modules.backupPanels.isAuthor(i, authorId, lang))
+			)
+				return;
 			await i.deferUpdate();
 
 			if (i.isStringSelectMenu() && i.customId === FREQUENCY) {
@@ -180,17 +204,22 @@ export const subCommand: SubCommand = {
 		});
 
 		collector.on("end", async () => {
-			await showCard(
+			await client.modules.backupPanels.showCard(
 				message,
-				buildCard({
-					accent: current ? ACCENT.success : ACCENT.neutral,
+				client.modules.uiCard.buildCard({
+					accent: current
+						? client.modules.uiCard.ACCENT.success
+						: client.modules.uiCard.ACCENT.neutral,
 					emoji: emojis.Backup_Schedule,
 					title: lang.backup_schedule_title,
 					description: current
 						? lang.backup_schedule_status_on
 								.replace(
 									"${frequency}",
-									frequencyLabel(lang, current)
+									client.modules.backupPanels.frequencyLabel(
+										lang,
+										current
+									)
 								)
 								.replace(
 									"${next}",

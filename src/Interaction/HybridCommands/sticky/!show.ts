@@ -32,8 +32,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { SubCommand } from "../../../../types/command.js";
 
-import { getStickyChannelConfig } from "../../../core/modules/stickyMessageManager.js";
-
 function resolveStickyType(
 	lang: LanguageData,
 	config: DatabaseStructure.StickyChannelConfig
@@ -82,11 +80,12 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const config = await getStickyChannelConfig(
-			client,
-			interaction.guildId!,
-			channel.id
-		);
+		const config =
+			await client.modules.stickyMessageManager.getStickyChannelConfig(
+				client,
+				interaction.guildId!,
+				channel.id
+			);
 
 		if (!config) {
 			await client.func.method.interactionSend(interaction, {

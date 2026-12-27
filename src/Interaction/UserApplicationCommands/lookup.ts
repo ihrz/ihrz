@@ -29,7 +29,6 @@ import {
 import { AnotherCommand } from "../../../types/anotherCommand.js";
 
 import { subCommand } from "../HybridCommands/utils/!userinfo.js";
-import getLanguageData from "../../core/functions/getLanguageData.js";
 
 export const command: AnotherCommand = {
 	name: "User Lookup",
@@ -43,7 +42,7 @@ export const command: AnotherCommand = {
 		subCommand.run(
 			client,
 			interaction as unknown as ChatInputCommandInteraction<"cached">,
-			await getLanguageData(interaction.guildId!)
+			await client.func.getLanguageData(interaction.guildId!)
 		);
 	}
 };

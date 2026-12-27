@@ -24,7 +24,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -52,10 +51,10 @@ export const subCommand: SubCommand = {
 
 		if (action === "mention") {
 			await client.db.delete(`${interaction.guildId}.BOT.prefix`);
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"success",
 					lang.guildconfig_setbot_prefix_prefix_now_mention
 				)
@@ -78,10 +77,10 @@ export const subCommand: SubCommand = {
 				formatedPrefix
 			);
 
-			await sendCard(
+			await client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice(
+				client.modules.uiCard.notice(
 					"success",
 					lang.guildconfig_setbot_prefix_prefix_is_good.replace(
 						"${formatedPrefix}",

@@ -20,16 +20,6 @@
 */
 
 import { ChatInputCommandInteraction, Client } from "discord.js";
-import {
-	AUTHRESTORE_ACCENT,
-	changeRoleAuthRestore,
-	getGuildDataPerSecretCode
-} from "../../../core/functions/authRestoreHelper.js";
-import {
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
@@ -52,7 +42,10 @@ export const subCommand: SubCommand = {
 		const secretCode = interaction.options.getString("key")!;
 		const role = interaction.options.getRole("roles")!;
 
-		const data = await getGuildDataPerSecretCode(secretCode);
+		const data =
+			await client.func.authRestoreHelper.getGuildDataPerSecretCode(
+				secretCode
+			);
 
 		// The key must be the one of this server, not of any server.
 		if (!data || data.id !== interaction.guildId)
@@ -63,7 +56,7 @@ export const subCommand: SubCommand = {
 				flags: [1 << 6]
 			});
 
-		await changeRoleAuthRestore({
+		await client.func.authRestoreHelper.changeRoleAuthRestore({
 			guildId: interaction.guildId!,
 			apiToken: client.config.api.apiToken,
 			roleId: role.id
@@ -71,16 +64,19 @@ export const subCommand: SubCommand = {
 
 		await client.func.method.interactionSend(
 			interaction,
-			cardPayload(
-				buildCard({
-					accent: AUTHRESTORE_ACCENT,
+			client.modules.uiCard.cardPayload(
+				client.modules.uiCard.buildCard({
+					accent: client.func.authRestoreHelper.AUTHRESTORE_ACCENT,
 					emoji: client.iHorizon_Emojis.AuthRestore_Verified,
 					title: lang.rc_card_role_title,
 					description: lang.rc_card_role_changed.replace(
 						"${role}",
 						role.toString()
 					),
-					signature: await botSignature(client, interaction.guildId)
+					signature: await client.modules.uiCard.botSignature(
+						client,
+						interaction.guildId
+					)
 				})
 			) as never
 		);

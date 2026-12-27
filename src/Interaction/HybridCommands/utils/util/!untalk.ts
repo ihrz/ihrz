@@ -29,7 +29,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { disableTalkMode } from "../../../../core/modules/voiceModes.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -47,7 +46,7 @@ export const subCommand: SubCommand = {
 
 		const member = interaction.member as GuildMember;
 		const currentVoiceChannel = member.voice.channel;
-		const result = await disableTalkMode(
+		const result = await client.modules.voiceModes.disableTalkMode(
 			interaction.guild,
 			currentVoiceChannel?.type === ChannelType.GuildVoice
 				? currentVoiceChannel

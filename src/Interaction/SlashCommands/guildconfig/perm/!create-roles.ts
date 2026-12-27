@@ -24,7 +24,6 @@ import { LanguageData } from "../../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../../types/database_structure.js";
 import { SubCommand } from "../../../../../types/command.js";
 import { permissionsRole } from "./perm.js";
-import { notice, sendCard } from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -85,10 +84,10 @@ export const subCommand: SubCommand = {
 			);
 
 			if (createdRoles.length > 0) {
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"success",
 						lang.perm_roles_created_role.replace(
 							"${roles}",
@@ -97,10 +96,13 @@ export const subCommand: SubCommand = {
 					)
 				);
 			} else {
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice("success", lang.perm_roles_already_upate)
+					client.modules.uiCard.notice(
+						"success",
+						lang.perm_roles_already_upate
+					)
 				);
 			}
 		} catch {

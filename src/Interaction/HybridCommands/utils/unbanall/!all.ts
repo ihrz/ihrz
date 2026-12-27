@@ -23,14 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
-import { unbanAll } from "../../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -50,12 +42,12 @@ export const subCommand: SubCommand = {
 		const e = client.iHorizon_Emojis;
 		const guild = interaction.guild;
 
-		const result = await unbanAll(guild, {
+		const result = await client.modules.moderationOps.unbanAll(guild, {
 			onStart: (total) =>
-				sendCard(
+				client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					notice(
+					client.modules.uiCard.notice(
 						"info",
 						`${e.Discord_Loading} ${lang.unbanall_card_progress.replace(
 							"${count}",
@@ -64,11 +56,14 @@ export const subCommand: SubCommand = {
 					)
 				),
 			onDone: async (r) => {
-				await sendCard(
+				await client.modules.uiCard.sendCard(
 					client,
 					interaction,
-					buildCard({
-						accent: r.failed > 0 ? ACCENT.warning : ACCENT.success,
+					client.modules.uiCard.buildCard({
+						accent:
+							r.failed > 0
+								? client.modules.uiCard.ACCENT.warning
+								: client.modules.uiCard.ACCENT.success,
 						emoji: e.Unlock,
 						title: lang.unbanall_card_title,
 						thumbnail:
@@ -86,7 +81,7 @@ export const subCommand: SubCommand = {
 								value: `\`${r.failed}\``
 							}
 						],
-						signature: await botSignature(
+						signature: await client.modules.uiCard.botSignature(
 							client,
 							interaction.guildId
 						)

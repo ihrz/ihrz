@@ -25,12 +25,6 @@ import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -67,11 +61,11 @@ export const subCommand: SubCommand = {
 		const username = tag.replace(/\s*\(\d{15,25}\)$/, "");
 		const sent = Math.floor(based.snipeTimestamp / 1000);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.neutral,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: e.Search,
 				title: lang.snipe_card_title,
 				thumbnail: based.snipeUserInfoPp,
@@ -97,7 +91,10 @@ export const subCommand: SubCommand = {
 						.map((line) => `> ${line}`)
 						.join("\n")
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

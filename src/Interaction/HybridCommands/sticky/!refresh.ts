@@ -30,8 +30,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 
-import { queueStickyChannelRefresh } from "../../../core/modules/stickyMessageManager.js";
-
 export const subCommand: SubCommand = {
 	run: async (
 		client: Client,
@@ -65,7 +63,11 @@ export const subCommand: SubCommand = {
 			return;
 		}
 
-		const result = await queueStickyChannelRefresh(client, channel);
+		const result =
+			await client.modules.stickyMessageManager.queueStickyChannelRefresh(
+				client,
+				channel
+			);
 
 		if (result.status === "missing_config") {
 			await client.func.method.interactionSend(interaction, {

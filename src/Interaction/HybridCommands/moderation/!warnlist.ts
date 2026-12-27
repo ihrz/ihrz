@@ -28,20 +28,7 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 
-import { getWarns } from "../../../core/modules/moderationOps.js";
-import {
-	getWarnConfig,
-	isWarnExpired
-} from "../../../core/modules/warnSystem.js";
-
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	pageLabel,
-	sendPaginatedCard
-} from "../../../core/modules/uiCard.js";
 
 const PER_PAGE = 5;
 
@@ -65,7 +52,10 @@ export const subCommand: SubCommand = {
 		const member = opts.member("member", 0) as GuildMember | null;
 
 		const allWarns = member
-			? await getWarns(interaction.guild, member.id)
+			? await client.modules.moderationOps.getWarns(
+					interaction.guild,
+					member.id
+				)
 			: [];
 
 		if (!allWarns || allWarns.length === 0) {
@@ -79,11 +69,13 @@ export const subCommand: SubCommand = {
 
 		const e = client.iHorizon_Emojis;
 		// Newest first; expired warnings stay in the history, marked.
-		const config = await getWarnConfig(interaction.guild);
+		const config = await client.modules.warnSystem.getWarnConfig(
+			interaction.guild
+		);
 		const now = Date.now();
 		allWarns.sort((a, b) => (b.timestamp ?? 0) - (a.timestamp ?? 0));
 		const active = allWarns.filter(
-			(w) => !isWarnExpired(w, config, now)
+			(w) => !client.modules.warnSystem.isWarnExpired(w, config, now)
 		).length;
 		const countLine = lang.warnlist_card_active
 			.replace("${active}", String(active))
@@ -92,17 +84,20 @@ export const subCommand: SubCommand = {
 			? ` · ${lang.warn_expire_note.replace("${days}", String(config.expireDays))}`
 			: "";
 		const pages = Math.ceil(allWarns.length / PER_PAGE);
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 
-		await sendPaginatedCard({
+		await client.modules.uiCard.sendPaginatedCard({
 			client,
 			interaction,
 			lang,
 			pages,
 			timeoutMs: 60_000 * 15,
 			render: (page) =>
-				buildCard({
-					accent: ACCENT.warning,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.warning,
 					emoji: e.Warn,
 					title: lang.warnlist_card_title.replace(
 						"${user}",
@@ -114,7 +109,12 @@ export const subCommand: SubCommand = {
 						.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE)
 						.map((x) => {
 							const at = Math.floor(x.timestamp / 1000);
-							const expired = isWarnExpired(x, config, now);
+							const expired =
+								client.modules.warnSystem.isWarnExpired(
+									x,
+									config,
+									now
+								);
 							return [
 								`${expired ? "~~" : ""}**\`${x.id}\`** · ${x.reason}${expired ? `~~ · *${lang.warnlist_expired}*` : ""}`,
 								x.note
@@ -125,7 +125,7 @@ export const subCommand: SubCommand = {
 								.filter(Boolean)
 								.join("\n");
 						}),
-					footer: pageLabel(lang, page, pages),
+					footer: client.modules.uiCard.pageLabel(lang, page, pages),
 					signature
 				})
 		});

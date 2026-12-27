@@ -28,25 +28,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 import logger from "../../../core/logger.js";
-import {
-	botSignature,
-	cardPayload,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import {
-	getVerifyConfig,
-	listHolds,
-	readHold
-} from "../../../core/modules/verification.js";
-import {
-	cachedName,
-	PENDING_ID,
-	PENDING_PAGE,
-	pendingDecisionCard,
-	pendingListCard,
-	presentMembers
-} from "../../../core/modules/verificationDecisions.js";
 
 const COLLECTOR_MS = 10 * 60 * 1000;
 
@@ -61,35 +42,58 @@ export const subCommand: SubCommand = {
 		lang: LanguageData
 	) => {
 		const guild = interaction.guild;
-		const signature = await botSignature(client, guild.id);
-		let holds = await listHolds(guild.id);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			guild.id
+		);
+		let holds = await client.modules.verification.listHolds(guild.id);
 		if (!holds.length)
-			return sendCard(
+			return client.modules.uiCard.sendCard(
 				client,
 				interaction,
-				notice("success", lang.verify_pending_empty)
+				client.modules.uiCard.notice(
+					"success",
+					lang.verify_pending_empty
+				)
 			);
 
 		let page = 0;
 		let view: "list" | "decision" = "list";
 		const list = async (ended = false) => {
-			const pages = Math.max(1, Math.ceil(holds.length / PENDING_PAGE));
+			const pages = Math.max(
+				1,
+				Math.ceil(
+					holds.length /
+						client.modules.verificationDecisions.PENDING_PAGE
+				)
+			);
 			page = Math.min(page, pages - 1);
 			const shown = holds
-				.slice(page * PENDING_PAGE, (page + 1) * PENDING_PAGE)
+				.slice(
+					page * client.modules.verificationDecisions.PENDING_PAGE,
+					(page + 1) *
+						client.modules.verificationDecisions.PENDING_PAGE
+				)
 				.map(([id]) => id);
-			return pendingListCard(
+			return client.modules.verificationDecisions.pendingListCard(
 				guild,
 				lang,
 				holds,
 				page,
 				signature,
-				await presentMembers(guild, shown),
+				await client.modules.verificationDecisions.presentMembers(
+					guild,
+					shown
+				),
 				ended
 			);
 		};
 
-		const message = await sendCard(client, interaction, await list());
+		const message = await client.modules.uiCard.sendCard(
+			client,
+			interaction,
+			await list()
+		);
 		const collector = message.createMessageComponentCollector({
 			time: COLLECTOR_MS,
 			// The decision buttons are handled by `verify-decide`.
@@ -97,13 +101,16 @@ export const subCommand: SubCommand = {
 		});
 
 		const showList = async (i: MessageComponentInteraction) => {
-			holds = await listHolds(guild.id);
+			holds = await client.modules.verification.listHolds(guild.id);
 			view = "list";
 			await i.update(
-				cardPayload(
+				client.modules.uiCard.cardPayload(
 					holds.length
 						? await list()
-						: notice("success", lang.verify_pending_empty)
+						: client.modules.uiCard.notice(
+								"success",
+								lang.verify_pending_empty
+							)
 				) as never
 			);
 		};
@@ -118,9 +125,16 @@ export const subCommand: SubCommand = {
 			}
 			collector.resetTimer();
 			try {
-				if (i.customId === PENDING_ID.pick && i.isStringSelectMenu()) {
+				if (
+					i.customId ===
+						client.modules.verificationDecisions.PENDING_ID.pick &&
+					i.isStringSelectMenu()
+				) {
 					const userId = i.values[0];
-					const hold = await readHold(guild.id, userId);
+					const hold = await client.modules.verification.readHold(
+						guild.id,
+						userId
+					);
 					if (!hold) {
 						await showList(i);
 						await i.followUp({
@@ -129,17 +143,25 @@ export const subCommand: SubCommand = {
 						});
 						return;
 					}
-					const config = await getVerifyConfig(client, guild.id);
+					const config =
+						await client.modules.verification.getVerifyConfig(
+							client,
+							guild.id
+						);
 					const user =
 						guild.members.cache.get(userId)?.user ??
 						(await client.users.fetch(userId).catch(() => null));
 					view = "decision";
 					await i.update(
-						cardPayload(
-							pendingDecisionCard(
+						client.modules.uiCard.cardPayload(
+							client.modules.verificationDecisions.pendingDecisionCard(
 								lang,
 								userId,
-								user?.username ?? cachedName(guild, userId),
+								user?.username ??
+									client.modules.verificationDecisions.cachedName(
+										guild,
+										userId
+									),
 								hold,
 								config?.roleId,
 								signature
@@ -148,10 +170,21 @@ export const subCommand: SubCommand = {
 					);
 					return;
 				}
-				if (i.customId === PENDING_ID.previous)
+				if (
+					i.customId ===
+					client.modules.verificationDecisions.PENDING_ID.previous
+				)
 					page = Math.max(0, page - 1);
-				else if (i.customId === PENDING_ID.next) page++;
-				else if (i.customId !== PENDING_ID.back) return;
+				else if (
+					i.customId ===
+					client.modules.verificationDecisions.PENDING_ID.next
+				)
+					page++;
+				else if (
+					i.customId !==
+					client.modules.verificationDecisions.PENDING_ID.back
+				)
+					return;
 				await showList(i);
 			} catch (err) {
 				logger.err(`[verify pending] guild ${guild.id}:`, err);
@@ -162,7 +195,9 @@ export const subCommand: SubCommand = {
 			// A decision card keeps its buttons: they work without this collector.
 			if (view !== "list" || !holds.length) return;
 			await interaction
-				.editReply(cardPayload(await list(true)) as never)
+				.editReply(
+					client.modules.uiCard.cardPayload(await list(true)) as never
+				)
 				.catch((err) =>
 					logger.warn(
 						`[verify pending] list on ${guild.id} not closed: ${String(err)}`

@@ -23,7 +23,6 @@ import { Client, Message, PermissionFlagsBits } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
 
 export const command: Command = {
 	name: "antiexe",
@@ -60,10 +59,16 @@ export const command: Command = {
 		await client.db.set(`${interaction.guildId}.UTILS.antiExe`, newState);
 
 		await interaction.reply({
-			...cardPayload(
+			...client.modules.uiCard.cardPayload(
 				newState === "on"
-					? notice("success", lang.guildconfig_antiexe_enabled)
-					: notice("warning", lang.guildconfig_antiexe_disabled)
+					? client.modules.uiCard.notice(
+							"success",
+							lang.guildconfig_antiexe_enabled
+						)
+					: client.modules.uiCard.notice(
+							"warning",
+							lang.guildconfig_antiexe_disabled
+						)
 			),
 			allowedMentions: { parse: [], repliedUser: false }
 		} as never);

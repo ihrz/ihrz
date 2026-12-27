@@ -24,12 +24,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 import crypto from "crypto";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -526,11 +520,11 @@ export const subCommand: SubCommand = {
 				Math.floor(crypto.randomInt(0, hackerPasswords.length))
 			];
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.danger,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.danger,
 				emoji: client.iHorizon_Emojis.Nerd,
 				title: lang.hack_card_title,
 				description: lang.hack_embed_description
@@ -547,7 +541,10 @@ export const subCommand: SubCommand = {
 						value: `\`${generatedPassword}\``
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

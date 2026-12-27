@@ -30,7 +30,6 @@ import {
 
 import { Command } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import { sayPayload } from "../../../core/modules/communityMessages.js";
 
 export const command: Command = {
 	name: "say",
@@ -116,7 +115,11 @@ export const command: Command = {
 		}
 		await client.func.method.channelSend(
 			interaction,
-			sayPayload(lang, toSay, interaction.member.user)
+			client.modules.communityMessages.sayPayload(
+				lang,
+				toSay,
+				interaction.member.user
+			)
 		);
 		return;
 	}

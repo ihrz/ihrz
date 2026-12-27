@@ -27,13 +27,6 @@ import {
 } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import { unbanUser } from "../../../core/modules/moderationOps.js";
 
 import { SubCommand } from "../../../../types/command.js";
 
@@ -59,7 +52,7 @@ export const subCommand: SubCommand = {
 
 		if (!reason) reason = lang.unban_reason;
 
-		const result = await unbanUser(
+		const result = await client.modules.moderationOps.unbanUser(
 			interaction.member as GuildMember,
 			userID,
 			reason,
@@ -78,11 +71,11 @@ export const subCommand: SubCommand = {
 
 		const e = client.iHorizon_Emojis;
 		const user = await client.users.fetch(userID).catch(() => null);
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.success,
 				emoji: e.Unlock,
 				title: lang.unban_card_title,
 				thumbnail: user?.displayAvatarURL({ size: 128 }),
@@ -103,7 +96,10 @@ export const subCommand: SubCommand = {
 						value: reason
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

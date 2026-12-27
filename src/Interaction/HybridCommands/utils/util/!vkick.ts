@@ -28,7 +28,6 @@ import {
 
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import { canVoiceKick } from "../../../../core/modules/memberToolsManager.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -71,7 +70,7 @@ export const subCommand: SubCommand = {
 		}
 
 		// Check if the member is an admin
-		if (!canVoiceKick(member)) {
+		if (!client.modules.memberToolsManager.canVoiceKick(member)) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.vkick_not_admin_kick // draft
 			});

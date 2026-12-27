@@ -29,7 +29,6 @@ import {
 import { LanguageData } from "../../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../../types/command.js";
-import { setChannelHidden } from "../../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -60,7 +59,11 @@ export const subCommand: SubCommand = {
 			if (fetched) channel = fetched as BaseGuildTextChannel;
 		}
 
-		const result = await setChannelHidden(channel, role_to_edit, false);
+		const result = await client.modules.moderationOps.setChannelHidden(
+			channel,
+			role_to_edit,
+			false
+		);
 
 		if (result === "unchanged") {
 			await client.func.method.interactionSend(interaction, {

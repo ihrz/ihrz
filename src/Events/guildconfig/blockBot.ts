@@ -26,14 +26,12 @@ import {
 	PermissionsBitField
 } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
-import { whoAddedBot } from "../../core/modules/botAdditions.js";
-import { holdArrival, markRejected } from "../../core/modules/memberArrival.js";
 
 export const event: BotEvent = {
 	name: "guildMemberAdd",
 	run: async (client: Client, member: GuildMember) => {
 		// The welcome side waits for this check (`memberArrival`).
-		const release = holdArrival(member);
+		const release = client.modules.memberArrival.holdArrival(member);
 		try {
 			// Avoid all upside down if user is not bot
 			if (!member.user.bot) return;
@@ -52,7 +50,10 @@ export const event: BotEvent = {
 
 			// Who added it comes with the BotAdd audit log entry Discord pushes
 			// (`botAdditions`), before or after this member add: no REST fetch.
-			const executorId = await whoAddedBot(member.guild.id, member.id);
+			const executorId = await client.modules.botAdditions.whoAddedBot(
+				member.guild.id,
+				member.id
+			);
 			if (!executorId) {
 				logger.warn(
 					`[BlockBot] No audit log entry for bot ${member.id} in ${member.guild.id}, not banned`
@@ -70,7 +71,8 @@ export const event: BotEvent = {
 				));
 
 			if (!trusted) {
-				if (member.bannable) markRejected(member);
+				if (member.bannable)
+					client.modules.memberArrival.markRejected(member);
 				await member
 					.ban({ reason: "The BlockBot function is enabled!" })
 					.catch((error: unknown) => {

@@ -23,8 +23,6 @@ import { Client, GuildMember } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { sendTicketLog } from "../../core/modules/ticketsManager.js";
-import { saveTicketTranscript } from "../../core/modules/ticketTranscripts.js";
 
 export const event: BotEvent = {
 	name: "guildMemberRemove",
@@ -57,7 +55,7 @@ export const event: BotEvent = {
 			const webUrl =
 				client.func.typeGuards.isGuildTextChannel(channel) ||
 				channel?.isThread()
-					? await saveTicketTranscript(
+					? await client.modules.ticketTranscripts.saveTicketTranscript(
 							channel,
 							member.user.id,
 							null,
@@ -76,21 +74,24 @@ export const event: BotEvent = {
 							})
 							.catch(() => null);
 
-				await sendTicketLog(member.guild, {
-					kind: "deleted",
-					title: lang.event_ticket_logsChannel_onDelete_embed_title,
-					description:
-						lang.event_ticket_logsChannel_onLeave_embed_desc
-							.replace("${author}", member.user.toString())
-							.replace("${channelName}", channel.name),
-					files: attachment ? [attachment] : [],
-					link: webUrl
-						? {
-								url: webUrl,
-								label: lang.ticket_module_button_transcript
-							}
-						: null
-				});
+				await client.modules.ticketsManager.sendTicketLog(
+					member.guild,
+					{
+						kind: "deleted",
+						title: lang.event_ticket_logsChannel_onDelete_embed_title,
+						description:
+							lang.event_ticket_logsChannel_onLeave_embed_desc
+								.replace("${author}", member.user.toString())
+								.replace("${channelName}", channel.name),
+						files: attachment ? [attachment] : [],
+						link: webUrl
+							? {
+									url: webUrl,
+									label: lang.ticket_module_button_transcript
+								}
+							: null
+					}
+				);
 			}
 
 			await channel?.delete().catch(() => {});

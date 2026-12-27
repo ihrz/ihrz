@@ -29,7 +29,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 import logger from "../../../core/logger.js";
 import { SubCommand } from "../../../../types/command.js";
-import { stopMusic } from "../../../core/modules/musicControls.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -47,7 +46,7 @@ export const subCommand: SubCommand = {
 			return;
 
 		try {
-			const result = await stopMusic(
+			const result = await client.modules.musicControls.stopMusic(
 				client,
 				interaction.member as GuildMember
 			);

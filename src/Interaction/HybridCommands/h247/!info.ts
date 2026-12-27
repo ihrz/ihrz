@@ -23,13 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { getH247Data } from "../../../core/modules/h247Manager.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -45,16 +38,21 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const h247Data = await getH247Data(client, interaction.guild.id);
+		const h247Data = await client.modules.h247Manager.getH247Data(
+			client,
+			interaction.guild.id
+		);
 		const isActive = !!h247Data?.enabled;
 
 		const e = client.iHorizon_Emojis;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: isActive ? ACCENT.success : ACCENT.danger,
+			client.modules.uiCard.buildCard({
+				accent: isActive
+					? client.modules.uiCard.ACCENT.success
+					: client.modules.uiCard.ACCENT.danger,
 				emoji: e.Voice_Channel,
 				title: lang.h247_info_embed_title,
 				description: lang.h247_info_embed_description,
@@ -75,7 +73,10 @@ export const subCommand: SubCommand = {
 				blocks: [
 					`${e.Documentation} **${lang.h247_info_field_howto}**\n${lang.h247_info_howto_value}`
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

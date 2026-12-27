@@ -45,19 +45,10 @@ import {
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import { readSavedEmbed } from "../../../core/functions/embedHelper.js";
 import { metasTable } from "../../../Events/client/ready.js";
-import { cardPayload } from "../../../core/modules/uiCard.js";
 import {
-	BOOST_CHANNEL_TYPES,
-	BOOST_MESSAGE_MAX_LENGTH,
-	BOOST_MESSAGE_VARS,
 	BoostKind,
-	DeliveryResult,
-	buildBoostPayload,
-	defaultBoostText,
-	deliverBoostMessage
+	DeliveryResult
 } from "../../../core/modules/boostMessage.js";
 
 const COLLECTOR_TIMEOUT = 600_000;
@@ -180,7 +171,7 @@ export async function openBoostMessagePanel(
 			new TextDisplayBuilder().setContent(
 				side.message?.trim()
 					? `### ${lang.boostmsg_field_message}\n${codeBlock(side.message)}`
-					: `### ${lang.boostmsg_field_message} (${lang.boostmsg_default_label})\n${codeBlock(defaultBoostText(lang, current))}`
+					: `### ${lang.boostmsg_field_message} (${lang.boostmsg_default_label})\n${codeBlock(client.modules.boostMessage.defaultBoostText(lang, current))}`
 			)
 		);
 
@@ -189,7 +180,7 @@ export async function openBoostMessagePanel(
 		);
 		container.addTextDisplayComponents(
 			new TextDisplayBuilder().setContent(
-				`### ${lang.boostmsg_field_variables}\n${BOOST_MESSAGE_VARS.map((v) => `\`${v}\``).join(" · ")}\n-# ${lang.boostmsg_variables_help}`
+				`### ${lang.boostmsg_field_variables}\n${client.modules.boostMessage.BOOST_MESSAGE_VARS.map((v) => `\`${v}\``).join(" · ")}\n-# ${lang.boostmsg_variables_help}`
 			)
 		);
 
@@ -231,7 +222,9 @@ export async function openBoostMessagePanel(
 			const select = new ChannelSelectMenuBuilder()
 				.setCustomId("boostmsg-channel")
 				.setPlaceholder(lang.boostmsg_channel_placeholder)
-				.setChannelTypes(...BOOST_CHANNEL_TYPES)
+				.setChannelTypes(
+					...client.modules.boostMessage.BOOST_CHANNEL_TYPES
+				)
 				.setMinValues(0)
 				.setMaxValues(1);
 			if (side.channelId) select.setDefaultChannels(side.channelId);
@@ -266,7 +259,9 @@ export async function openBoostMessagePanel(
 	}
 
 	async function render(message: Message, disabled = false): Promise<void> {
-		await message.edit(cardPayload(build(disabled)) as never);
+		await message.edit(
+			client.modules.uiCard.cardPayload(build(disabled)) as never
+		);
 	}
 
 	async function pickChannel(
@@ -321,7 +316,7 @@ export async function openBoostMessagePanel(
 	async function editMessage(
 		source: ButtonInteraction<"cached">
 	): Promise<boolean> {
-		const modal = await iHorizonModalResolve(
+		const modal = await client.func.modalHelper.iHorizonModalResolve(
 			{
 				customId: "boostmsg-message-modal",
 				title: lang.boostmsg_modal_message_title,
@@ -332,7 +327,9 @@ export async function openBoostMessagePanel(
 						label: lang.boostmsg_modal_message_label,
 						style: TextInputStyle.Paragraph,
 						required: false,
-						maxLength: BOOST_MESSAGE_MAX_LENGTH,
+						maxLength:
+							client.modules.boostMessage
+								.BOOST_MESSAGE_MAX_LENGTH,
 						value: sides[current].message ?? undefined
 					}
 				]
@@ -353,7 +350,7 @@ export async function openBoostMessagePanel(
 	async function editEmbed(
 		source: ButtonInteraction<"cached">
 	): Promise<boolean> {
-		const modal = await iHorizonModalResolve(
+		const modal = await client.func.modalHelper.iHorizonModalResolve(
 			{
 				customId: "boostmsg-embed-modal",
 				title: lang.boostmsg_modal_embed_title,
@@ -380,7 +377,9 @@ export async function openBoostMessagePanel(
 		// An unknown or invalid code is refused: saved, it would send nothing.
 		if (
 			code &&
-			!(await readSavedEmbed(code, (key) => metasTable.get(key)))
+			!(await client.func.embedHelper.readSavedEmbed(code, (key) =>
+				metasTable.get(key)
+			))
 		) {
 			await modal.reply({
 				content: lang.boostmsg_embed_not_found.replace(
@@ -414,20 +413,25 @@ export async function openBoostMessagePanel(
 		const guildLocal =
 			((await client.db.get(`${guildId}.GUILD.LANG.lang`)) as
 				string | null) || "en-US";
-		const { payload, plan } = await buildBoostPayload(
-			member,
-			current,
-			side,
-			lang,
-			guildLocal,
-			`-# ${lang.boostmsg_test_tag.replace("${side}", sideLabel(lang, current))}`
-		);
+		const { payload, plan } =
+			await client.modules.boostMessage.buildBoostPayload(
+				member,
+				current,
+				side,
+				lang,
+				guildLocal,
+				`-# ${lang.boostmsg_test_tag.replace("${side}", sideLabel(lang, current))}`
+			);
 		if (!payload) {
 			await safeFollowUp(source, lang.boostmsg_test_nothing);
 			return;
 		}
 
-		const result = await deliverBoostMessage(member, payload, plan);
+		const result = await client.modules.boostMessage.deliverBoostMessage(
+			member,
+			payload,
+			plan
+		);
 		await safeFollowUp(
 			source,
 			[
@@ -441,7 +445,7 @@ export async function openBoostMessagePanel(
 
 	const panel = (await client.func.method.interactionSend(
 		interaction,
-		cardPayload(build(false)) as never
+		client.modules.uiCard.cardPayload(build(false)) as never
 	)) as Message;
 
 	const collector = panel.createMessageComponentCollector({

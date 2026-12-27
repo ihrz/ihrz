@@ -23,9 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { acquireEconomyLock } from "../../../core/modules/economyLock.js";
-import { sendCard } from "../../../core/modules/uiCard.js";
-import { rewardCard } from "../../../core/modules/economyCards.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -42,7 +39,7 @@ export const subCommand: SubCommand = {
 		)
 			return;
 
-		const releaseLock = acquireEconomyLock(
+		const releaseLock = client.modules.economyLock.acquireEconomyLock(
 			interaction.guildId!,
 			interaction.member.user.id
 		);
@@ -85,7 +82,7 @@ export const subCommand: SubCommand = {
 				});
 				return;
 			} else {
-				const card = await rewardCard(
+				const card = await client.modules.economyCards.rewardCard(
 					client,
 					interaction.member,
 					lang,
@@ -101,7 +98,7 @@ export const subCommand: SubCommand = {
 					Date.now()
 				);
 				await client.func.method.addCoins(interaction.member, amount);
-				await sendCard(client, interaction, card);
+				await client.modules.uiCard.sendCard(client, interaction, card);
 				return;
 			}
 		} finally {

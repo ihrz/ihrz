@@ -23,8 +23,6 @@ import { Client, Presence } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
-import { applySupportRole } from "../../core/modules/supportRole.js";
 
 export {
 	bioMatches,
@@ -43,12 +41,19 @@ export const event: BotEvent = {
 		if (!guild) return;
 
 		const config: DatabaseStructure.SupportSchema | null =
-			await getCachedGuildValue(`${guild.id}.GUILD.SUPPORT`);
+			await client.modules.guildConfigCache.getCachedGuildValue(
+				`${guild.id}.GUILD.SUPPORT`
+			);
 		if (!config?.rolesId) return;
 
 		const member = guild.members.cache.get(newPresence.userId);
 		if (!member) return;
 
-		await applySupportRole(guild, member, newPresence, config);
+		await client.modules.supportRole.applySupportRole(
+			guild,
+			member,
+			newPresence,
+			config
+		);
 	}
 };

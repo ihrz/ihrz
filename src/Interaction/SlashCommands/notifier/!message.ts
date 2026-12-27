@@ -29,7 +29,6 @@ import {
 	EmbedBuilder,
 	TextInputStyle
 } from "discord.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import logger from "../../../core/logger.js";
 
@@ -122,24 +121,25 @@ export const subCommand: SubCommand = {
 			}
 
 			if (buttonInteraction.customId === "notifyMessage-set-message") {
-				const modalInteraction = await iHorizonModalResolve(
-					{
-						customId: "notifyMessage-Modal",
-						title: lang.notifier_config_message_awaiting_response,
-						deferUpdate: false,
-						fields: [
-							{
-								customId: "notifyMessage-input",
-								label: lang.notifier_config_message_embed_fields_notifyMessage,
-								style: TextInputStyle.Paragraph,
-								required: true,
-								maxLength: 1010,
-								minLength: 2
-							}
-						]
-					},
-					buttonInteraction
-				);
+				const modalInteraction =
+					await client.func.modalHelper.iHorizonModalResolve(
+						{
+							customId: "notifyMessage-Modal",
+							title: lang.notifier_config_message_awaiting_response,
+							deferUpdate: false,
+							fields: [
+								{
+									customId: "notifyMessage-input",
+									label: lang.notifier_config_message_embed_fields_notifyMessage,
+									style: TextInputStyle.Paragraph,
+									required: true,
+									maxLength: 1010,
+									minLength: 2
+								}
+							]
+						},
+						buttonInteraction
+					);
 
 				if (!modalInteraction) return;
 

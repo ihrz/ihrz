@@ -23,12 +23,6 @@ import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 /** `▰▰▰▱▱▱▱▱▱▱`, ten steps. */
 function meter(value: number, max: number): string {
@@ -52,11 +46,11 @@ export const subCommand: SubCommand = {
 				.options(interaction, args)
 				.user("user", 0)) || client.func.method.authorOf(interaction);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.neutral,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.neutral,
 				emoji: client.iHorizon_Emojis.Grimacing,
 				title: lang.fun_card_stench_title,
 				fields: [
@@ -66,7 +60,10 @@ export const subCommand: SubCommand = {
 						value: `${meter(random, 100)} **${random}%**`
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

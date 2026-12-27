@@ -24,18 +24,6 @@ import { Client, ChatInputCommandInteraction, Role, Message } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	notice,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import {
-	MASSROLE_MAX_MEMBERS,
-	massRolePlan,
-	massRoleRun
-} from "../../../core/modules/moderationOps.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -65,7 +53,10 @@ export const subCommand: SubCommand = {
 		const guild = interaction.guild;
 		const author = interaction.member;
 
-		if (guild.memberCount >= MASSROLE_MAX_MEMBERS) {
+		if (
+			guild.memberCount >=
+			client.modules.moderationOps.MASSROLE_MAX_MEMBERS
+		) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.massiverole_too_much_member
 			});
@@ -90,15 +81,18 @@ export const subCommand: SubCommand = {
 
 		// The progress line and the result are both Components V2, so the
 		// message can be edited from one to the other.
-		const ogInteraction = await sendCard(
+		const ogInteraction = await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice("info", emojis.Discord_Loading)
+			client.modules.uiCard.notice("info", emojis.Discord_Loading)
 		);
 
 		const resultCard = async (adding: boolean) =>
-			buildCard({
-				accent: e > 0 ? ACCENT.warning : role?.color || ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent:
+					e > 0
+						? client.modules.uiCard.ACCENT.warning
+						: role?.color || client.modules.uiCard.ACCENT.success,
 				emoji: adding ? emojis.Plus : emojis.Minus,
 				title: adding
 					? lang.massiverole_card_title_add
@@ -135,7 +129,10 @@ export const subCommand: SubCommand = {
 						value: author.toString()
 					}
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			});
 
 		const showResult = async (adding: boolean) => {
@@ -147,11 +144,18 @@ export const subCommand: SubCommand = {
 		if (action === "add" || action === "sub") {
 			const adding = action === "add";
 			try {
-				const plan = await massRolePlan(author, role as Role, adding);
+				const plan = await client.modules.moderationOps.massRolePlan(
+					author,
+					role as Role,
+					adding
+				);
 				if (!plan.ok && plan.code === "busy") {
 					await ogInteraction.edit({
 						components: [
-							notice("info", lang.action_mass_job_running)
+							client.modules.uiCard.notice(
+								"info",
+								lang.action_mass_job_running
+							)
 						]
 					});
 					return;
@@ -159,7 +163,7 @@ export const subCommand: SubCommand = {
 				if (!plan.ok) throw new Error(plan.code);
 				// The guild's mass-role slot is held from here: never return
 				// without starting the run, which frees it when it ends.
-				const run = massRoleRun(
+				const run = client.modules.moderationOps.massRoleRun(
 					plan.members,
 					role as Role,
 					adding,
@@ -172,7 +176,7 @@ export const subCommand: SubCommand = {
 
 				await ogInteraction.edit({
 					components: [
-						notice(
+						client.modules.uiCard.notice(
 							"info",
 							`${emojis.Discord_Loading} ${(adding
 								? lang.massiverole_card_progress_add

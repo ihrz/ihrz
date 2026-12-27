@@ -26,11 +26,8 @@ import {
 	FileBuilder
 } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
-import * as apiUrlParser from "../../../core/functions/apiUrlParser.js";
-import { encrypt } from "../../../core/functions/encryptDecryptMethod.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { cardPayload, notice } from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -53,20 +50,23 @@ export const subCommand: SubCommand = {
 			client.version.env === "dev"
 		) {
 			await interaction.editReply(
-				cardPayload(
-					notice("info", lang.guildconfig_config_save_check_dm)
+				client.modules.uiCard.cardPayload(
+					client.modules.uiCard.notice(
+						"info",
+						lang.guildconfig_config_save_check_dm
+					)
 				) as never
 			);
-			const link = apiUrlParser.HorizonGateway(
-				apiUrlParser.GatewayMethod.ServerBackup
+			const link = client.func.apiUrlParser.HorizonGateway(
+				client.func.apiUrlParser.GatewayMethod.ServerBackup
 			);
 
 			await interaction.user
 				.send(
-					cardPayload(
-						notice(
+					client.modules.uiCard.cardPayload(
+						client.modules.uiCard.notice(
 							"info",
-							`${lang.guildconfig_config_save_user_msg_2}${link}/${encrypt(client.config.api.apiToken, interaction.guildId)}/${encrypt(client.config.api.apiToken, Date.now().toString())}`
+							`${lang.guildconfig_config_save_user_msg_2}${link}/${client.func.encryptDecryptMethod.encrypt(client.config.api.apiToken, interaction.guildId)}/${client.func.encryptDecryptMethod.encrypt(client.config.api.apiToken, Date.now().toString())}`
 						)
 					)
 				)
@@ -76,7 +76,7 @@ export const subCommand: SubCommand = {
 			const dbGuild = await client.db.get(`${interaction.guildId}`);
 
 			const buffer = Buffer.from(
-				encrypt(
+				client.func.encryptDecryptMethod.encrypt(
 					client.config.api.apiToken,
 					JSON.stringify({
 						...dbGuild,
@@ -90,26 +90,31 @@ export const subCommand: SubCommand = {
 			});
 
 			await interaction.editReply(
-				cardPayload(
-					notice("info", lang.guildconfig_config_save_check_dm)
+				client.modules.uiCard.cardPayload(
+					client.modules.uiCard.notice(
+						"info",
+						lang.guildconfig_config_save_check_dm
+					)
 				) as never
 			);
 
 			await interaction.user
 				.send({
 					// V2: the file is shown by a file component.
-					...cardPayload(
-						notice(
-							"info",
-							lang.guildconfig_config_save_user_msg.replace(
-								"${guildName}",
-								interaction.guild.name
+					...client.modules.uiCard.cardPayload(
+						client.modules.uiCard
+							.notice(
+								"info",
+								lang.guildconfig_config_save_user_msg.replace(
+									"${guildName}",
+									interaction.guild.name
+								)
 							)
-						).addFileComponents(
-							new FileBuilder().setURL(
-								`attachment://${interaction.guildId}.json`
+							.addFileComponents(
+								new FileBuilder().setURL(
+									`attachment://${interaction.guildId}.json`
+								)
 							)
-						)
 					),
 					files: [attachment]
 				})

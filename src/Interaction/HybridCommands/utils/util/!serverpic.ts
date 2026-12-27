@@ -22,12 +22,6 @@
 import { ChatInputCommandInteraction, Client, Message } from "discord.js";
 import { LanguageData } from "../../../../../types/languageData.js";
 import { SubCommand } from "../../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -57,11 +51,11 @@ export const subCommand: SubCommand = {
 			guild.icon?.startsWith("a_") ? `[GIF](${url("gif")})` : null
 		].filter(Boolean);
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.info,
 				emoji: client.iHorizon_Emojis.Camera,
 				title: lang.serverpic_card_title.replace(
 					"${guild}",
@@ -71,7 +65,10 @@ export const subCommand: SubCommand = {
 					? `-# ${lang.card_download} : ${formats.join(" · ")}`
 					: lang.serverpic_card_no_icon,
 				images: [guild.iconURL({ size: 4096, forceStatic: false })],
-				signature: await botSignature(client, guild.id)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					guild.id
+				)
 			})
 		);
 		return;

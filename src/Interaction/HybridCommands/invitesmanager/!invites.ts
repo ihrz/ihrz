@@ -29,12 +29,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -66,11 +60,11 @@ export const subCommand: SubCommand = {
 		const user = await member.user.fetch().catch(() => member.user);
 		const inviter = baseData?.BY?.inviter;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: user.accentColor ?? ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: user.accentColor ?? client.modules.uiCard.ACCENT.info,
 				emoji: e.Stats,
 				title: lang.invites_card_title,
 				description: `${member}\n-# \`${member.user.username}\` · \`${member.id}\``,
@@ -101,7 +95,10 @@ export const subCommand: SubCommand = {
 					inviter &&
 						`${e.Ticket_User} **${lang.invites_label_invited_by}** : ${inviter === "DASHBOARD" ? lang.welcomer_oauth_dashboard : `<@${inviter}>`}${baseData?.BY?.invite ? ` · \`${baseData.BY.invite}\`` : ""}`
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 		return;

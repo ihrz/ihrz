@@ -25,8 +25,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
 import JSZip from "jszip";
 
-import { axios } from "../../../core/functions/axios.js";
-
 export const subCommand: SubCommand = {
 	run: async (
 		client: Client,
@@ -55,9 +53,12 @@ export const subCommand: SubCommand = {
 							return;
 						}
 
-						const response = await axios.get(emojiUrl, {
-							responseType: "arrayBuffer"
-						});
+						const response = await client.func.axios.axios.get(
+							emojiUrl,
+							{
+								responseType: "arrayBuffer"
+							}
+						);
 
 						zip.file(emojiName, Buffer.from(response.data));
 					} catch {

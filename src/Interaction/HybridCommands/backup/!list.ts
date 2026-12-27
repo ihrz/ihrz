@@ -27,14 +27,6 @@ import {
 	MAX_BACKUPS_PER_USER,
 	normalizeComponents
 } from "../../../core/backup/src/components.js";
-import { componentEmoji } from "../../../core/modules/backupPanels.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	pageLabel,
-	sendPaginatedCard
-} from "../../../core/modules/uiCard.js";
 
 const ITEMS_PER_PAGE = 5;
 
@@ -60,19 +52,22 @@ export const subCommand: SubCommand = {
 			BigInt(a) < BigInt(b) ? 1 : -1
 		);
 		const pages = Math.max(1, Math.ceil(ids.length / ITEMS_PER_PAGE));
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const usage = lang.backup_usage
 			.replace("${count}", String(ids.length))
 			.replace("${max}", String(MAX_BACKUPS_PER_USER));
 
-		await sendPaginatedCard({
+		await client.modules.uiCard.sendPaginatedCard({
 			client,
 			interaction,
 			lang,
 			pages,
 			render: (page) =>
-				buildCard({
-					accent: ACCENT.neutral,
+				client.modules.uiCard.buildCard({
+					accent: client.modules.uiCard.ACCENT.neutral,
 					emoji: client.iHorizon_Emojis.Backup_Main,
 					title: lang.backup_list_title,
 					description: ids.length ? usage : lang.backup_list_empty,
@@ -89,7 +84,12 @@ export const subCommand: SubCommand = {
 							const icons = normalizeComponents(
 								entry.components ?? []
 							)
-								.map((c) => componentEmoji(client, c))
+								.map((c) =>
+									client.modules.backupPanels.componentEmoji(
+										client,
+										c
+									)
+								)
 								.join(" ");
 							return lang.backup_list_entry
 								.replace("${guildName}", entry.guildName)
@@ -111,7 +111,7 @@ export const subCommand: SubCommand = {
 								)
 								.concat(icons ? `\n${icons}` : "");
 						}),
-					footer: pageLabel(lang, page, pages),
+					footer: client.modules.uiCard.pageLabel(lang, page, pages),
 					signature
 				})
 		});

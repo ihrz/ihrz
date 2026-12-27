@@ -22,7 +22,6 @@
 import { Client, Message } from "discord.js";
 
 import { BotEvent } from "../../../types/event.js";
-import { getCachedGuildValue } from "../../core/modules/guildConfigCache.js";
 
 export const event: BotEvent = {
 	name: "messageCreate",
@@ -31,7 +30,7 @@ export const event: BotEvent = {
 			!message.guild ||
 			message.author.bot ||
 			!message.channel ||
-			(await getCachedGuildValue(
+			(await client.modules.guildConfigCache.getCachedGuildValue(
 				`${message.guildId}.GUILD.GUILD_CONFIG.hey_reaction`
 			)) === false
 		)
@@ -50,9 +49,10 @@ export const event: BotEvent = {
 			"hi",
 			"hola"
 		];
-		const customReacts = await getCachedGuildValue(
-			`${message.guildId}.GUILD.REACT_MSG`
-		);
+		const customReacts =
+			await client.modules.guildConfigCache.getCachedGuildValue(
+				`${message.guildId}.GUILD.REACT_MSG`
+			);
 		const firstWord = message.content.split(" ")[0]?.toLowerCase();
 
 		if (customReacts) {

@@ -22,8 +22,6 @@
 import { ChatInputCommandInteraction, Client } from "discord.js";
 import { LanguageData } from "../../../../types/languageData.js";
 import { SubCommand } from "../../../../types/command.js";
-import { forgetMember } from "../../../core/modules/verification.js";
-import { notice, sendCard } from "../../../core/modules/uiCard.js";
 
 // The staff erase everything, a banned member's print included.
 export const subCommand: SubCommand = {
@@ -33,11 +31,14 @@ export const subCommand: SubCommand = {
 		lang: LanguageData
 	) => {
 		const user = interaction.options.getUser("member", true);
-		const erased = await forgetMember(interaction.guildId, user.id);
-		return sendCard(
+		const erased = await client.modules.verification.forgetMember(
+			interaction.guildId,
+			user.id
+		);
+		return client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			notice(
+			client.modules.uiCard.notice(
 				erased ? "success" : "info",
 				(erased
 					? lang.verify_forget_done

@@ -19,8 +19,6 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import hidden from "../../core/functions/maskLink.js";
-
 import { Client, Message } from "discord.js";
 import { BotEvent } from "../../../types/event.js";
 
@@ -37,7 +35,7 @@ export const event: BotEvent = {
 		if (message.content.length == 0) return;
 		if (message.content === "") return;
 
-		const message_content = hidden(message.content);
+		const message_content = client.func.maskLink(message.content);
 
 		await client.db.set(
 			`${message.guildId}.GUILD.SNIPE.${message.channel.id}`,

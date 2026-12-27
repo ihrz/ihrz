@@ -25,20 +25,7 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import {
-	getWarnConfig,
-	sanctionLabel,
-	setWarnConfig,
-	WARN_ACTIONS,
-	WARN_LIMITS,
-	WarnConfig
-} from "../../../core/modules/warnSystem.js";
+import { WarnConfig } from "../../../core/modules/warnSystem.js";
 
 // /mod warnconfig [threshold] [sanction] [duration] [expire-days]: changes
 // what is given, then shows the settings. Without options, only shows them.
@@ -62,14 +49,15 @@ export const subCommand: SubCommand = {
 				content: text.replace("${emoji_No}", e.No)
 			});
 
-		const config: WarnConfig = await getWarnConfig(interaction.guild);
+		const config: WarnConfig =
+			await client.modules.warnSystem.getWarnConfig(interaction.guild);
 		let changed = false;
 
 		if (expireDays !== null) {
 			if (
 				!Number.isInteger(expireDays) ||
 				expireDays < 0 ||
-				expireDays > WARN_LIMITS.expireDays
+				expireDays > client.modules.warnSystem.WARN_LIMITS.expireDays
 			)
 				return void (await fail(lang.warnconfig_err_expiry));
 			config.expireDays = expireDays;
@@ -80,7 +68,7 @@ export const subCommand: SubCommand = {
 			if (
 				!Number.isInteger(threshold) ||
 				threshold < 1 ||
-				threshold > WARN_LIMITS.count
+				threshold > client.modules.warnSystem.WARN_LIMITS.count
 			)
 				return void (await fail(lang.warnconfig_err_count));
 			const others = config.rules.filter((r) => r.count !== threshold);
@@ -88,7 +76,7 @@ export const subCommand: SubCommand = {
 				config.rules = others;
 			} else if (
 				sanction &&
-				WARN_ACTIONS.includes(
+				client.modules.warnSystem.WARN_ACTIONS.includes(
 					sanction as DatabaseStructure.WarnSanctionAction
 				)
 			) {
@@ -100,12 +88,16 @@ export const subCommand: SubCommand = {
 						: 0;
 					if (
 						!duration ||
-						duration < WARN_LIMITS.minTimeout ||
-						duration > WARN_LIMITS.maxTimeout
+						duration <
+							client.modules.warnSystem.WARN_LIMITS.minTimeout ||
+						duration >
+							client.modules.warnSystem.WARN_LIMITS.maxTimeout
 					)
 						return void (await fail(lang.warnconfig_err_duration));
 				}
-				if (others.length >= WARN_LIMITS.rules)
+				if (
+					others.length >= client.modules.warnSystem.WARN_LIMITS.rules
+				)
 					return void (await fail(lang.warnconfig_err_rules));
 				config.rules = [
 					...others,
@@ -120,7 +112,10 @@ export const subCommand: SubCommand = {
 		}
 
 		const saved = changed
-			? await setWarnConfig(interaction.guild, config)
+			? await client.modules.warnSystem.setWarnConfig(
+					interaction.guild,
+					config
+				)
 			: config;
 
 		const rules = saved.rules.length
@@ -131,17 +126,23 @@ export const subCommand: SubCommand = {
 								.replace("${count}", String(r.count))
 								.replace(
 									"${sanction}",
-									sanctionLabel(r, lang, interaction.guild!)
+									client.modules.warnSystem.sanctionLabel(
+										r,
+										lang,
+										interaction.guild!
+									)
 								)}`
 					)
 					.join("\n")
 			: lang.warnconfig_no_rules;
 
-		await sendCard(
+		await client.modules.uiCard.sendCard(
 			client,
 			interaction,
-			buildCard({
-				accent: changed ? ACCENT.success : ACCENT.info,
+			client.modules.uiCard.buildCard({
+				accent: changed
+					? client.modules.uiCard.ACCENT.success
+					: client.modules.uiCard.ACCENT.info,
 				emoji: e.Warn,
 				title: lang.warnconfig_title,
 				description: changed
@@ -163,7 +164,10 @@ export const subCommand: SubCommand = {
 					`${e.Ban_Hammer} **${lang.warnconfig_label_rules}**\n${rules}`,
 					`-# ${lang.warnconfig_hint}`
 				],
-				signature: await botSignature(client, interaction.guildId)
+				signature: await client.modules.uiCard.botSignature(
+					client,
+					interaction.guildId
+				)
 			})
 		);
 	}

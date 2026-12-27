@@ -28,8 +28,6 @@ import {
 	Message
 } from "discord.js";
 
-import { format } from "../../../core/functions/date_and_time.js";
-
 import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
 import { blacklistTable } from "../../../Events/client/ready.js";
@@ -167,7 +165,7 @@ export async function run_for_bot_owner(
 			new EmbedBuilder()
 				.setColor("#2E2EFE")
 				.setDescription(
-					`<@${user.id}> (${user.username})\n├─ ${userObj.createdAt !== undefined ? format(new Date(userObj.createdAt), "MMM DD YYYY") : lang.profil_unknown}\n├─ \`${userObj.reason || lang.blacklist_var_no_reason}\`\n├─ By ${userObj.owner || lang.profil_unknown}`
+					`<@${user.id}> (${user.username})\n├─ ${userObj.createdAt !== undefined ? client.func.date_and_time.format(new Date(userObj.createdAt), "MMM DD YYYY") : lang.profil_unknown}\n├─ \`${userObj.reason || lang.blacklist_var_no_reason}\`\n├─ By ${userObj.owner || lang.profil_unknown}`
 				)
 				.setFooter(
 					await client.func.displayBotName.footerBuilder(
@@ -246,7 +244,7 @@ export async function run_for_guild_owner(
 			new EmbedBuilder()
 				.setColor("#2E2EFE")
 				.setDescription(
-					`<@${user.id}> (${user.username})\n├─ ${userObj.createdAt !== undefined ? format(new Date(userObj.createdAt), "MMM DD YYYY") : lang.profil_unknown}\n├─ \`${userObj.reason || lang.blacklist_var_no_reason}\`\n├─ By ${userObj.owner || lang.profil_unknown}`
+					`<@${user.id}> (${user.username})\n├─ ${userObj.createdAt !== undefined ? client.func.date_and_time.format(new Date(userObj.createdAt), "MMM DD YYYY") : lang.profil_unknown}\n├─ \`${userObj.reason || lang.blacklist_var_no_reason}\`\n├─ By ${userObj.owner || lang.profil_unknown}`
 				)
 				.setFooter(
 					await client.func.displayBotName.footerBuilder(

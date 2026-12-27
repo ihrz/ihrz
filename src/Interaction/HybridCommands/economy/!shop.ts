@@ -31,15 +31,6 @@ import { LanguageData } from "../../../../types/languageData.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import { acquireEconomyLock } from "../../../core/modules/economyLock.js";
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload,
-	sendCard
-} from "../../../core/modules/uiCard.js";
-import { roleLines } from "../../../core/modules/economyCards.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -87,10 +78,13 @@ export const subCommand: SubCommand = {
 		const buyableRoles = buyableRolesArray; // buyableRolesArray.filter((role) => !baseData.ownedRoles?.includes(role.roleId));
 
 		const e = client.iHorizon_Emojis;
-		const signature = await botSignature(client, interaction.guildId);
+		const signature = await client.modules.uiCard.botSignature(
+			client,
+			interaction.guildId
+		);
 		const shopCard = () =>
-			buildCard({
-				accent: ACCENT.success,
+			client.modules.uiCard.buildCard({
+				accent: client.modules.uiCard.ACCENT.success,
 				title: lang.economy_shop_embed_title.replace(
 					"${guildName}",
 					interaction.guild!.name
@@ -115,7 +109,7 @@ export const subCommand: SubCommand = {
 					}
 				],
 				blocks: [
-					roleLines(
+					client.modules.economyCards.roleLines(
 						client,
 						Object.fromEntries(
 							buyableRoles.map(({ roleId, ...details }) => [
@@ -168,7 +162,7 @@ export const subCommand: SubCommand = {
 				selectMenu
 			);
 
-		const og_interaction = await sendCard(
+		const og_interaction = await client.modules.uiCard.sendCard(
 			client,
 			interaction,
 			shopCard().addActionRowComponents(actionRow)
@@ -200,7 +194,7 @@ export const subCommand: SubCommand = {
 				return;
 			}
 
-			const releaseLock = acquireEconomyLock(
+			const releaseLock = client.modules.economyLock.acquireEconomyLock(
 				interaction.guildId!,
 				interaction.member.id
 			);
@@ -293,7 +287,9 @@ export const subCommand: SubCommand = {
 				);
 			await og_interaction
 				.edit(
-					cardPayload(shopCard().addActionRowComponents(row)) as never
+					client.modules.uiCard.cardPayload(
+						shopCard().addActionRowComponents(row)
+					) as never
 				)
 				.catch(() => undefined);
 		});
