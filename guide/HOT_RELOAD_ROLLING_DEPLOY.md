@@ -112,7 +112,7 @@ pattern*; it does not make stateful code reloadable.
 
 Smallest, most robust, covers everything. Mostly already present.
 
-1. **Trigger** — an owner `/deploy` (main-shard command) sends `client.shard.send({ op: "deploy", rev })` to the manager; the manager adds a `shard.on("message")` handler (new — none today). *Or* a host-side orchestrator script signals the manager. The manager must obtain the new code **first**: `git pull` → rebuild bundle (`buildShardBundle()`), *then* respawn.
+1. **Trigger — a `production`-branch watcher (chosen).** The `dev → production` merge IS the deploy signal: a watcher on the bot host polls `origin/production` (`git fetch` + SHA compare, ~30 s) or takes a GitLab push webhook on `production`. On a new commit it runs the pipeline: `git fetch` → reset to the new production SHA → classify the diff (`needingHardReset`, §7) → rebuild bundle if needed (`buildShardBundle()`) → rolling restart (hard) or `broadcast(reload:soft)` (soft) → write the deploy status. Guards: act on `production` only, never redeploy the same SHA, one deploy at a time (lock), and bail (no deploy, log it) if the build fails. Runs in the manager process, or a sidecar that signals the manager over the IPC channel. **Deploy status log ("did it go well"):** each deploy records `{at, from, to, mode: hard|soft, changed:[categories], shards:[{id, outcome: restarted|resumed|failed, musicSurvived}], durationMs, result: ok|failed, error?}` — mirror the release-notifier status board exactly (the bot writes `metas/deploy_status` → a gateway `dash_deploy.rs` read route → an owners-only dashboard page, like Settings › Release notes), so a bad deploy is visible per-shard immediately.
 2. **Staggered respawn** — use discord.js built-in `manager.respawnAll({ shardDelay, respawnDelay, timeout })` (respawns shards one by one). Each respawned shard is a fresh process and loads the new `dist/shard/bot.js`. `shardDelay` must exceed a shard's reconnect+`clientReady` time so only one shard is down at a time.
 3. **Music must survive the restart — required fix.** Today `audioNode.endResumingOnExit()` (`audioNode.ts:162-175`) **disables** Lavalink session resume on `SIGTERM`/`SIGINT` (players dropped). That is correct for a real shutdown but **wrong for a deploy**: we want the 30 s resume *armed* so the new shard process reconnects and `restoreMusicSessions` (`ready.ts:470`) picks the players back up. → Add a "deploy restart" signal (env var or a distinct signal) that **skips** `endResumingOnExit`, so a rolling deploy keeps music playing. This is the single most important behavioural change for Tier 1.
 4. **Drain (optional, nice-to-have)** — before kill, stop accepting new interactions on that shard and let in-flight ones finish; close the gatewayLink WS (`gatewayLink.ts`, no close hook today) and clear timers (`ready.ts`). Not strictly required (`shardShutdown.ts` already kills with a 10 s grace), but cleaner.
@@ -207,11 +207,12 @@ and collect acks; re-run `synchronizeCommands` if `needsDiscordSync` (main shard
 1. **Prod execution mode:** keep bundled prod (→ Tier 1 only) or move prod to
    source mode so Tier 2 works in production too? (Bundle is a startup/packaging
    optimization; source mode is slightly slower cold-start but enables hot-swap.)
-2. **Client surface shape:** a new `client.modules.*` namespace (recommended,
-   mirrors `client.func`), or fold modules into `client.func`?
-3. **Trigger:** in-band owner `/deploy` (needs the shard→manager channel) vs. a
-   host-side orchestrator script that pulls/rebuilds and signals the manager.
-4. **Codemod cadence:** one big automated pass over all 566 sites, or
-   folder-by-folder batches behind the warn→fail check?
+2. **Client surface shape:** ✅ RESOLVED — a new `client.modules.*` namespace
+   (accepted), mirroring `client.func`. Both now typed via `typeof import` (done).
+3. **Trigger:** ✅ RESOLVED — a `production`-branch watcher: the `dev → production`
+   merge IS the deploy signal (§5.1), plus the deploy status log.
+4. **Codemod cadence:** ✅ RESOLVED — one automated ts-morph pass (Part 1b: 315
+   files migrated, 47 flagged for manual handling); the enforcing
+   `check:client-imports` lands once the flagged files are cleared.
 5. **Stateful denylist ownership:** hand-maintained list vs. a marker/export
    convention in each `core/modules/*` file (`export const HOT_SWAP = false`).
