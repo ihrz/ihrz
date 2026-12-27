@@ -29,19 +29,8 @@ import {
 	ButtonStyle,
 	ActionRowBuilder
 } from "discord.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import { sendLogCard } from "../../../core/modules/logCard.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
-import { generatePassword } from "../../../core/functions/random.js";
-import maskLink from "../../../core/functions/maskLink.js";
 import { tempTable } from "../../../Events/client/ready.js";
-import {
-	confessionCard,
-	confessionPanelPayload,
-	isConfessionBanned,
-	pruneConfessions,
-	repairConfessionList
-} from "../../../core/modules/confessionManager.js";
 
 export default async function (interaction: ButtonInteraction<"cached">) {
 	/**
@@ -68,7 +57,12 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		interaction.guildId
 	);
 
-	if (isConfessionBanned(allDataConfession, interaction.user.id)) {
+	if (
+		interaction.client.modules.confessionManager.isConfessionBanned(
+			allDataConfession,
+			interaction.user.id
+		)
+	) {
 		await interaction.reply({
 			content: lang.confession_banned_error,
 			flags: [1 << 6]
@@ -107,41 +101,42 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		return;
 	}
 
-	const submitInteraction = await iHorizonModalResolve(
-		{
-			customId: "selection_modal",
-			title: lang.confession_module_modal_title,
-			deferUpdate: true,
-			fields: [
-				{
-					customId: "case_name",
-					label: lang.confession_module_modal_components1_label,
-					placeHolder:
-						lang.confession_module_modal_components1_placeholder,
-					style: TextInputStyle.Paragraph,
-					required: true,
-					maxLength: 2500,
-					minLength: 2
-				},
-				{
-					type: "checkbox",
-					customId: "case_private",
-					label: lang.confession_module_modal_components2_label,
-					default: true
-				}
-			]
-		},
-		interaction
-	);
+	const submitInteraction =
+		await interaction.client.func.modalHelper.iHorizonModalResolve(
+			{
+				customId: "selection_modal",
+				title: lang.confession_module_modal_title,
+				deferUpdate: true,
+				fields: [
+					{
+						customId: "case_name",
+						label: lang.confession_module_modal_components1_label,
+						placeHolder:
+							lang.confession_module_modal_components1_placeholder,
+						style: TextInputStyle.Paragraph,
+						required: true,
+						maxLength: 2500,
+						minLength: 2
+					},
+					{
+						type: "checkbox",
+						customId: "case_private",
+						label: lang.confession_module_modal_components2_label,
+						default: true
+					}
+				]
+			},
+			interaction
+		);
 
 	if (!submitInteraction) return;
 
-	const name = maskLink(
+	const name = interaction.client.func.maskLink(
 		submitInteraction.fields.getTextInputValue("case_name")
 	);
 	// Ticked (the default): anonymous.
 	const view = submitInteraction.fields.getCheckbox("case_private");
-	const code = generatePassword({
+	const code = interaction.client.func.random.generatePassword({
 		length: 6,
 		numbers: true,
 		lowercase: true
@@ -158,13 +153,17 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 					})
 				)
 				.catch(() => undefined);
-	const card = confessionCard(interaction.client, lang, {
-		code,
-		text: name,
-		author: view ? null : { id: interaction.user.id, avatar },
-		thread: allDataConfession.thread === "yes",
-		at: Date.now()
-	});
+	const card = interaction.client.modules.confessionManager.confessionCard(
+		interaction.client,
+		lang,
+		{
+			code,
+			text: name,
+			author: view ? null : { id: interaction.user.id, avatar },
+			thread: allDataConfession.thread === "yes",
+			at: Date.now()
+		}
+	);
 	const msg = await (channel as BaseGuildTextChannel).send({
 		...card,
 		enforceNonce: true,
@@ -188,7 +187,10 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		}
 	}
 
-	await repairConfessionList(interaction.client, interaction.guildId);
+	await interaction.client.modules.confessionManager.repairConfessionList(
+		interaction.client,
+		interaction.guildId
+	);
 	await interaction.client.db.push(
 		`${interaction.guildId}.GUILD.CONFESSION.ALL_CONFESSIONS`,
 		{
@@ -201,7 +203,10 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		}
 	);
 
-	await pruneConfessions(interaction.client, interaction.guildId);
+	await interaction.client.modules.confessionManager.pruneConfessions(
+		interaction.client,
+		interaction.guildId
+	);
 
 	await submitInteraction
 		.followUp({
@@ -232,12 +237,13 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 
 	if (panelMessage && panelDeleted) {
 		// Rebuilt from the database (a card cannot be copied as an embed).
-		const panelPayload = await confessionPanelPayload(
-			interaction.client,
-			interaction.guild,
-			allDataConfession,
-			lang
-		);
+		const panelPayload =
+			await interaction.client.modules.confessionManager.confessionPanelPayload(
+				interaction.client,
+				interaction.guild,
+				allDataConfession,
+				lang
+			);
 
 		interaction.client.func.method
 			.channelSend(interaction.message, {
@@ -277,7 +283,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 			return;
 		}
 
-		await sendLogCard(
+		await interaction.client.modules.logCard.sendLogCard(
 			await client.func.logChannel.getLogChannel(
 				interaction.guild,
 				"confession"

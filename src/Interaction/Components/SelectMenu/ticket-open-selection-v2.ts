@@ -19,7 +19,6 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { CreateTicketChannelV2 } from "../../../core/modules/ticketsManager.js";
 import { StringSelectMenuInteraction } from "discord.js";
 
 // Menu of an advanced ticket panel. A deleted panel is answered there
@@ -27,5 +26,7 @@ import { StringSelectMenuInteraction } from "discord.js";
 export default async function (
 	interaction: StringSelectMenuInteraction<"cached">
 ) {
-	await CreateTicketChannelV2(interaction);
+	await interaction.client.modules.ticketsManager.CreateTicketChannelV2(
+		interaction
+	);
 }

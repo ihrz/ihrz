@@ -19,14 +19,17 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import {
-	TicketTranscript,
-	refuseIfTicketModuleDisabled
-} from "../../../core/modules/ticketsManager.js";
 import { ButtonInteraction } from "discord.js";
 
 export default async function (interaction: ButtonInteraction<"cached">) {
 	// Turned off: refused like the /ticket commands.
-	if (await refuseIfTicketModuleDisabled(interaction)) return;
-	await TicketTranscript(interaction);
+	if (
+		await interaction.client.modules.ticketsManager.refuseIfTicketModuleDisabled(
+			interaction
+		)
+	)
+		return;
+	await interaction.client.modules.ticketsManager.TicketTranscript(
+		interaction
+	);
 }

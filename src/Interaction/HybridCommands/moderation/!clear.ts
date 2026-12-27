@@ -20,12 +20,6 @@
 */
 
 import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
-import {
 	BaseGuildTextChannel,
 	ChatInputCommandInteraction,
 	Client,
@@ -38,10 +32,6 @@ import {
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
-import {
-	bulkClear,
-	selectMessagesToClear
-} from "../../../core/modules/moderationOps.js";
 
 export async function afterSent(
 	sent: Message,
@@ -60,7 +50,7 @@ export async function clearMessage(
 	lang: LanguageData
 ): Promise<void> {
 	try {
-		const count = await bulkClear(
+		const count = await interaction.client.modules.moderationOps.bulkClear(
 			interaction.channel as BaseGuildTextChannel,
 			body,
 			interaction.member?.user.id,
@@ -70,9 +60,9 @@ export async function clearMessage(
 		const e = client.iHorizon_Emojis;
 		const sent = await client.func.method.channelSend(
 			interaction,
-			cardPayload(
-				buildCard({
-					accent: ACCENT.success,
+			interaction.client.modules.uiCard.cardPayload(
+				interaction.client.modules.uiCard.buildCard({
+					accent: interaction.client.modules.uiCard.ACCENT.success,
 					emoji: e.Ticket_Trash,
 					title: lang.clear_card_title,
 					fields: [
@@ -92,7 +82,11 @@ export async function clearMessage(
 							value: `<@${interaction.member!.user.id}>`
 						}
 					],
-					signature: await botSignature(client, interaction.guildId)
+					signature:
+						await interaction.client.modules.uiCard.botSignature(
+							client,
+							interaction.guildId
+						)
 				})
 			)
 		);
@@ -128,11 +122,12 @@ export const subCommand: SubCommand = {
 
 		const channel = interaction.channel as BaseGuildTextChannel;
 
-		const selected = await selectMessagesToClear(
-			channel,
-			amount,
-			member?.id ?? null
-		);
+		const selected =
+			await client.modules.moderationOps.selectMessagesToClear(
+				channel,
+				amount,
+				member?.id ?? null
+			);
 
 		if (selected === null) {
 			await client.func.method.interactionSend(interaction, {

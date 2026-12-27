@@ -25,9 +25,7 @@ import {
 	GuildMember,
 	TextInputStyle
 } from "discord.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
 import { tempTable } from "../../../Events/client/ready.js";
-import maskLink from "../../../core/functions/maskLink.js";
 
 export default async function (interaction: ButtonInteraction<"cached">) {
 	const result = await interaction.client.db.get(
@@ -55,31 +53,32 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		await interaction.deferUpdate();
 		return;
 	} else {
-		const response = await iHorizonModalResolve(
-			{
-				customId: "modal",
-				title: lang.temporary_voice_modal_title,
-				deferUpdate: false,
-				fields: [
-					{
-						customId: "name",
-						label: lang.temporary_voice_name_button_menu_label,
-						style: TextInputStyle.Short,
-						required: true,
-						maxLength: 20,
-						minLength: 2
-					}
-				]
-			},
-			interaction
-		);
+		const response =
+			await interaction.client.func.modalHelper.iHorizonModalResolve(
+				{
+					customId: "modal",
+					title: lang.temporary_voice_modal_title,
+					deferUpdate: false,
+					fields: [
+						{
+							customId: "name",
+							label: lang.temporary_voice_name_button_menu_label,
+							style: TextInputStyle.Short,
+							required: true,
+							maxLength: 20,
+							minLength: 2
+						}
+					]
+				},
+				interaction
+			);
 
 		if (!response) return;
 
 		// The channel checked before the modal: the member may have moved since.
 		const channel = targetedChannel;
 		const name = response.fields.getTextInputValue("name");
-		channel?.setName(maskLink(name));
+		channel?.setName(interaction.client.func.maskLink(name));
 
 		await response.reply({
 			embeds: [

@@ -25,12 +25,6 @@ import {
 	PermissionFlagsBits
 } from "discord.js";
 
-import {
-	ACCENT,
-	botSignature,
-	buildCard,
-	cardPayload
-} from "../../../core/modules/uiCard.js";
 export default async function (interaction: ButtonInteraction<"cached">) {
 	if (
 		!interaction.memberPermissions.has(PermissionFlagsBits.ModerateMembers)
@@ -69,17 +63,20 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 	const lang = await interaction.client.func.getLanguageData(
 		interaction.guildId
 	);
-	const card = buildCard({
-		accent: ACCENT.neutral,
+	const card = interaction.client.modules.uiCard.buildCard({
+		accent: interaction.client.modules.uiCard.ACCENT.neutral,
 		emoji: interaction.client.iHorizon_Emojis.Ticket_User,
 		title: lang.userinfo_button_label,
 		thumbnail: user.displayAvatarURL({ forceStatic: false, size: 4096 }),
 		description: `<@${user.id}>\n[${user.username}](https://discordapp.com/users/${user.id})`,
-		signature: await botSignature(interaction.client, interaction.guildId)
+		signature: await interaction.client.modules.uiCard.botSignature(
+			interaction.client,
+			interaction.guildId
+		)
 	});
 
 	await interaction.reply({
-		...cardPayload(card),
+		...interaction.client.modules.uiCard.cardPayload(card),
 		flags: [MessageFlags.Ephemeral, MessageFlags.IsComponentsV2]
 	});
 }

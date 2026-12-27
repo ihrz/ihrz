@@ -26,16 +26,8 @@ import {
 	ButtonStyle,
 	TextInputStyle
 } from "discord.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
-import { sendLogCard } from "../../../core/modules/logCard.js";
-import maskLink from "../../../core/functions/maskLink.js";
 import { DatabaseStructure } from "../../../../types/database_structure.js";
 import { tempTable } from "../../../Events/client/ready.js";
-import {
-	confessionList,
-	confessionReplyCard,
-	isConfessionBanned
-} from "../../../core/modules/confessionManager.js";
 
 export default async function (interaction: ButtonInteraction<"cached">) {
 	const confessionId = interaction.customId.split("%")[1];
@@ -49,9 +41,9 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 	if (allDataConfession?.disable) return;
 
 	// Deleted, or never recorded: said before the form is opened.
-	const confessionData = confessionList(
-		allDataConfession?.ALL_CONFESSIONS
-	).find((x) => x.code === confessionId);
+	const confessionData = interaction.client.modules.confessionManager
+		.confessionList(allDataConfession?.ALL_CONFESSIONS)
+		.find((x) => x.code === confessionId);
 	if (!confessionData) {
 		await interaction.reply({
 			content: lang.confession_not_found.replace("${code}", confessionId),
@@ -60,7 +52,12 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		return;
 	}
 
-	if (isConfessionBanned(allDataConfession, interaction.user.id)) {
+	if (
+		interaction.client.modules.confessionManager.isConfessionBanned(
+			allDataConfession,
+			interaction.user.id
+		)
+	) {
 		await interaction.reply({
 			content: lang.confession_banned_error,
 			flags: [1 << 6]
@@ -91,29 +88,30 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		return;
 	}
 
-	const submitInteraction = await iHorizonModalResolve(
-		{
-			customId: "selection_modal",
-			title: lang.confession_module_modal_title,
-			deferUpdate: true,
-			fields: [
-				{
-					customId: "case_name",
-					label: lang.confession_module_modal_components1_label,
-					placeHolder:
-						lang.confession_module_modal_components1_placeholder,
-					style: TextInputStyle.Paragraph,
-					required: true,
-					maxLength: 2500,
-					minLength: 2
-				}
-			]
-		},
-		interaction
-	);
+	const submitInteraction =
+		await interaction.client.func.modalHelper.iHorizonModalResolve(
+			{
+				customId: "selection_modal",
+				title: lang.confession_module_modal_title,
+				deferUpdate: true,
+				fields: [
+					{
+						customId: "case_name",
+						label: lang.confession_module_modal_components1_label,
+						placeHolder:
+							lang.confession_module_modal_components1_placeholder,
+						style: TextInputStyle.Paragraph,
+						required: true,
+						maxLength: 2500,
+						minLength: 2
+					}
+				]
+			},
+			interaction
+		);
 
 	if (!submitInteraction) return;
-	const name = maskLink(
+	const name = interaction.client.func.maskLink(
 		submitInteraction.fields.getTextInputValue("case_name")
 	);
 
@@ -122,7 +120,14 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		.catch(() => null);
 
 	message?.thread
-		?.send(confessionReplyCard(interaction.client, lang, name, Date.now()))
+		?.send(
+			interaction.client.modules.confessionManager.confessionReplyCard(
+				interaction.client,
+				lang,
+				name,
+				Date.now()
+			)
+		)
 		.catch(() => undefined);
 
 	await tempTable.set(
@@ -146,7 +151,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 			return;
 		}
 
-		await sendLogCard(
+		await interaction.client.modules.logCard.sendLogCard(
 			await client.func.logChannel.getLogChannel(
 				interaction.guild,
 				"confession"

@@ -25,7 +25,6 @@ import {
 	GuildMember,
 	TextInputStyle
 } from "discord.js";
-import { iHorizonModalResolve } from "../../../core/functions/modalHelper.js";
 import { tempTable } from "../../../Events/client/ready.js";
 
 export default async function (interaction: ButtonInteraction<"cached">) {
@@ -55,24 +54,25 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		await interaction.deferUpdate();
 		return;
 	} else {
-		const response = await iHorizonModalResolve(
-			{
-				customId: "modal",
-				deferUpdate: false,
-				title: lang.temporary_voice_modal_title,
-				fields: [
-					{
-						customId: "name",
-						label: lang.temporary_voice_limit_button_menu_label,
-						style: TextInputStyle.Short,
-						required: true,
-						maxLength: 20,
-						minLength: 1
-					}
-				]
-			},
-			interaction
-		);
+		const response =
+			await interaction.client.func.modalHelper.iHorizonModalResolve(
+				{
+					customId: "modal",
+					deferUpdate: false,
+					title: lang.temporary_voice_modal_title,
+					fields: [
+						{
+							customId: "name",
+							label: lang.temporary_voice_limit_button_menu_label,
+							style: TextInputStyle.Short,
+							required: true,
+							maxLength: 20,
+							minLength: 1
+						}
+					]
+				},
+				interaction
+			);
 
 		if (!response) return;
 
