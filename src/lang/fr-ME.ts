@@ -3999,6 +3999,8 @@ export default {
 		"✅ Le module Blogger a été **activé**. Les flux RSS seront surveillés.",
 	blogger_config_status_disabled:
 		"❌ Le module Blogger a été **désactivé**. Les flux RSS ne seront pas surveillés.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => Le titre de l'article\n{articleAuthor} => L'auteur de l'article\n{articleLink} => Le lien de l'article\n{blogName} => Le nom du blog",
 	blogger_read_article: "Lire l’article",
 	blogger_blog_add_invalid_channel:
 		"Type de canal invalide. Veuillez sélectionner un canal textuel.",

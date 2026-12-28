@@ -3718,6 +3718,8 @@ export default {
 		"✅ 블로거 모듈을 **사용**하도록 설정했어요. RSS 피드를 모니터링해요.",
 	blogger_config_status_disabled:
 		"❌ 블로거 모듈을 **사용 안 함**으로 설정했어요. RSS 피드를 더 이상 모니터링하지 않아요.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => 글의 제목\n{articleAuthor} => 글의 작성자\n{articleLink} => 글의 링크\n{blogName} => 블로그 이름",
 	blogger_read_article: "글 읽기",
 	blogger_blog_add_invalid_channel:
 		"잘못된 채널 유형이에요. 텍스트 채널을 선택해 주세요.",

@@ -3181,6 +3181,8 @@ export default {
 		"✅ Модуль Blogger **увімкнено**. RSS-стрічки відстежуватимуться.",
 	blogger_config_status_disabled:
 		"❌ Модуль Blogger **вимкнено**. RSS-стрічки не відстежуватимуться.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => Назва статті\n{articleAuthor} => Автор статті\n{articleLink} => Посилання на статтю\n{blogName} => Назва блогу",
 	blogger_read_article: "Читати статтю",
 	blogger_blog_add_invalid_channel:
 		"Неправильний тип каналу. Виберіть текстовий канал.",

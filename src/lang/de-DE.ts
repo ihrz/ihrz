@@ -3980,6 +3980,8 @@ export default {
 		"✅ Das Blogger-Modul wurde **aktiviert**. RSS-Feeds werden überwacht.",
 	blogger_config_status_disabled:
 		"❌ Das Blogger-Modul wurde **deaktiviert**. RSS-Feeds werden nicht überwacht.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => Der Titel des Artikels\n{articleAuthor} => Der Autor des Artikels\n{articleLink} => Der Link zum Artikel\n{blogName} => Der Name des Blogs",
 	blogger_read_article: "Artikel lesen",
 	blogger_blog_add_invalid_channel:
 		"Ungültiger Kanaltyp. Bitte wähle einen Textkanal aus.",

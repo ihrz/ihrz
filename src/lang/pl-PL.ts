@@ -3181,6 +3181,8 @@ export default {
 		"✅ Moduł Blogger został **włączony**. Kanały RSS będą monitorowane.",
 	blogger_config_status_disabled:
 		"❌ Moduł Blogger został **wyłączony**. Kanały RSS nie będą monitorowane.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => Tytuł artykułu\n{articleAuthor} => Autor artykułu\n{articleLink} => Link do artykułu\n{blogName} => Nazwa bloga",
 	blogger_read_article: "Czytaj artykuł",
 	blogger_blog_add_invalid_channel:
 		"Nieprawidłowy typ kanału. Wybierz kanał tekstowy.",

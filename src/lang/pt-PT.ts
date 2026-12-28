@@ -3911,6 +3911,8 @@ export default {
 		"✅ O módulo Blogger foi **ativado**. Os feeds RSS serão monitorizados.",
 	blogger_config_status_disabled:
 		"❌ O módulo Blogger foi **desativado**. Os feeds RSS não serão monitorizados.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => O título do artigo\n{articleAuthor} => O autor do artigo\n{articleLink} => O link do artigo\n{blogName} => O nome do blog",
 	blogger_read_article: "Ler artigo",
 	blogger_blog_add_invalid_channel:
 		"Tipo de canal inválido. Por favor, seleciona um canal de texto.",

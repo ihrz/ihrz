@@ -3957,6 +3957,8 @@ export default {
 		"✅ El módulo de Blogger ha sido **habilitado**. Se supervisarán las fuentes RSS.",
 	blogger_config_status_disabled:
 		"❌ El módulo de Blogger ha sido **deshabilitado**. No se supervisarán las fuentes RSS.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => El título del artículo\n{articleAuthor} => El autor del artículo\n{articleLink} => El enlace del artículo\n{blogName} => El nombre del blog",
 	blogger_read_article: "Leer artículo",
 	blogger_blog_add_invalid_channel:
 		"Tipo de canal no válido. Por favor selecciona un canal de texto.",

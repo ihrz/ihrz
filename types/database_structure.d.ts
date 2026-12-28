@@ -1156,6 +1156,8 @@ export namespace DatabaseStructure {
 
 	interface BloggerSchema {
 		enabled: boolean;
+		/** Custom message of a new article; absent = the default one, in the server's language. */
+		message?: string;
 		blogs: BloggerBlogSchema[];
 		lastArticleNotified: BloggerLastNotifiedArticles[];
 	}

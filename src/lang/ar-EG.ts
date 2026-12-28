@@ -3669,6 +3669,8 @@ export default {
 		"✅ تم **تفعيل** وحدة المدونة. سيتم مراقبة موجزات RSS.",
 	blogger_config_status_disabled:
 		"❌ تم **تعطيل** وحدة المدونة. لن يتم مراقبة موجزات RSS.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => عنوان المقال\n{articleAuthor} => كاتب المقال\n{articleLink} => رابط المقال\n{blogName} => اسم المدونة",
 	blogger_read_article: "اقرأ المقال",
 	blogger_blog_add_invalid_channel:
 		"نوع القناة غير صالح. يرجى اختيار قناة نصية.",

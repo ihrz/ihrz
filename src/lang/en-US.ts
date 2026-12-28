@@ -3829,6 +3829,8 @@ const enUS = {
 		"✅ Blogger module has been **enabled**. RSS feeds will be monitored.",
 	blogger_config_status_disabled:
 		"❌ Blogger module has been **disabled**. RSS feeds will not be monitored.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => The title of the article\n{articleAuthor} => The author of the article\n{articleLink} => The link of the article\n{blogName} => The name of the blog",
 	blogger_read_article: "Read Article",
 	blogger_blog_add_invalid_channel:
 		"Invalid channel type. Please select a text channel.",
