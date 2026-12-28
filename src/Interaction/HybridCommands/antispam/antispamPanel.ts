@@ -203,6 +203,19 @@ export async function openAntispamPanel(
 		}
 	];
 
+	// One custom emoji per setting, shown on the menu option and its card field.
+	const choiceEmoji: Record<string, string> = {
+		Enabled: e.GreenTick,
+		ignoreBots: e.Slash_Bot_Badge,
+		punishment_type: e.Ban_Hammer,
+		punishTime: e.Timer,
+		removeMessages: e.Ticket_Trash,
+		maxInterval: e.Timer,
+		Threshold: e.Ticket_List,
+		BYPASS_ROLES: e.Ticket_Role,
+		BYPASS_CHANNELS: e.Ticket_Hash
+	};
+
 	// The value shown for each choice, in the same order.
 	const shown: string[] = choices.map((content) => {
 		let value: string = "";
@@ -316,7 +329,15 @@ export async function openAntispamPanel(
 	const select = new StringSelectMenuBuilder()
 		.setCustomId("antispam-select-config")
 		.setPlaceholder(lang.help_select_menu)
-		.addOptions(choices);
+		.addOptions(
+			choices.map((c) =>
+				new StringSelectMenuOptionBuilder()
+					.setLabel(c.label)
+					.setDescription(c.description)
+					.setValue(c.value)
+					.setEmoji(choiceEmoji[c.value])
+			)
+		);
 
 	const button = new ButtonBuilder()
 		.setStyle(ButtonStyle.Success)
@@ -331,20 +352,20 @@ export async function openAntispamPanel(
 	const presetSelect = new StringSelectMenuBuilder()
 		.setCustomId("antispam-select-preset")
 		.setPlaceholder(lang.antispam_manage_selectstring_preset_label)
-		.addOptions([
-			{
-				label: lang.antispam_manage_preset_level1_name,
-				value: "chill"
-			},
-			{
-				label: lang.antispam_manage_preset_level2_name,
-				value: "guard"
-			},
-			{
-				label: lang.antispam_manage_preset_level3_name,
-				value: "extreme"
-			}
-		]);
+		.addOptions(
+			new StringSelectMenuOptionBuilder()
+				.setLabel(lang.antispam_manage_preset_level1_name)
+				.setValue("chill")
+				.setEmoji(e.Unlock),
+			new StringSelectMenuOptionBuilder()
+				.setLabel(lang.antispam_manage_preset_level2_name)
+				.setValue("guard")
+				.setEmoji(e.AuthRestore_Shield),
+			new StringSelectMenuOptionBuilder()
+				.setLabel(lang.antispam_manage_preset_level3_name)
+				.setValue("extreme")
+				.setEmoji(e.Ban_Hammer)
+		);
 
 	// What sits under the card: the main menu and buttons, the preset
 	// menu alone, or the main menu with a second menu for one value.
@@ -362,6 +383,7 @@ export async function openAntispamPanel(
 			title: lang.antispam_manage_embed_title,
 			thumbnail: guildIcon,
 			fields: choices.map((content, x) => ({
+				emoji: choiceEmoji[content.value],
 				label: content.label,
 				value: shown[x]
 			})),
@@ -664,10 +686,12 @@ export async function openAntispamPanel(
 					.addOptions(
 						new StringSelectMenuOptionBuilder()
 							.setLabel(lang.var_yes)
-							.setValue("antispam-manage-yes"),
+							.setValue("antispam-manage-yes")
+							.setEmoji(e.GreenTick),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(lang.var_no)
 							.setValue("antispam-manage-no")
+							.setEmoji(e.AuthRestore_Cross)
 					);
 				await refresh();
 
@@ -714,15 +738,18 @@ export async function openAntispamPanel(
 					.addOptions(
 						new StringSelectMenuOptionBuilder()
 							.setLabel(lang.setjoinroles_var_perm_ban_members)
-							.setValue("antispam-manage-ban"),
+							.setValue("antispam-manage-ban")
+							.setEmoji(e.Ban_Hammer),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(lang.setjoinroles_var_perm_kick_members)
-							.setValue("antispam-manage-kick"),
+							.setValue("antispam-manage-kick")
+							.setEmoji(e.Guilty),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								lang.antispam_manage_select_menu_punish_mute_label
 							)
 							.setValue("antispam-manage-mute")
+							.setEmoji(e.Mute)
 					);
 				await refresh();
 
