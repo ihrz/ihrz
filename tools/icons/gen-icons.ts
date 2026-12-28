@@ -55,7 +55,14 @@ const ICONS: Record<string, string> = {
 	AntiSpam_Chill: "leaf",
 	AntiSpam_Guard: "shield",
 	AntiSpam_Extreme: "flame",
-	AntiSpam_Shield: "shield-alert"
+	AntiSpam_Shield: "shield-alert",
+	AntiSpam_Spam: "message-square-warning",
+	AntiSpam_Mention: "at-sign",
+	AntiSpam_Link: "link",
+	AntiSpam_Invite: "user-plus",
+	AntiSpam_Telegram: "send",
+	AntiSpam_Refresh: "refresh-cw",
+	AntiSpam_Back: "arrow-left"
 };
 
 /** The inner markup of a Lucide 24×24 SVG (its paths/shapes). */
