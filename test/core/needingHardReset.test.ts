@@ -50,7 +50,13 @@ describe("needingHardReset classifier", () => {
 	});
 
 	test("build / config / root files are hard", () => {
-		for (const p of ["package.json", "bun.lock", "tsconfig.json", ".env", "scripts/foo.ts"]) {
+		for (const p of [
+			"package.json",
+			"bun.lock",
+			"tsconfig.json",
+			".env",
+			"scripts/foo.ts"
+		]) {
 			expect(classifyPath(p).hard, p).toBe(true);
 		}
 	});
@@ -109,11 +115,18 @@ describe("needingHardReset classifier", () => {
 
 	test("touchesCommands flags command-shape categories only", () => {
 		expect(
-			needingHardReset(["src/Interaction/SlashCommands/security/!panel.ts"]).touchesCommands
+			needingHardReset([
+				"src/Interaction/SlashCommands/security/!panel.ts"
+			]).touchesCommands
 		).toBe(true);
-		expect(needingHardReset(["src/Events/guildCreate.ts"]).touchesCommands).toBe(false);
 		expect(
-			needingHardReset(["src/core/functions/prefix.ts", "src/Events/ready.ts"]).touchesCommands
+			needingHardReset(["src/Events/guildCreate.ts"]).touchesCommands
+		).toBe(false);
+		expect(
+			needingHardReset([
+				"src/core/functions/prefix.ts",
+				"src/Events/ready.ts"
+			]).touchesCommands
 		).toBe(false);
 	});
 

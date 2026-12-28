@@ -97,14 +97,20 @@ export function classifyPath(rawPath: string): PathClass {
 	// Anything outside src/ is build/config/root (package.json, bun.lockb,
 	// tsconfig, .env, scripts, docs…): a hard reset, to be safe.
 	if (!path.startsWith("src/")) {
-		return { path, hard: true, category: null, reason: "non-src (build/config/root) file" };
+		return {
+			path,
+			hard: true,
+			category: null,
+			reason: "non-src (build/config/root) file"
+		};
 	}
 	const rel = path.slice("src/".length);
 
 	for (const spec of EXPORT_SPECS) {
 		const underRoot = rel === spec.root || rel.startsWith(`${spec.root}/`);
 		if (!underRoot) continue;
-		const relToRoot = rel === spec.root ? "" : rel.slice(spec.root.length + 1);
+		const relToRoot =
+			rel === spec.root ? "" : rel.slice(spec.root.length + 1);
 		// A file under the root that the loader does NOT pick up (a `!`-template,
 		// a nested non-command file, a README): not this category — keep looking,
 		// then fall through to core/infra.
@@ -123,15 +129,30 @@ export function classifyPath(rawPath: string): PathClass {
 			};
 		}
 		if (HOT_CATEGORIES.has(spec.name)) {
-			return { path, hard: false, category: spec.name, reason: `${spec.name} (hot-swappable leaf)` };
+			return {
+				path,
+				hard: false,
+				category: spec.name,
+				reason: `${spec.name} (hot-swappable leaf)`
+			};
 		}
-		return { path, hard: true, category: spec.name, reason: `${spec.name} (not hot-swappable)` };
+		return {
+			path,
+			hard: true,
+			category: spec.name,
+			reason: `${spec.name} (not hot-swappable)`
+		};
 	}
 
 	// Under src/ but not a loaded leaf: index.ts, standalone.ts, core/bot.ts,
 	// core/core.ts, core/handlers/*, core/database/*, the Client construction,
 	// this file, types… — all hard.
-	return { path, hard: true, category: null, reason: "core/infra (not a loaded leaf)" };
+	return {
+		path,
+		hard: true,
+		category: null,
+		reason: "core/infra (not a loaded leaf)"
+	};
 }
 
 export interface DeployClass {
@@ -152,5 +173,11 @@ export function needingHardReset(changedPaths: readonly string[]): DeployClass {
 	const touchesCommands = items.some(
 		(i) => i.category !== null && COMMAND_CATEGORIES.has(i.category)
 	);
-	return { hard: hardPaths.length > 0, items, hardPaths, swapPaths, touchesCommands };
+	return {
+		hard: hardPaths.length > 0,
+		items,
+		hardPaths,
+		swapPaths,
+		touchesCommands
+	};
 }
