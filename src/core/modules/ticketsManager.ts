@@ -548,13 +548,13 @@ async function CreateChannel(
 
 			const delete_ticket_button = new ButtonBuilder()
 				.setCustomId("t-embed-delete-ticket")
-				.setEmoji("🗑️")
+				.setEmoji(client.iHorizon_Emojis.AntiSpam_Trash)
 				.setLabel(lang.ticket_module_button_delete)
 				.setStyle(ButtonStyle.Danger);
 
 			const transcript_ticket_button = new ButtonBuilder()
 				.setCustomId("t-embed-transcript-ticket")
-				.setEmoji("📜")
+				.setEmoji(client.iHorizon_Emojis.AntiSpam_Transcript)
 				.setLabel(lang.ticket_module_button_transcript)
 				.setStyle(ButtonStyle.Primary);
 
@@ -977,7 +977,7 @@ async function CreateChannelV2(
 				row.addComponents(
 					new ButtonBuilder()
 						.setCustomId("t-embed-delete-ticket")
-						.setEmoji("🗑️")
+						.setEmoji(client.iHorizon_Emojis.AntiSpam_Trash)
 						.setLabel(lang.ticket_module_button_delete)
 						.setStyle(ButtonStyle.Danger)
 				);
@@ -987,7 +987,7 @@ async function CreateChannelV2(
 				row.addComponents(
 					new ButtonBuilder()
 						.setCustomId("t-embed-transcript-ticket")
-						.setEmoji("📜")
+						.setEmoji(client.iHorizon_Emojis.AntiSpam_Transcript)
 						.setLabel(lang.ticket_module_button_transcript)
 						.setStyle(ButtonStyle.Primary)
 				);

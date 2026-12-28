@@ -154,19 +154,19 @@ export const command: Command = {
 				.addOptions(
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.schedule_menu_choice_0)
-						.setEmoji("📝")
+						.setEmoji(client.iHorizon_Emojis.AntiSpam_Edit)
 						.setValue("create"),
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.schedule_menu_choice_1)
-						.setEmoji("🗑️")
+						.setEmoji(client.iHorizon_Emojis.AntiSpam_Trash)
 						.setValue("delete"),
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.schedule_menu_choice_2)
-						.setEmoji("⚠️")
+						.setEmoji(client.iHorizon_Emojis.AntiSpam_Warn)
 						.setValue("delete-all"),
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.schedule_menu_choice_3)
-						.setEmoji("📜")
+						.setEmoji(client.iHorizon_Emojis.AntiSpam_Transcript)
 						.setValue("list")
 				);
 			card.addActionRowComponents(

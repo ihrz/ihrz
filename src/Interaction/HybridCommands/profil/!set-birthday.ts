@@ -55,17 +55,17 @@ export const subCommand: SubCommand = {
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Secondary)
 				.setLabel(lang.profil_birthday_month_button_label)
-				.setEmoji("📅")
+				.setEmoji(client.iHorizon_Emojis.AntiSpam_Schedule)
 				.setCustomId("set_month"),
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Secondary)
 				.setLabel(lang.profil_birthday_day_button_label)
-				.setEmoji("📅")
+				.setEmoji(client.iHorizon_Emojis.AntiSpam_Schedule)
 				.setCustomId("set_day"),
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Secondary)
 				.setLabel(lang.profil_birthday_year_button_label)
-				.setEmoji("📅")
+				.setEmoji(client.iHorizon_Emojis.AntiSpam_Schedule)
 				.setCustomId("set_year"),
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Success)

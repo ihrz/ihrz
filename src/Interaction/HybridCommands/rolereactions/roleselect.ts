@@ -178,23 +178,23 @@ export const command: Command = {
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_add)
 					.setValue("add")
-					.setEmoji("🔹"),
+					.setEmoji(client.iHorizon_Emojis.AntiSpam_Plus),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_remove)
 					.setValue("remove")
-					.setEmoji("🔸"),
+					.setEmoji(client.iHorizon_Emojis.AntiSpam_Minus),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_change_placeholder)
 					.setValue("placeholder")
-					.setEmoji("🏷️"),
+					.setEmoji(client.iHorizon_Emojis.AntiSpam_Tag),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_save)
 					.setValue("save")
-					.setEmoji("💾"),
+					.setEmoji(client.iHorizon_Emojis.AntiSpam_Save),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_cancel)
 					.setValue("cancel")
-					.setEmoji("🚫")
+					.setEmoji(client.iHorizon_Emojis.AntiSpam_Cross)
 			);
 
 		const components: ActionRowBuilder<StringSelectMenuBuilder>[] = [

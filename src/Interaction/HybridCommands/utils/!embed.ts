@@ -691,95 +691,95 @@ class EmbedManager {
 							.setLabel(
 								this.lang.embed_placeholder_option_copy_embed
 							)
-							.setEmoji("📥")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Import)
 							.setValue("0"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_edit_title
 							)
-							.setEmoji("🖊")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Edit)
 							.setValue("1"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_delete_title
 							)
-							.setEmoji("💥")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Trash)
 							.setValue("2"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang
 									.embed_placeholder_option_edit_description
 							)
-							.setEmoji("💬")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Chat)
 							.setValue("3"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang
 									.embed_placeholder_option_delete_description
 							)
-							.setEmoji("📝")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Trash)
 							.setValue("4"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_edit_author
 							)
-							.setEmoji("🕵️")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Member)
 							.setValue("5"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_delete_author
 							)
-							.setEmoji("✂")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Trash)
 							.setValue("6"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang
 									.embed_placeholde_option_change_footer_image
 							)
-							.setEmoji("🖼️")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Image)
 							.setValue("7bis"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_edit_footer
 							)
-							.setEmoji("🔻")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Edit)
 							.setValue("7"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_delete_footer
 							)
-							.setEmoji("🔺")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Trash)
 							.setValue("8"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang
 									.embed_placeholder_option_edit_thumbnail
 							)
-							.setEmoji("🔳")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Image)
 							.setValue("9"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_edit_image
 							)
-							.setEmoji("🖼️")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Image)
 							.setValue("10"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_edit_titleurl
 							)
-							.setEmoji("🌐")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Globe)
 							.setValue("11"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_edit_color
 							)
-							.setEmoji("🎨")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Palette)
 							.setValue("12"),
 						new StringSelectMenuOptionBuilder()
 							.setLabel(
 								this.lang.embed_placeholder_option_delete_color
 							)
-							.setEmoji("🔵")
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Trash)
 							.setValue("13")
 					)
 			);
