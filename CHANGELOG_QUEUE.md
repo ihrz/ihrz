@@ -4,6 +4,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🎨 A fresh, cohesive look — one custom icon set everywhere
+
+- iHorizon's whole interface now shares **one custom icon pack**: a cohesive set of **pink badge icons** across every panel, menu, button, command reply and the **`/help` categories** — 80+ icons, all drawn in the same style
+- **`/antispam`** also became a **single Components V2 panel** (like `/automod` and `/protect`), with bypass roles and ignored channels folded right in
+- Discord's own badges, presence/status dots, Nitro/Boost, brand logos (Last.fm…) and reaction emojis are left untouched, so they still mean what they should
+
+---
+
 ## 🔑 API tokens — let an AI agent drive your dashboard, safely
 
 - Create **personal access tokens** from the web dashboard (*Settings › API tokens*) so an **AI agent or MCP client** can act on the dashboard API for you — no password, no session cookie
