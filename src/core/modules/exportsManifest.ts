@@ -72,7 +72,9 @@ function isCommandTreeFile(relativePath: string): boolean {
 	return file.endsWith(".ts") || file === "init.json";
 }
 
-const EXPORT_SPECS: ExportSpec[] = [
+// Exported so the rolling-deploy classifier (`src/core/needingHardReset.ts`)
+// maps a changed path to its category with the SAME rules the loaders use.
+export const EXPORT_SPECS: ExportSpec[] = [
 	{
 		name: "hybridCommands",
 		root: "Interaction/HybridCommands",

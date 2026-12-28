@@ -42,6 +42,7 @@ import {
 	whoAddedBot
 } from "../../src/core/modules/botAdditions.ts";
 import { event as tooNewAccount } from "../../src/Events/guildconfig/tooNewAccount.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const GUILD = "100000000000000001";
 const DISCORD_OWNER = "200000000000000001";
@@ -93,16 +94,18 @@ describe("bot blocker", () => {
 			user: { id: "999" },
 			db: { get: async () => true },
 			func: {
-				ownerHelper: { isGuildOwner },
-				method: { punish },
+                ...clientFunc(),
+                ownerHelper: { isGuildOwner },
+				method: { ...(clientFunc().method as Record<string, unknown>), punish },
 				getLanguageData: async () =>
 					new Proxy({}, { get: () => "text" }),
 				displayBotName: {
 					footerBuilder: async () => ({ text: "x" }),
 					footerAttachmentBuilder: async () => ({})
 				}
-			}
-		} as unknown as Client;
+			},
+            modules: clientModules()
+        } as unknown as Client;
 		globalThis.client = client;
 		return { client, member, ban, punish, guild, BOT };
 	}
@@ -169,8 +172,10 @@ describe("too-new account", () => {
 				set: async (key: string, value: unknown) => {
 					store.set(key, value);
 				}
-			}
-		} as unknown as Client;
+			},
+            modules: clientModules(),
+            func: clientFunc()
+        } as unknown as Client;
 		return { client, member, ban, kick };
 	}
 

@@ -29,6 +29,7 @@ import enUS from "../../src/lang/en-US.ts";
 import { Memory } from "../../src/core/database/driver/memory.ts";
 import { initTables, resetTables } from "../../src/core/database/tables.ts";
 import { subCommand } from "../../src/Interaction/SlashCommands/security/!panel.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 // /verify panel: the card is valid for every setting in every language, and a
 // change saves one field, never a role every member would gain powers from.
@@ -102,14 +103,16 @@ async function open(lang: typeof enUS, start: Record<string, unknown> = {}) {
 			}
 		},
 		func: {
-			displayBotName: {
+            ...clientFunc(),
+            displayBotName: {
 				footerBuilder: async () => ({ text: "iHorizon" })
 			},
 			ihorizon_logs: async (_: unknown, log: { description: string }) => {
 				logs.push(log.description);
 			},
 			method: {
-				interactionSend: async (_: unknown, p: typeof shown) => {
+                ...(clientFunc().method as Record<string, unknown>),
+                interactionSend: async (_: unknown, p: typeof shown) => {
 					shown = p;
 					return {
 						createMessageComponentCollector: () => ({
@@ -121,8 +124,9 @@ async function open(lang: typeof enUS, start: Record<string, unknown> = {}) {
 					};
 				}
 			}
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	const user = { id: OWNER, toString: () => `<@${OWNER}>` };
 	await subCommand.run(
 		client as never,

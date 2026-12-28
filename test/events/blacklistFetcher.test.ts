@@ -22,6 +22,7 @@
 import { expect, mock, test } from "bun:test";
 
 import { readyTables } from "../readyTables.ts";
+import * as memberArrival from "../../src/core/modules/memberArrival.ts";
 
 const globalList: Record<string, unknown> = {};
 
@@ -55,7 +56,8 @@ function setup(serverList: Record<string, unknown>) {
 	};
 	const client = {
 		func: { getLanguageData: async () => lang },
-		db: { get: async (key: string) => serverList[key] ?? null }
+		db: { get: async (key: string) => serverList[key] ?? null },
+		modules: { memberArrival }
 	};
 	const member = {
 		id: USER,

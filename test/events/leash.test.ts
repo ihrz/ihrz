@@ -23,6 +23,7 @@ import { expect, test } from "bun:test";
 import type { Client, VoiceState } from "discord.js";
 
 import { event } from "../../src/Events/utils/leashModule.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const MIN = 60_000;
 
@@ -36,8 +37,10 @@ function setup(leashes: unknown[], config?: unknown) {
 				store.set(key, value);
 			}
 		},
-		timeCalculator: { to_ms: () => 30 * MIN }
-	} as unknown as Client;
+		timeCalculator: { to_ms: () => 30 * MIN },
+        modules: clientModules(),
+        func: clientFunc()
+    } as unknown as Client;
 	const cache = new Map<string, unknown>();
 	const guild = { id: "g", members: { cache } };
 	const moves: string[] = [];

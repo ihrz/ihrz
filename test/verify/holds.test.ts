@@ -47,6 +47,7 @@ import {
 import { event as leaveEvent } from "../../src/Events/verify/verifyMemberLeave.ts";
 import { event as banEvent } from "../../src/Events/verify/verifyBanAdd.ts";
 import { G, LOG, world, type WorldOptions } from "./world.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 // Members held for the staff (H_) and the daily counts (S_): a hold is kept
 // for every way a verification can wait for the staff, and goes as soon as
@@ -240,10 +241,13 @@ describe("held members", () => {
 		// No client config is read: a server that turned the verification off
 		// keeps its holds until they are dropped like any other.
 		const leave = (id: string) =>
-			leaveEvent.run({} as never, { id, guild: { id: SERVER } });
+			leaveEvent.run({ modules: clientModules() } as never, {
+				id,
+				guild: { id: SERVER }
+			});
 		await leave(A);
 		await leave(B);
-		await banEvent.run({} as never, {
+		await banEvent.run({ modules: clientModules() } as never, {
 			guild: { id: SERVER },
 			user: { id: C }
 		});
@@ -293,7 +297,9 @@ describe("held members", () => {
 		await settleSubmission(G, A, "held", hold, null, now - 40 * DAY);
 		const client = {
 			guilds: { cache: new Map([[G, {}]]) },
-			db: { get: async () => ({ retentionDays: 30 }) }
+			db: { get: async () => ({ retentionDays: 30 }) },
+			modules: clientModules(),
+			func: clientFunc()
 		};
 		await sweepExpired(client as never, now);
 		expect(await holdOf(A)).toBeNull();

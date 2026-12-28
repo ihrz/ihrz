@@ -23,6 +23,7 @@ import { expect, test } from "bun:test";
 import { EventEmitter } from "node:events";
 
 import { openProtectPanel } from "../../src/Interaction/HybridCommands/protection/protectPanel.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const RULES = [
 	"webhook",
@@ -107,8 +108,9 @@ test("All rules: enable, set mode and sanction, then disable every rule", async 
 			{},
 			{ get: () => "<:icon:123456789012345678>" }
 		),
-		func: { method: { interactionSend: async () => message } }
-	} as never;
+		func: { ...clientFunc(), method: { interactionSend: async () => message } },
+        modules: clientModules()
+    } as never;
 	const interaction = {
 		guildId: "g",
 		member: { user: { id: "owner" } },

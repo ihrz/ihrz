@@ -22,6 +22,10 @@
 import { readyTables } from "../readyTables.ts";
 import { beforeEach, expect, mock, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
+import * as authRestoreHelperMod from "../../src/core/functions/authRestoreHelper.ts";
+import * as authRestoreImageMod from "../../src/core/modules/authRestoreImage.ts";
+import * as statsPageMod from "../../src/core/modules/statsPage.ts";
+import * as uiCardMod from "../../src/core/modules/uiCard.ts";
 
 mock.module("../../src/Events/client/ready.js", () => readyTables());
 
@@ -72,12 +76,18 @@ function fixture(options: {
 			set: async () => undefined
 		},
 		func: {
+			authRestoreHelper: authRestoreHelperMod,
 			method: {
 				interactionSend: async (
 					_i: unknown,
 					payload: { content?: string; flags?: unknown }
 				) => void sent.push(payload)
 			}
+		},
+		modules: {
+			authRestoreImage: authRestoreImageMod,
+			statsPage: statsPageMod,
+			uiCard: uiCardMod
 		}
 	};
 	const interaction = {

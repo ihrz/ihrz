@@ -25,6 +25,7 @@ import { DiscordAPIError, RESTJSONErrorCodes } from "discord.js";
 import { initTables, resetTables } from "../../src/core/database/tables.ts";
 import { GiveawayManager } from "../../src/core/modules/giveawaysManager.ts";
 import { GiveawayLook } from "../../src/core/modules/giveawayLook.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 const GUILD = "900000000000000001";
 const CHANNEL = "900000000000000002";
@@ -73,14 +74,16 @@ const channel = {
 	messages: { fetch: async () => message },
 	client: {
 		func: {
-			method: {
+            ...clientFunc(),
+            method: {
 				channelSend: async (_: unknown, p: Payload) => {
 					sent.push(p);
 					return message;
 				}
 			}
-		}
-	}
+		},
+        modules: clientModules()
+    }
 };
 
 beforeEach(async () => {
@@ -98,7 +101,8 @@ beforeEach(async () => {
 				key === `${GUILD}.GUILD.GIVEAWAY_CONFIG` ? look : null
 		},
 		func: {
-			method: {
+            ...clientFunc(),
+            method: {
 				reply: async (_: unknown, p: Payload) =>
 					void replies.push(plain(p))
 			},
@@ -112,8 +116,9 @@ beforeEach(async () => {
 					name: "footer_icon.png"
 				})
 			}
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	await initTables(
 		{
 			db: {

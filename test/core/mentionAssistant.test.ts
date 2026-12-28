@@ -58,6 +58,7 @@ const fakeClient = {
 		}
 	},
 	func: { prefix: { guildPrefix } },
+	modules: { mentionAssistant: assistant },
 	message_commands: new Map<string, unknown>([
 		["help", help],
 		["h", help]

@@ -55,6 +55,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 - **Music pauses when iHorizon is left alone** — when the last person leaves its voice channel the music pauses on its own, and resumes the moment someone comes back (a 24/7 session stays connected, it just pauses). The web dashboard, the Discord Activity and the now-playing panel button now reflect pause/resume live, including on phones
 - **`/help` autocompletes commands** — typing in `/help` now suggests matching commands as you go, shown with `/` for slash commands and your server's prefix for prefix-only commands
 - **`/profil`** — looking up your own profile, if you don't already have a public card, now shows a small card inviting you to claim your shareable **public profile card** at `discord.wf/@yourname` (your bio, your links and your stats), set up on the dashboard
+- **Deploy status (self-hosters)** — a new **Settings › Deploy** page (bot owners) follows iHorizon's production-branch rolling deploy live: the current state, the commit it moved from and to, how many shards restarted, how long it took and the recent deploys. For self-hosters who run the optional rolling-deploy watcher
 
 ---
 

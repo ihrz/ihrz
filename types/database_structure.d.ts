@@ -1428,6 +1428,36 @@ export namespace DatabaseStructure {
 	//   newsletter_fail_{v}.{id}    -> { code, at } (DMs closed: never retried)
 	//   newsletter_bl.{id}          -> true (unsubscribed from these DMs)
 	//   newsletter_status           -> NewsletterStatus (the dashboard's live view)
+	//   deploy_status               -> DeployStatus (rolling-deploy watcher, hot-reload Tier 1)
+
+	/**
+	 * Live state of the production-branch deploy watcher (hot-reload Tier 1,
+	 * guide/HOT_RELOAD_ROLLING_DEPLOY.md), written by the ShardingManager around
+	 * a rolling restart. Read by the gateway for the dashboard (bot owners).
+	 */
+	export interface DeployStatus {
+		state: "idle" | "deploying" | "ok" | "failed";
+		/** Short SHA before / after this deploy. */
+		from: string | null;
+		to: string | null;
+		startedAt: number | null;
+		finishedAt: number | null;
+		durationMs: number | null;
+		/** Shards respawned / total for this deploy. */
+		shards: { respawned: number; total: number } | null;
+		error: string | null;
+		/** Recent deploys, most recent first. */
+		history: DeployRun[];
+	}
+
+	export interface DeployRun {
+		at: number;
+		from: string;
+		to: string;
+		ok: boolean;
+		durationMs: number;
+		error?: string;
+	}
 
 	export type NewsletterPhase =
 		| "collecting" // reading the servers and their owners

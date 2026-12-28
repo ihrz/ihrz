@@ -32,6 +32,7 @@ import {
 	counterName,
 	COUNTERS
 } from "../../src/core/modules/memberCountManager.ts";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 // /membercount: one card for every counter, in every language; a change saves
 // that counter only and renames its channel at once.
@@ -117,7 +118,8 @@ async function open(
 			}
 		},
 		func: {
-			displayBotName: {
+            ...clientFunc(),
+            displayBotName: {
 				footerBuilder: async () => ({ text: "iHorizon" })
 			},
 			ihorizon_logs: async (_: unknown, log: { description: string }) => {
@@ -138,8 +140,9 @@ async function open(
 					};
 				}
 			}
-		}
-	};
+		},
+        modules: clientModules()
+    };
 	await command.run!(
 		client as never,
 		{ guild, guildId: GUILD, user } as never,

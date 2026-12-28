@@ -30,6 +30,7 @@ import {
 	PermissionFlagsBits,
 	PermissionsBitField
 } from "discord.js";
+import { clientModules, clientFunc } from "../clientDi.ts";
 
 mock.module("../../src/Events/client/ready.js", () => readyTables());
 
@@ -385,11 +386,13 @@ describe("tickets: the author's member menu", () => {
 			client: {
 				db: { get: async () => null },
 				func: {
-					getLanguageData: async () => ({
+                    ...clientFunc(),
+                    getLanguageData: async () => ({
 						ticket_select_user_not_author: "author only"
 					})
-				}
-			},
+				},
+                modules: clientModules()
+            },
 			reply: async (r: unknown) => void replies.push(r),
 			deferUpdate: async () => {
 				deferred = true;
@@ -416,14 +419,16 @@ describe("tickets: a disabled module and deleted panels", () => {
 			client: {
 				db: { get: async (key: string) => db[key] ?? null },
 				func: {
-					getLanguageData: async () => ({
+                    ...clientFunc(),
+                    getLanguageData: async () => ({
 						ticket_disabled_command: "disabled",
 						open_disabled_command: "open disabled",
 						ticket_panel_no_longer_exists: "gone",
 						ticket_select_user_not_author: "author only"
 					})
-				}
-			},
+				},
+                modules: clientModules()
+            },
 			reply: async (r: { content: string }) => void replies.push(r)
 		};
 	};
