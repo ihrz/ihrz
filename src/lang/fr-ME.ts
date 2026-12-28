@@ -778,7 +778,6 @@ export default {
 	andru_message:
 		'Andru est un collaborateur et développeur. "L\'homme à tout faire", il gère le marketing, la communauté...',
 
-
 	// /Irisweb
 	irisweb_message:
 		"😼Iris c ma seconde dev , jladore surtout sa chatte la miam , elle ma crée en version comme ca et pour ca je me soumet a elle❤️",
@@ -3903,6 +3902,7 @@ export default {
 		"Tous les rôles ci-dessous peuvent contourner le module antispam",
 
 	// /antispam bypass-roles
+	antispam_manage_ignored_channels_label: "Salons ignorés",
 	antispam_ignorechannels_embed_desc:
 		"Tous les messages envoyés dans l'un des canaux ci-dessous peuvent contourner le module antispam.",
 

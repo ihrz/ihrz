@@ -740,7 +740,6 @@ export default {
 	andru_message:
 		'Andruはコラボレーターであり開発者です。"何でも屋"として、マーケティング、コミュニティを管理しています...',
 
-
 	// /Irisweb
 	irisweb_message:
 		"😼ナヤウェブは私の2番目の開発者/貢献者 , ナヤウェブ x キサケイ ❤️",
@@ -3770,6 +3769,7 @@ export default {
 		"以下のすべてのロールはアンチスパムモジュールをバイパスできます",
 
 	// /antispam bypass-roles
+	antispam_manage_ignored_channels_label: "無視するチャンネル",
 	antispam_ignorechannels_embed_desc:
 		"以下のチャネルのいずれかに送信されたすべてのメッセージは、アンチスパムモジュールをバイパスできます。",
 

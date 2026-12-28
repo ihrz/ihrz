@@ -720,7 +720,6 @@ export default {
 	andru_message:
 		'Andru는 협력자이자 개발자예요. "만능 재주꾼"으로, 마케팅과 커뮤니티 등을 관리하고 있어요...',
 
-
 	// /Irisweb
 	irisweb_message:
 		"😼 IrisWeb은 저의 두 번째 개발자/기여자예요, IrisWeb x Kisakay ❤️",
@@ -3627,6 +3626,7 @@ export default {
 		"아래의 모든 역할은 스팸 방지 모듈을 우회할 수 있어요",
 
 	// /antispam bypass-roles
+	antispam_manage_ignored_channels_label: "무시되는 채널",
 	antispam_ignorechannels_embed_desc:
 		"아래 채널에서 보낸 메시지는 스팸 방지 모듈을 우회해요",
 

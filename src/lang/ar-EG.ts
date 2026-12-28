@@ -708,7 +708,6 @@ export default {
 	andru_message:
 		'أندرو هو متعاون ومطور. "الرجل المتعدد المهام"، يدير التسويق والمجتمع...',
 
-
 	// /Irisweb
 	irisweb_message: "😼 IrisWeb هو مطور/مساهم الثاني لي، IrisWeb x Kisakay ❤️",
 
@@ -3579,6 +3578,7 @@ export default {
 		"جميع الأدوار أدناه يمكنها تجاوز وحدة مكافحة السبام",
 
 	// /antispam bypass-roles
+	antispam_manage_ignored_channels_label: "القنوات المتجاهلة",
 	antispam_ignorechannels_embed_desc:
 		"جميع الرسائل المرسلة في أحد هذه القنوات أدناه يمكنها تجاوز وحدة مكافحة السبام",
 

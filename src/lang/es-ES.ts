@@ -764,7 +764,6 @@ export default {
 	andru_message:
 		'Andru es un colaborador y desarrollador. "El todoterreno", gestiona el marketing, la comunidad...',
 
-
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb es mi segundo desarrollador/contribuyente , IrisWeb x Kisakay ❤️",
@@ -3862,6 +3861,7 @@ export default {
 		"Todos los roles a continuación pueden omitir el módulo antispam",
 
 	// /antispam bypass-roles
+	antispam_manage_ignored_channels_label: "Canales ignorados",
 	antispam_ignorechannels_embed_desc:
 		"Todos los mensajes enviados en uno de los canales a continuación pueden omitir el módulo antispam.",
 

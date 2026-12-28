@@ -752,7 +752,6 @@ export default {
 	andru_message:
 		'Andru - сотрудник и разработчик. "Мастер на все руки", он управляет маркетингом, сообществом...',
 
-
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb - мой второй разработчик/соавтор , IrisWeb и Kisakay ❤️",
@@ -3773,6 +3772,7 @@ export default {
 		"Все роли ниже могут обойти модуль антиспама",
 
 	// /antispam bypass-roles
+	antispam_manage_ignored_channels_label: "Игнорируемые каналы",
 	antispam_ignorechannels_embed_desc:
 		"Все сообщения, отправленные в один из указанных ниже каналов, могут обходить модуль антиспама.",
 

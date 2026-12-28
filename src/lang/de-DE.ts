@@ -771,7 +771,6 @@ export default {
 	andru_message:
 		'Andru ist ein Mitarbeiter und Entwickler. "Das Mädchen für alles", er kümmert sich um Marketing, Community...',
 
-
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb ist meine zweite Entwicklerin/Zuträgerin , IrisWeb x Kisakay ❤️",
@@ -3886,6 +3885,7 @@ export default {
 		"Alle unten stehenden Rollen können das Antispam-Modul umgehen",
 
 	// /antispam bypass-roles
+	antispam_manage_ignored_channels_label: "Ignorierte Kanäle",
 	antispam_ignorechannels_embed_desc:
 		"Alle Nachrichten, die in einem der unten stehenden Kanäle gesendet werden, können das Antispam-Modul umgehen.",
 

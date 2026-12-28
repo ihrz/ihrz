@@ -3124,6 +3124,7 @@ export default {
 	antispam_manage_selectstring_preset_label: "Konfiguracje presetów",
 	antispan_bypassroles_embed_desc:
 		"Wszystkie poniższe role mogą omijać moduł antyspamowy",
+	antispam_manage_ignored_channels_label: "Ignorowane kanały",
 	antispam_ignorechannels_embed_desc:
 		"Wiadomości wysłane na dowolnym z poniższych kanałów omijają moduł antyspamowy",
 	header_h1_value: "Statystyki wiadomości użytkownika {author_username}",

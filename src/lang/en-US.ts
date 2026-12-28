@@ -732,7 +732,6 @@ const enUS = {
 	andru_message:
 		'Andru is a collaborator and developer. "The jack of all trades," he manages the marketing, the community...',
 
-
 	// /Irisweb
 	irisweb_message:
 		"😼 IrisWeb is my second developer/contributor, IrisWeb x Kisakay ❤️",
@@ -3738,6 +3737,7 @@ const enUS = {
 		"All of the roles below can bypass the antispam module",
 
 	// /antispam bypass-roles
+	antispam_manage_ignored_channels_label: "Ignored channels",
 	antispam_ignorechannels_embed_desc:
 		"Messages sent in any of the channels below bypass the antispam module",
 

@@ -3123,6 +3123,7 @@ export default {
 	antispam_manage_selectstring_preset_label: "Готові налаштування",
 	antispan_bypassroles_embed_desc:
 		"Усі ролі нижче можуть обійти модуль антиспаму",
+	antispam_manage_ignored_channels_label: "Ігноровані канали",
 	antispam_ignorechannels_embed_desc:
 		"Повідомлення, надіслані в будь-якому з наведених нижче каналів, оминають модуль антиспаму",
 	header_h1_value: "Статистика повідомлень {author_username}",

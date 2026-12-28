@@ -186,7 +186,7 @@ export async function openAntispamPanel(
 			wantedValueType: "number"
 		},
 		{
-			label: lang.setjoinroles_help_embed_fields_1_name,
+			label: lang.automod_panel_label_bypass,
 			description: lang.antispan_bypassroles_embed_desc,
 			value: "BYPASS_ROLES",
 			type: "roles",
@@ -194,7 +194,7 @@ export async function openAntispamPanel(
 			componentType: ComponentType.RoleSelect
 		},
 		{
-			label: lang.joinghostping_add_ok_embed_fields_name,
+			label: lang.antispam_manage_ignored_channels_label,
 			description: lang.antispam_ignorechannels_embed_desc,
 			value: "BYPASS_CHANNELS",
 			type: "channels",
@@ -208,12 +208,12 @@ export async function openAntispamPanel(
 		Enabled: e.GreenTick,
 		ignoreBots: e.Slash_Bot_Badge,
 		punishment_type: e.Ban_Hammer,
-		punishTime: e.Timer,
+		punishTime: e.Schedule,
 		removeMessages: e.Ticket_Trash,
-		maxInterval: e.Timer,
+		maxInterval: e.Schedule,
 		Threshold: e.Ticket_List,
 		BYPASS_ROLES: e.Ticket_Role,
-		BYPASS_CHANNELS: e.Ticket_Hash
+		BYPASS_CHANNELS: e.Backup_Channels
 	};
 
 	// The value shown for each choice, in the same order.
