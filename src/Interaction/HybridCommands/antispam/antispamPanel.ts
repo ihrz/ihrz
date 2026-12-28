@@ -658,7 +658,7 @@ export async function openAntispamPanel(
 							content:
 								lang.temporary_voice_limit_button_not_integer.replace(
 									"${emoji_No}",
-									client.iHorizon_Emojis.No
+									client.iHorizon_Emojis.AntiSpam_Cross
 								),
 							flags: [1 << 6]
 						});
