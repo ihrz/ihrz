@@ -55,6 +55,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 - **La musique se met en pause quand iHorizon reste seul** — quand la dernière personne quitte son salon vocal, la musique se met en pause toute seule, et reprend dès que quelqu'un revient (une session 24/7 reste connectée, elle se contente de mettre en pause). Le dashboard web, l'Activité Discord et le bouton du panneau « en cours » reflètent désormais la pause/reprise en direct, y compris sur téléphone
 - **`/help` complète les commandes** — en tapant dans `/help`, les commandes correspondantes sont suggérées au fil de la frappe, avec `/` pour les commandes slash et le préfixe de ton serveur pour les commandes préfixe
 - **`/profil`** — en consultant votre propre profil, si vous n'avez pas encore de carte publique, une petite carte vous invite désormais à réclamer votre **carte de profil publique** à partager sur `discord.wf/@votrepseudo` (votre bio, vos liens et vos stats), à configurer sur le dashboard
+- **État du déploiement (auto-hébergeurs)** — une nouvelle page **Réglages › Déploiement** (owners du bot) suit en direct le déploiement progressif d'iHorizon sur la branche production : l'état actuel, le commit de départ et d'arrivée, le nombre de shards redémarrés, la durée et les déploiements récents. Pour les auto-hébergeurs qui utilisent le watcher de déploiement optionnel
 
 ---
 
