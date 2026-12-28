@@ -62,7 +62,19 @@ const ICONS: Record<string, string> = {
 	AntiSpam_Invite: "user-plus",
 	AntiSpam_Telegram: "send",
 	AntiSpam_Refresh: "refresh-cw",
-	AntiSpam_Back: "arrow-left"
+	AntiSpam_Back: "arrow-left",
+	AntiSpam_Webhook: "webhook",
+	AntiSpam_Settings: "settings",
+	AntiSpam_Plus: "square-plus",
+	AntiSpam_Edit: "square-pen",
+	AntiSpam_Tag: "tag",
+	AntiSpam_Minus: "square-minus",
+	AntiSpam_Member: "user-round",
+	AntiSpam_Unban: "user-round-check",
+	AntiSpam_Crown: "crown",
+	AntiSpam_Server: "server",
+	AntiSpam_Folder: "folder",
+	AntiSpam_Warn: "triangle-alert"
 };
 
 /** The inner markup of a Lucide 24×24 SVG (its paths/shapes). */
