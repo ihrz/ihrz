@@ -41,6 +41,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ## ✨ Petits ajouts
 
+- **`/antispam`** — le panneau `/antispam manage` est maintenant une seule carte **Components V2** qui règle aussi les **rôles de contournement** et les **salons ignorés**, à côté des réglages anti-spam et des presets — toutes les options de l'anti-spam au même endroit
 - **AuthRestore** — le bouton **Vérifier** passe désormais par une page d'iHorizon avant Discord : l'écran d'autorisation de Discord est **toujours affiché**, et une vérification ne compte que dans le navigateur qui l'a lancée. Un lien copié ou fabriqué ne peut plus faire rejoindre un serveur à quelqu'un sans qu'il voie ce qu'il accepte. Les boutons déjà publiés continuent de marcher et passent au nouveau lien
 - **`/invites inviter [membre]`** — une carte montrant **qui a invité ce membre** (avec le code d'invitation) et **toutes les personnes qu'il a invitées** (le total et les premiers noms de la liste) ; sans membre, vous vous regardez vous-même
 - **`/custom avatar` et `/custom banner`** refusent désormais une image de plus de **10 Mo** avec un message clair, au lieu de laisser Discord rejeter l'envoi

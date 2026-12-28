@@ -24,11 +24,14 @@ import {
 	ButtonBuilder,
 	ButtonInteraction,
 	ButtonStyle,
+	ChannelSelectMenuBuilder,
+	ChannelType,
 	ChatInputCommandInteraction,
 	Client,
 	ComponentType,
 	ContainerBuilder,
 	Message,
+	RoleSelectMenuBuilder,
 	StringSelectMenuBuilder,
 	StringSelectMenuInteraction,
 	StringSelectMenuOptionBuilder,
@@ -122,7 +125,7 @@ export const subCommand: SubCommand = {
 			label: string;
 			description: string;
 			value: string;
-			type: "boolean" | "punish" | "number";
+			type: "boolean" | "punish" | "number" | "roles" | "channels";
 			componentType: ComponentType | "modal";
 			wantedValueType?: "time" | "number";
 		}[] = [
@@ -184,6 +187,22 @@ export const subCommand: SubCommand = {
 
 				componentType: "modal",
 				wantedValueType: "number"
+			},
+			{
+				label: lang.setjoinroles_help_embed_fields_1_name,
+				description: lang.antispan_bypassroles_embed_desc,
+				value: "BYPASS_ROLES",
+				type: "roles",
+
+				componentType: ComponentType.RoleSelect
+			},
+			{
+				label: lang.joinghostping_add_ok_embed_fields_name,
+				description: lang.antispam_ignorechannels_embed_desc,
+				value: "BYPASS_CHANNELS",
+				type: "channels",
+
+				componentType: ComponentType.ChannelSelect
 			}
 		];
 
@@ -191,6 +210,17 @@ export const subCommand: SubCommand = {
 		const shown: string[] = choices.map((content) => {
 			let value: string = "";
 			const inDb = baseData?.[content.value as AntiSpamOptionKey];
+
+			if (content.type === "roles") {
+				return Array.isArray(inDb) && inDb.length
+					? inDb.map((x) => `<@&${x}>`).join(", ")
+					: lang.setjoinroles_var_none;
+			}
+			if (content.type === "channels") {
+				return Array.isArray(inDb) && inDb.length
+					? inDb.map((x) => `<#${x}>`).join(", ")
+					: lang.setjoinroles_var_none;
+			}
 
 			switch (content.type) {
 				case "boolean":
@@ -256,6 +286,14 @@ export const subCommand: SubCommand = {
 					)
 						? `\`${client.timeCalculator.to_beautiful_string(value!.toString() + "ms", lang)}\``
 						: `\`⏲️ ${lang.setjoinroles_var_none}\``;
+				case "BYPASS_ROLES":
+					return (value as string[] | undefined)?.length
+						? (value as string[]).map((x) => `<@&${x}>`).join(", ")
+						: lang.setjoinroles_var_none;
+				case "BYPASS_CHANNELS":
+					return (value as string[] | undefined)?.length
+						? (value as string[]).map((x) => `<#${x}>`).join(", ")
+						: lang.setjoinroles_var_none;
 				default:
 					return `\`${value!.toString()}\``;
 			}
@@ -313,7 +351,12 @@ export const subCommand: SubCommand = {
 
 		// What sits under the card: the main menu and buttons, the preset
 		// menu alone, or the main menu with a second menu for one value.
-		let mode: "main" | "preset" | StringSelectMenuBuilder = "main";
+		let mode:
+			| "main"
+			| "preset"
+			| StringSelectMenuBuilder
+			| RoleSelectMenuBuilder
+			| ChannelSelectMenuBuilder = "main";
 
 		function render(): ContainerBuilder {
 			const card = client.modules.uiCard.buildCard({
@@ -327,7 +370,13 @@ export const subCommand: SubCommand = {
 				})),
 				signature
 			});
-			const row = <T extends StringSelectMenuBuilder | ButtonBuilder>(
+			const row = <
+				T extends
+					| StringSelectMenuBuilder
+					| ButtonBuilder
+					| RoleSelectMenuBuilder
+					| ChannelSelectMenuBuilder
+			>(
 				...components: T[]
 			) => new ActionRowBuilder<T>().addComponents(...components);
 
@@ -451,6 +500,93 @@ export const subCommand: SubCommand = {
 
 				const value = i.values[0];
 				const choicesGet = choices.find((x) => x.value === value);
+
+				if (choicesGet?.type === "roles") {
+					await i.deferUpdate();
+
+					select.setDisabled(false);
+					const current = Array.isArray(baseData.BYPASS_ROLES)
+						? baseData.BYPASS_ROLES
+						: [];
+					const roleSelect = new RoleSelectMenuBuilder()
+						.setCustomId("antispam-manage-bypass-roles")
+						.setPlaceholder(choicesGet.description)
+						.setMinValues(0)
+						.setMaxValues(20);
+					if (current.length) roleSelect.setDefaultRoles(current);
+					mode = roleSelect;
+					await refresh();
+
+					const response = await i.channel?.awaitMessageComponent({
+						componentType: ComponentType.RoleSelect,
+						filter: (m) =>
+							m.customId === "antispam-manage-bypass-roles",
+						time: 120_000
+					});
+
+					if (!response) return;
+
+					await response.deferUpdate();
+
+					baseData.BYPASS_ROLES = [...response.values];
+					show(
+						choicesGet.value,
+						response.values.length
+							? response.values.map((x) => `<@&${x}>`).join(", ")
+							: lang.setjoinroles_var_none
+					);
+					mode = "main";
+					await refresh();
+					return;
+				}
+
+				if (choicesGet?.type === "channels") {
+					await i.deferUpdate();
+
+					select.setDisabled(false);
+					const current = Array.isArray(baseData.BYPASS_CHANNELS)
+						? baseData.BYPASS_CHANNELS
+						: [];
+					const channelSelect = new ChannelSelectMenuBuilder()
+						.setCustomId("antispam-manage-ignore-channels")
+						.setPlaceholder(choicesGet.description)
+						.setChannelTypes([
+							ChannelType.GuildForum,
+							ChannelType.GuildMedia,
+							ChannelType.GuildText,
+							ChannelType.GuildCategory,
+							ChannelType.GuildStageVoice,
+							ChannelType.GuildVoice
+						])
+						.setMinValues(0)
+						.setMaxValues(25);
+					if (current.length)
+						channelSelect.setDefaultChannels(current);
+					mode = channelSelect;
+					await refresh();
+
+					const response = await i.channel?.awaitMessageComponent({
+						componentType: ComponentType.ChannelSelect,
+						filter: (m) =>
+							m.customId === "antispam-manage-ignore-channels",
+						time: 120_000
+					});
+
+					if (!response) return;
+
+					await response.deferUpdate();
+
+					baseData.BYPASS_CHANNELS = [...response.values];
+					show(
+						choicesGet.value,
+						response.values.length
+							? response.values.map((x) => `<#${x}>`).join(", ")
+							: lang.setjoinroles_var_none
+					);
+					mode = "main";
+					await refresh();
+					return;
+				}
 
 				if (choicesGet?.componentType === "modal") {
 					const result =
