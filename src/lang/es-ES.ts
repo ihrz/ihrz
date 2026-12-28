@@ -3488,6 +3488,18 @@ export default {
 	security_channel_command_work:
 		"${author}, has establecido el canal ${channel} para el módulo de seguridad.",
 
+	// /security captcha-mode
+	security_captcha_mode_channel:
+		"${author}, los captchas ahora se publican en el canal de verificación, a la vista de todos.",
+	security_captcha_mode_thread:
+		"${author}, cada nuevo miembro recibe ahora su captcha en un hilo privado de ${channel}, eliminado al superarlo o fallarlo.",
+	security_captcha_mode_no_channel:
+		"Elige primero el canal de verificación con `/security channel`.",
+	security_captcha_mode_bot_missing_perms:
+		"No puedo abrir hilos privados en ${channel}: me falta ${permissions} allí.",
+	security_captcha_mode_members_missing_perms:
+		"Los nuevos miembros aún no podrán responder: les falta ${permissions} en ${channel}.",
+
 	// Comando de Programación
 	// /programar
 

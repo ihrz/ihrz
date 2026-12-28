@@ -2840,6 +2840,16 @@ export default {
 	security_channel_not_admin: "Ви не є адміністратором!",
 	security_channel_command_work:
 		"${author}, ви встановили канал ${channel} для модуля безпеки!",
+	security_captcha_mode_channel:
+		"${author}, капчі тепер публікуються в каналі перевірки, їх бачать усі.",
+	security_captcha_mode_thread:
+		"${author}, тепер кожен новий учасник отримує капчу в приватній гілці в ${channel}, вона видаляється після успіху чи невдачі.",
+	security_captcha_mode_no_channel:
+		"Спочатку виберіть канал перевірки командою `/security channel`.",
+	security_captcha_mode_bot_missing_perms:
+		"Я не можу відкривати приватні гілки в ${channel}: мені там бракує ${permissions}.",
+	security_captcha_mode_members_missing_perms:
+		"Нові учасники поки не зможуть відповісти: їм бракує ${permissions} у ${channel}.",
 	schedule_menu_placeholder: "Що ви хочете зробити?",
 	schedule_menu_choice_0: "Створити розклад",
 	schedule_menu_choice_1: "Видалити розклад",

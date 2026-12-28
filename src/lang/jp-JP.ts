@@ -3413,6 +3413,18 @@ export default {
 	security_channel_command_work:
 		"${author} さん、セキュリティモジュールのチャンネルを ${channel} に設定しました！",
 
+	// /security captcha-mode
+	security_captcha_mode_channel:
+		"${author} さん、CAPTCHAは認証チャンネルに投稿され、全員に表示されるようになりました。",
+	security_captcha_mode_thread:
+		"${author} さん、新規メンバーごとに ${channel} のプライベートスレッドでCAPTCHAが表示され、成功または失敗すると削除されるようになりました。",
+	security_captcha_mode_no_channel:
+		"先に `/security channel` で認証チャンネルを選んでください。",
+	security_captcha_mode_bot_missing_perms:
+		"${channel} でプライベートスレッドを開けません。権限 ${permissions} が不足しています。",
+	security_captcha_mode_members_missing_perms:
+		"新規メンバーはまだ回答できません。${channel} で権限 ${permissions} が不足しています。",
+
 	// スケジュールコマンド
 	// /schedule
 

@@ -20,12 +20,16 @@
 */
 
 import {
+	AnyThreadChannel,
+	ChannelType,
 	SnowflakeUtil,
 	Client,
+	GuildBasedChannel,
 	GuildMember,
 	GuildTextBasedChannel,
 	Message,
-	PermissionsBitField
+	PermissionsBitField,
+	ThreadAutoArchiveDuration
 } from "discord.js";
 
 import logger from "../../core/logger.js";
@@ -41,6 +45,10 @@ import {
 	markCaptchaPending,
 	markRejected
 } from "../../core/modules/memberArrival.js";
+import {
+	createTicketThread,
+	missingThreadPermissions
+} from "../../core/modules/ticketThreads.js";
 
 /**
  * The join roles wait for the captcha, except the role the captcha removes
@@ -72,6 +80,38 @@ export async function givePendingRole(
 	await member.roles
 		.add(pendingRole, "[AutoRole] Assign role for new member")
 		.catch(() => null);
+}
+
+/**
+ * The member's own private thread (`/security captcha-mode`), or null when it
+ * can't be opened: the captcha is then posted in the channel, never skipped.
+ */
+async function openCaptchaThread(
+	channel: GuildBasedChannel,
+	member: GuildMember
+): Promise<AnyThreadChannel | null> {
+	try {
+		if (channel.type !== ChannelType.GuildText)
+			throw new Error("not a text channel");
+		const missing = missingThreadPermissions(channel);
+		if (missing.length > 0)
+			throw new Error(`missing ${missing.join(", ")}`);
+		return await createTicketThread(
+			channel,
+			member.user.username,
+			member.id,
+			[],
+			{
+				reason: "[Security] Captcha",
+				autoArchiveDuration: ThreadAutoArchiveDuration.OneHour
+			}
+		);
+	} catch (error) {
+		logger.warn(
+			`[Security] Captcha thread failed in ${member.guild.id}, posted in the channel: ${String(error)}`
+		);
+		return null;
+	}
 }
 
 const MAX_ATTEMPTS = 3;
@@ -107,6 +147,11 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 	markCaptchaPending(member);
 	await givePendingRole(client, member, baseData?.role2);
 	const { code, image } = await captcha();
+	// Opened before the countdown starts: it may wait for a rate limit.
+	const thread =
+		baseData?.captchaType === "thread"
+			? await openCaptchaThread(channel, member)
+			: null;
 	const joinedTimestamp = member.joinedTimestamp;
 	const expiresAt = Math.floor((Date.now() + COLLECTOR_TIMEOUT_MS) / 1000);
 
@@ -125,7 +170,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 	let msg: Message;
 
 	try {
-		msg = await (channel as GuildTextBasedChannel).send({
+		msg = await (thread ?? (channel as GuildTextBasedChannel)).send({
 			content: buildContent(MAX_ATTEMPTS),
 			files: [{ name: "captcha.png", attachment: image }],
 			enforceNonce: true,
@@ -135,10 +180,13 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 		logger.warn(
 			`[Security] Captcha send failed in ${member.guild.id}: ${String(error)}`
 		);
+		await thread?.delete().catch(() => {});
 		// No captcha after all: welcomed like on a server without one.
 		clearCaptchaPending(member);
 		return;
 	}
+
+	const cleanUp = () => (thread ?? msg).delete().catch(() => {});
 
 	let attemptsLeft = MAX_ATTEMPTS;
 	let passed = false;
@@ -162,7 +210,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			await member.roles
 				.remove(baseData?.role2, "[Security] Module")
 				.catch(() => {});
-			await msg.delete().catch(() => {});
+			await cleanUp();
 			// Now the join roles, role saver, welcome message, join DM…
 			await captchaPassed(member, baseData?.role2 ?? null).catch(
 				() => {}
@@ -195,6 +243,6 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			await current.kick(data.event_security_kick_reason).catch(() => {});
 		}
 
-		await msg.delete().catch(() => {});
+		await cleanUp();
 	});
 }

@@ -3282,6 +3282,18 @@ export default {
 	security_channel_command_work:
 		"${author}님, 보안 모듈의 채널을 ${channel}(으)로 설정했어요!",
 
+	// /security captcha-mode
+	security_captcha_mode_channel:
+		"${author}님, 이제 캡차가 인증 채널에 올라가고 모두에게 보여요.",
+	security_captcha_mode_thread:
+		"${author}님, 이제 새 멤버마다 ${channel}의 비공개 스레드에서 캡차를 받아요. 성공하거나 실패하면 스레드가 삭제돼요.",
+	security_captcha_mode_no_channel:
+		"먼저 `/security channel`로 인증 채널을 선택해 주세요.",
+	security_captcha_mode_bot_missing_perms:
+		"${channel}에서 비공개 스레드를 열 수 없어요. 저에게 ${permissions} 권한이 없어요.",
+	security_captcha_mode_members_missing_perms:
+		"새 멤버가 아직 답할 수 없어요. ${channel}에서 ${permissions} 권한이 없어요.",
+
 	// Schedule Command
 	// /schedule
 

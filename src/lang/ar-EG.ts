@@ -3241,6 +3241,18 @@ export default {
 	security_channel_command_work:
 		"${author}, لقد قمت بتعيين القناة إلى ${channel} لوحدة الأمان!",
 
+	// /security captcha-mode
+	security_captcha_mode_channel:
+		"${author}، تُنشر رموز التحقق الآن في قناة التحقق ويراها الجميع.",
+	security_captcha_mode_thread:
+		"${author}، يحصل كل عضو جديد الآن على رمز التحقق في سلسلة رسائل خاصة داخل ${channel}، وتُحذف بعد النجاح أو الفشل.",
+	security_captcha_mode_no_channel:
+		"اختر قناة التحقق أولاً باستخدام `/security channel`.",
+	security_captcha_mode_bot_missing_perms:
+		"لا يمكنني فتح سلاسل رسائل خاصة في ${channel}: تنقصني هناك ${permissions}.",
+	security_captcha_mode_members_missing_perms:
+		"لن يتمكن الأعضاء الجدد من الرد بعد: تنقصهم ${permissions} في ${channel}.",
+
 	// Schedule Command
 	// /schedule
 
