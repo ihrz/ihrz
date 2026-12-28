@@ -64,7 +64,7 @@ export const subCommand: SubCommand = {
 				content: (result.code === "bot_missing_permission"
 					? lang.unban_bot_dont_have_permission
 					: lang.unban_the_member_is_not_banned
-				).replace("${emoji_No}", client.iHorizon_Emojis.No)
+				).replace("${emoji_No}", client.iHorizon_Emojis.AntiSpam_Cross)
 			});
 			return;
 		}
@@ -76,22 +76,22 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.success,
-				emoji: e.Unlock,
+				emoji: e.AntiSpam_Unban,
 				title: lang.unban_card_title,
 				thumbnail: user?.displayAvatarURL({ size: 128 }),
 				fields: [
 					{
-						emoji: e.Ticket_User,
+						emoji: e.AntiSpam_Member,
 						label: lang.var_user,
 						value: `<@${userID}> (\`${userID}\`)`
 					},
 					{
-						emoji: e.Security,
+						emoji: e.AntiSpam_Shield,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					},
 					{
-						emoji: e.Paper,
+						emoji: e.AntiSpam_Paper,
 						label: lang.var_reason,
 						value: reason
 					}

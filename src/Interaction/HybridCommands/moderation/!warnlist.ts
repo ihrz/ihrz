@@ -61,7 +61,10 @@ export const subCommand: SubCommand = {
 		if (!allWarns || allWarns.length === 0) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.warnlist_no_data
-					.replace("${emoji_No}", client.iHorizon_Emojis.No)
+					.replace(
+						"${emoji_No}",
+						client.iHorizon_Emojis.AntiSpam_Cross
+					)
 					.replace("${member}", member?.toString() as string)
 			});
 			return;
@@ -98,7 +101,7 @@ export const subCommand: SubCommand = {
 			render: (page) =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.warning,
-					emoji: e.Warn,
+					emoji: e.AntiSpam_Warn,
 					title: lang.warnlist_card_title.replace(
 						"${user}",
 						member?.displayName ?? lang.var_unknown
@@ -118,7 +121,7 @@ export const subCommand: SubCommand = {
 							return [
 								`${expired ? "~~" : ""}**\`${x.id}\`** · ${x.reason}${expired ? `~~ · *${lang.warnlist_expired}*` : ""}`,
 								x.note
-									? `${e.Lock} *${lang.warn_label_note}* : ${x.note}`
+									? `${e.AntiSpam_Lock} *${lang.warn_label_note}* : ${x.note}`
 									: null,
 								`-# ${lang.utils_label_by} <@${x.authorID}> · <t:${at}:D> · <t:${at}:R>`
 							]

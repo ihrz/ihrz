@@ -67,7 +67,10 @@ export const subCommand: SubCommand = {
 
 		client.func.method.interactionSend(interaction, {
 			content: lang.skullboard_channel_command_ok
-				.replaceAll("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+				.replaceAll(
+					"${emoji_Yes}",
+					client.iHorizon_Emojis.AntiSpam_Check
+				)
 				.replaceAll("${channel}", channel.toString())
 				.replaceAll("${threshold}", baseData.threshold.toString())
 		});

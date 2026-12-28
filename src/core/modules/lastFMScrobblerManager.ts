@@ -189,7 +189,7 @@ export class LastFMScrobblerManager {
 	public getMissingConfigurationMessage(lang: LanguageData): string {
 		return lang.lastfm_module_not_configured.replaceAll(
 			"${emoji_No}",
-			client.iHorizon_Emojis.No
+			client.iHorizon_Emojis.AntiSpam_Cross
 		);
 	}
 
@@ -264,7 +264,7 @@ export class LastFMScrobblerManager {
 				ok: false,
 				message: lang.lastfm_login_invalid_session.replaceAll(
 					"${emoji_No}",
-					client.iHorizon_Emojis.No
+					client.iHorizon_Emojis.AntiSpam_Cross
 				)
 			};
 		}
@@ -280,7 +280,10 @@ export class LastFMScrobblerManager {
 		return {
 			ok: true,
 			message: lang.lastfm_login_success
-				.replaceAll("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+				.replaceAll(
+					"${emoji_Yes}",
+					client.iHorizon_Emojis.AntiSpam_Check
+				)
 				.replaceAll("${username}", fetchedUsername),
 			username: fetchedUsername
 		};
@@ -697,7 +700,7 @@ export class LastFMScrobblerManager {
 					: lang.lastfm_api_error_scrobble;
 
 		return template
-			.replaceAll("${emoji_No}", client.iHorizon_Emojis.No)
+			.replaceAll("${emoji_No}", client.iHorizon_Emojis.AntiSpam_Cross)
 			.replaceAll(
 				"${error}",
 				response.message || lang.lastfm_api_error_unknown

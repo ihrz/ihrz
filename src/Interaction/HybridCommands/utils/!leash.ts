@@ -83,10 +83,16 @@ export const subCommand: SubCommand = {
 				content: lang.util_leash_confirm_message
 					.replace(
 						"${emoji_Warning_Icon}",
-						client.iHorizon_Emojis.Warning_Icon
+						client.iHorizon_Emojis.AntiSpam_Warn
 					)
-					.replace("${emoji_No}", client.iHorizon_Emojis.No)
-					.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes),
+					.replace(
+						"${emoji_No}",
+						client.iHorizon_Emojis.AntiSpam_Cross
+					)
+					.replace(
+						"${emoji_Yes}",
+						client.iHorizon_Emojis.AntiSpam_Check
+					),
 				yesButton: lang.var_yes,
 				noButton: lang.var_no,
 				dangerAction: false
@@ -95,7 +101,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.util_leash_canceled_leash.replace(
 						"${emoji_Yes}",
-						client.iHorizon_Emojis.Yes
+						client.iHorizon_Emojis.AntiSpam_Check
 					),
 					components: []
 				});
@@ -116,7 +122,7 @@ export const subCommand: SubCommand = {
 		await client.func.method.interactionSend(interaction, {
 			content: lang.util_leash_confirmed_leash.replace(
 				"${emoji_Yes}",
-				client.iHorizon_Emojis.Yes
+				client.iHorizon_Emojis.AntiSpam_Check
 			),
 			components: []
 		});

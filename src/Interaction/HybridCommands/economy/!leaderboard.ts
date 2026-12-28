@@ -89,7 +89,7 @@ export const subCommand: SubCommand = {
 						.replace("${count}", String(array.length))
 						.replace(
 							"${wealth}",
-							`${client.func.numberBeautifuer(array[userRank].totalWealth)}${e.Coin}`
+							`${client.func.numberBeautifuer(array[userRank].totalWealth)}${e.AntiSpam_Coin}`
 						)
 				: lang.economy_leaderboard_not_ranked;
 		const signature = await client.modules.uiCard.botSignature(
@@ -106,7 +106,7 @@ export const subCommand: SubCommand = {
 
 			return client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.warning,
-				emoji: e.Crown,
+				emoji: e.AntiSpam_Crown,
 				title: lang.economy_leaderboard_embed_title.replace(
 					"${guildName}",
 					guild.name
@@ -129,10 +129,10 @@ export const subCommand: SubCommand = {
 											? "🥉"
 											: "💰";
 
-							return `${medal} \`#${globalIndex + 1}\` ${entry.user.toString()} · ${lang.var_total} **${client.func.numberBeautifuer(entry.totalWealth)}**${e.Coin}\n-# ${lang.balance_embed_fields1_name} \`${client.func.numberBeautifuer(entry.bank)}\` · ${lang.balance_embed_fields2_name} \`${client.func.numberBeautifuer(entry.money)}\``;
+							return `${medal} \`#${globalIndex + 1}\` ${entry.user.toString()} · ${lang.var_total} **${client.func.numberBeautifuer(entry.totalWealth)}**${e.AntiSpam_Coin}\n-# ${lang.balance_embed_fields1_name} \`${client.func.numberBeautifuer(entry.bank)}\` · ${lang.balance_embed_fields2_name} \`${client.func.numberBeautifuer(entry.money)}\``;
 						})
 						.join("\n"),
-					`${e.Stats} ${userRankText}`
+					`${e.AntiSpam_Stats} ${userRankText}`
 				],
 				footer: client.modules.uiCard.pageLabel(lang, page, totalPages),
 				signature
@@ -141,7 +141,8 @@ export const subCommand: SubCommand = {
 
 		// The coin is a Discord custom emoji (<:Coin:id>): draw its image
 		// (the HTML printed the raw markup).
-		const coinId = client.iHorizon_Emojis.Coin.match(/:(\d+)>$/)?.[1];
+		const coinId =
+			client.iHorizon_Emojis.AntiSpam_Coin.match(/:(\d+)>$/)?.[1];
 		const podium = array.slice(0, 3);
 		const [badgeIcon, entries] = await Promise.all([
 			client.modules.statsPage.fetchAvatar(

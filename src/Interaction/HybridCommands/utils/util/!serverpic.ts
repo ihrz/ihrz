@@ -56,7 +56,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: client.iHorizon_Emojis.Camera,
+				emoji: client.iHorizon_Emojis.AntiSpam_Camera,
 				title: lang.serverpic_card_title.replace(
 					"${guild}",
 					guild.name

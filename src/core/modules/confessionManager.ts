@@ -261,7 +261,7 @@ export async function confessionPanelPayload(
 		.addTextDisplayComponents(text(points.join("\n")));
 	if (!open) {
 		container.addTextDisplayComponents(
-			text(`${emojis.No} **${lang.confession_card_paused}**`)
+			text(`${emojis.AntiSpam_Cross} **${lang.confession_card_paused}**`)
 		);
 	}
 	container

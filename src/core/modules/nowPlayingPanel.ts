@@ -312,7 +312,7 @@ export async function openNowPlayingPanel(
 		const requester = view.track.requester as User | undefined;
 		if (requester?.id) {
 			lines.push(
-				`${emojis.Player_Headphones} ${lang.nowplaying_requested_by.replace(
+				`${emojis.AntiSpam_Headphone} ${lang.nowplaying_requested_by.replace(
 					"${user}",
 					`<@${requester.id}>`
 				)}`
@@ -322,11 +322,11 @@ export async function openNowPlayingPanel(
 		const next = live.queue.tracks[0];
 		lines.push(
 			next
-				? `${emojis.Player_Queue} ${lang.nowplaying_up_next.replace(
+				? `${emojis.AntiSpam_Queue} ${lang.nowplaying_up_next.replace(
 						"${track}",
 						`**${escapeMarkdown(next.info.title || "?")}**`
 					)}`
-				: `${emojis.Player_Queue} ${lang.nowplaying_queue_end}`
+				: `${emojis.AntiSpam_Queue} ${lang.nowplaying_queue_end}`
 		);
 
 		lines.push(
@@ -376,7 +376,7 @@ export async function openNowPlayingPanel(
 		const details = new TextDisplayBuilder().setContent(
 			live
 				? detailsLines(live).join("\n")
-				: `-# ${emojis.Player_Stop} ${lang.nowplaying_ended}`
+				: `-# ${emojis.AntiSpam_PlayerStop} ${lang.nowplaying_ended}`
 		);
 		if (view.url) {
 			container.addSectionComponents(
@@ -404,7 +404,9 @@ export async function openNowPlayingPanel(
 			new ActionRowBuilder<ButtonBuilder>().addComponents(
 				new ButtonBuilder()
 					.setCustomId(BUTTON.pause)
-					.setEmoji(paused ? emojis.Player_Play : emojis.Player_Pause)
+					.setEmoji(
+						paused ? emojis.AntiSpam_Play : emojis.Player_Pause
+					)
 					.setLabel(
 						paused
 							? lang.nowplaying_button_resume
@@ -440,7 +442,7 @@ export async function openNowPlayingPanel(
 					.setDisabled(ended),
 				new ButtonBuilder()
 					.setCustomId(BUTTON.stop)
-					.setEmoji(emojis.Player_Stop)
+					.setEmoji(emojis.AntiSpam_PlayerStop)
 					.setLabel(lang.nowplaying_button_stop)
 					.setStyle(ButtonStyle.Danger)
 					.setDisabled(ended)

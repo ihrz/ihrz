@@ -51,7 +51,10 @@ export const subCommand: SubCommand = {
 		if (!data || data.id !== interaction.guildId)
 			return client.func.method.interactionSend(interaction, {
 				content: lang.rc_key_doesnt_exist
-					.replace("${emoji_No}", client.iHorizon_Emojis.No)
+					.replace(
+						"${emoji_No}",
+						client.iHorizon_Emojis.AntiSpam_Cross
+					)
 					.replace("${secretCode}", secretCode),
 				flags: [1 << 6]
 			});

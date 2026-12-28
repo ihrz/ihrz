@@ -74,7 +74,7 @@ export const subCommand: SubCommand = {
 			: null;
 		if (refusal) {
 			await client.func.method.interactionSend(interaction, {
-				content: refusal.replace("${emoji_No}", e.No)
+				content: refusal.replace("${emoji_No}", e.AntiSpam_Cross)
 			});
 			return;
 		}

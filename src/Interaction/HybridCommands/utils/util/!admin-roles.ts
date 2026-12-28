@@ -98,7 +98,7 @@ export const subCommand: SubCommand = {
 
 			const container = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.warning,
-				emoji: e.Ticket_Role,
+				emoji: e.AntiSpam_Roles,
 				title: lang.admin_roles_card_title,
 				description: `-# ${lang.admin_roles_card_count.replace("${count}", String(all_admin_roles.length))}`,
 				thumbnail: guild.iconURL({ size: 128 }),
@@ -129,7 +129,7 @@ export const subCommand: SubCommand = {
 			row.addComponents(
 				new ButtonBuilder()
 					.setCustomId(ID.remove)
-					.setEmoji(e.Ticket_Trash)
+					.setEmoji(e.AntiSpam_Trash)
 					.setLabel(lang.admin_roles_remove_button_label)
 					.setStyle(ButtonStyle.Danger)
 					.setDisabled(disabled)
@@ -209,22 +209,22 @@ export const subCommand: SubCommand = {
 								accent: bad
 									? client.modules.uiCard.ACCENT.warning
 									: client.modules.uiCard.ACCENT.success,
-								emoji: e.Yes,
+								emoji: e.AntiSpam_Check,
 								title: lang.admin_roles_card_done_title,
 								thumbnail: guild.iconURL({ size: 128 }),
 								fields: [
 									{
-										emoji: e.Ticket_User,
+										emoji: e.AntiSpam_Member,
 										label: lang.card_label_requested_by,
 										value: `${interaction_2.user}`
 									},
 									{
-										emoji: e.Yes,
+										emoji: e.AntiSpam_Check,
 										label: lang.admin_roles_label_modified,
 										value: `\`${good}\``
 									},
 									{
-										emoji: e.No,
+										emoji: e.AntiSpam_Cross,
 										label: lang.card_label_failed,
 										value: `\`${bad}\``
 									}

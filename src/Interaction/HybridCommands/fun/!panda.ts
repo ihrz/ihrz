@@ -40,7 +40,7 @@ export const subCommand: SubCommand = {
 					interaction,
 					client.modules.uiCard.buildCard({
 						accent: client.modules.uiCard.ACCENT.info,
-						emoji: client.iHorizon_Emojis.Camera,
+						emoji: client.iHorizon_Emojis.AntiSpam_Camera,
 						title: lang.fun_card_panda_title,
 						description: `-# ${lang.fun_card_animal_hint}`,
 						images: [res.data.image],

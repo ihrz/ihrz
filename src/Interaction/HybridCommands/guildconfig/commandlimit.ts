@@ -104,7 +104,7 @@ function buildListEmbed(
 ) {
 	return client.modules.uiCard.buildCard({
 		accent: client.modules.uiCard.ACCENT.info,
-		emoji: client.iHorizon_Emojis.Timer,
+		emoji: client.iHorizon_Emojis.AntiSpam_Timer,
 		title: lang.commandlimit_list_title,
 		description: entries
 			.map(([commandPath, limit]) =>

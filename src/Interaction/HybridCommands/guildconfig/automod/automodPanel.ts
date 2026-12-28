@@ -404,7 +404,7 @@ export async function openAutomodPanel(
 	}
 
 	function apiErrorMessage(): string {
-		return `${client.iHorizon_Emojis.Warning_Icon} ${lang.automod_panel_api_error}`;
+		return `${client.iHorizon_Emojis.AntiSpam_Warn} ${lang.automod_panel_api_error}`;
 	}
 
 	async function handleToggle(

@@ -81,7 +81,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.info,
-					emoji: client.iHorizon_Emojis.Micro,
+					emoji: client.iHorizon_Emojis.AntiSpam_Mic,
 					title: lang.util_wlvc_list_title,
 					description: lang.util_wlvc_list_desc.replace(
 						"${channel}",

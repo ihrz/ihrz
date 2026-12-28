@@ -110,7 +110,7 @@ export const command: Command = {
 		const home = () =>
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: e.Schedule,
+				emoji: e.AntiSpam_Schedule,
 				title: lang.schedule_modal_title,
 				description: lang.schedule_menu_placeholder,
 				thumbnail: avatar,
@@ -129,7 +129,7 @@ export const command: Command = {
 		const listCard = () =>
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: e.Ticket_List,
+				emoji: e.AntiSpam_Member,
 				title: lang.schedule_list_title_embed,
 				description: lang.schedule_list_content_message,
 				thumbnail: avatar,
@@ -309,7 +309,7 @@ export const command: Command = {
 				showOnly(() =>
 					client.modules.uiCard.notice(
 						"danger",
-						`${e.No} ${lang.schedule_create_not_number_time.replace(
+						`${e.AntiSpam_Cross} ${lang.schedule_create_not_number_time.replace(
 							"${author}",
 							user.toString()
 						)}`
@@ -321,7 +321,7 @@ export const command: Command = {
 				showOnly(() =>
 					client.modules.uiCard.notice(
 						"danger",
-						`${e.No} ${lang.schedule_create_limit_reached
+						`${e.AntiSpam_Cross} ${lang.schedule_create_limit_reached
 							.replace("${author}", user.toString())
 							.replace("${max}", String(MAX_SCHEDULES_PER_USER))}`
 					)
@@ -339,7 +339,7 @@ export const command: Command = {
 				showOnly(() =>
 					client.modules.uiCard.buildCard({
 						accent: client.modules.uiCard.ACCENT.success,
-						emoji: e.Schedule,
+						emoji: e.AntiSpam_Schedule,
 						title: lang.schedule_create_embed_title_confirm.replace(
 							"${scheduleCode}",
 							code
@@ -350,7 +350,7 @@ export const command: Command = {
 						thumbnail: avatar,
 						fields: [
 							{
-								emoji: e.Timer,
+								emoji: e.AntiSpam_Timer,
 								label: lang.schedule_create_embed_fields_name_confirm,
 								value: client.modules.scheduleCards.scheduleDate(
 									expired
@@ -421,7 +421,7 @@ export const command: Command = {
 			showOnly(() =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.warning,
-					emoji: e.Ticket_Trash,
+					emoji: e.AntiSpam_Trash,
 					title: lang.schedule_menu_choice_1,
 					description: lang.schedule_delete_pick,
 					thumbnail: avatar,
@@ -436,7 +436,7 @@ export const command: Command = {
 				showOnly(() =>
 					client.modules.uiCard.notice(
 						"danger",
-						`${e.No} ${lang.schedule_delete_not_found.replace("${arg0}", code)}`
+						`${e.AntiSpam_Cross} ${lang.schedule_delete_not_found.replace("${arg0}", code)}`
 					)
 				);
 				return;
@@ -445,12 +445,12 @@ export const command: Command = {
 			showOnly(() =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.danger,
-					emoji: e.Ticket_Trash,
+					emoji: e.AntiSpam_Trash,
 					title: lang.schedule_delete_title_embed.replace(
 						"${arg0}",
 						code
 					),
-					description: `${e.Yes} ${lang.schedule_delete_confirm}`,
+					description: `${e.AntiSpam_Check} ${lang.schedule_delete_confirm}`,
 					thumbnail: avatar,
 					signature
 				})
@@ -461,7 +461,7 @@ export const command: Command = {
 			showOnly(() =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.danger,
-					emoji: e.Warning_Icon,
+					emoji: e.AntiSpam_Warn,
 					title: lang.schedule_deleteall_title_embed,
 					description: lang.schedule_deleteall_ask,
 					thumbnail: avatar,
@@ -476,9 +476,9 @@ export const command: Command = {
 			showOnly(() =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.danger,
-					emoji: e.Ticket_Trash,
+					emoji: e.AntiSpam_Trash,
 					title: lang.schedule_deleteall_title_embed,
-					description: `${e.Yes} ${lang.schedule_deleteall_desc_embed}`,
+					description: `${e.AntiSpam_Check} ${lang.schedule_deleteall_desc_embed}`,
 					thumbnail: avatar,
 					signature
 				})

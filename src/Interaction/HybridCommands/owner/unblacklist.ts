@@ -293,7 +293,7 @@ export async function run_for_bot_owner(
 		await client.func.method.interactionSend(interaction, {
 			content: lang.unblacklist_unblacklisted_but_can_unban_him.replace(
 				"${emoji_No}",
-				client.iHorizon_Emojis.No
+				client.iHorizon_Emojis.AntiSpam_Cross
 			)
 		});
 		return;

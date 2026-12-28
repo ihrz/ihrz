@@ -106,7 +106,14 @@ const ICONS: Record<string, string> = {
 	AntiSpam_Image: "image",
 	AntiSpam_Palette: "palette",
 	AntiSpam_Save: "save",
-	AntiSpam_Transcript: "scroll-text"
+	AntiSpam_Transcript: "scroll-text",
+	AntiSpam_Paper: "file-text",
+	AntiSpam_Pages: "files",
+	AntiSpam_Search: "search",
+	AntiSpam_Docs: "book-open",
+	AntiSpam_Queue: "list-music",
+	AntiSpam_Headphone: "headphones",
+	AntiSpam_PlayerStop: "circle-stop"
 };
 
 /** The inner markup of a Lucide 24×24 SVG (its paths/shapes). */

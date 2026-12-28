@@ -61,7 +61,10 @@ export const subCommand: SubCommand = {
 		if (!result.ok && result.code === "no_warns") {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.unwarn_cannot_found
-					.replace("${emoji_No}", client.iHorizon_Emojis.No)
+					.replace(
+						"${emoji_No}",
+						client.iHorizon_Emojis.AntiSpam_Cross
+					)
 					.replace("${member}", member?.toString() as string)
 			});
 			return;
@@ -70,7 +73,10 @@ export const subCommand: SubCommand = {
 		if (!result.ok) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.unwarn_cannot_found_id
-					.replace("${emoji_No}", client.iHorizon_Emojis.No)
+					.replace(
+						"${emoji_No}",
+						client.iHorizon_Emojis.AntiSpam_Cross
+					)
 					.replace("${member}", member!.toString())
 			});
 			return;
@@ -82,32 +88,32 @@ export const subCommand: SubCommand = {
 		const resultCard = (signature: string | null) =>
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.success,
-				emoji: e.Yes,
+				emoji: e.AntiSpam_Check,
 				title: lang.unwarn_card_title,
 				thumbnail: member?.displayAvatarURL({ size: 128 }),
 				fields: [
 					{
-						emoji: e.Ticket_User,
+						emoji: e.AntiSpam_Member,
 						label: lang.utils_label_member,
 						value: member ? `${member} (\`${member.id}\`)` : ""
 					},
 					{
-						emoji: e.Security,
+						emoji: e.AntiSpam_Shield,
 						label: lang.mod_label_moderator,
 						value: interaction.member!.toString()
 					},
 					{
-						emoji: e.Warn,
+						emoji: e.AntiSpam_Warn,
 						label: lang.mod_label_warn_id,
 						value: `\`${removedWarn.id}\``
 					},
 					{
-						emoji: e.Paper,
+						emoji: e.AntiSpam_Paper,
 						label: lang.var_reason,
 						value: removedWarn.reason
 					},
 					{
-						emoji: e.Schedule,
+						emoji: e.AntiSpam_Schedule,
 						label: lang.utils_label_by,
 						value: `<@${removedWarn.authorID}> · <t:${warnedAt}:D>`
 					}

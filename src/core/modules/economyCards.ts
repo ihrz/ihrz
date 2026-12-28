@@ -95,12 +95,16 @@ export async function rewardCard(
 	const e = client.iHorizon_Emojis;
 	return buildCard({
 		accent: ACCENT.success,
-		emoji: e.Coin,
+		emoji: e.AntiSpam_Coin,
 		title: text.title,
 		description: text.description,
 		thumbnail: member.displayAvatarURL({ size: 256 }),
 		fields: [
-			{ emoji: e.Wallet, label: text.label, value: `${amount}${e.Coin}` }
+			{
+				emoji: e.AntiSpam_Wallet,
+				label: text.label,
+				value: `${amount}${e.AntiSpam_Coin}`
+			}
 		],
 		signature: await botSignature(client, member.guild.id)
 	});

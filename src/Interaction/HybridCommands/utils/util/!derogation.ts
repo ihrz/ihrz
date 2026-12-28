@@ -90,8 +90,8 @@ export const subCommand: SubCommand = {
 					"${missingChannels}",
 					result.missingChannels.toString()
 				)
-				.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
-				.replace("${emoji_No}", client.iHorizon_Emojis.No)
+				.replace("${emoji_Yes}", client.iHorizon_Emojis.AntiSpam_Check)
+				.replace("${emoji_No}", client.iHorizon_Emojis.AntiSpam_Cross)
 		});
 	}
 };

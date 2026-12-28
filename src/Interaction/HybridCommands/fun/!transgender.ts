@@ -62,7 +62,7 @@ export const subCommand: SubCommand = {
 			[imgs],
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.neutral,
-				emoji: client.iHorizon_Emojis.Sparkles,
+				emoji: client.iHorizon_Emojis.AntiSpam_Sparkles,
 				title: lang.fun_card_transgender_title,
 				description: member1.toString(),
 				images: ["attachment://transgender.png"],

@@ -99,7 +99,7 @@ export const subCommand: SubCommand = {
 			if (client.func.method.isSlash(interaction)) {
 				await interaction
 					.editReply({
-						content: `${client.iHorizon_Emojis.GreenTick}`
+						content: `${client.iHorizon_Emojis.AntiSpam_Check}`
 					})
 					.catch(() => undefined);
 			}

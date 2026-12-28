@@ -102,7 +102,7 @@ export const subCommand: SubCommand = {
 					accent: cnt
 						? client.modules.uiCard.ACCENT.success
 						: client.modules.uiCard.ACCENT.warning,
-					emoji: client.iHorizon_Emojis.Sparkles,
+					emoji: client.iHorizon_Emojis.AntiSpam_Sparkles,
 					title: lang.emoji_card_title,
 					description: `-# ${lang.emoji_card_count
 						.replace("${count}", cnt.toString())

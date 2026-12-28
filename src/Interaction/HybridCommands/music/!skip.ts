@@ -56,21 +56,21 @@ export const subCommand: SubCommand = {
 				const content = {
 					not_in_voice: lang.skip_not_in_voice_channel.replace(
 						"${emoji_Warning_Icon}",
-						client.iHorizon_Emojis.Warning_Icon
+						client.iHorizon_Emojis.AntiSpam_Warn
 					),
 					nothing_playing: lang.skip_nothing_playing,
 					not_same_channel: lang.music_cannot.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					),
 					audio_unavailable: lang.music_audio_unavailable,
 					requester_only: lang.music_requester_only.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					),
 					manager_only: lang.music_manager_only.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					),
 					not_enough_tracks: null
 				}[result.reason];

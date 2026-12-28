@@ -193,7 +193,7 @@ export const subCommand: SubCommand = {
 				`${emojis.AuthRestore_Verified} ${lang.rc_card_role.replace("${role}", roleText)}`,
 				`${emojis.AuthRestore_Members} ${lang.rc_card_members.replace("${memberCount}", String(members.length)).replace("${hereCount}", String(hereCount))}`,
 				`${emojis.AuthRestore_Key} ${lang.rc_card_key_uses.replace("${useCount}", String(config.securityCodeUsed || 0))}`,
-				`${emojis.Timer} ${lang.rc_card_created.replace("${date}", stamp(config.createDate || 0, "D")).replace("${author}", `<@${config.author.id}>`)}`,
+				`${emojis.AntiSpam_Timer} ${lang.rc_card_created.replace("${date}", stamp(config.createDate || 0, "D")).replace("${author}", `<@${config.author.id}>`)}`,
 				`${emojis.AuthRestore_Sparkles} ${lang.rc_card_last.replace("${date}", last ? stamp(last, "R") : lang.var_none)}`,
 				"",
 				`-# ${emojis.AuthRestore_Lock} ${lang.rc_card_key_note}`

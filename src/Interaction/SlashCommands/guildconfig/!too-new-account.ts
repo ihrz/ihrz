@@ -98,7 +98,7 @@ export const subCommand: SubCommand = {
 							lang.too_new_account_command_work_on_enable2
 								.replace(
 									"${emoji_Sparkles}",
-									client.iHorizon_Emojis.Sparkles
+									client.iHorizon_Emojis.AntiSpam_Sparkles
 								)
 								.replace("${maxJoin}", String(maximumJoin))
 					)

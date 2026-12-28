@@ -234,7 +234,7 @@ function insights(ctx: StatsContext, s: ActivitySummary): string[] {
 	const pk = peak(s.messageHeat) ?? peak(s.voiceHeat);
 	if (pk) {
 		out.push(
-			`${e.Schedule} ${ctx.lang.stats_insight_peak
+			`${e.AntiSpam_Schedule} ${ctx.lang.stats_insight_peak
 				.replace("${day}", days[pk.weekday])
 				.replace("${hour}", hourLabel(ctx.locale, pk.hour))}`
 		);
@@ -242,7 +242,7 @@ function insights(ctx: StatsContext, s: ActivitySummary): string[] {
 	const c = change(s.messagesWeek, s.messagesPrevWeek);
 	if (c) {
 		out.push(
-			`${e.Stats} ${(c > 0
+			`${e.AntiSpam_Stats} ${(c > 0
 				? ctx.lang.stats_insight_up
 				: ctx.lang.stats_insight_down
 			).replace("${change}", String(Math.abs(c)))}`

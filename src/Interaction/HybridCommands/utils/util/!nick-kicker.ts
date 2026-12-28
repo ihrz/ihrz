@@ -74,22 +74,22 @@ export const subCommand: SubCommand = {
 					.setLabel(lang.rolesaver_embed_fields_1_name)
 					.setValue("enable")
 					.setDescription(lang.util_nick_kicker_enable_desc)
-					.setEmoji(e.Yes),
+					.setEmoji(e.AntiSpam_Check),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.util_nick_kicker_disable)
 					.setValue("disable")
 					.setDescription(lang.util_nick_kicker_disable_desc)
-					.setEmoji(e.No),
+					.setEmoji(e.AntiSpam_Cross),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.util_nick_kicker_add_word)
 					.setValue("add")
 					.setDescription(lang.util_nick_kicker_add_desc)
-					.setEmoji(e.Plus),
+					.setEmoji(e.AntiSpam_Plus),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.util_nick_kicker_remove_word2)
 					.setValue("remove")
 					.setDescription(lang.util_nick_kicker_remove_desc)
-					.setEmoji(e.Minus)
+					.setEmoji(e.AntiSpam_Minus)
 			);
 
 		const row =
@@ -107,19 +107,21 @@ export const subCommand: SubCommand = {
 					accent: baseData.enabled
 						? client.modules.uiCard.ACCENT.success
 						: client.modules.uiCard.ACCENT.neutral,
-					emoji: e.Nametag,
+					emoji: e.AntiSpam_Tag,
 					title: lang.nick_kicker_card_title,
 					description: lang.util_nick_kicker_embed_desc,
 					fields: [
 						{
-							emoji: baseData.enabled ? e.Yes : e.No,
+							emoji: baseData.enabled
+								? e.AntiSpam_Check
+								: e.AntiSpam_Cross,
 							label: lang.nick_kicker_label_status,
 							value: baseData.enabled
 								? lang.var_enabled
 								: lang.var_disabled
 						},
 						{
-							emoji: e.Ticket_List,
+							emoji: e.AntiSpam_Member,
 							label: lang.nick_kicker_label_words,
 							value:
 								baseData.words.length === 0
@@ -258,7 +260,7 @@ export const subCommand: SubCommand = {
 							.setLabel(word)
 							.setValue("nick-kicker-remove-" + word)
 							.setDescription(lang.util_nick_kicker_remove_word)
-							.setEmoji(e.Minus);
+							.setEmoji(e.AntiSpam_Minus);
 					})
 				);
 
