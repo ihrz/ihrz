@@ -4,7 +4,7 @@
 		"categoryColor": "#6a52fb",
 		"options": {
 			"description": "help_bot_dsc",
-			"emoji": "${client.iHorizon_Emojis.ECBDD_Badge}",
+			"emoji": "${client.iHorizon_Emojis.AntiSpam_Bot}",
 			"placeholder": "help_bot_fields"
 		}
 	}

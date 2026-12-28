@@ -215,7 +215,7 @@ export const event: BotEvent = {
 					) {
 						msg += lang.event_xp_level_additional_info.replace(
 							"${emoji_VC_OpenChat}",
-							client.iHorizon_Emojis.VC_OpenChat
+							client.iHorizon_Emojis.AntiSpam_Chat
 						);
 					}
 

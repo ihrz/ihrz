@@ -72,7 +72,7 @@ export const event: BotEvent = {
 		if (client.func.random.secureRandomInt(0, 7) === 0) {
 			text += lang.ping_bot_show_info_msg_about_change_prefix.replace(
 				"${emoji_VC_OpenChat}",
-				client.iHorizon_Emojis.VC_OpenChat
+				client.iHorizon_Emojis.AntiSpam_Chat
 			);
 		}
 

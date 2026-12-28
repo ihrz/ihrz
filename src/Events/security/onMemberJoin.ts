@@ -117,7 +117,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			data.event_security_expiry
 				.replace("${timestamp}", `<t:${expiresAt}:R>`)
 				.replace("${attempts}", attemptsLeft.toString())
-				.replace("{emoji}", client.iHorizon_Emojis.Schedule),
+				.replace("{emoji}", client.iHorizon_Emojis.AntiSpam_Schedule),
 			`-# ${data.event_security_footer}`
 		].join("\n");
 
