@@ -372,7 +372,7 @@ export const command: Command = {
 					: lang.buttonreaction_roles_not_found;
 				if (refusedReason) {
 					await roleResponse.reply({
-						content: `${client.iHorizon_Emojis.Stop} ${refusedReason}`,
+						content: `${client.iHorizon_Emojis.AntiSpam_Cross} ${refusedReason}`,
 						flags: [1 << 6]
 					});
 					roleSelectResponse?.delete();

@@ -70,7 +70,7 @@ export const subCommand: SubCommand = {
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Success)
 				.setLabel(lang.var_confirm)
-				.setEmoji(client.iHorizon_Emojis.Yes)
+				.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
 				.setCustomId("set_confirm")
 		];
 
@@ -83,14 +83,17 @@ export const subCommand: SubCommand = {
 		}
 
 		const introduction = lang.profil_birthday_embed_introduction
-			.replaceAll("${emoji_Sparkles}", client.iHorizon_Emojis.Sparkles)
-			.replace("${emoji_Crown}", client.iHorizon_Emojis.Crown)
+			.replaceAll(
+				"${emoji_Sparkles}",
+				client.iHorizon_Emojis.AntiSpam_Sparkles
+			)
+			.replace("${emoji_Crown}", client.iHorizon_Emojis.AntiSpam_Crown)
 			.replace("${author}", interaction.member?.toString() as string);
 
 		// function to get the current birthday
 		function getBirthdayString(): string {
 			return lang.profil_birthday_embed_current_birthday
-				.replace("${emoji_Pin}", client.iHorizon_Emojis.Pin)
+				.replace("${emoji_Pin}", client.iHorizon_Emojis.AntiSpam_Pin)
 				.replace("${birthdayMonth}", birthday.month)
 				.replace("${birthdayDay}", birthday.day)
 				.replace("${birthdayYear}", birthday.year);

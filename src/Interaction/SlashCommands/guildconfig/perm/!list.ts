@@ -102,7 +102,7 @@ export const subCommand: SubCommand = {
 
 			const container = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.neutral,
-				emoji: client.iHorizon_Emojis.Crown,
+				emoji: client.iHorizon_Emojis.AntiSpam_Crown,
 				title: lang.perm_list_embed_title,
 				description: blocks.length ? null : lang.perm_list_no_user,
 				blocks,

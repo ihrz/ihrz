@@ -55,7 +55,7 @@ export function roleLines(
 	roleData: DatabaseStructure.EconomyModel["buyableRoles"],
 	lang: LanguageData
 ): string {
-	const coin = client.iHorizon_Emojis.Coin;
+	const coin = client.iHorizon_Emojis.AntiSpam_Coin;
 	return Object.entries(roleData || {})
 		.sort(([, a], [, b]) => (b?.price ?? 0) - (a?.price ?? 0))
 		.map(
@@ -76,7 +76,7 @@ export async function roleListCard(
 	const lines = roleLines(client, roleData, lang);
 	return buildCard({
 		accent: ACCENT.neutral,
-		emoji: client.iHorizon_Emojis.Wallet,
+		emoji: client.iHorizon_Emojis.AntiSpam_Wallet,
 		title: text.title,
 		description: text.description,
 		blocks: [lines || lang.economy_role_list_no_buyable_roles],

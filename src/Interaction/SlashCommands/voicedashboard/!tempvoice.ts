@@ -84,11 +84,11 @@ export async function tempvoiceConfigPanel(
 
 	function settingsLabels(): string {
 		return [
-			`**${client.iHorizon_Emojis.VC_Limit} ${lang.tempvoice_cfg_hub} :** ${state.voice_channel ? `<#${state.voice_channel}>` : lang.var_no_set}`,
-			`**${client.iHorizon_Emojis.VC_Region} ${lang.tempvoice_cfg_category} :** ${state.voice_channel_category ? `<#${state.voice_channel_category}>` : lang.var_no_set}`,
-			`**${client.iHorizon_Emojis.VC_Name} ${lang.tempvoice_cfg_name} :** ${state.voice_channel_name || lang.var_no_set}`,
-			`**${client.iHorizon_Emojis.VC_Transfer} ${lang.tempvoice_cfg_position} :** ${state.voice_channel_position === "top" ? lang.tempvoice_cfg_position_top : state.voice_channel_position === "bottom" ? lang.tempvoice_cfg_position_bottom : lang.var_no_set}`,
-			`**${client.iHorizon_Emojis.VC_Trust} ${lang.tempvoice_cfg_staff} :** ${state.staff_role.length > 0 ? state.staff_role.map((x) => `<@&${x}>`).join(" ") : lang.var_no_set}`
+			`**${client.iHorizon_Emojis.AntiSpam_Users} ${lang.tempvoice_cfg_hub} :** ${state.voice_channel ? `<#${state.voice_channel}>` : lang.var_no_set}`,
+			`**${client.iHorizon_Emojis.AntiSpam_Globe} ${lang.tempvoice_cfg_category} :** ${state.voice_channel_category ? `<#${state.voice_channel_category}>` : lang.var_no_set}`,
+			`**${client.iHorizon_Emojis.AntiSpam_Edit} ${lang.tempvoice_cfg_name} :** ${state.voice_channel_name || lang.var_no_set}`,
+			`**${client.iHorizon_Emojis.AntiSpam_Transfer} ${lang.tempvoice_cfg_position} :** ${state.voice_channel_position === "top" ? lang.tempvoice_cfg_position_top : state.voice_channel_position === "bottom" ? lang.tempvoice_cfg_position_bottom : lang.var_no_set}`,
+			`**${client.iHorizon_Emojis.AntiSpam_Trust} ${lang.tempvoice_cfg_staff} :** ${state.staff_role.length > 0 ? state.staff_role.map((x) => `<@&${x}>`).join(" ") : lang.var_no_set}`
 		].join("\n");
 	}
 
@@ -97,7 +97,7 @@ export async function tempvoiceConfigPanel(
 
 		container.addTextDisplayComponents(
 			new TextDisplayBuilder().setContent(
-				`## ${client.iHorizon_Emojis.Rainbow_Tada} ${lang.tempvoice_cfg_panel_title}\n${lang.tempvoice_cfg_panel_desc}`
+				`## ${client.iHorizon_Emojis.AntiSpam_Party} ${lang.tempvoice_cfg_panel_title}\n${lang.tempvoice_cfg_panel_desc}`
 			)
 		);
 
@@ -196,15 +196,15 @@ export async function tempvoiceConfigPanel(
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.tempvoice_cfg_opt_name)
 					.setValue("name")
-					.setEmoji(client.iHorizon_Emojis.VC_Name),
+					.setEmoji(client.iHorizon_Emojis.AntiSpam_Edit),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.tempvoice_cfg_opt_position_top)
 					.setValue("position_top")
-					.setEmoji(client.iHorizon_Emojis.VC_Transfer),
+					.setEmoji(client.iHorizon_Emojis.AntiSpam_Transfer),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.tempvoice_cfg_opt_position_bottom)
 					.setValue("position_bottom")
-					.setEmoji(client.iHorizon_Emojis.VC_Transfer)
+					.setEmoji(client.iHorizon_Emojis.AntiSpam_Transfer)
 			]);
 	}
 
@@ -218,7 +218,7 @@ export async function tempvoiceConfigPanel(
 				.setCustomId("tempvoice_cfg_done")
 				.setLabel(lang.tempvoice_cfg_done)
 				.setStyle(ButtonStyle.Primary)
-				.setEmoji(client.iHorizon_Emojis.Yes),
+				.setEmoji(client.iHorizon_Emojis.AntiSpam_Check),
 			// Without it the hub could only be replaced, never removed.
 			new ButtonBuilder()
 				.setCustomId("tempvoice_cfg_remove_hub")
@@ -410,7 +410,7 @@ export async function tempvoiceConfigPanel(
 
 		await prompt(
 			panelMessage,
-			`### ${client.iHorizon_Emojis.Yes} ${lang.tempvoice_cfg_saved}`
+			`### ${client.iHorizon_Emojis.AntiSpam_Check} ${lang.tempvoice_cfg_saved}`
 		);
 
 		selectCollector.stop("legitEnd");
@@ -423,7 +423,7 @@ export async function tempvoiceConfigPanel(
 		if (reason !== "legitEnd") {
 			await prompt(
 				panelMessage,
-				`### ${client.iHorizon_Emojis.Pause} ${lang.tempvoice_cfg_expired}`
+				`### ${client.iHorizon_Emojis.AntiSpam_Pause} ${lang.tempvoice_cfg_expired}`
 			);
 		}
 	});

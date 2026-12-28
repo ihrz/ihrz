@@ -680,7 +680,10 @@ export async function openNowPlayingPanel(
 					content: (current
 						? lang.music_requester_only
 						: lang.music_manager_only
-					).replace("${emoji_No}", client.iHorizon_Emojis.No),
+					).replace(
+						"${emoji_No}",
+						client.iHorizon_Emojis.AntiSpam_Cross
+					),
 					flags: [MessageFlags.Ephemeral]
 				});
 				return;

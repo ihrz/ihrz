@@ -176,9 +176,7 @@ export const subCommand: SubCommand = {
 		// A new panel past the server's limit (the dashboard's too): refused.
 		if (!rawData || typeof rawData !== "object") {
 			const panels = countTicketPanels(
-				await client.db.get(
-					`${interaction.guildId}.GUILD.TICKET_PANEL`
-				)
+				await client.db.get(`${interaction.guildId}.GUILD.TICKET_PANEL`)
 			);
 			if (panels >= MAX_TICKET_PANELS) {
 				await client.func.method.interactionSend(interaction, {
@@ -622,7 +620,8 @@ export const subCommand: SubCommand = {
 			.setLabel(lang.ticket_panel_button_send)
 			.setStyle(ButtonStyle.Primary)
 			.setEmoji(
-				ticketEmoji("Ticket_Send") ?? client.iHorizon_Emojis.GreenTick
+				ticketEmoji("Ticket_Send") ??
+					client.iHorizon_Emojis.AntiSpam_Check
 			);
 
 		function panelComponents() {
@@ -886,7 +885,7 @@ export const subCommand: SubCommand = {
 							.setCustomId("saved")
 							.setLabel(lang.ticket_panel_button_saved)
 							.setStyle(ButtonStyle.Success)
-							.setEmoji(client.iHorizon_Emojis.Yes)
+							.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
 							.setDisabled(true)
 					)
 				],
@@ -1657,7 +1656,7 @@ export const subCommand: SubCommand = {
 			await i.followUp({
 				content: lang.ticket_panel_tip_about_variable1.replace(
 					"${emoji_VC_OpenChat}",
-					client.iHorizon_Emojis.VC_OpenChat
+					client.iHorizon_Emojis.AntiSpam_Chat
 				),
 				flags: MessageFlags.Ephemeral
 			});

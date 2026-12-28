@@ -165,8 +165,7 @@ async function refuseIfDisabled(
 /** A published copy of a panel that was deleted: said, instead of nothing. */
 async function replyPanelGone(
 	interaction:
-		| ButtonInteraction<"cached">
-		| StringSelectMenuInteraction<"cached">
+		ButtonInteraction<"cached"> | StringSelectMenuInteraction<"cached">
 ): Promise<void> {
 	const lang = await interaction.client.func.getLanguageData(
 		interaction.guildId
@@ -242,8 +241,7 @@ function defaultSimpleEmbed(lang: LanguageData): EmbedBuilder {
 }
 
 export type TicketPanelSendResult =
-	| { message: Message }
-	| { error: "no_option" | "embed_missing" };
+	{ message: Message } | { error: "no_option" | "embed_missing" };
 
 /**
  * Posts a saved panel in `channel`, for /ticket panel and the dashboard
@@ -1211,7 +1209,9 @@ async function setTicketClosed(
 	if (!found) return;
 	const key = `${channel.guildId}.TICKET_ALL.${found.key}.${channel.id}.closed`;
 	await (
-		closed ? channel.client.db.set(key, true) : channel.client.db.delete(key)
+		closed
+			? channel.client.db.set(key, true)
+			: channel.client.db.delete(key)
 	).catch((err: unknown) => logger.warn(err));
 }
 
@@ -1270,7 +1270,9 @@ async function findOpenTicket(
 		)
 			continue;
 		const channel = found as TicketChannel;
-		if (!isTicketClosed({ ...data, author: data.author ?? userId }, channel))
+		if (
+			!isTicketClosed({ ...data, author: data.author ?? userId }, channel)
+		)
 			return channel;
 	}
 	return null;
@@ -1282,8 +1284,7 @@ async function findOpenTicket(
  */
 async function replyIfTicketOpen(
 	interaction:
-		| ButtonInteraction<"cached">
-		| StringSelectMenuInteraction<"cached">
+		ButtonInteraction<"cached"> | StringSelectMenuInteraction<"cached">
 ): Promise<boolean> {
 	const open = await findOpenTicket(interaction.guild, interaction.user.id);
 	if (!open) return false;
@@ -1910,7 +1911,10 @@ async function deleteTicketChannel(
 						channel,
 						title: lang.close_title_sourcebin,
 						text: lang.ticket_deleted
-							.replace("${ticketOwnerMention}", ticketOwnerMention)
+							.replace(
+								"${ticketOwnerMention}",
+								ticketOwnerMention
+							)
 							.replace("${deletedByUserId}", deletedByUserId),
 						file: attachment,
 						webUrl,
@@ -2013,7 +2017,8 @@ function memberMenuWithDefaults(
 ): APIActionRowComponent<APIComponentInMessageActionRow>[] {
 	const defaults = memberIds.slice(0, MEMBER_MENU_MAX);
 	return rows.map((row) => {
-		const json = row.toJSON() as APIActionRowComponent<APIComponentInMessageActionRow>;
+		const json =
+			row.toJSON() as APIActionRowComponent<APIComponentInMessageActionRow>;
 		return {
 			...json,
 			components: json.components.map((component) =>
@@ -2068,7 +2073,9 @@ async function TicketAddMember_2(
 	const botId = interaction.client.user.id;
 
 	// Staff of a thread ticket are kept whatever the menu says.
-	const staffRoles = channel.isThread() ? (owner_ticket.staffRoles ?? []) : [];
+	const staffRoles = channel.isThread()
+		? (owner_ticket.staffRoles ?? [])
+		: [];
 	const listmembersArray = await handPickedMembers(
 		channel,
 		authorId,
@@ -2291,7 +2298,7 @@ async function TicketRemind(
 	if (!result.sent) {
 		client.func.method.interactionSend(interaction, {
 			content: lang.utils_dm_cant
-				.replace("${emoji_No}", client.iHorizon_Emojis.No)
+				.replace("${emoji_No}", client.iHorizon_Emojis.AntiSpam_Cross)
 				.replace("${targetMember}", String(result.owner?.toString()))
 		});
 	} else {

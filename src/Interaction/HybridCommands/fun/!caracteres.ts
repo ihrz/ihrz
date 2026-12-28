@@ -158,7 +158,7 @@ export const subCommand: SubCommand = {
 		const intro = () =>
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: client.iHorizon_Emojis.Sparkles,
+				emoji: client.iHorizon_Emojis.AntiSpam_Sparkles,
 				title: lang.caracteres_card_title,
 				description: lang.fun_caracteres_embed_desc.replace(
 					"${inputText}",
@@ -221,7 +221,7 @@ export const subCommand: SubCommand = {
 				components: [
 					client.modules.uiCard.buildCard({
 						accent: client.modules.uiCard.ACCENT.success,
-						emoji: client.iHorizon_Emojis.Sparkles,
+						emoji: client.iHorizon_Emojis.AntiSpam_Sparkles,
 						title: lang.caracteres_card_result_title.replace(
 							"${style}",
 							selectedStyle

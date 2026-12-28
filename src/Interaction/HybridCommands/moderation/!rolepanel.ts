@@ -87,7 +87,7 @@ export const subCommand: SubCommand = {
 
 		const applyButton = new ButtonBuilder()
 			.setCustomId("mod-rolepanel-apply-button")
-			.setEmoji(client.iHorizon_Emojis.Yes)
+			.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
 			.setStyle(ButtonStyle.Success);
 
 		const selectRow =

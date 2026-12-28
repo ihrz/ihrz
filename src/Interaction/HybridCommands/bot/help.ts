@@ -142,7 +142,7 @@ function categoryMenus(
 					.setLabel(ctx.lang.help_back_to_menu)
 					.setDescription(ctx.lang.help_back_to_menu_desc)
 					.setValue(BACK)
-					.setEmoji(ctx.client.iHorizon_Emojis.Home)
+					.setEmoji(ctx.client.iHorizon_Emojis.AntiSpam_Home)
 			);
 		ctx.categories
 			.slice(m * perMenu, (m + 1) * perMenu)
@@ -930,7 +930,7 @@ export const command: Command = {
 			if (!details) {
 				await client.func.method.interactionSend(interaction, {
 					content:
-						client.iHorizon_Emojis.No +
+						client.iHorizon_Emojis.AntiSpam_Cross +
 						" | " +
 						lang.var_unreachable_command
 				});

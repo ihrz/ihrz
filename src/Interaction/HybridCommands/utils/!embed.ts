@@ -430,7 +430,8 @@ class EmbedManager {
 									content:
 										this.lang.embed_choose_12_error.replace(
 											"${emoji_No}",
-											client.iHorizon_Emojis.No
+											client.iHorizon_Emojis
+												.AntiSpam_Cross
 										)
 								}
 							);
