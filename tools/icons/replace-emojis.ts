@@ -28,6 +28,8 @@
 // (bun loads `.env`, so BOT_TOKEN is picked up):
 //   bun run tools/icons/replace-emojis.ts            # lists what would be deleted
 //   bun run tools/icons/replace-emojis.ts --confirm  # actually deletes them
+// Pick a pack with --prefix (default the AntiSpam pack):
+//   bun run tools/icons/replace-emojis.ts --prefix=iHorizon_Backup_ --confirm
 // Then restart the bot (or let the deploy watcher respawn the shards) — the
 // manager recreates the icons with the new images. The crash-proof emoji
 // accessor shows a placeholder and self-heals during the brief recreate window,
@@ -35,7 +37,14 @@
 
 import { REST, Routes } from "discord.js";
 
-const PREFIX = "iHorizon_AntiSpam_";
+const prefixArg = process.argv.find((a) => a.startsWith("--prefix="));
+const PREFIX = prefixArg
+	? prefixArg.slice("--prefix=".length)
+	: "iHorizon_AntiSpam_";
+if (!PREFIX) {
+	console.error("--prefix cannot be empty (it would match every emoji).");
+	process.exit(1);
+}
 
 const token = process.env.BOT_TOKEN?.trim();
 if (!token) {
