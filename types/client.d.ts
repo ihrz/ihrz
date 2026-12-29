@@ -125,6 +125,21 @@ declare module "discord.js" {
 		 * picks up freshly created emoji ids without a restart.
 		 */
 		reloadIHorizonEmojis?: () => void;
+		/**
+		 * Hot-swap the given changed source files into this shard in place
+		 * (Tier 2, src/core/hotReload.ts). Set per shard at boot; the
+		 * ShardingManager's deploy watcher calls it through broadcastEval on a
+		 * soft deploy. Resolves to whether the swap applied (false ⇒ the manager
+		 * falls back to a rolling restart).
+		 */
+		hotReloadSoft?: (
+			changed: readonly string[]
+		) => Promise<{
+			ok: boolean;
+			reason?: string;
+			swapped?: string[];
+			touchesCommands?: boolean;
+		}>;
 		giveawaysManager: GiveawayManager;
 		content: BotContent[];
 		timeCalculator: iHorizonTimeCalculator;

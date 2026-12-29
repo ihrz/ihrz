@@ -1443,6 +1443,12 @@ export namespace DatabaseStructure {
 	 */
 	export interface DeployStatus {
 		state: "idle" | "deploying" | "ok" | "failed";
+		/**
+		 * How this deploy was applied: "soft" = in-process hot-swap, shards kept
+		 * running (Tier 2, source mode only); "hard" = rolling shard respawn
+		 * (Tier 1). Absent on deploys recorded before this field existed.
+		 */
+		mode?: "soft" | "hard";
 		/** Short SHA before / after this deploy. */
 		from: string | null;
 		to: string | null;
@@ -1462,6 +1468,8 @@ export namespace DatabaseStructure {
 		to: string;
 		ok: boolean;
 		durationMs: number;
+		/** "soft" (in-process hot-swap) or "hard" (rolling respawn). */
+		mode?: "soft" | "hard";
 		error?: string;
 	}
 

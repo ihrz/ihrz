@@ -21,7 +21,7 @@
 
 import { synchronizeCommands } from "./commandsSync.js";
 import logger from "./logger.js";
-import { startHotReloadWatcher } from "./hotReload.js";
+import { startHotReloadWatcher, runReload } from "./hotReload.js";
 
 import * as errorManager from "./modules/errorManager.js";
 import playerManager from "./modules/playerManager.js";
@@ -177,6 +177,11 @@ export async function main(client: Client) {
 	// Reassigns the map AND clears the emoji-baked language cache (so /help and
 	// other cached menus pick up new ids too, not just direct reads).
 	client.reloadIHorizonEmojis = () => reloadClientEmojis();
+
+	// Set on every shard: the ShardingManager's deploy watcher calls this
+	// through broadcastEval to hot-swap changed files in place on a soft
+	// deploy, no restart (src/core/hotReload.ts, gated to source mode).
+	client.hotReloadSoft = (changed) => runReload(client, changed);
 
 	// A bot started alone (bun run dev) creates its new application emojis
 	// before connecting, as the ShardingManager does for its shards.
