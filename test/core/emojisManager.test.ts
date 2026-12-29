@@ -5,8 +5,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 mock.module("../../src/core/core.js", () => ({ default: {} }));
-const { EmojisManager, savedEmojis, syncApplicationEmojis } =
-	await import("../../src/core/modules/emojisManager.ts");
+const {
+	EmojisManager,
+	savedEmojis,
+	syncApplicationEmojis,
+	broadcastEmojiReload
+} = await import("../../src/core/modules/emojisManager.ts");
 
 describe("application emojis", () => {
 	test("emojis without the iHorizon prefix (ih1..ih4) are seen, not recreated", async () => {
@@ -82,6 +86,42 @@ describe("emojis synced before the shards start", () => {
 		);
 	});
 
+	test("creates every missing emoji concurrently, once each, and saves them all", async () => {
+		const missing = local.slice(0, Math.min(12, local.length));
+		const posted: string[] = [];
+		const rest = {
+			get: async (route: string) => {
+				if (route === Routes.oauth2CurrentApplication()) {
+					return { id: "42" };
+				}
+				return {
+					items: local
+						.filter((name) => !missing.includes(name))
+						.map((name, i) => ({ id: `1${i}`, name }))
+				};
+			},
+			post: async (
+				_route: string,
+				{ body }: { body: { name: string } }
+			) => {
+				// Yield so the bounded workers genuinely overlap: proves the
+				// pool neither drops nor duplicates a create under concurrency.
+				await Promise.resolve();
+				posted.push(body.name);
+				return { id: `9${posted.length}`, name: body.name };
+			}
+		};
+		const file = path.join(dir, "bulk.json");
+
+		await syncApplicationEmojis(rest as never, file);
+
+		// Order-independent: each missing emoji created exactly once.
+		expect(posted.slice().sort()).toEqual(missing.slice().sort());
+		expect(new Set(posted).size).toBe(missing.length);
+		const saved = savedEmojis(file);
+		expect(Object.keys(saved)).toHaveLength(local.length);
+	});
+
 	test("no saved mapping, or an unreadable one, is an empty one", () => {
 		expect(savedEmojis(path.join(dir, "absent.json"))).toEqual({});
 		const broken = path.join(dir, "broken.json");
@@ -90,5 +130,40 @@ describe("emojis synced before the shards start", () => {
 		const list = path.join(dir, "list.json");
 		writeFileSync(list, "[]");
 		expect(savedEmojis(list)).toEqual({});
+	});
+});
+
+describe("broadcasting the emoji reload to the shards", () => {
+	test("tells every shard to reload its mapping from disk", async () => {
+		let reloaded = 0;
+		const fakeClient = {
+			reloadIHorizonEmojis: () => {
+				reloaded++;
+			}
+		};
+		const manager = {
+			// discord.js runs the function in each shard against its client.
+			broadcastEval: async (fn: (c: unknown) => unknown) => [
+				fn(fakeClient)
+			]
+		};
+
+		await broadcastEmojiReload(manager as never);
+
+		expect(reloaded).toBe(1);
+	});
+
+	test("never throws when no shard is ready to answer", async () => {
+		const manager = {
+			broadcastEval: async () => {
+				throw new Error("no shards ready");
+			}
+		};
+
+		// A shard still booting reloads the file itself; a failed broadcast
+		// must not bubble up and crash the manager.
+		await expect(
+			broadcastEmojiReload(manager as never)
+		).resolves.toBeUndefined();
 	});
 });

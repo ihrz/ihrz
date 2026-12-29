@@ -39,7 +39,10 @@ import {
 } from "./core/modules/h247ShardHint.js";
 import { extractResources, IS_STANDALONE } from "./core/modules/resources.js";
 import { startDeployWatcher } from "./core/deployWatcher.js";
-import { syncEmojisBeforeStart } from "./core/modules/emojisManager.js";
+import {
+	syncEmojisBeforeStart,
+	broadcastEmojiReload
+} from "./core/modules/emojisManager.js";
 import pkg from "../package.json";
 
 const token = process.env.BOT_TOKEN || config.discord.token;
@@ -150,7 +153,8 @@ if (IS_STANDALONE) {
 // New application emojis are created before any shard starts: each shard
 // loads the saved mapping at boot (core.ts), so an emoji added with this
 // version is there from its first event.
-await syncEmojisBeforeStart(token);
+const emojiSync = syncEmojisBeforeStart(token);
+await emojiSync.settled;
 
 // Shards hosting a H24/7 server start first: the takeover of their voice
 // session only works within ~95 s of the shutdown (h247ShardHint).
@@ -221,6 +225,12 @@ await manager.spawn({
 
 logger.log(`✅ All ${totalShards} shards spawned`.green);
 shardLog(`🚀 All ${totalShards} shards spawned (v${pkg.version})`);
+
+// If emoji creation ran past the pre-start budget, the shards booted off the
+// previous mapping. When the full sync finishes (now, or later in the
+// background), tell every shard to reload emojis.json from disk — new ids land
+// live, no restart needed (fixes the stale-id bug that took down /about).
+void emojiSync.full.then(() => broadcastEmojiReload(manager));
 
 // Rolling-deploy watcher (hot-reload Tier 1): OFF unless IHORIZON_DEPLOY_WATCH=1,
 // and never in a standalone binary (it git-resets + rebuilds the source tree).

@@ -169,12 +169,22 @@ export async function main(client: Client) {
 		}
 	}
 
+	// Each shard reloads its mapping on demand: the ShardingManager broadcasts
+	// this after a (re)sync so freshly created emoji ids land without a restart.
+	client.reloadIHorizonEmojis = () => {
+		client.iHorizon_Emojis = savedEmojis() as typeof client.iHorizon_Emojis;
+	};
+
 	// A bot started alone (bun run dev) creates its new application emojis
 	// before connecting, as the ShardingManager does for its shards.
 	if (!process.env.SHARDING_MANAGER) {
-		await syncEmojisBeforeStart(
+		const emojiSync = syncEmojisBeforeStart(
 			process.env.BOT_TOKEN || client.config.discord.token
 		);
+		await emojiSync.settled;
+		// A create that ran past the budget finishes after boot: refresh then
+		// (single process, so just reload our own map — no broadcast).
+		void emojiSync.full.then(() => client.reloadIHorizonEmojis?.());
 	}
 	// Every emoji is known before the first event: the ready handler's sync
 	// ends after events have started to arrive.
