@@ -1306,6 +1306,7 @@ export const command: Command = {
 		{
 			name: "addrole",
 			prefixName: "addrole",
+			aliases: ["roleadd"],
 
 			description: "Add role to user",
 			description_localizations: {
@@ -1377,6 +1378,8 @@ export const command: Command = {
 		},
 		{
 			name: "delrole",
+			prefixName: "delrole",
+			aliases: ["roledel"],
 
 			description: "Removew role to user",
 			description_localizations: {

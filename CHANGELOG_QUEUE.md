@@ -49,6 +49,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ## ✨ Smaller touches
 
+- **New command aliases** — `+roleadd` and `+roledel` now run `/utils addrole` and `/utils delrole`, alongside the existing `+addrole` / `+delrole`
 - **`/antispam`** is now a **single command** — one **Components V2** panel with everything: the spam settings and presets **plus the bypass roles and ignored channels**, instead of the old `manage` / `bypass-roles` / `ignore-channels` subcommands
 - **AuthRestore** — the **Verify** button now goes through iHorizon's own page before Discord: Discord's authorization screen is **always shown**, and a verification only counts in the browser that started it. A copied or crafted link can no longer add someone to a server without them seeing what they accept. Buttons already posted keep working and are moved to the new link
 - **`/invites inviter [member]`** — one card showing **who invited that member** (with the invite code) and **everyone they have invited** (the total and the first names on the list); leave the member out to look yourself up

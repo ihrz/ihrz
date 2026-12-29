@@ -19045,6 +19045,9 @@
             {
                 "name": "addrole",
                 "prefixName": "addrole",
+                "aliases": [
+                    "roleadd"
+                ],
                 "description": "Add role to user",
                 "description_localizations": {
                     "fr": "Ajouter un rôle à un utilisateur",
@@ -19205,6 +19208,10 @@
             },
             {
                 "name": "delrole",
+                "prefixName": "delrole",
+                "aliases": [
+                    "roledel"
+                ],
                 "description": "Removew role to user",
                 "description_localizations": {
                     "fr": "Enlever un rôle à un utilisateur",
