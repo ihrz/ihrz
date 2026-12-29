@@ -80,6 +80,12 @@ config.ts.migrated
 config.ts.migrated.*
 config.ts.bak.*
 
+# Tier 2 hot-reload transient sibling copies (src/core/hotReload.ts): written
+# next to a changed file, imported, then deleted. Never commit a leftover.
+*.__hot-*__.ts
+*.__hot-*__.json
+*.__hot-*__.svg
+
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 

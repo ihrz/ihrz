@@ -21,6 +21,7 @@
 
 import { synchronizeCommands } from "./commandsSync.js";
 import logger from "./logger.js";
+import { startHotReloadWatcher } from "./hotReload.js";
 
 import * as errorManager from "./modules/errorManager.js";
 import playerManager from "./modules/playerManager.js";
@@ -227,6 +228,10 @@ export async function main(client: Client) {
 
 	assetsCalc(client);
 	playerManager(client);
+
+	// Dev-only in-process hot reload (IHORIZON_HOT=1, source mode): swap changed
+	// leaf files live, no restart. Prod is driven by the deploy watcher instead.
+	startHotReloadWatcher(client);
 }
 
 function login() {
