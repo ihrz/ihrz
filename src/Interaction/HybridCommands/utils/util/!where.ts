@@ -53,7 +53,9 @@ export const subCommand: SubCommand = {
 		const e = client.iHorizon_Emojis;
 		const voice = member.voice;
 		const yesNo = (value: boolean | null) =>
-			value ? `${e.Yes} ${lang.var_yes}` : `${e.No} ${lang.var_no}`;
+			value
+				? `${e.AntiSpam_Check} ${lang.var_yes}`
+				: `${e.AntiSpam_Cross} ${lang.var_no}`;
 
 		await client.modules.uiCard.sendCard(
 			client,
@@ -61,7 +63,7 @@ export const subCommand: SubCommand = {
 			client.modules.uiCard.buildCard({
 				accent:
 					member.displayColor || client.modules.uiCard.ACCENT.success,
-				emoji: e.Voice_Channel,
+				emoji: e.AntiSpam_Voice,
 				title: lang.where_card_title.replace(
 					"${member}",
 					member.displayName
@@ -72,12 +74,12 @@ export const subCommand: SubCommand = {
 				}),
 				fields: [
 					{
-						emoji: e.VC_Limit,
+						emoji: e.AntiSpam_Users,
 						label: lang.where_label_member,
 						value: member.toString()
 					},
 					{
-						emoji: e.VC_Name,
+						emoji: e.AntiSpam_Edit,
 						label: lang.where_label_channel,
 						value: voice.channel!.toString()
 					}
@@ -85,8 +87,8 @@ export const subCommand: SubCommand = {
 				blocks: [
 					[
 						`${e.Streaming} **${lang.where_label_stream}** : ${yesNo(voice.streaming)}`,
-						`${e.Camera} **${lang.where_label_video}** : ${yesNo(voice.selfVideo)}`,
-						`${e.Mute} **${lang.where_label_mute}** : ${yesNo(voice.selfMute)}`,
+						`${e.AntiSpam_Camera} **${lang.where_label_video}** : ${yesNo(voice.selfVideo)}`,
+						`${e.AntiSpam_Mute} **${lang.where_label_mute}** : ${yesNo(voice.selfMute)}`,
 						`${e.Deaf} **${lang.where_label_deaf}** : ${yesNo(voice.selfDeaf)}`
 					].join("\n")
 				],

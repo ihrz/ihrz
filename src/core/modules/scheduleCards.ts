@@ -55,7 +55,7 @@ export function scheduleBlock(
 	entry: ScheduleEntry
 ): string {
 	return [
-		`**#${code}** · ${client.iHorizon_Emojis.Timer} ${scheduleDate(entry.expired)}`,
+		`**#${code}** · ${client.iHorizon_Emojis.AntiSpam_Timer} ${scheduleDate(entry.expired)}`,
 		fence(entry.title),
 		fence(entry.description)
 	].join("\n");
@@ -71,9 +71,9 @@ export async function scheduleReminderCard(
 ): Promise<ContainerBuilder> {
 	return buildCard({
 		accent: ACCENT.info,
-		emoji: client.iHorizon_Emojis.Schedule,
+		emoji: client.iHorizon_Emojis.AntiSpam_Schedule,
 		title: lang.schedule_reminder_title.replace("${scheduleCode}", code),
-		description: `${user}\n${client.iHorizon_Emojis.Timer} ${scheduleDate(entry.expired)}`,
+		description: `${user}\n${client.iHorizon_Emojis.AntiSpam_Timer} ${scheduleDate(entry.expired)}`,
 		thumbnail: Expressions.Nerd,
 		blocks: [`${fence(entry.title)}\n${fence(entry.description)}`],
 		signature: await botSignature(client, null)

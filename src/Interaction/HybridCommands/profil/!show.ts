@@ -93,7 +93,10 @@ export const subCommand: SubCommand = {
 			.setTitle(
 				lang.profil_embed_title
 					.replaceAll("${memberTag}", member.username)
-					.replace("${emoji_Pin}", client.iHorizon_Emojis.Pin)
+					.replace(
+						"${emoji_Pin}",
+						client.iHorizon_Emojis.AntiSpam_Pin
+					)
 			)
 			.setDescription(`\`${description}\``)
 			.addFields(

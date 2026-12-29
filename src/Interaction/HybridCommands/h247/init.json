@@ -4,7 +4,7 @@
 		"categoryColor": "#11304c",
 		"options": {
 			"description": "help_h247_dsc",
-			"emoji": "${client.iHorizon_Emojis.Timer}",
+			"emoji": "${client.iHorizon_Emojis.AntiSpam_Clock}",
 			"placeholder": "help_h247_fields"
 		}
 	}

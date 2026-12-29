@@ -69,12 +69,12 @@ export const subCommand: SubCommand = {
 			const e = client.iHorizon_Emojis;
 			const card = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.success,
-				emoji: e.Yes,
+				emoji: e.AntiSpam_Check,
 				title: lang.clear_allwarns_card_title,
 				description: lang.clear_allwarns_command_ok,
 				fields: [
 					{
-						emoji: e.Security,
+						emoji: e.AntiSpam_Shield,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					}

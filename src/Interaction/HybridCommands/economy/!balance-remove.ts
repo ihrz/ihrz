@@ -60,20 +60,20 @@ export const subCommand: SubCommand = {
 		const e = client.iHorizon_Emojis;
 		const card = client.modules.uiCard.buildCard({
 			accent: client.modules.uiCard.ACCENT.danger,
-			emoji: e.Wallet,
+			emoji: e.AntiSpam_Wallet,
 			title: lang.removemoney_embed_title,
 			thumbnail: user.displayAvatarURL({ size: 256 }),
 			description: user.toString(),
 			fields: [
 				{
-					emoji: e.Minus,
+					emoji: e.AntiSpam_Minus,
 					label: lang.removemoney_embed_fields,
-					value: `${amount}${e.Coin}`
+					value: `${amount}${e.AntiSpam_Coin}`
 				},
 				{
-					emoji: e.Coin,
+					emoji: e.AntiSpam_Coin,
 					label: lang.removemoney_embed_second_fields,
-					value: `${bal}${e.Coin}`
+					value: `${bal}${e.AntiSpam_Coin}`
 				}
 			],
 			signature: await client.modules.uiCard.botSignature(

@@ -58,7 +58,7 @@ export const subCommand: SubCommand = {
 			render: (page) =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.danger,
-					emoji: e.Ban_Hammer,
+					emoji: e.AntiSpam_Ban,
 					title: lang.banlist_card_title,
 					description: `-# ${lang.banlist_card_count.replace("${count}", String(bansArray.length))}`,
 					thumbnail: interaction.guild?.iconURL({ size: 128 }),

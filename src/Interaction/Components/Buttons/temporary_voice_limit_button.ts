@@ -84,7 +84,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 			await response.reply({
 				content: lang.temporary_voice_limit_button_not_integer.replace(
 					"${emoji_No}",
-					interaction.client.iHorizon_Emojis.No
+					interaction.client.iHorizon_Emojis.AntiSpam_Cross
 				),
 				flags: [1 << 6]
 			});
@@ -101,7 +101,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 					.setColor(2829617)
 					.setFields({
 						name: lang.temporary_voice_new_userlimit,
-						value: `${interaction.client.iHorizon_Emojis.VC_Limit} **${response.fields.getTextInputValue("name")}**`,
+						value: `${interaction.client.iHorizon_Emojis.AntiSpam_Users} **${response.fields.getTextInputValue("name")}**`,
 						inline: true
 					})
 					.setImage(

@@ -64,7 +64,7 @@ export const subCommand: SubCommand = {
 			);
 		if (refusedReason) {
 			await client.func.method.interactionSend(interaction, {
-				content: `${client.iHorizon_Emojis.Stop} ${refusedReason}`
+				content: `${client.iHorizon_Emojis.AntiSpam_Cross} ${refusedReason}`
 			});
 			return;
 		}
@@ -151,41 +151,41 @@ export const subCommand: SubCommand = {
 										: role?.color ||
 											client.modules.uiCard.ACCENT
 												.success,
-								emoji: emojis.Nametag,
+								emoji: emojis.AntiSpam_Tag,
 								title: adding
 									? lang.massiverole_card_title_add
 									: lang.massiverole_card_title_sub,
 								thumbnail: interaction.guild!.iconURL(),
 								fields: [
 									{
-										emoji: emojis.Ticket_Role,
+										emoji: emojis.AntiSpam_Roles,
 										label: lang.utils_label_role,
 										value: role?.toString() as string
 									},
 									{
-										emoji: emojis.Search,
+										emoji: emojis.AntiSpam_Search,
 										label: lang.utils_label_name_filter,
 										value: `\`${part_of_nickname}\``
 									},
 									{
-										emoji: emojis.Yes,
+										emoji: emojis.AntiSpam_Check,
 										label: adding
 											? lang.massiverole_label_added
 											: lang.massiverole_label_removed,
 										value: `\`${a}\``
 									},
 									{
-										emoji: emojis.Ticket_User,
+										emoji: emojis.AntiSpam_Member,
 										label: lang.nickrole_label_skipped,
 										value: `\`${s}\``
 									},
 									{
-										emoji: emojis.No,
+										emoji: emojis.AntiSpam_Cross,
 										label: lang.utils_label_failed,
 										value: `\`${e}\``
 									},
 									{
-										emoji: emojis.Crown,
+										emoji: emojis.AntiSpam_Crown,
 										label: lang.utils_label_by,
 										value: interaction.member!.toString()
 									}

@@ -287,40 +287,40 @@ export async function warnCard(
 	const { warn, sanction } = issued;
 	const fields: CardField[] = [
 		{
-			emoji: e.Ticket_User,
+			emoji: e.AntiSpam_Member,
 			label: lang.utils_label_member,
 			value: `${member} (\`${member.id}\`)`
 		},
 		{
-			emoji: e.Security,
+			emoji: e.AntiSpam_Shield,
 			label: lang.mod_label_moderator,
 			value: author.toString()
 		},
 		{
-			emoji: e.Paper,
+			emoji: e.AntiSpam_Paper,
 			label: lang.var_reason,
 			value: warn.reason || lang.var_no_set
 		},
 		{
-			emoji: e.Warn,
+			emoji: e.AntiSpam_Warn,
 			label: lang.mod_label_warn_id,
 			value: `\`${warn.id}\``
 		},
 		{
-			emoji: e.Stats,
+			emoji: e.AntiSpam_Stats,
 			label: lang.warn_label_active,
 			value: activeLine(issued, lang)
 		}
 	];
 	if (warn.note)
 		fields.push({
-			emoji: e.Lock,
+			emoji: e.AntiSpam_Lock,
 			label: lang.warn_label_note,
 			value: warn.note
 		});
 	return buildCard({
 		accent: sanction?.applied ? ACCENT.danger : ACCENT.warning,
-		emoji: e.Warn,
+		emoji: e.AntiSpam_Warn,
 		title: lang.warn_card_title,
 		thumbnail: member.displayAvatarURL({ size: 128 }),
 		fields,
@@ -350,15 +350,15 @@ function sanctionBlock(
 	const e = guild.client.iHorizon_Emojis;
 	const label = sanctionLabel(sanction.rule, lang, guild);
 	if (sanction.applied && sanction.keptUntil)
-		return `${e.Warning_Icon} **${lang.warn_label_sanction}** : ${lang.warn_sanction_kept
+		return `${e.AntiSpam_Warn} **${lang.warn_label_sanction}** : ${lang.warn_sanction_kept
 			.replace("${sanction}", label)
 			.replace(
 				"${until}",
 				`<t:${Math.floor(sanction.keptUntil / 1000)}:f>`
 			)}`;
 	return sanction.applied
-		? `${e.Ban_Hammer} **${lang.warn_label_sanction}** : ${label} · ${lang.warn_auto_reason.replace("${count}", String(count))}`
-		: `${e.Warning_Icon} **${lang.warn_label_sanction}** : ${lang.warn_sanction_failed.replace("${sanction}", label)}`;
+		? `${e.AntiSpam_Ban} **${lang.warn_label_sanction}** : ${label} · ${lang.warn_auto_reason.replace("${count}", String(count))}`
+		: `${e.AntiSpam_Warn} **${lang.warn_label_sanction}** : ${lang.warn_sanction_failed.replace("${sanction}", label)}`;
 }
 
 /** The private message to the warned member (no staff note). */
@@ -373,33 +373,33 @@ async function sendWarnDm(
 	const at = Math.floor(issued.warn.timestamp / 1000);
 	const card = buildCard({
 		accent: ACCENT.warning,
-		emoji: e.Warn,
+		emoji: e.AntiSpam_Warn,
 		title: lang.warn_dm_title,
 		description: `**${guild.name}**`,
 		thumbnail: guild.iconURL({ size: 128 }),
 		fields: [
 			{
-				emoji: e.Paper,
+				emoji: e.AntiSpam_Paper,
 				label: lang.var_reason,
 				value: issued.warn.reason || lang.var_no_set
 			},
 			{
-				emoji: e.Security,
+				emoji: e.AntiSpam_Shield,
 				label: lang.mod_label_moderator,
 				value: author.user.username
 			},
 			{
-				emoji: e.Schedule,
+				emoji: e.AntiSpam_Schedule,
 				label: lang.warn_label_date,
 				value: `<t:${at}:f>`
 			},
 			{
-				emoji: e.Warn,
+				emoji: e.AntiSpam_Warn,
 				label: lang.mod_label_warn_id,
 				value: `\`${issued.warn.id}\``
 			},
 			{
-				emoji: e.Stats,
+				emoji: e.AntiSpam_Stats,
 				label: lang.warn_label_active,
 				value: activeLine(issued, lang)
 			}
@@ -506,7 +506,7 @@ export async function sendWarnsClearedLog(
 						.replace("${members}", String(cleared.members)),
 		fields: [
 			{
-				emoji: e.Security,
+				emoji: e.AntiSpam_Shield,
 				label: lang.mod_label_moderator,
 				value: authorMention
 			}

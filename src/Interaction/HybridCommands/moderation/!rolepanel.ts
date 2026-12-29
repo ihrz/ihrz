@@ -87,7 +87,7 @@ export const subCommand: SubCommand = {
 
 		const applyButton = new ButtonBuilder()
 			.setCustomId("mod-rolepanel-apply-button")
-			.setEmoji(client.iHorizon_Emojis.Yes)
+			.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
 			.setStyle(ButtonStyle.Success);
 
 		const selectRow =
@@ -102,7 +102,7 @@ export const subCommand: SubCommand = {
 			client.modules.uiCard
 				.buildCard({
 					accent: client.modules.uiCard.ACCENT.info,
-					emoji: e.Ticket_Role,
+					emoji: e.AntiSpam_Roles,
 					title: lang.rolepanel_setup_embed_title,
 					description: lang.rolepanel_setup_embed_desc.replaceAll(
 						"${member}",
@@ -111,7 +111,7 @@ export const subCommand: SubCommand = {
 					thumbnail: guild.iconURL({ forceStatic: false }),
 					fields: [
 						{
-							emoji: e.Ticket_Role,
+							emoji: e.AntiSpam_Roles,
 							label: lang.rolepanel_setup_embed_roles_field,
 							value:
 								selectedRoles.length > 0
@@ -123,7 +123,7 @@ export const subCommand: SubCommand = {
 					],
 					blocks: [
 						refusedRoles.length > 0 &&
-							`${e.No} **${lang.rolepanel_setup_embed_refused_field}**\n${refusedRoles.join("\n")}`
+							`${e.AntiSpam_Cross} **${lang.rolepanel_setup_embed_refused_field}**\n${refusedRoles.join("\n")}`
 					],
 					signature
 				})
@@ -247,34 +247,34 @@ export const subCommand: SubCommand = {
 						addedRoles.length > 0 || removedRoles.length > 0
 							? client.modules.uiCard.ACCENT.success
 							: client.modules.uiCard.ACCENT.warning,
-					emoji: e.Ticket_Role,
+					emoji: e.AntiSpam_Roles,
 					title: lang.rolepanel_card_done_title,
 					thumbnail: targetMember.displayAvatarURL({ size: 128 }),
 					fields: [
 						{
-							emoji: e.Ticket_User,
+							emoji: e.AntiSpam_Member,
 							label: lang.utils_label_member,
 							value: targetMember.toString()
 						},
 						{
-							emoji: e.Security,
+							emoji: e.AntiSpam_Shield,
 							label: lang.utils_label_by,
 							value: author.toString()
 						},
 						{
-							emoji: e.Plus,
+							emoji: e.AntiSpam_Plus,
 							label: lang.rolepanel_label_added,
 							value: addedRoles.join(", ") || lang.var_none
 						},
 						{
-							emoji: e.Minus,
+							emoji: e.AntiSpam_Minus,
 							label: lang.rolepanel_label_removed,
 							value: removedRoles.join(", ") || lang.var_none
 						}
 					],
 					blocks: [
 						refusedOnApply.length > 0 &&
-							`${e.No} **${lang.rolepanel_label_refused}**\n${refusedOnApply.join("\n")}`
+							`${e.AntiSpam_Cross} **${lang.rolepanel_label_refused}**\n${refusedOnApply.join("\n")}`
 					],
 					signature
 				});

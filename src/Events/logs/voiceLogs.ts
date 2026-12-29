@@ -62,7 +62,7 @@ export const event: BotEvent = {
 		) =>
 			client.modules.logCard.sendLogCard(Msgchannel, {
 				kind,
-				emoji: client.iHorizon_Emojis.Voice_Channel,
+				emoji: client.iHorizon_Emojis.AntiSpam_Voice,
 				title: data.logs_voice_title,
 				thumbnail: targetUser.displayAvatarURL(),
 				description: text

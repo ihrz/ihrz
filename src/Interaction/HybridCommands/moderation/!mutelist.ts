@@ -75,7 +75,7 @@ export const subCommand: SubCommand = {
 		const render = (page: number, disabled: boolean): ContainerBuilder => {
 			const container = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.warning,
-				emoji: e.Mute,
+				emoji: e.AntiSpam_Mute,
 				title: lang.mutelist_card_title,
 				description: `-# ${lang.mutelist_card_count.replace("${count}", String(char.length))}`,
 				thumbnail: guild.iconURL({ size: 128 }),
@@ -114,7 +114,7 @@ export const subCommand: SubCommand = {
 				new ButtonBuilder()
 					.setCustomId("trash-mutelist-embed")
 					.setLabel(lang.mutelist_button_unmute_all)
-					.setEmoji(e.Ticket_Trash)
+					.setEmoji(e.AntiSpam_Trash)
 					.setStyle(ButtonStyle.Danger)
 					.setDisabled(disabled)
 			);
@@ -152,7 +152,7 @@ export const subCommand: SubCommand = {
 				}
 				cleared = client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.success,
-					emoji: e.Yes,
+					emoji: e.AntiSpam_Check,
 					title: lang.mutelist_card_cleared_title,
 					description: lang.mutelist_card_cleared_desc.replace(
 						"${count}",

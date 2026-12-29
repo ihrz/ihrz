@@ -183,10 +183,10 @@ function buildChannelsBlock(
 ): TextDisplayBuilder {
 	const joinValue = state.joinChannel
 		? `<#${state.joinChannel}>`
-		: client.iHorizon_Emojis.No;
+		: client.iHorizon_Emojis.AntiSpam_Cross;
 	const leaveValue = state.leaveChannel
 		? `<#${state.leaveChannel}>`
-		: client.iHorizon_Emojis.No;
+		: client.iHorizon_Emojis.AntiSpam_Cross;
 
 	return new TextDisplayBuilder().setContent(
 		[
@@ -206,8 +206,8 @@ function buildBannerStatusLine(
 ): TextDisplayBuilder {
 	const enabled = state.bannerState !== "off";
 	const status = enabled
-		? `${client.iHorizon_Emojis.GreenTick} ${lang.var_enabled}`
-		: `${client.iHorizon_Emojis.No} ${lang.var_disabled}`;
+		? `${client.iHorizon_Emojis.AntiSpam_Check} ${lang.var_enabled}`
+		: `${client.iHorizon_Emojis.AntiSpam_Cross} ${lang.var_disabled}`;
 
 	return new TextDisplayBuilder().setContent(
 		`### ${lang.setjoinmessage_var_image_card}\n${status}`
@@ -882,7 +882,7 @@ export async function openWelcomerPanel(
 					: lang.setleavemessage_command_work_on_enable
 				).replace(
 					"${emoji_GreenTick}",
-					client.iHorizon_Emojis.GreenTick
+					client.iHorizon_Emojis.AntiSpam_Check
 				),
 				flags: [1 << 6]
 			});
@@ -922,7 +922,7 @@ export async function openWelcomerPanel(
 			content: (isJoin
 				? lang.setjoinmessage_command_work_on_disable
 				: lang.setleavemessage_command_work_on_disable
-			).replace("${emoji_Yes}", client.iHorizon_Emojis.Yes),
+			).replace("${emoji_Yes}", client.iHorizon_Emojis.AntiSpam_Check),
 			flags: [1 << 6]
 		});
 
@@ -1147,7 +1147,7 @@ export async function openWelcomerPanel(
 			await safeFollowUp(source, {
 				card: buildCard({
 					accent: ACCENT.warning,
-					emoji: client.iHorizon_Emojis.Warning_Icon,
+					emoji: client.iHorizon_Emojis.AntiSpam_Warn,
 					title: lang.setjoinroles_warn_title,
 					description: lang.setjoinroles_too_highter_roles,
 					blocks: warnHighRoles.map(
@@ -1191,7 +1191,7 @@ export async function openWelcomerPanel(
 		const warnCard = () =>
 			buildCard({
 				accent: ACCENT.warning,
-				emoji: client.iHorizon_Emojis.Warning_Icon,
+				emoji: client.iHorizon_Emojis.AntiSpam_Warn,
 				title: lang.setjoinroles_warn_title,
 				description: lang.setjoinroles_warn_dangerous_perm,
 				blocks: dangerous.map(
@@ -1401,7 +1401,7 @@ export async function openWelcomerPanel(
 					await modal.reply({
 						content: lang.embed_choose_12_error.replace(
 							"${emoji_No}",
-							client.iHorizon_Emojis.No
+							client.iHorizon_Emojis.AntiSpam_Cross
 						),
 						flags: [1 << 6]
 					});
@@ -1476,7 +1476,7 @@ export async function openWelcomerPanel(
 			await safeFollowUp(source, {
 				content: lang.setchannels_not_a_text_channel.replace(
 					"${emoji_Warning_Icon}",
-					client.iHorizon_Emojis.Warning_Icon
+					client.iHorizon_Emojis.AntiSpam_Warn
 				)
 			});
 			return;

@@ -51,7 +51,7 @@ export const subCommand: SubCommand = {
 			return client.func.method.interactionSend(interaction, {
 				content: lang.lastfm_config_login_required.replaceAll(
 					"${emoji_No}",
-					client.iHorizon_Emojis.No
+					client.iHorizon_Emojis.AntiSpam_Cross
 				)
 			});
 		}

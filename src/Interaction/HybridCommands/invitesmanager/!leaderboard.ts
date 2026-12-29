@@ -79,7 +79,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"info",
-					`${e.No} ${lang.leaderboard_card_empty}`
+					`${e.AntiSpam_Cross} ${lang.leaderboard_card_empty}`
 				)
 			);
 			return;
@@ -115,7 +115,7 @@ export const subCommand: SubCommand = {
 			render: (page) =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.neutral,
-					emoji: e.Crown,
+					emoji: e.AntiSpam_Crown,
 					title: lang.leaderboard_card_title,
 					description: `-# ${lang.leaderboard_card_count
 						.replace("${count}", String(arr.length))
@@ -128,14 +128,15 @@ export const subCommand: SubCommand = {
 							.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE)
 							.map((entry, index) => {
 								const rank = page * PER_PAGE + index + 1;
-								const badge = rank === 1 ? `${e.Crown} ` : "";
+								const badge =
+									rank === 1 ? `${e.AntiSpam_Crown} ` : "";
 								return (
 									`${badge}\`#${rank}\` ${entry.inviter === "DASHBOARD" ? lang.welcomer_oauth_dashboard : `<@${entry.inviter}>`} · ${lang.invites_label_total} **${entry.invites}**\n` +
 									`-# ${lang.invites_label_regular} \`${entry.regular}\` · ${lang.invites_label_bonus} \`${entry.bonus}\` · ${lang.invites_label_left} \`${entry.leaves}\``
 								);
 							})
 							.join("\n"),
-						`${e.Stats} ${userRankText}`
+						`${e.AntiSpam_Stats} ${userRankText}`
 					],
 					footer: `${client.modules.uiCard.pageLabel(lang, page, pages)} · ${generated}`,
 					signature

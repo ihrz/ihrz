@@ -150,30 +150,30 @@ async function lockCard(
 	const guildId = interaction.guild!.id;
 	return buildCard({
 		accent: o.locking ? ACCENT.danger : ACCENT.success,
-		emoji: o.locking ? e.Lock : e.Unlock,
+		emoji: o.locking ? e.AntiSpam_Lock : e.AntiSpam_Unban,
 		title: o.title,
 		fields: [
 			o.channelId
 				? {
-						emoji: e.Ticket_Hash,
+						emoji: e.AntiSpam_Channels,
 						label: lang.mod_label_channel,
 						value: `<#${o.channelId}>`
 					}
 				: null,
 			{
-				emoji: e.Ticket_Role,
+				emoji: e.AntiSpam_Roles,
 				label: lang.mod_label_target,
 				value:
 					o.targetId === guildId ? "@everyone" : `<@&${o.targetId}>`
 			},
 			{
-				emoji: e.Security,
+				emoji: e.AntiSpam_Shield,
 				label: lang.mod_label_moderator,
 				value: `<@${interaction.member!.user.id}>`
 			},
 			o.failed && o.failed.failed > 0
 				? {
-						emoji: e.Warn,
+						emoji: e.AntiSpam_Warn,
 						label: lang.lockall_failed_label,
 						value: `${o.failed.failed} / ${o.failed.channels}`
 					}
@@ -206,7 +206,7 @@ export async function setChannelLock(
 		await client.func.method.interactionSend(interaction, {
 			content: lang.setrankroles_command_error.replace(
 				"${emoji_No}",
-				client.iHorizon_Emojis.No
+				client.iHorizon_Emojis.AntiSpam_Cross
 			)
 		});
 		return;

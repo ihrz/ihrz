@@ -63,11 +63,11 @@ export const subCommand: SubCommand = {
 				bot_missing_permission:
 					lang.unmute_i_dont_have_permission.replace(
 						"${emoji_No}",
-						e.No
+						e.AntiSpam_Cross
 					),
 				self: lang.unmute_attempt_mute_your_self.replace(
 					"${emoji_No}",
-					e.No
+					e.AntiSpam_Cross
 				),
 				target_above_author: lang.moderation_target_higher_role.replace(
 					"${member}",
@@ -76,7 +76,7 @@ export const subCommand: SubCommand = {
 				not_muted: lang.unmute_not_muted,
 				failed: lang.setrankroles_command_error.replace(
 					"${emoji_No}",
-					e.No
+					e.AntiSpam_Cross
 				)
 			}[result.code];
 			await client.func.method.interactionSend(interaction, { content });
@@ -89,17 +89,17 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.success,
-				emoji: e.Unlock,
+				emoji: e.AntiSpam_Unban,
 				title: lang.unmute_card_title,
 				thumbnail: tomute.displayAvatarURL({ size: 128 }),
 				fields: [
 					{
-						emoji: e.Ticket_User,
+						emoji: e.AntiSpam_Member,
 						label: lang.utils_label_member,
 						value: `${tomute} (\`${tomute.id}\`)`
 					},
 					{
-						emoji: e.Security,
+						emoji: e.AntiSpam_Shield,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					}

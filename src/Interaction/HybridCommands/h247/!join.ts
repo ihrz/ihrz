@@ -57,7 +57,7 @@ export const subCommand: SubCommand = {
 					"danger",
 					lang.h247_join_invalid_channel.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					)
 				)
 			);
@@ -77,7 +77,10 @@ export const subCommand: SubCommand = {
 					"danger",
 					lang.h247_join_already_active
 						.replace("${voiceChannel}", channel.toString())
-						.replace("${emoji_No}", client.iHorizon_Emojis.No)
+						.replace(
+							"${emoji_No}",
+							client.iHorizon_Emojis.AntiSpam_Cross
+						)
 				)
 			);
 			return;
@@ -94,7 +97,7 @@ export const subCommand: SubCommand = {
 					"danger",
 					lang.h247_join_music_playing.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					)
 				)
 			);
@@ -114,7 +117,7 @@ export const subCommand: SubCommand = {
 					"danger",
 					lang.h247_join_tts_active.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					)
 				)
 			);
@@ -144,7 +147,7 @@ export const subCommand: SubCommand = {
 						"danger",
 						lang.h247_join_error.replace(
 							"${emoji_No}",
-							client.iHorizon_Emojis.No
+							client.iHorizon_Emojis.AntiSpam_Cross
 						)
 					)
 				);
@@ -167,7 +170,10 @@ export const subCommand: SubCommand = {
 					"success",
 					lang.h247_joined
 						.replace("${voiceChannel}", channel.toString())
-						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+						.replace(
+							"${emoji_Yes}",
+							client.iHorizon_Emojis.AntiSpam_Check
+						)
 				)
 			);
 		} catch (error) {
@@ -181,7 +187,7 @@ export const subCommand: SubCommand = {
 					"danger",
 					lang.h247_join_error.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					)
 				)
 			);

@@ -281,7 +281,7 @@ export const subCommand: SubCommand = {
 						);
 				if (refusedReason) {
 					await response1.reply({
-						content: `${client.iHorizon_Emojis.Stop} ${refusedReason}`,
+						content: `${client.iHorizon_Emojis.AntiSpam_Cross} ${refusedReason}`,
 						flags: [1 << 6]
 					});
 					await message.edit({

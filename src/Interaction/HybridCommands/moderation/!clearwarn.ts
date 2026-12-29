@@ -59,7 +59,10 @@ export const subCommand: SubCommand = {
 		if (!result.ok) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.warnlist_no_data
-					.replace("${emoji_No}", client.iHorizon_Emojis.No)
+					.replace(
+						"${emoji_No}",
+						client.iHorizon_Emojis.AntiSpam_Cross
+					)
 					.replace("${member}", member?.toString() as string)
 			});
 			return;
@@ -71,7 +74,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.success,
-				emoji: e.Yes,
+				emoji: e.AntiSpam_Check,
 				title: lang.clearwarn_card_title,
 				description: lang.clearwarn_card_desc
 					.replace("${count}", String(result.count))
@@ -79,7 +82,7 @@ export const subCommand: SubCommand = {
 				thumbnail: member?.displayAvatarURL({ size: 128 }),
 				fields: [
 					{
-						emoji: e.Security,
+						emoji: e.AntiSpam_Shield,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					}

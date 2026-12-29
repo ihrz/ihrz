@@ -4,6 +4,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🎨 A fresh, cohesive look — one custom icon set everywhere
+
+- iHorizon's whole interface now shares **one custom icon pack**: a cohesive set of **pink badge icons** across every panel, menu, button, command reply and the **`/help` categories** — 80+ icons, all drawn in the same style
+- **`/antispam`** also became a **single Components V2 panel** (like `/automod` and `/protect`), with bypass roles and ignored channels folded right in
+- Discord's own badges, presence/status dots, Nitro/Boost, brand logos (Last.fm…) and reaction emojis are left untouched, so they still mean what they should
+
+---
+
 ## 🔑 API tokens — let an AI agent drive your dashboard, safely
 
 - Create **personal access tokens** from the web dashboard (*Settings › API tokens*) so an **AI agent or MCP client** can act on the dashboard API for you — no password, no session cookie
@@ -41,6 +49,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ## ✨ Smaller touches
 
+- **`/antispam`** is now a **single command** — one **Components V2** panel with everything: the spam settings and presets **plus the bypass roles and ignored channels**, instead of the old `manage` / `bypass-roles` / `ignore-channels` subcommands
 - **AuthRestore** — the **Verify** button now goes through iHorizon's own page before Discord: Discord's authorization screen is **always shown**, and a verification only counts in the browser that started it. A copied or crafted link can no longer add someone to a server without them seeing what they accept. Buttons already posted keep working and are moved to the new link
 - **`/invites inviter [member]`** — one card showing **who invited that member** (with the invite code) and **everyone they have invited** (the total and the first names on the list); leave the member out to look yourself up
 - **`/custom avatar` and `/custom banner`** now refuse an image over **10 MB** with a clear message, instead of letting Discord reject the upload
@@ -540,6 +549,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Supporter role** (`/support`, server tag): members who put on your server's tag now get the role right away, online or not, and lose it when they take the tag off or hide it. Before, iHorizon only looked at status changes, so the tag often went unnoticed. Turning the module on now covers offline members too, a daily check catches tags changed while iHorizon was offline, and `/support` and the dashboard now tell you when iHorizon's role is below the chosen role
 - **Apple Music playlists**: each track is now searched with its own artist ("Inside Out Eve 6"); every track used to get the playlist's curator as its artist ("Inside Out Apple Music Classic Rock"), so iHorizon could play the wrong song
 - **Giveaways**: when iHorizon can't read a giveaway's message (no Read Message History in its channel), the giveaway is kept and `/gw reroll` says which permission to give; it used to be deleted with all its entries, and the reroll still answered "Giveaway relaunched!"
+- **Giveaways from the dashboard**: a giveaway started from the dashboard now has to last at least 3 minutes, the same floor as the `/gw go` panel. A shorter one ended almost at once, so by the time members pressed the Enter button the giveaway was already over and the button did nothing
 - **Music**: `/music play` and the playlists refuse to start when iHorizon can't see, join or speak in your voice channel, and name the missing permission; the track used to be queued with nothing heard
 - **`/mod lock` and `/mod unlock`** say which permission iHorizon lacks when the channel can't be changed (lock posted "channel locked" in the logs anyway, unlock crashed); **`/mod lock-all` and `/mod unlock-all`** show how many channels couldn't be changed instead of always reporting success
 - **`/utils admin-users`** and **`/util allwebhooks`** no longer count a refused change as done, **`/util cooldown`** says when the channel refuses the slow mode instead of confirming it, and `/utils renew` and the end of a `/mod tempmute` no longer leave an error behind when a side message can't be sent
@@ -786,6 +796,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Prefix commands**: a role typed by name is found even with other upper or lower case, spaces typed as `_` or `-`, decorations around it, or a small typo (when only one role is that close)
 - **Message logs**: an edited message is shown as a coloured diff of what changed, with a little context around it, instead of the whole text twice
 - **Notifier**: missing Twitch keys no longer stop the other platforms (YouTube kept silent too), and a post can no longer be announced again on every check
+- **Blogger**: `/blogger config message` sets your own message for new articles, with the title, author, link and blog name where you want them — from the command or the dashboard's Blogger module
 - **Startup**: the logo emojis are no longer re-uploaded on every start
 - **Self-hosting**: `.env.example` has `KICK_CLIENT_ID` and `KICK_CLIENT_SECRET` for the Kick notifier (an app from Kick's developer settings); Bluesky and Mastodon need no key
 - **Developers**: the whole codebase passes ESLint (real types instead of `any`, dead code removed, same behaviour), and a pre-commit hook regenerates `src/exports` on every commit (enabled by `bun test` or `bun run hooks`); a test fails if they are stale. `instanceof` is no longer used anywhere (an ESLint rule forbids it): hybrid commands read their arguments through the `options()` resolver and their author with `authorOf()`, and everything else uses shape checks (`core/functions/typeGuards.ts`), which also work with test doubles and a second copy of discord.js
@@ -800,4 +811,5 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Dashboard** (phone): a module you can't open (administrators or owner only) no longer scrolls for nothing, and has an arrow back to the server's modules at the top left, like every module; a page opened from far down a list starts at its top
 - **ihorizon.org** (phone): the code page no longer scrolls sideways
 - **Prefix commands** no longer answer twice: a command that shows a loading message and then its result — like `=derank` — now edits that first message instead of posting a second one (slash commands already did)
+- **Captcha**: `/security captcha-mode` can give each new member their captcha in **their own private thread**, deleted once it is solved or failed, so people joining together no longer see each other's. The verification channel stays the default, and the mode is also settable from the dashboard's Security module. The code is now accepted in any letter case, and stray spaces are ignored. `/security captcha-timeout` now sets how long new members have to solve it, from 30 to 600 seconds (2 min 30 s by default), also from the dashboard's Security module
 - **Welcomer / goodbye**: when a welcome or leave message uses both the banner image and an embed, the banner now appears inside the embed (as its image) instead of floating as a separate attachment below it — unless the embed already has its own image

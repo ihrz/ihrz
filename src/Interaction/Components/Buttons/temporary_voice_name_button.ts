@@ -87,7 +87,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 					.setColor(2829617)
 					.setFields({
 						name: lang.temporary_voice_new_name,
-						value: `${interaction.client.iHorizon_Emojis.VC_Name} **${response.fields.getTextInputValue("name")}**`,
+						value: `${interaction.client.iHorizon_Emojis.AntiSpam_Edit} **${response.fields.getTextInputValue("name")}**`,
 						inline: true
 					})
 					.setImage(

@@ -504,7 +504,7 @@ export async function checkGlobalCooldown(
 		await replyDenied(
 			ctx,
 			ctx.lang.global_command_cooldown_msg
-				.replace("${emoji}", ctx.client.iHorizon_Emojis.Warn)
+				.replace("${emoji}", ctx.client.iHorizon_Emojis.AntiSpam_Warn)
 				.replace("${time}", time)
 				.replace("${ctxCommandPath}", ctx.commandPath)
 		);

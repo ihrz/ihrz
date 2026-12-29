@@ -86,7 +86,7 @@ export const subCommand: SubCommand = {
 			[imgs],
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.neutral,
-				emoji: client.iHorizon_Emojis.Sparkles,
+				emoji: client.iHorizon_Emojis.AntiSpam_Sparkles,
 				title: lang.tweet_card_title.replace("${user}", username),
 				images: ["attachment://twitter.png"],
 				signature: await client.modules.uiCard.botSignature(

@@ -20,12 +20,16 @@
 */
 
 import {
+	AnyThreadChannel,
+	ChannelType,
 	SnowflakeUtil,
 	Client,
+	GuildBasedChannel,
 	GuildMember,
 	GuildTextBasedChannel,
 	Message,
-	PermissionsBitField
+	PermissionsBitField,
+	ThreadAutoArchiveDuration
 } from "discord.js";
 
 import logger from "../../core/logger.js";
@@ -74,8 +78,61 @@ export async function givePendingRole(
 		.catch(() => null);
 }
 
+/**
+ * The member's own private thread (`/security captcha-mode`), or null when it
+ * can't be opened: the captcha is then posted in the channel, never skipped.
+ */
+async function openCaptchaThread(
+	client: Client,
+	channel: GuildBasedChannel,
+	member: GuildMember
+): Promise<AnyThreadChannel | null> {
+	try {
+		if (channel.type !== ChannelType.GuildText)
+			throw new Error("not a text channel");
+		const missing =
+			client.modules.ticketThreads.missingThreadPermissions(channel);
+		if (missing.length > 0)
+			throw new Error(`missing ${missing.join(", ")}`);
+		return await client.modules.ticketThreads.createTicketThread(
+			channel,
+			member.user.username,
+			member.id,
+			[],
+			{
+				reason: "[Security] Captcha",
+				autoArchiveDuration: ThreadAutoArchiveDuration.OneHour
+			}
+		);
+	} catch (error) {
+		logger.warn(
+			`[Security] Captcha thread failed in ${member.guild.id}, posted in the channel: ${String(error)}`
+		);
+		return null;
+	}
+}
+
 const MAX_ATTEMPTS = 3;
-const COLLECTOR_TIMEOUT_MS = CAPTCHA_TIMEOUT_MS; // 2 min 30 s
+
+/** `/security captcha-timeout` bounds; the per-join value is clamped here too. */
+const MIN_CAPTCHA_SECONDS = 30;
+const MAX_CAPTCHA_SECONDS = 600;
+
+/**
+ * How long this member has to solve the captcha, in ms. The configured value
+ * (`SecuritySchema.captchaTimeout`, seconds) is clamped to 30..600; anything
+ * unset or out of shape falls back to the default (`CAPTCHA_TIMEOUT_MS`, 150 s).
+ */
+function captchaTimeoutMs(seconds: unknown): number {
+	if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
+		return CAPTCHA_TIMEOUT_MS;
+	}
+	const clamped = Math.min(
+		MAX_CAPTCHA_SECONDS,
+		Math.max(MIN_CAPTCHA_SECONDS, Math.round(seconds))
+	);
+	return clamped * 1000;
+}
 
 export const event: BotEvent = {
 	name: "guildMemberAdd",
@@ -104,11 +161,17 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 	const data = await client.func.getLanguageData(member.guild.id);
 	const channel = member.guild.channels.cache.get(baseData?.channel);
 	if (!channel) return;
-	markCaptchaPending(member);
+	const collectorTimeoutMs = captchaTimeoutMs(baseData?.captchaTimeout);
+	markCaptchaPending(member, collectorTimeoutMs);
 	await givePendingRole(client, member, baseData?.role2);
 	const { code, image } = await captcha();
+	// Opened before the countdown starts: it may wait for a rate limit.
+	const thread =
+		baseData?.captchaType === "thread"
+			? await openCaptchaThread(client, channel, member)
+			: null;
 	const joinedTimestamp = member.joinedTimestamp;
-	const expiresAt = Math.floor((Date.now() + COLLECTOR_TIMEOUT_MS) / 1000);
+	const expiresAt = Math.floor((Date.now() + collectorTimeoutMs) / 1000);
 
 	const buildContent = (attemptsLeft: number) =>
 		[
@@ -117,7 +180,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			data.event_security_expiry
 				.replace("${timestamp}", `<t:${expiresAt}:R>`)
 				.replace("${attempts}", attemptsLeft.toString())
-				.replace("{emoji}", client.iHorizon_Emojis.Schedule),
+				.replace("{emoji}", client.iHorizon_Emojis.AntiSpam_Schedule),
 			`-# ${data.event_security_footer}`
 		].join("\n");
 
@@ -125,7 +188,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 	let msg: Message;
 
 	try {
-		msg = await (channel as GuildTextBasedChannel).send({
+		msg = await (thread ?? (channel as GuildTextBasedChannel)).send({
 			content: buildContent(MAX_ATTEMPTS),
 			files: [{ name: "captcha.png", attachment: image }],
 			enforceNonce: true,
@@ -135,10 +198,13 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 		logger.warn(
 			`[Security] Captcha send failed in ${member.guild.id}: ${String(error)}`
 		);
+		await thread?.delete().catch(() => {});
 		// No captcha after all: welcomed like on a server without one.
 		clearCaptchaPending(member);
 		return;
 	}
+
+	const cleanUp = () => (thread ?? msg).delete().catch(() => {});
 
 	let attemptsLeft = MAX_ATTEMPTS;
 	let passed = false;
@@ -147,13 +213,13 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 		msg.channel as GuildTextBasedChannel
 	).createMessageCollector({
 		filter: (m: Message) => m.author.id === member.id,
-		time: COLLECTOR_TIMEOUT_MS
+		time: collectorTimeoutMs
 	});
 
 	collector.on("collect", async (m: Message) => {
 		await m.delete().catch(() => {});
 
-		if (m.content === code) {
+		if (m.content.trim().toUpperCase() === code.toUpperCase()) {
 			passed = true;
 			collector.stop("passed");
 			await member.roles
@@ -162,7 +228,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			await member.roles
 				.remove(baseData?.role2, "[Security] Module")
 				.catch(() => {});
-			await msg.delete().catch(() => {});
+			await cleanUp();
 			// Now the join roles, role saver, welcome message, join DM…
 			await captchaPassed(member, baseData?.role2 ?? null).catch(
 				() => {}
@@ -195,6 +261,6 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			await current.kick(data.event_security_kick_reason).catch(() => {});
 		}
 
-		await msg.delete().catch(() => {});
+		await cleanUp();
 	});
 }

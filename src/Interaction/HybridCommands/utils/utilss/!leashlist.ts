@@ -67,7 +67,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_leashlist_no_data.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.No
+					client.iHorizon_Emojis.AntiSpam_Cross
 				)
 			});
 			return;
@@ -89,7 +89,7 @@ export const subCommand: SubCommand = {
 			render: (page) =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.info,
-					emoji: e.Link_Icon,
+					emoji: e.AntiSpam_Link,
 					title: lang.util_leashlist_embed_title,
 					description: `-# ${lang.util_leashlist_card_count.replace("${count}", String(activeLeashes.length))}`,
 					blocks: [

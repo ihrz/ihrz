@@ -62,7 +62,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.notice(
 				"success",
-				`${client.iHorizon_Emojis.Yes} ${lang.addinvites_confirmation_embed_description
+				`${client.iHorizon_Emojis.AntiSpam_Check} ${lang.addinvites_confirmation_embed_description
 					.replaceAll("${amount}", amount.toString())
 					.replaceAll(
 						"${user}",

@@ -132,7 +132,7 @@ export const event: BotEvent = {
 					)) &&
 					client.func.random.secureRandomInt(0, 7) === 0
 				) {
-					msg += `\n-# ${client.iHorizon_Emojis.VC_OpenChat} Jte pète les couilles ? fait \`${(await client.func.prefix.guildPrefix(client, message.guildId!)).string}autorespond\` pour me faire fermer ma gueule pétasse!`;
+					msg += `\n-# ${client.iHorizon_Emojis.AntiSpam_Chat} Jte pète les couilles ? fait \`${(await client.func.prefix.guildPrefix(client, message.guildId!)).string}autorespond\` pour me faire fermer ma gueule pétasse!`;
 				}
 
 				message.reply({ content: msg });

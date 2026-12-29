@@ -112,7 +112,7 @@ export const command: Command = {
 
 			return client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.neutral,
-				emoji: client.iHorizon_Emojis.Sparkles,
+				emoji: client.iHorizon_Emojis.AntiSpam_Sparkles,
 				title: lang.autoreact_embed_title,
 				description: lang.autoreact_embed_desc,
 				blocks:

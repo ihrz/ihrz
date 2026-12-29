@@ -113,7 +113,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.music_apo_no_permission.replace(
 					"${emoji}",
-					emojis.No
+					emojis.AntiSpam_Cross
 				)
 			});
 			return;
@@ -121,8 +121,8 @@ export const subCommand: SubCommand = {
 
 		const no = (text: string) =>
 			text
-				.replace("${emoji}", emojis.No)
-				.replace("${emoji_No}", emojis.No);
+				.replace("${emoji}", emojis.AntiSpam_Cross)
+				.replace("${emoji_No}", emojis.AntiSpam_Cross);
 		const kib = String(client.modules.musicApoState.APO_MAX_BYTES / 1024);
 		const signature = await client.modules.uiCard.botSignature(
 			client,
@@ -232,7 +232,7 @@ export const subCommand: SubCommand = {
 			outcome: Extract<Outcome, { ok: true }>
 		): string => {
 			let text = lang.music_apo_saved
-				.replace("${emoji}", emojis.Yes)
+				.replace("${emoji}", emojis.AntiSpam_Check)
 				.replace(
 					"${name}",
 					escapeMarkdown(client.modules.musicApoState.cleanName(name))
@@ -305,8 +305,8 @@ export const subCommand: SubCommand = {
 			);
 
 			const head = [
-				`## ${emojis.Music_Icon} ${lang.music_apo_panel_title}`,
-				`${state.enabled ? emojis.Yes : emojis.No} **${state.enabled ? lang.music_apo_panel_on : lang.music_apo_panel_off}** · ${
+				`## ${emojis.AntiSpam_Music} ${lang.music_apo_panel_title}`,
+				`${state.enabled ? emojis.AntiSpam_Check : emojis.AntiSpam_Cross} **${state.enabled ? lang.music_apo_panel_on : lang.music_apo_panel_off}** · ${
 					applied
 						? lang.music_apo_panel_applied.replace(
 								"${name}",
@@ -341,10 +341,10 @@ export const subCommand: SubCommand = {
 				const isSelected = config.id === selected;
 				const badges = [
 					state.active === config.id
-						? `${emojis.Player_Play} ${lang.music_apo_badge_applied}`
+						? `${emojis.AntiSpam_Play} ${lang.music_apo_badge_applied}`
 						: null,
 					config.frozen
-						? `${emojis.Lock} ${lang.music_apo_badge_frozen}`
+						? `${emojis.AntiSpam_Lock} ${lang.music_apo_badge_frozen}`
 						: null
 				].filter(Boolean);
 				const meta = lang.music_apo_config_meta
@@ -373,7 +373,7 @@ export const subCommand: SubCommand = {
 							button(
 								`${ID.manage}${config.id}`,
 								lang.music_apo_button_manage,
-								emojis.Gear,
+								emojis.AntiSpam_Settings,
 								isSelected
 									? ButtonStyle.Primary
 									: ButtonStyle.Secondary,
@@ -386,7 +386,7 @@ export const subCommand: SubCommand = {
 				if (config.frozen) {
 					container.addTextDisplayComponents(
 						new TextDisplayBuilder().setContent(
-							`-# ${emojis.Lock} ${lang.music_apo_frozen_note.replace("${user}", `<@${config.frozen.by}>`)}`
+							`-# ${emojis.AntiSpam_Lock} ${lang.music_apo_frozen_note.replace("${user}", `<@${config.frozen.by}>`)}`
 						)
 					);
 				}
@@ -404,13 +404,13 @@ export const subCommand: SubCommand = {
 							button(
 								ID.confirm,
 								lang.music_apo_button_confirm_delete,
-								emojis.Ticket_Trash,
+								emojis.AntiSpam_Trash,
 								ButtonStyle.Danger
 							),
 							button(
 								ID.cancel,
 								lang.music_apo_button_cancel,
-								emojis.No,
+								emojis.AntiSpam_Cross,
 								ButtonStyle.Secondary
 							)
 						)
@@ -424,26 +424,26 @@ export const subCommand: SubCommand = {
 							? button(
 									ID.unapply,
 									lang.music_apo_button_unapply,
-									emojis.Player_Stop,
+									emojis.AntiSpam_PlayerStop,
 									ButtonStyle.Secondary
 								)
 							: button(
 									ID.apply,
 									lang.music_apo_button_apply,
-									emojis.Player_Play,
+									emojis.AntiSpam_Play,
 									ButtonStyle.Success
 								),
 						button(
 							ID.rename,
 							lang.music_apo_button_rename,
-							emojis.Nametag,
+							emojis.AntiSpam_Tag,
 							ButtonStyle.Secondary,
 							frozen
 						),
 						button(
 							ID.replace,
 							lang.music_apo_button_replace,
-							emojis.Paper,
+							emojis.AntiSpam_Paper,
 							ButtonStyle.Secondary,
 							frozen
 						),
@@ -451,19 +451,19 @@ export const subCommand: SubCommand = {
 							? button(
 									ID.unfreeze,
 									lang.music_apo_button_unfreeze,
-									emojis.Unlock,
+									emojis.AntiSpam_Unban,
 									ButtonStyle.Secondary
 								)
 							: button(
 									ID.freeze,
 									lang.music_apo_button_freeze,
-									emojis.Lock,
+									emojis.AntiSpam_Lock,
 									ButtonStyle.Secondary
 								),
 						button(
 							ID.delete,
 							lang.music_apo_button_delete,
-							emojis.Ticket_Trash,
+							emojis.AntiSpam_Trash,
 							ButtonStyle.Danger,
 							frozen
 						)
@@ -479,7 +479,7 @@ export const subCommand: SubCommand = {
 					button(
 						ID.add,
 						lang.music_apo_button_add,
-						emojis.Plus,
+						emojis.AntiSpam_Plus,
 						ButtonStyle.Success,
 						ended ||
 							state.configs.length >=
@@ -489,14 +489,14 @@ export const subCommand: SubCommand = {
 						? button(
 								ID.toggle,
 								lang.music_apo_button_disable,
-								emojis.Stop,
+								emojis.AntiSpam_Cross,
 								ButtonStyle.Secondary,
 								ended
 							)
 						: button(
 								ID.toggle,
 								lang.music_apo_button_enable,
-								emojis.Yes,
+								emojis.AntiSpam_Check,
 								ButtonStyle.Primary,
 								ended
 							)

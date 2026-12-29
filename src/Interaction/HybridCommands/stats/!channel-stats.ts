@@ -67,7 +67,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"danger",
-					`${client.iHorizon_Emojis.No} ${lang.stats_wrong_channel}`
+					`${client.iHorizon_Emojis.AntiSpam_Cross} ${lang.stats_wrong_channel}`
 				)
 			);
 			return;
@@ -88,7 +88,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"info",
-					`${client.iHorizon_Emojis.Ticket_Hash} ${lang.stats_card_no_data}`
+					`${client.iHorizon_Emojis.AntiSpam_Channels} ${lang.stats_card_no_data}`
 				)
 			);
 			return;
@@ -101,8 +101,8 @@ export const subCommand: SubCommand = {
 			emoji:
 				channel.type === ChannelType.GuildVoice ||
 				channel.type === ChannelType.GuildStageVoice
-					? client.iHorizon_Emojis.Voice_Channel
-					: client.iHorizon_Emojis.Ticket_Hash,
+					? client.iHorizon_Emojis.AntiSpam_Voice
+					: client.iHorizon_Emojis.AntiSpam_Channels,
 			views
 		});
 	}

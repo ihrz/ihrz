@@ -53,7 +53,7 @@ export const subCommand: SubCommand = {
 		const prompt = client.modules.uiCard
 			.buildCard({
 				accent: client.modules.uiCard.ACCENT.danger,
-				emoji: e.Warning_Icon,
+				emoji: e.AntiSpam_Warn,
 				title: lang.invites_reset_title,
 				description: lang.resetallinvites_warning_msg,
 				signature: await client.modules.uiCard.botSignature(
@@ -100,7 +100,7 @@ export const subCommand: SubCommand = {
 				client.modules.uiCard.cardPayload(
 					client.modules.uiCard.notice(
 						"success",
-						`${e.Yes} ${lang.resetallinvites_succes_on_delete}`
+						`${e.AntiSpam_Check} ${lang.resetallinvites_succes_on_delete}`
 					)
 				)
 			);
@@ -117,7 +117,7 @@ export const subCommand: SubCommand = {
 				client.modules.uiCard.cardPayload(
 					client.modules.uiCard.notice(
 						"info",
-						`${e.No} ${lang.setjoinroles_action_canceled}`
+						`${e.AntiSpam_Cross} ${lang.setjoinroles_action_canceled}`
 					)
 				)
 			);

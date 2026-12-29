@@ -65,37 +65,37 @@ export default async function handleButtonInteraction(
 			{
 				label: lang.temporary_voice_privacy_menu_lock_label,
 				description: lang.temporary_voice_privacy_menu_lock_desc,
-				emoji: interaction.client.iHorizon_Emojis.VC_CloseAccess,
+				emoji: interaction.client.iHorizon_Emojis.AntiSpam_Lock,
 				value: "temporary_channel_lock_channel_menu"
 			},
 			{
 				label: lang.temporary_voice_privacy_menu_unlock_label,
 				description: lang.temporary_voice_privacy_menu_unlock_desc,
-				emoji: interaction.client.iHorizon_Emojis.VC_OpenAccess,
+				emoji: interaction.client.iHorizon_Emojis.AntiSpam_Unlock,
 				value: "temporary_channel_unlock_channel_menu"
 			},
 			{
 				label: lang.temporary_voice_privacy_menu_invisible_label,
 				description: lang.temporary_voice_privacy_menu_invisible_desc,
-				emoji: interaction.client.iHorizon_Emojis.VC_Unseeable,
+				emoji: interaction.client.iHorizon_Emojis.AntiSpam_EyeOff,
 				value: "temporary_channel_invisible_channel_menu"
 			},
 			{
 				label: lang.temporary_voice_privacy_menu_visible_label,
 				description: lang.temporary_voice_privacy_menu_visible_desc,
-				emoji: interaction.client.iHorizon_Emojis.VC_Seeable,
+				emoji: interaction.client.iHorizon_Emojis.AntiSpam_Eye,
 				value: "temporary_channel_visible_channel_menu"
 			},
 			{
 				label: lang.temporary_voice_privacy_menu_closechat_label,
 				description: lang.temporary_voice_privacy_menu_closechat_desc,
-				emoji: interaction.client.iHorizon_Emojis.VC_CloseChat,
+				emoji: interaction.client.iHorizon_Emojis.AntiSpam_ChatOff,
 				value: "temporary_channel_closechat_channel_menu"
 			},
 			{
 				label: lang.temporary_voice_privacy_menu_openchat_label,
 				description: lang.temporary_voice_privacy_menu_openchat_desc,
-				emoji: interaction.client.iHorizon_Emojis.VC_OpenChat,
+				emoji: interaction.client.iHorizon_Emojis.AntiSpam_Chat,
 				value: "temporary_channel_openchat_channel_menu"
 			}
 		);
@@ -136,7 +136,7 @@ export default async function handleButtonInteraction(
 			case "temporary_channel_unlock_channel_menu":
 				embed.setFields({
 					name: `${action}`,
-					value: `${value === "temporary_channel_lock_channel_menu" ? interaction.client.iHorizon_Emojis.VC_CloseAccess : interaction.client.iHorizon_Emojis.VC_OpenAccess} **${lang.var_yes}**`,
+					value: `${value === "temporary_channel_lock_channel_menu" ? interaction.client.iHorizon_Emojis.AntiSpam_Lock : interaction.client.iHorizon_Emojis.AntiSpam_Unlock} **${lang.var_yes}**`,
 					inline: true
 				});
 				targetedChannel?.permissionOverwrites.edit(
@@ -161,7 +161,7 @@ export default async function handleButtonInteraction(
 			case "temporary_channel_visible_channel_menu":
 				embed.setFields({
 					name: `${action}`,
-					value: `${value === "temporary_channel_invisible_channel_menu" ? interaction.client.iHorizon_Emojis.VC_Unseeable : interaction.client.iHorizon_Emojis.VC_Seeable} **${lang.var_yes}**`,
+					value: `${value === "temporary_channel_invisible_channel_menu" ? interaction.client.iHorizon_Emojis.AntiSpam_EyeOff : interaction.client.iHorizon_Emojis.AntiSpam_Eye} **${lang.var_yes}**`,
 					inline: true
 				});
 				targetedChannel?.permissionOverwrites.edit(
@@ -178,7 +178,7 @@ export default async function handleButtonInteraction(
 			case "temporary_channel_openchat_channel_menu":
 				embed.setFields({
 					name: `${action}`,
-					value: `${value === "temporary_channel_closechat_channel_menu" ? interaction.client.iHorizon_Emojis.VC_CloseChat : interaction.client.iHorizon_Emojis.VC_OpenChat} **${lang.var_yes}**`,
+					value: `${value === "temporary_channel_closechat_channel_menu" ? interaction.client.iHorizon_Emojis.AntiSpam_ChatOff : interaction.client.iHorizon_Emojis.AntiSpam_Chat} **${lang.var_yes}**`,
 					inline: true
 				});
 				targetedChannel?.permissionOverwrites.edit(

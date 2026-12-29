@@ -114,8 +114,8 @@ export const subCommand: SubCommand = {
 			client,
 			guild.id
 		);
-		const no = (text: string) => `${emojis.No} ${text}`;
-		const yes = (text: string) => `${emojis.Yes} ${text}`;
+		const no = (text: string) => `${emojis.AntiSpam_Cross} ${text}`;
+		const yes = (text: string) => `${emojis.AntiSpam_Check} ${text}`;
 		const styleName = (style: ConfessionButtonStyle) =>
 			lang[`confession_panel_style_${style}`];
 
@@ -164,8 +164,8 @@ export const subCommand: SubCommand = {
 				enabled ? client.modules.uiCard.ACCENT.info : ACCENT_OFF
 			);
 			const head = [
-				`## ${emojis.Guilty} ${lang.confession_panel_title}`,
-				`${enabled ? emojis.Yes : emojis.No} **${enabled ? lang.confession_panel_state_on : lang.confession_panel_state_off}**`
+				`## ${emojis.AntiSpam_Kick} ${lang.confession_panel_title}`,
+				`${enabled ? emojis.AntiSpam_Check : emojis.AntiSpam_Cross} **${enabled ? lang.confession_panel_state_on : lang.confession_panel_state_off}**`
 			];
 			if (flash) head.push("", flash);
 			container.addTextDisplayComponents(
@@ -178,21 +178,21 @@ export const subCommand: SubCommand = {
 				new TextDisplayBuilder().setContent(
 					client.modules.uiCard.fieldLines([
 						{
-							emoji: emojis.Ticket_Hash,
+							emoji: emojis.AntiSpam_Channels,
 							label: lang.confession_panel_field_channel,
 							value: config.panel?.channelId
 								? `<#${config.panel.channelId}>`
 								: lang.confession_panel_no_channel
 						},
 						{
-							emoji: emojis.Pages,
+							emoji: emojis.AntiSpam_Pages,
 							label: lang.confession_panel_field_threads,
 							value: threads
 								? lang.confession_panel_value_on
 								: lang.confession_panel_value_off
 						},
 						{
-							emoji: emojis.Timer,
+							emoji: emojis.AntiSpam_Timer,
 							label: lang.confession_panel_field_cooldown,
 							value: client.timeCalculator.to_beautiful_string(
 								config.cooldown ||
@@ -208,7 +208,7 @@ export const subCommand: SubCommand = {
 							value: await embedLine(config)
 						},
 						{
-							emoji: emojis.Ticket_Paint,
+							emoji: emojis.AntiSpam_Edit,
 							label: lang.confession_panel_field_button,
 							value: preview
 						}
@@ -252,7 +252,11 @@ export const subCommand: SubCommand = {
 								? lang.confession_panel_action_disable
 								: lang.confession_panel_action_enable
 						)
-						.setEmoji(enabled ? emojis.Stop : emojis.Yes)
+						.setEmoji(
+							enabled
+								? emojis.AntiSpam_Cross
+								: emojis.AntiSpam_Check
+						)
 						.setStyle(
 							enabled
 								? ButtonStyle.Secondary
@@ -265,12 +269,12 @@ export const subCommand: SubCommand = {
 								? lang.confession_panel_action_threads_off
 								: lang.confession_panel_action_threads_on
 						)
-						.setEmoji(emojis.Pages)
+						.setEmoji(emojis.AntiSpam_Pages)
 						.setStyle(ButtonStyle.Secondary),
 					new ButtonBuilder()
 						.setCustomId(ID.cooldown)
 						.setLabel(lang.confession_panel_action_cooldown)
-						.setEmoji(emojis.Timer)
+						.setEmoji(emojis.AntiSpam_Timer)
 						.setStyle(ButtonStyle.Secondary)
 				)
 			);
@@ -296,7 +300,7 @@ export const subCommand: SubCommand = {
 					new ButtonBuilder()
 						.setCustomId(ID.button)
 						.setLabel(lang.confession_panel_action_edit_button)
-						.setEmoji(emojis.Ticket_Paint)
+						.setEmoji(emojis.AntiSpam_Edit)
 						.setStyle(ButtonStyle.Primary),
 					new ButtonBuilder()
 						.setCustomId(ID.reset)

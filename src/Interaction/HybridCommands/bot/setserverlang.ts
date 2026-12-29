@@ -126,7 +126,7 @@ export const command: Command = {
 		const saveButton = new ButtonBuilder()
 			.setCustomId("setlang-save-button")
 			.setStyle(ButtonStyle.Primary)
-			.setEmoji("💾");
+			.setEmoji(client.iHorizon_Emojis.AntiSpam_Save);
 
 		const selectRow =
 			new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
@@ -230,7 +230,7 @@ export const command: Command = {
 						new ActionRowBuilder<ButtonBuilder>().addComponents(
 							saveButton
 								.setStyle(ButtonStyle.Success)
-								.setEmoji(client.iHorizon_Emojis.Yes)
+								.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
 								.setDisabled(true)
 						);
 

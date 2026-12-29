@@ -4,7 +4,7 @@
 		"categoryColor": "#660000",
 		"options": {
 			"description": "help_owner_dsc",
-			"emoji": "${client.iHorizon_Emojis.Crown}",
+			"emoji": "${client.iHorizon_Emojis.AntiSpam_Crown}",
 			"placeholder": "help_owner_fields"
 		}
 	}

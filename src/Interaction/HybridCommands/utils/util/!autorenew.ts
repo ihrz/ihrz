@@ -76,7 +76,10 @@ export const subCommand: SubCommand = {
 
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_autorenew_command_ok
-					.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+					.replace(
+						"${emoji_Yes}",
+						client.iHorizon_Emojis.AntiSpam_Check
+					)
 					.replace("${channel}", channel.toString())
 					.replace(
 						"${time}",

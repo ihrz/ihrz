@@ -93,14 +93,14 @@ export const subCommand: SubCommand = {
 				thumbnail: interaction.guild!.iconURL({ size: 256 }),
 				fields: [
 					{
-						emoji: e.Coin,
+						emoji: e.AntiSpam_Coin,
 						label: lang.balance_embed_fields1_name,
-						value: `${baseData.bank || 0}${e.Coin}`
+						value: `${baseData.bank || 0}${e.AntiSpam_Coin}`
 					},
 					{
-						emoji: e.Wallet,
+						emoji: e.AntiSpam_Wallet,
 						label: lang.balance_embed_fields2_name,
-						value: `${baseData.money || 0}${e.Coin}`
+						value: `${baseData.money || 0}${e.AntiSpam_Coin}`
 					},
 					{
 						emoji: e.Boost_Gem,
