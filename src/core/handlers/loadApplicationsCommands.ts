@@ -23,7 +23,10 @@ import { Client } from "discord.js";
 
 import { ExportedFiles } from "../modules/exportsManifest.js";
 
-export default async (client: Client) => {
+export default async (
+	client: Client,
+	manifests?: { messageApp: ExportedFiles; userApp: ExportedFiles }
+) => {
 	const register = (files: ExportedFiles) => {
 		for (const { command } of Object.values(files)) {
 			client.applicationsCommands.set(command.name, {
@@ -38,13 +41,17 @@ export default async (client: Client) => {
 		}
 	};
 
+	// `manifests` lets the soft-reload path feed freshly cache-busted modules;
+	// at boot it is undefined and the committed manifests are imported as before.
 	/**  Load MessageApplicationCommands */
 	register(
-		(await import("../../exports/messageApplicationCommands.ts")).default
+		manifests?.messageApp ??
+			(await import("../../exports/messageApplicationCommands.ts")).default
 	);
 
 	/**  Load UserApplicationCommands */
 	register(
-		(await import("../../exports/userApplicationCommands.ts")).default
+		manifests?.userApp ??
+			(await import("../../exports/userApplicationCommands.ts")).default
 	);
 };
