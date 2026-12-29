@@ -30,9 +30,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 mock.module("../../src/core/core.js", () => ({ default: {} }));
-const { savedEmojis, EMOJI_FALLBACK, EMOJI_RELOAD_THROTTLE_MS } = await import(
-	"../../src/core/modules/emojisManager.ts"
-);
+const { savedEmojis, EMOJI_FALLBACK, EMOJI_RELOAD_THROTTLE_MS } =
+	await import("../../src/core/modules/emojisManager.ts");
 
 const dir = mkdtempSync(path.join(tmpdir(), "ihrz-emoji-fallback-"));
 
@@ -117,7 +116,9 @@ describe("emoji accessor is crash-proof", () => {
 	test("non-emoji property accesses are not masked by the fallback", () => {
 		const emojis = savedEmojis(mappingFile("props.json", {}));
 		// A key with characters no emoji name uses: plain-object behaviour.
-		expect((emojis as Record<string, unknown>)["not a key"]).toBe(undefined);
+		expect((emojis as Record<string, unknown>)["not a key"]).toBe(
+			undefined
+		);
 		expect((emojis as Record<string, unknown>)["a.b"]).toBe(undefined);
 	});
 });
