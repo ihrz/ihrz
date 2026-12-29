@@ -77,7 +77,7 @@ export const subCommand: SubCommand = {
 			render: (page) =>
 				client.modules.uiCard.buildCard({
 					accent: role.color || client.modules.uiCard.ACCENT.info,
-					emoji: e.Ticket_Role,
+					emoji: e.AntiSpam_Roles,
 					title: lang.role_members_card_title.replace(
 						"${role}",
 						role.name

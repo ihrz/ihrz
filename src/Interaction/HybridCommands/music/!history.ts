@@ -162,7 +162,7 @@ export const subCommand: SubCommand = {
 			const meta = [
 				sourceLabel(t.source),
 				t.requesterId
-					? `${emojis.Player_Headphones} <@${t.requesterId}>`
+					? `${emojis.AntiSpam_Headphone} <@${t.requesterId}>`
 					: null,
 				`<t:${Math.floor(t.at / 1000)}:R>`
 			]
@@ -189,14 +189,14 @@ export const subCommand: SubCommand = {
 
 		const header = (): string => {
 			const lines = [
-				`## ${emojis.Player_Queue} ${lang.history_title.replace(
+				`## ${emojis.AntiSpam_Queue} ${lang.history_title.replace(
 					"${guild}",
 					escapeMarkdown(guild.name)
 				)}`
 			];
 			if (tracks.length > 0) {
 				lines.push(
-					`-# ${emojis.Stats} ${lang.history_summary
+					`-# ${emojis.AntiSpam_Stats} ${lang.history_summary
 						.replace("${count}", String(summary.count))
 						.replace(
 							"${duration}",
@@ -207,7 +207,7 @@ export const subCommand: SubCommand = {
 				);
 				if (summary.topArtist) {
 					lines.push(
-						`${emojis.Music_Icon} ${lang.history_top_artist
+						`${emojis.AntiSpam_Music} ${lang.history_top_artist
 							.replace(
 								"${artist}",
 								escapeMarkdown(summary.topArtist.name)
@@ -220,7 +220,7 @@ export const subCommand: SubCommand = {
 				}
 				if (summary.topRequester) {
 					lines.push(
-						`${emojis.Player_Headphones} ${lang.history_top_listener
+						`${emojis.AntiSpam_Headphone} ${lang.history_top_listener
 							.replace("${user}", `<@${summary.topRequester.id}>`)
 							.replace(
 								"${count}",
@@ -301,7 +301,7 @@ export const subCommand: SubCommand = {
 					new TextDisplayBuilder().setContent(
 						lang.history_clear_confirm.replace(
 							"${emoji}",
-							emojis.Warning_Icon
+							emojis.AntiSpam_Warn
 						)
 					)
 				);
@@ -309,7 +309,7 @@ export const subCommand: SubCommand = {
 					new ActionRowBuilder<ButtonBuilder>().addComponents(
 						new ButtonBuilder()
 							.setCustomId(ID.confirm)
-							.setEmoji(emojis.Ticket_Trash)
+							.setEmoji(emojis.AntiSpam_Trash)
 							.setLabel(lang.history_button_confirm_clear)
 							.setStyle(ButtonStyle.Danger),
 						new ButtonBuilder()
@@ -323,10 +323,10 @@ export const subCommand: SubCommand = {
 
 			container.addTextDisplayComponents(
 				new TextDisplayBuilder().setContent(
-					`-# ${emojis.Pages} ${lang.history_page
+					`-# ${emojis.AntiSpam_Pages} ${lang.history_page
 						.replace("${page}", String(page + 1))
 						.replace("${pages}", String(pages))} · ${
-						emojis.Timer
+						emojis.AntiSpam_Timer
 					} ${lang.history_kept}`
 				)
 			);
@@ -345,13 +345,13 @@ export const subCommand: SubCommand = {
 						.setDisabled(ended || pages < 2),
 					new ButtonBuilder()
 						.setCustomId(ID.export)
-						.setEmoji(emojis.Save_Clip)
+						.setEmoji(emojis.AntiSpam_Save)
 						.setLabel(lang.history_button_export)
 						.setStyle(ButtonStyle.Primary)
 						.setDisabled(ended),
 					new ButtonBuilder()
 						.setCustomId(ID.clear)
-						.setEmoji(emojis.Ticket_Trash)
+						.setEmoji(emojis.AntiSpam_Trash)
 						.setLabel(lang.history_button_clear)
 						.setStyle(ButtonStyle.Danger)
 						.setDisabled(ended)
@@ -365,7 +365,10 @@ export const subCommand: SubCommand = {
 				.setAccentColor(accent)
 				.addTextDisplayComponents(
 					new TextDisplayBuilder().setContent(
-						lang.history_cleared.replace("${emoji}", emojis.Yes)
+						lang.history_cleared.replace(
+							"${emoji}",
+							emojis.AntiSpam_Check
+						)
 					)
 				);
 
@@ -390,7 +393,7 @@ export const subCommand: SubCommand = {
 				await i.reply({
 					content: lang.history_not_yours.replace(
 						"${emoji}",
-						emojis.No
+						emojis.AntiSpam_Cross
 					),
 					flags: [MessageFlags.Ephemeral]
 				});
@@ -425,7 +428,7 @@ export const subCommand: SubCommand = {
 					await i.reply({
 						content: lang.history_export_ready.replace(
 							"${emoji}",
-							emojis.Save_Clip
+							emojis.AntiSpam_Save
 						),
 						files: [
 							new AttachmentBuilder(Buffer.from(text, "utf-8"), {
@@ -441,7 +444,7 @@ export const subCommand: SubCommand = {
 						await i.reply({
 							content: lang.history_clear_forbidden.replace(
 								"${emoji}",
-								emojis.No
+								emojis.AntiSpam_Cross
 							),
 							flags: [MessageFlags.Ephemeral]
 						});

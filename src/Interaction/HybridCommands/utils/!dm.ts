@@ -92,22 +92,37 @@ export const subCommand: SubCommand = {
 			.then(async () => {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.utils_dm
-						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+						.replace(
+							"${emoji_Yes}",
+							client.iHorizon_Emojis.AntiSpam_Check
+						)
 						.replace("${targetMember}", targetMember.toString())
-						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+						.replace(
+							"${emoji_Yes}",
+							client.iHorizon_Emojis.AntiSpam_Check
+						)
 				});
 			})
 			.catch(async () => {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.utils_dm
-						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+						.replace(
+							"${emoji_Yes}",
+							client.iHorizon_Emojis.AntiSpam_Check
+						)
 						.replace("${targetMember}", targetMember.toString())
-						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+						.replace(
+							"${emoji_Yes}",
+							client.iHorizon_Emojis.AntiSpam_Check
+						)
 				});
 
 				await client.func.method.interactionSend(interaction, {
 					content: lang.utils_dm_cant
-						.replace("${emoji_No}", client.iHorizon_Emojis.No)
+						.replace(
+							"${emoji_No}",
+							client.iHorizon_Emojis.AntiSpam_Cross
+						)
 						.replace("${targetMember}", targetMember.toString())
 				});
 			});

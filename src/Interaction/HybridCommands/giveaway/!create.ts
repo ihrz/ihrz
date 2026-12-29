@@ -91,7 +91,10 @@ export const subCommand: SubCommand = {
 								: error === "messages"
 									? lang.start_invalid_messages_req_value
 									: lang.start_invalid_roles_req_value
-							).replace("${emoji_No}", client.iHorizon_Emojis.No);
+							).replace(
+								"${emoji_No}",
+								client.iHorizon_Emojis.AntiSpam_Cross
+							);
 			await client.func.method.interactionSend(interaction, { content });
 			return;
 		}

@@ -91,7 +91,7 @@ export const command: Command = {
 		const createEmbed = async () => {
 			const container = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: client.iHorizon_Emojis.Sparkles,
+				emoji: client.iHorizon_Emojis.AntiSpam_Sparkles,
 				title: lang.guildconfig_list_react_title,
 				description: pages[currentPage],
 				signature,

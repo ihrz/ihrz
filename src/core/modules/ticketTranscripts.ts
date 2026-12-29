@@ -90,7 +90,7 @@ export function transcriptLinkRow(url: string, label: string) {
 		new ButtonBuilder()
 			.setStyle(ButtonStyle.Link)
 			.setURL(url)
-			.setEmoji("📜")
+			.setEmoji(client.iHorizon_Emojis.AntiSpam_Transcript)
 			.setLabel(label.slice(0, 80))
 	);
 }

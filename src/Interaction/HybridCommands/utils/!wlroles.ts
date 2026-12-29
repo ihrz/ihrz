@@ -84,7 +84,7 @@ export const subCommand: SubCommand = {
 			.setCustomId("utils-wlRoles-save-button")
 			.setStyle(ButtonStyle.Primary)
 			.setLabel(lang.utils_label_save)
-			.setEmoji(e.Save_Clip);
+			.setEmoji(e.AntiSpam_Save);
 
 		const comp =
 			new ActionRowBuilder<RoleSelectMenuBuilder>().addComponents(
@@ -102,12 +102,12 @@ export const subCommand: SubCommand = {
 		function render(): ContainerBuilder {
 			const container = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: e.Ticket_Role,
+				emoji: e.AntiSpam_Roles,
 				title: lang.wlroles_card_title,
 				description: lang.utils_wlroles_embed_desc,
 				fields: [
 					{
-						emoji: e.Ticket_Role,
+						emoji: e.AntiSpam_Roles,
 						label: lang.setjoinroles_help_embed_fields_1_name,
 						value:
 							shownRoles.map((x) => `<@&${x}>`).join(", ") ||
@@ -253,7 +253,7 @@ export const subCommand: SubCommand = {
 				) {
 					saveButton
 						.setStyle(ButtonStyle.Success)
-						.setEmoji(e.Yes)
+						.setEmoji(e.AntiSpam_Check)
 						.setDisabled(true);
 					saved = true;
 
@@ -321,7 +321,7 @@ export const subCommand: SubCommand = {
 				client.modules.uiCard
 					.buildCard({
 						accent: client.modules.uiCard.ACCENT.warning,
-						emoji: e.Warn,
+						emoji: e.AntiSpam_Warn,
 						title: lang.wlroles_card_warn_title,
 						description: lang.setjoinroles_warn_dangerous_perm,
 						blocks: [
@@ -414,7 +414,7 @@ export const subCommand: SubCommand = {
 				interaction.guild?.members.me?.roles.highest.position;
 			const card = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.danger,
-				emoji: e.Warn,
+				emoji: e.AntiSpam_Warn,
 				title: lang.wlroles_card_high_title,
 				description: lang.setjoinroles_too_highter_roles,
 				blocks: [

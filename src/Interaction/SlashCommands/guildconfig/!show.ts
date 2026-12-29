@@ -240,7 +240,7 @@ export const subCommand: SubCommand = {
 		const renderPage = (page: number): ContainerBuilder =>
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: client.iHorizon_Emojis.Gear,
+				emoji: client.iHorizon_Emojis.AntiSpam_Settings,
 				title: interaction.guild?.name as string,
 				description: lang.guildprofil_embed_description.replaceAll(
 					"${guildName}",

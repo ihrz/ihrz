@@ -272,8 +272,8 @@ export const command: Command = {
 						guildPerm as DatabaseStructure.UtilsData
 					),
 					interaction.guild!,
-					client.iHorizon_Emojis.Lock ?? "🔐",
-					client.iHorizon_Emojis.Crown ?? "👑"
+					client.iHorizon_Emojis.AntiSpam_Lock ?? "🔐",
+					client.iHorizon_Emojis.AntiSpam_Crown ?? "👑"
 				).substring(0, Math.max(0, 256 - fieldName.length));
 				embed.addFields({
 					name: fieldName.substring(0, 256),

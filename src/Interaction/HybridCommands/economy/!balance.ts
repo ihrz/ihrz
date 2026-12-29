@@ -65,7 +65,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.neutral,
-				emoji: e.Wallet,
+				emoji: e.AntiSpam_Wallet,
 				title: lang.economy_balance_wallet_title.replace(
 					"${user}",
 					member.user.username
@@ -73,18 +73,18 @@ export const subCommand: SubCommand = {
 				description: lang.balance_he_have_wallet
 					.replace("${bal}", totalWallet.toString())
 					.replace("${user}", member.toString())
-					.replace("${emoji_Wallet}", e.Wallet),
+					.replace("${emoji_Wallet}", e.AntiSpam_Wallet),
 				thumbnail: member.displayAvatarURL({ size: 256 }),
 				fields: [
 					{
-						emoji: e.Coin,
+						emoji: e.AntiSpam_Coin,
 						label: lang.balance_embed_fields1_name,
-						value: `${baseData.bank || 0}${e.Coin}`
+						value: `${baseData.bank || 0}${e.AntiSpam_Coin}`
 					},
 					{
-						emoji: e.Wallet,
+						emoji: e.AntiSpam_Wallet,
 						label: lang.balance_embed_fields2_name,
-						value: `${baseData.money || 0}${e.Coin}`
+						value: `${baseData.money || 0}${e.AntiSpam_Coin}`
 					},
 					{
 						emoji: e.Boost_Gem,

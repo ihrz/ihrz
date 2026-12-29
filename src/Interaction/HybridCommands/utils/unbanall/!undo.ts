@@ -61,17 +61,17 @@ export const subCommand: SubCommand = {
 					interaction,
 					client.modules.uiCard.buildCard({
 						accent: client.modules.uiCard.ACCENT.danger,
-						emoji: e.Ban_Hammer,
+						emoji: e.AntiSpam_Ban,
 						title: lang.unbanall_card_undo_title,
 						thumbnail: guild.iconURL({ size: 128 }),
 						fields: [
 							{
-								emoji: e.Yes,
+								emoji: e.AntiSpam_Check,
 								label: lang.unbanall_label_banned,
 								value: `\`${r.banned}\``
 							},
 							{
-								emoji: e.No,
+								emoji: e.AntiSpam_Cross,
 								label: lang.unbanall_label_failed,
 								value: `\`${r.failed}\``
 							}

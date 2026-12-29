@@ -53,25 +53,25 @@ export const subCommand: SubCommand = {
 				accent: isActive
 					? client.modules.uiCard.ACCENT.success
 					: client.modules.uiCard.ACCENT.danger,
-				emoji: e.Voice_Channel,
+				emoji: e.AntiSpam_Voice,
 				title: lang.h247_info_embed_title,
 				description: lang.h247_info_embed_description,
 				thumbnail: interaction.guild.iconURL({ size: 256 }),
 				fields: [
 					{
-						emoji: isActive ? e.Yes : e.No,
+						emoji: isActive ? e.AntiSpam_Check : e.AntiSpam_Cross,
 						label: lang.h247_info_field_status,
 						value: isActive ? lang.var_enabled : lang.var_disabled
 					},
 					isActive &&
 						h247Data && {
-							emoji: e.Player_Headphones,
+							emoji: e.AntiSpam_Headphone,
 							label: lang.var_voice_channel,
 							value: `<#${h247Data.voiceChannelId}>`
 						}
 				],
 				blocks: [
-					`${e.Documentation} **${lang.h247_info_field_howto}**\n${lang.h247_info_howto_value}`
+					`${e.AntiSpam_Docs} **${lang.h247_info_field_howto}**\n${lang.h247_info_howto_value}`
 				],
 				signature: await client.modules.uiCard.botSignature(
 					client,

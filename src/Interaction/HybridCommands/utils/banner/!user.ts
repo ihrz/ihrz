@@ -82,7 +82,7 @@ export const subCommand: SubCommand = {
 			client.modules.uiCard.buildCard({
 				accent:
 					user_1?.accent_color ?? client.modules.uiCard.ACCENT.info,
-				emoji: client.iHorizon_Emojis.Camera,
+				emoji: client.iHorizon_Emojis.AntiSpam_Camera,
 				title: lang.banner_card_user_title.replace(
 					"${user}",
 					user?.displayName ?? user_1?.username

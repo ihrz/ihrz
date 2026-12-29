@@ -170,7 +170,7 @@ export const subCommand: SubCommand = {
 						content:
 							lang.notifier_config_message_command_work_on_enable.replace(
 								"${emoji_GreenTick}",
-								client.iHorizon_Emojis.GreenTick
+								client.iHorizon_Emojis.AntiSpam_Check
 							),
 						flags: [1 << 6]
 					});
@@ -200,7 +200,7 @@ export const subCommand: SubCommand = {
 					content:
 						lang.notifier_config_message_command_work_on_enable.replace(
 							"${emoji_GreenTick}",
-							client.iHorizon_Emojis.GreenTick
+							client.iHorizon_Emojis.AntiSpam_Check
 						),
 					flags: [1 << 6]
 				});

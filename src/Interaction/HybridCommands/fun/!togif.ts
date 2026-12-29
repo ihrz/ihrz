@@ -95,7 +95,7 @@ export const subCommand: SubCommand = {
 
 		if (!image?.url || !client.func.validImageType(image.contentType)) {
 			await client.func.method.interactionSend(interaction, {
-				content: client.iHorizon_Emojis.No
+				content: client.iHorizon_Emojis.AntiSpam_Cross
 			});
 			return;
 		}
@@ -114,7 +114,7 @@ export const subCommand: SubCommand = {
 		} catch (error) {
 			logger.err(`togif conversion failed for ${image.url}: ${error}`);
 			await client.func.method.interactionSend(interaction, {
-				content: client.iHorizon_Emojis.No
+				content: client.iHorizon_Emojis.AntiSpam_Cross
 			});
 		}
 	}

@@ -73,7 +73,7 @@ export const subCommand: SubCommand = {
 
 			if (refusedReason) {
 				await client.func.method.interactionSend(interaction, {
-					content: `${emojis.Stop} ${refusedReason}`
+					content: `${emojis.AntiSpam_Cross} ${refusedReason}`
 				});
 				return;
 			}
@@ -93,38 +93,38 @@ export const subCommand: SubCommand = {
 					e > 0
 						? client.modules.uiCard.ACCENT.warning
 						: role?.color || client.modules.uiCard.ACCENT.success,
-				emoji: adding ? emojis.Plus : emojis.Minus,
+				emoji: adding ? emojis.AntiSpam_Plus : emojis.AntiSpam_Minus,
 				title: adding
 					? lang.massiverole_card_title_add
 					: lang.massiverole_card_title_sub,
 				thumbnail: guild.iconURL(),
 				fields: [
 					{
-						emoji: emojis.Ticket_Role,
+						emoji: emojis.AntiSpam_Roles,
 						label: lang.utils_label_role,
 						value: role?.toString() as string
 					},
 					{
-						emoji: emojis.Yes,
+						emoji: emojis.AntiSpam_Check,
 						label: adding
 							? lang.massiverole_label_added
 							: lang.massiverole_label_removed,
 						value: `\`${a}\``
 					},
 					{
-						emoji: emojis.Ticket_User,
+						emoji: emojis.AntiSpam_Member,
 						label: adding
 							? lang.massiverole_label_already
 							: lang.massiverole_label_without,
 						value: `\`${s}\``
 					},
 					{
-						emoji: emojis.No,
+						emoji: emojis.AntiSpam_Cross,
 						label: lang.utils_label_failed,
 						value: `\`${e}\``
 					},
 					{
-						emoji: emojis.Crown,
+						emoji: emojis.AntiSpam_Crown,
 						label: lang.utils_label_by,
 						value: author.toString()
 					}

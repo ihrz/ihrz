@@ -54,7 +54,7 @@ export const command: AnotherCommand = {
 				await interaction.editReply({
 					content: lang.p_attachment_too_large.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					)
 				});
 				return;

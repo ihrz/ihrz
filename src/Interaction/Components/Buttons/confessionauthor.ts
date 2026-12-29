@@ -65,7 +65,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 	);
 	const card = interaction.client.modules.uiCard.buildCard({
 		accent: interaction.client.modules.uiCard.ACCENT.neutral,
-		emoji: interaction.client.iHorizon_Emojis.Ticket_User,
+		emoji: interaction.client.iHorizon_Emojis.AntiSpam_Member,
 		title: lang.userinfo_button_label,
 		thumbnail: user.displayAvatarURL({ forceStatic: false, size: 4096 }),
 		description: `<@${user.id}>\n[${user.username}](https://discordapp.com/users/${user.id})`,

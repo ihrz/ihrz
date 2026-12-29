@@ -142,7 +142,7 @@ function categoryMenus(
 					.setLabel(ctx.lang.help_back_to_menu)
 					.setDescription(ctx.lang.help_back_to_menu_desc)
 					.setValue(BACK)
-					.setEmoji(ctx.client.iHorizon_Emojis.Home)
+					.setEmoji(ctx.client.iHorizon_Emojis.AntiSpam_Home)
 			);
 		ctx.categories
 			.slice(m * perMenu, (m + 1) * perMenu)
@@ -174,14 +174,16 @@ function lockState(ctx: HelpContext, cmd: string): string {
 	let state = ctx.perms?.[cmd];
 	if (typeof state === "number")
 		state = { users: [], roles: [], level: state };
-	if (!state) return e.Unlock;
+	if (!state) return e.AntiSpam_Unban;
 	const parts: string[] = [];
 	if ((state.level ?? 0) > 0) parts.push(`${state.level}`);
 	if (state.roles.length)
 		parts.push(`${state.roles.length} ${ctx.lang.var_roles}`);
 	if (state.users.length)
 		parts.push(`${state.users.length} ${ctx.lang.var_member}`);
-	return parts.length ? `${e.Lock} ${parts.join(" · ")}` : e.Unlock;
+	return parts.length
+		? `${e.AntiSpam_Lock} ${parts.join(" · ")}`
+		: e.AntiSpam_Unban;
 }
 
 function descriptionOf(ctx: HelpContext, command: BotContent): string {
@@ -288,7 +290,7 @@ async function homeView(
 			new SectionBuilder()
 				.addTextDisplayComponents(
 					text(
-						`## ${e.Pages} ${lang.help_home_title.replace("${botName}", ctx.botName)}\n${lang.help_home_intro}`
+						`## ${e.AntiSpam_Pages} ${lang.help_home_title.replace("${botName}", ctx.botName)}\n${lang.help_home_intro}`
 					)
 				)
 				.setThumbnailAccessory(new ThumbnailBuilder().setURL(AVATAR))
@@ -325,9 +327,13 @@ async function homeView(
 		.addActionRowComponents(...categoryMenus(ctx, null, disabled))
 		.addActionRowComponents(
 			new ActionRowBuilder<ButtonBuilder>().addComponents(
-				link(lang.help_search_button, SEARCH_URL, e.Search),
-				link(lang.welcome_btn_dashboard, DASHBOARD_URL, e.Home),
-				link(lang.guild_create_btn_docs, DOCS_URL, e.Documentation),
+				link(lang.help_search_button, SEARCH_URL, e.AntiSpam_Search),
+				link(
+					lang.welcome_btn_dashboard,
+					DASHBOARD_URL,
+					e.AntiSpam_Home
+				),
+				link(lang.guild_create_btn_docs, DOCS_URL, e.AntiSpam_Docs),
 				link(lang.guild_create_btn_support, SUPPORT_URL, e.Logo)
 			)
 		)
@@ -930,7 +936,7 @@ export const command: Command = {
 			if (!details) {
 				await client.func.method.interactionSend(interaction, {
 					content:
-						client.iHorizon_Emojis.No +
+						client.iHorizon_Emojis.AntiSpam_Cross +
 						" | " +
 						lang.var_unreachable_command
 				});

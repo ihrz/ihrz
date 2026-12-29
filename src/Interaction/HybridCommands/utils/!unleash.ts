@@ -55,7 +55,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_unleash_not_in_leash.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.No
+					client.iHorizon_Emojis.AntiSpam_Cross
 				)
 			});
 			return;
@@ -64,7 +64,7 @@ export const subCommand: SubCommand = {
 		await client.func.method.interactionSend(interaction, {
 			content: lang.util_unleash_command_ok.replace(
 				"${emoji_Yes}",
-				client.iHorizon_Emojis.Yes
+				client.iHorizon_Emojis.AntiSpam_Check
 			)
 		});
 	}

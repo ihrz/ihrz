@@ -60,7 +60,7 @@ export type NoticeKind = "success" | "danger" | "warning" | "info";
 export interface CardField {
 	label: string;
 	value: string;
-	/** A pack emoji (client.iHorizon_Emojis.X). */
+	/** A pack emoji (client.iHorizon_Emojis.AntiSpam_Cross). */
 	emoji?: string;
 }
 

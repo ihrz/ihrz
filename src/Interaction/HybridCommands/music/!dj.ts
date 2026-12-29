@@ -100,20 +100,29 @@ export const subCommand: SubCommand = {
 				label: lang.music_dj_action_previous
 			},
 			pause: { emoji: e.Player_Pause, label: lang.music_dj_action_pause },
-			stop: { emoji: e.Player_Stop, label: lang.music_dj_action_stop },
+			stop: {
+				emoji: e.AntiSpam_PlayerStop,
+				label: lang.music_dj_action_stop
+			},
 			shuffle: {
-				emoji: e.Player_Queue,
+				emoji: e.AntiSpam_Queue,
 				label: lang.music_dj_action_shuffle
 			},
 			loop: { emoji: e.Player_Repeat, label: lang.music_dj_action_loop },
-			volume: { emoji: e.Headphone, label: lang.music_dj_action_volume },
+			volume: {
+				emoji: e.AntiSpam_Headphone,
+				label: lang.music_dj_action_volume
+			},
 			skipTo: {
 				emoji: e.Player_Queue_Add,
 				label: lang.music_dj_action_skipTo
 			},
-			clear: { emoji: e.Ticket_Trash, label: lang.music_dj_action_clear },
+			clear: {
+				emoji: e.AntiSpam_Trash,
+				label: lang.music_dj_action_clear
+			},
 			removeOthers: {
-				emoji: e.Ticket_Trash,
+				emoji: e.AntiSpam_Trash,
 				label: lang.music_dj_action_removeOthers
 			}
 		};
@@ -144,18 +153,18 @@ export const subCommand: SubCommand = {
 				accent: roleId
 					? client.modules.uiCard.ACCENT.success
 					: client.modules.uiCard.ACCENT.warning,
-				emoji: e.Headphone,
+				emoji: e.AntiSpam_Headphone,
 				title: lang.music_dj_panel_title,
 				description: lang.music_dj_panel_desc,
 				thumbnail: guildIcon,
 				fields: [
 					{
-						emoji: e.Ticket_Role,
+						emoji: e.AntiSpam_Roles,
 						label: lang.music_dj_field_role,
 						value: roleId ? `<@&${roleId}>` : lang.music_dj_no_role
 					},
 					{
-						emoji: e.Player_Play,
+						emoji: e.AntiSpam_Play,
 						label: lang.music_dj_field_allowed,
 						value: enabled.length
 							? enabled.map((a) => META[a].label).join(", ")

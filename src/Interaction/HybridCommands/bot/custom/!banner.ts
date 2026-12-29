@@ -61,7 +61,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.p_attachment_too_large.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					)
 				});
 				return;
@@ -85,8 +85,14 @@ export const subCommand: SubCommand = {
 
 			await client.func.method.interactionSend(interaction, {
 				content: lang.custom_banner_set
-					.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
-					.replace("${emoji_Crown}", client.iHorizon_Emojis.Crown)
+					.replace(
+						"${emoji_Yes}",
+						client.iHorizon_Emojis.AntiSpam_Check
+					)
+					.replace(
+						"${emoji_Crown}",
+						client.iHorizon_Emojis.AntiSpam_Crown
+					)
 					.replace("${x}", String(x))
 			});
 			return;

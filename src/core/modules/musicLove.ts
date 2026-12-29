@@ -150,7 +150,7 @@ export async function handleLoveClick(
 		new ActionRowBuilder<ButtonBuilder>().addComponents(
 			new ButtonBuilder()
 				.setCustomId(LOVE_REMOVE_BUTTON)
-				.setEmoji(client.iHorizon_Emojis.Player_Unlove)
+				.setEmoji(client.iHorizon_Emojis.AntiSpam_Heart)
 				.setLabel(
 					clip(
 						lang.music_love_remove_button.replace(

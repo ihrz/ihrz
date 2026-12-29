@@ -49,7 +49,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"warning",
-					`${client.iHorizon_Emojis.Warn} ${lang.stats_compare_same}`
+					`${client.iHorizon_Emojis.AntiSpam_Warn} ${lang.stats_compare_same}`
 				)
 			);
 			return;
@@ -71,7 +71,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"info",
-					`${client.iHorizon_Emojis.Stats} ${lang.stats_card_no_data}`
+					`${client.iHorizon_Emojis.AntiSpam_Stats} ${lang.stats_card_no_data}`
 				)
 			);
 			return;
@@ -83,7 +83,7 @@ export const subCommand: SubCommand = {
 			title: lang.stats_title_compare
 				.replace("${a}", name(a))
 				.replace("${b}", name(b)),
-			emoji: client.iHorizon_Emojis.Stats,
+			emoji: client.iHorizon_Emojis.AntiSpam_Stats,
 			views
 		});
 	}

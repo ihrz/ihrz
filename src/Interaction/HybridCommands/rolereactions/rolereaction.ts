@@ -263,7 +263,7 @@ export const command: Command = {
 				);
 			if (refusedReason) {
 				return await client.func.method.interactionSend(interaction, {
-					content: `${client.iHorizon_Emojis.Stop} ${refusedReason}`
+					content: `${client.iHorizon_Emojis.AntiSpam_Cross} ${refusedReason}`
 				});
 			}
 
@@ -303,7 +303,7 @@ export const command: Command = {
 							content:
 								lang.reactionroles_invalid_emote_format_added.replace(
 									"${emoji_No}",
-									client.iHorizon_Emojis.No
+									client.iHorizon_Emojis.AntiSpam_Cross
 								)
 						});
 						return;

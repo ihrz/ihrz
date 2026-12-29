@@ -61,7 +61,7 @@ export interface LogAttachment {
 export interface LogCardOptions {
 	kind: LogKind;
 	title: string;
-	/** A pack emoji (client.iHorizon_Emojis.X). */
+	/** A pack emoji (client.iHorizon_Emojis.AntiSpam_Cross). */
 	emoji?: string;
 	description?: string | null;
 	/** The avatar of whoever the entry is about. */

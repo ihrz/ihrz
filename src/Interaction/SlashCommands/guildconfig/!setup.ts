@@ -105,7 +105,7 @@ export const subCommand: SubCommand = {
 						"success",
 						lang.setup_command_work.replace(
 							"${emoji_Yes}",
-							client.iHorizon_Emojis.Yes
+							client.iHorizon_Emojis.AntiSpam_Check
 						)
 					)
 				) as never

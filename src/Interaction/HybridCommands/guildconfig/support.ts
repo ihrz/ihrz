@@ -90,12 +90,12 @@ export function supportCard(
 			},
 			readsStatus &&
 				!!keyword && {
-					emoji: emojis.Search,
+					emoji: emojis.AntiSpam_Search,
 					label: lang.support_card_keyword,
 					value: `\`${keyword.replaceAll("`", "'")}\``
 				},
 			{
-				emoji: emojis.Ticket_Role,
+				emoji: emojis.AntiSpam_Roles,
 				label: lang.support_card_role,
 				value: `<@&${roleId}>`
 			}
@@ -104,7 +104,7 @@ export function supportCard(
 			// Status mode without anything to look for: nobody can ever match.
 			readsStatus &&
 				!keyword &&
-				`${emojis.Warning_Icon} ${lang.support_card_no_keyword}`
+				`${emojis.AntiSpam_Warn} ${lang.support_card_no_keyword}`
 		],
 		// When it is given: the tag is read for every member, a status only
 		// while the member is online.

@@ -154,7 +154,7 @@ Click a category to see what it includes.
 <summary><b>📢 Content Notifications</b></summary>
 
 - **Multi-Platform Support**: Track YouTube channels, Twitch and Kick streamers, Bluesky and Mastodon accounts, and blogs (Blogger)
-- **Custom Notifications**: Set custom messages for new content alerts
+- **Custom Notifications**: Set custom messages for new content alerts — including a dedicated one for new blog articles (`/blogger message`)
 - **Channel Routing**: One channel for everything, or one per account
 - **Author Management**: Add, remove, and list followed content creators
 
@@ -166,7 +166,7 @@ Click a category to see what it includes.
 - **Anti-Alt Verification**: Members pass an hCaptcha and log in with Discord on `verify.ihorizon.org`, and iHorizon spots alternate accounts and banned people coming back: held for your staff, refused, kicked or banned, your choice. Set up on one card with `/verify panel`; held members wait in `/verify pending` and on the dashboard, where your staff approve, kick or ban them
 - **Private by Design**: IP addresses are never stored: only an unreadable print of the connection, tied to one server and erased after a year at most
 - **VPN Detection**: VPNs, Tor and proxies recognised with public data, checked on our own server
-- **Captcha System**: Custom captcha verification for new members
+- **Captcha System**: Custom captcha verification for new members, in one channel or in a private thread for each of them (`/security captcha-mode`), with a solve time you can set from 30 to 600 seconds (`/security captcha-timeout`, 2 min 30 s by default)
 - **Role Management**: Automatic role assignment/removal upon verification
 - **Security Channel**: Designated verification channel setup
 - **AuthRestore**: Members agree once, and your staff can bring them back if the server is ever lost; works with the verification

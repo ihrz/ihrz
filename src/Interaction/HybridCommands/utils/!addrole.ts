@@ -71,17 +71,17 @@ export const subCommand: SubCommand = {
 			const e = client.iHorizon_Emojis;
 			const content =
 				check.code === "role_refused"
-					? `${e.Stop} ${client.func.permissonsCalculator.getRefusedRoleReason(role!, author, lang)}`
+					? `${e.AntiSpam_Cross} ${client.func.permissonsCalculator.getRefusedRoleReason(role!, author, lang)}`
 					: {
 							not_whitelisted: lang.utils_addrole_not_wl.replace(
 								"${emoji_No}",
-								e.No
+								e.AntiSpam_Cross
 							),
 							bot_not_admin: lang.backup_i_dont_have_permission,
 							target_above_author:
 								lang.utils_addrole_highter_or_egal_roles_msg.replace(
 									"${emoji_Stop}",
-									e.Stop
+									e.AntiSpam_Cross
 								),
 							admin_role: lang.utils_addrole_cant_level,
 							role_above_bot: lang.utils_addrole_try2brain
@@ -100,7 +100,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.notice(
 				"success",
-				`${client.iHorizon_Emojis.Yes} ${lang.utils_addrole_command_ok
+				`${client.iHorizon_Emojis.AntiSpam_Check} ${lang.utils_addrole_command_ok
 					.replace("${author}", author.toString())
 					.replace("${role}", role?.toString() as string)
 					.replace("${user}", user.toString())}`

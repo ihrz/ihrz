@@ -64,7 +64,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.renewvc_not_in_voice.replaceAll(
 						"${emoji_No}",
-						client.iHorizon_Emojis.No
+						client.iHorizon_Emojis.AntiSpam_Cross
 					)
 				});
 				return;
@@ -75,7 +75,10 @@ export const subCommand: SubCommand = {
 
 			await client.func.method.interactionSend(interaction, {
 				content: lang.renewvc_region_success
-					.replaceAll("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+					.replaceAll(
+						"${emoji_Yes}",
+						client.iHorizon_Emojis.AntiSpam_Check
+					)
 					.replaceAll("${targetVc}", targetVc.toString())
 			});
 			return;

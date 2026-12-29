@@ -95,7 +95,7 @@ export const command: Command = {
 
 		if (!client.func.ownerHelper.isBotDev(interaction.member.user.id)) {
 			await client.func.method.interactionSend(interaction, {
-				content: client.iHorizon_Emojis.No,
+				content: client.iHorizon_Emojis.AntiSpam_Cross,
 				flags: [1 << 6]
 			});
 			return;

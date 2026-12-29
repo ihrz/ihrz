@@ -122,7 +122,7 @@ export const command: Command = {
 			client,
 			guild.id
 		);
-		const yes = (text: string) => `${emojis.Yes} ${text}`;
+		const yes = (text: string) => `${emojis.AntiSpam_Check} ${text}`;
 		const load = async (): Promise<Counters> =>
 			((await client.db.get(path)) as Counters | null) ?? {};
 
@@ -148,7 +148,7 @@ export const command: Command = {
 		) => {
 			if (!data?.channel) return lang.membercount_value_off;
 			if (!channelOf(data))
-				return `${emojis.No} ${lang.membercount_value_gone}`;
+				return `${emojis.AntiSpam_Cross} ${lang.membercount_value_gone}`;
 			const name = client.modules.memberCountManager.counterName(
 				templateOf(key, data),
 				counts[key]
@@ -180,7 +180,7 @@ export const command: Command = {
 
 			say(
 				[
-					`## ${emojis.Server_Stats} ${lang.membercount_title}`,
+					`## ${emojis.AntiSpam_Server} ${lang.membercount_title}`,
 					on
 						? lang.membercount_state_on.replace(
 								"${counterCount}",

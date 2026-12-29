@@ -71,7 +71,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.notice(
 				"success",
-				`${client.iHorizon_Emojis.Yes} ${lang.util_move_command_ok
+				`${client.iHorizon_Emojis.AntiSpam_Check} ${lang.util_move_command_ok
 					.replace("${member}", member?.toString() as string)
 					.replace("${channel}", channel.toString())}`
 			)

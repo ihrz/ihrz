@@ -234,7 +234,7 @@ function insights(ctx: StatsContext, s: ActivitySummary): string[] {
 	const pk = peak(s.messageHeat) ?? peak(s.voiceHeat);
 	if (pk) {
 		out.push(
-			`${e.Schedule} ${ctx.lang.stats_insight_peak
+			`${e.AntiSpam_Schedule} ${ctx.lang.stats_insight_peak
 				.replace("${day}", days[pk.weekday])
 				.replace("${hour}", hourLabel(ctx.locale, pk.hour))}`
 		);
@@ -242,7 +242,7 @@ function insights(ctx: StatsContext, s: ActivitySummary): string[] {
 	const c = change(s.messagesWeek, s.messagesPrevWeek);
 	if (c) {
 		out.push(
-			`${e.Stats} ${(c > 0
+			`${e.AntiSpam_Stats} ${(c > 0
 				? ctx.lang.stats_insight_up
 				: ctx.lang.stats_insight_down
 			).replace("${change}", String(Math.abs(c)))}`
@@ -297,7 +297,7 @@ function rhythmView(
 			const lines = insights(ctx, s).slice(0, 1);
 			if (day !== null && lines.length === 0)
 				lines.push(
-					`${ctx.client.iHorizon_Emojis.Schedule} ${longDays[day]}`
+					`${ctx.client.iHorizon_Emojis.AntiSpam_Schedule} ${longDays[day]}`
 				);
 			return { image, insights: lines };
 		}
@@ -399,11 +399,11 @@ export async function userViews(
 			const fav = s.textChannels[0];
 			if (fav)
 				lines.push(
-					`${ctx.client.iHorizon_Emojis.Ticket_Hash} ${lang.stats_insight_channel.replace("${channel}", `<#${fav.id}>`)}`
+					`${ctx.client.iHorizon_Emojis.AntiSpam_Channels} ${lang.stats_insight_channel.replace("${channel}", `<#${fav.id}>`)}`
 				);
 			if (s.currentStreak >= 3)
 				lines.push(
-					`${ctx.client.iHorizon_Emojis.Sparkles} ${lang.stats_insight_streak.replace("${days}", String(s.currentStreak))}`
+					`${ctx.client.iHorizon_Emojis.AntiSpam_Sparkles} ${lang.stats_insight_streak.replace("${days}", String(s.currentStreak))}`
 				);
 			return { image, insights: lines };
 		}
@@ -526,7 +526,7 @@ export async function guildViews(
 			const lines = insights(ctx, s);
 			if (topMessages[0]) {
 				lines.push(
-					`${ctx.client.iHorizon_Emojis.Crown} ${lang.stats_insight_leader.replace("${user}", `<@${topMessages[0].id}>`).replace("${value}", `${compact(topMessages[0].messages)} ${lang.stats_label_messages.toLowerCase()}`)}`
+					`${ctx.client.iHorizon_Emojis.AntiSpam_Crown} ${lang.stats_insight_leader.replace("${user}", `<@${topMessages[0].id}>`).replace("${value}", `${compact(topMessages[0].messages)} ${lang.stats_label_messages.toLowerCase()}`)}`
 				);
 			}
 			return { image, insights: lines };
@@ -554,11 +554,11 @@ export async function guildViews(
 			const lines: string[] = [];
 			if (s.textChannels[0])
 				lines.push(
-					`${ctx.client.iHorizon_Emojis.Ticket_Hash} ${lang.stats_insight_channel.replace("${channel}", `<#${s.textChannels[0].id}>`)}`
+					`${ctx.client.iHorizon_Emojis.AntiSpam_Channels} ${lang.stats_insight_channel.replace("${channel}", `<#${s.textChannels[0].id}>`)}`
 				);
 			if (s.voiceChannels[0])
 				lines.push(
-					`${ctx.client.iHorizon_Emojis.Voice_Channel} ${lang.stats_insight_channel.replace("${channel}", `<#${s.voiceChannels[0].id}>`)}`
+					`${ctx.client.iHorizon_Emojis.AntiSpam_Voice} ${lang.stats_insight_channel.replace("${channel}", `<#${s.voiceChannels[0].id}>`)}`
 				);
 			return { image, insights: lines };
 		}
@@ -682,7 +682,7 @@ export async function channelViews(
 					? `${compact(lead.messages)} ${lang.stats_label_messages.toLowerCase()}`
 					: formatDuration(lead.voiceMs);
 				lines.push(
-					`${ctx.client.iHorizon_Emojis.Crown} ${lang.stats_insight_leader.replace("${user}", `<@${lead.id}>`).replace("${value}", value)}`
+					`${ctx.client.iHorizon_Emojis.AntiSpam_Crown} ${lang.stats_insight_leader.replace("${user}", `<@${lead.id}>`).replace("${value}", value)}`
 				);
 			}
 			return { image, insights: lines };
@@ -812,8 +812,8 @@ export async function compareView(
 					image,
 					insights: [
 						lead
-							? `${ctx.client.iHorizon_Emojis.Crown} ${lang.stats_insight_compare.replace("${user}", `<@${lead.id}>`).replace("${count}", String(lead.n)).replace("${total}", String(rows.length))}`
-							: `${ctx.client.iHorizon_Emojis.Stats} ${lang.stats_insight_tie}`
+							? `${ctx.client.iHorizon_Emojis.AntiSpam_Crown} ${lang.stats_insight_compare.replace("${user}", `<@${lead.id}>`).replace("${count}", String(lead.n)).replace("${total}", String(rows.length))}`
+							: `${ctx.client.iHorizon_Emojis.AntiSpam_Stats} ${lang.stats_insight_tie}`
 					]
 				};
 			}
@@ -873,7 +873,7 @@ export async function topView(
 				return {
 					image,
 					insights: [
-						`${ctx.client.iHorizon_Emojis.Crown} ${lang.stats_insight_leader.replace("${user}", `<@${first.id}>`).replace("${value}", value)}`
+						`${ctx.client.iHorizon_Emojis.AntiSpam_Crown} ${lang.stats_insight_leader.replace("${user}", `<@${first.id}>`).replace("${value}", value)}`
 					]
 				};
 			}

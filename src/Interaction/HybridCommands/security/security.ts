@@ -213,6 +213,160 @@ export const command: Command = {
 			permission: PermissionFlagsBits.Administrator
 		},
 		{
+			name: "captcha-mode",
+			name_localizations: {
+				fr: "mode-captcha",
+				ja: "captcha-mode",
+				ru: "captcha-mode",
+				"es-ES": "captcha-mode",
+				ko: "captcha-mode",
+				uk: "captcha-mode",
+				de: "captcha-mode",
+				it: "captcha-mode",
+				"pt-BR": "captcha-mode",
+				pl: "captcha-mode"
+			},
+
+			description:
+				"Where new members get their captcha: in the channel, or in a private thread each!",
+			description_localizations: {
+				fr: "Où les nouveaux membres reçoivent leur captcha : dans le salon, ou chacun dans un fil privé",
+				ja: "新規メンバーへのキャプチャの表示場所：チャンネル、または個別のプライベートスレッド！",
+				ru: "Где новые участники получают капчу: в канале или каждый в приватной ветке!",
+				"es-ES":
+					"Dónde reciben el captcha los nuevos miembros: en el canal o cada uno en un hilo privado!",
+				ko: "새 멤버의 캡차를 채널에 올릴지, 각자의 비공개 스레드에 올릴지 정해요!",
+				uk: "Де нові учасники отримують капчу: у каналі чи кожен у приватній гілці!",
+				de: "Wo neue Mitglieder ihr Captcha erhalten: im Kanal oder jeweils in einem privaten Thread!",
+				it: "Dove i nuovi membri ricevono il captcha: nel canale o ciascuno in un thread privato!",
+				"pt-BR":
+					"Onde os novos membros recebem o captcha: no canal ou cada um em um tópico privado!",
+				pl: "Gdzie nowi członkowie dostają captchę: na kanale czy każdy w prywatnym wątku!"
+			},
+
+			type: ApplicationCommandOptionType.Subcommand,
+			options: [
+				{
+					name: "mode",
+					type: ApplicationCommandOptionType.String,
+
+					description: "Where should the captchas be posted?",
+					description_localizations: {
+						fr: "Où faut-il poster les captchas ?",
+						ja: "キャプチャをどこに表示しますか？",
+						ru: "Где публиковать капчи?",
+						"es-ES": "¿Dónde se deben publicar los captchas?",
+						ko: "캡차를 어디에 올릴까요?",
+						uk: "Де публікувати капчі?",
+						de: "Wo sollen die Captchas gepostet werden?",
+						it: "Dove devono essere pubblicati i captcha?",
+						"pt-BR": "Onde os captchas devem ser publicados?",
+						pl: "Gdzie publikować captche?"
+					},
+
+					required: true,
+					choices: [
+						{
+							name: "In the channel",
+							name_localizations: {
+								fr: "Dans le salon",
+								ja: "チャンネル内",
+								ru: "В канале",
+								"es-ES": "En el canal",
+								ko: "채널에",
+								uk: "У каналі",
+								de: "Im Kanal",
+								it: "Nel canale",
+								"pt-BR": "No canal",
+								pl: "Na kanale"
+							},
+							value: "channel"
+						},
+						{
+							name: "Private thread per member",
+							name_localizations: {
+								fr: "Un fil privé par membre",
+								ja: "メンバーごとのプライベートスレッド",
+								ru: "Приватная ветка для каждого",
+								"es-ES": "Un hilo privado por miembro",
+								ko: "멤버별 비공개 스레드",
+								uk: "Приватна гілка для кожного",
+								de: "Privater Thread pro Mitglied",
+								it: "Un thread privato per membro",
+								"pt-BR": "Um tópico privado por membro",
+								pl: "Prywatny wątek dla każdego"
+							},
+							value: "thread"
+						}
+					],
+
+					permission: null
+				}
+			],
+
+			permission: PermissionFlagsBits.Administrator
+		},
+		{
+			name: "captcha-timeout",
+			name_localizations: {
+				fr: "délai-captcha",
+				ja: "captcha-timeout",
+				ru: "captcha-timeout",
+				"es-ES": "captcha-timeout",
+				ko: "captcha-timeout",
+				uk: "captcha-timeout",
+				de: "captcha-timeout",
+				it: "captcha-timeout",
+				"pt-BR": "captcha-timeout",
+				pl: "captcha-timeout"
+			},
+
+			description:
+				"How many seconds new members get to solve their captcha: 30 to 600, default 150!",
+			description_localizations: {
+				fr: "Secondes laissées aux nouveaux membres pour résoudre leur captcha : 30 à 600, défaut 150",
+				ja: "新規メンバーがキャプチャを解く秒数：30〜600、既定150！",
+				ru: "Сколько секунд даётся новым участникам на решение капчи: 30–600, по умолчанию 150",
+				"es-ES":
+					"Segundos para que los nuevos miembros resuelvan el captcha: 30 a 600, por defecto 150",
+				ko: "새 멤버가 캡차를 풀 시간(초): 30~600, 기본값 150!",
+				uk: "Скільки секунд новим учасникам дається на капчу: 30–600, за замовчуванням 150",
+				de: "Sekunden, die neue Mitglieder für ihr Captcha haben: 30 bis 600, Standard 150!",
+				it: "Secondi che i nuovi membri hanno per risolvere il captcha: 30 a 600, predefinito 150",
+				"pt-BR":
+					"Segundos que os novos membros têm para resolver o captcha: 30 a 600, padrão 150",
+				pl: "Ile sekund nowi członkowie mają na rozwiązanie captchy: 30–600, domyślnie 150"
+			},
+
+			type: ApplicationCommandOptionType.Subcommand,
+			options: [
+				{
+					name: "seconds",
+					type: ApplicationCommandOptionType.Integer,
+
+					description: "Seconds to solve the captcha (30 to 600).",
+					description_localizations: {
+						fr: "Secondes pour résoudre le captcha (30 à 600).",
+						ja: "キャプチャを解く秒数（30〜600）。",
+						ru: "Секунды на решение капчи (30–600).",
+						"es-ES": "Segundos para resolver el captcha (30 a 600).",
+						ko: "캡차를 풀 시간(초, 30~600).",
+						uk: "Секунди на розв'язання капчі (30–600).",
+						de: "Sekunden zum Lösen des Captchas (30 bis 600).",
+						it: "Secondi per risolvere il captcha (30 a 600).",
+						"pt-BR": "Segundos para resolver o captcha (30 a 600).",
+						pl: "Sekundy na rozwiązanie captchy (30–600)."
+					},
+
+					required: true,
+
+					permission: null
+				}
+			],
+
+			permission: PermissionFlagsBits.Administrator
+		},
+		{
 			name: "role-to-give",
 			name_localizations: {
 				fr: "role-à-donner",
