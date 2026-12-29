@@ -2840,22 +2840,6 @@ export default {
 	security_channel_not_admin: "Ви не є адміністратором!",
 	security_channel_command_work:
 		"${author}, ви встановили канал ${channel} для модуля безпеки!",
-	security_captcha_mode_channel:
-		"${author}, капчі тепер публікуються в каналі перевірки, їх бачать усі.",
-	security_captcha_mode_thread:
-		"${author}, тепер кожен новий учасник отримує капчу в приватній гілці в ${channel}, вона видаляється після успіху чи невдачі.",
-	security_captcha_mode_no_channel:
-		"Спочатку виберіть канал перевірки командою `/security channel`.",
-	security_captcha_mode_bot_missing_perms:
-		"Я не можу відкривати приватні гілки в ${channel}: мені там бракує ${permissions}.",
-	security_captcha_mode_members_missing_perms:
-		"Нові учасники поки не зможуть відповісти: їм бракує ${permissions} у ${channel}.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, нові учасники тепер мають ${seconds} секунд на розв'язання капчі.",
-	security_captcha_timeout_invalid:
-		"Виберіть, скільки секунд триває капча, від 30 до 600.",
 	schedule_menu_placeholder: "Що ви хочете зробити?",
 	schedule_menu_choice_0: "Створити розклад",
 	schedule_menu_choice_1: "Видалити розклад",
@@ -3139,7 +3123,6 @@ export default {
 	antispam_manage_selectstring_preset_label: "Готові налаштування",
 	antispan_bypassroles_embed_desc:
 		"Усі ролі нижче можуть обійти модуль антиспаму",
-	antispam_manage_ignored_channels_label: "Ігноровані канали",
 	antispam_ignorechannels_embed_desc:
 		"Повідомлення, надіслані в будь-якому з наведених нижче каналів, оминають модуль антиспаму",
 	header_h1_value: "Статистика повідомлень {author_username}",
@@ -3197,8 +3180,6 @@ export default {
 		"✅ Модуль Blogger **увімкнено**. RSS-стрічки відстежуватимуться.",
 	blogger_config_status_disabled:
 		"❌ Модуль Blogger **вимкнено**. RSS-стрічки не відстежуватимуться.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => Назва статті\n{articleAuthor} => Автор статті\n{articleLink} => Посилання на статтю\n{blogName} => Назва блогу",
 	blogger_read_article: "Читати статтю",
 	blogger_blog_add_invalid_channel:
 		"Неправильний тип каналу. Виберіть текстовий канал.",

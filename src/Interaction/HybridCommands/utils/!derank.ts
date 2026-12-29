@@ -71,7 +71,7 @@ export const subCommand: SubCommand = {
 					plan.code === "target_above_author"
 						? lang.utils_delrole_highter_or_egal_roles_msg.replace(
 								"${emoji_Stop}",
-								client.iHorizon_Emojis.AntiSpam_Cross
+								client.iHorizon_Emojis.Stop
 							)
 						: lang.derank_no_role
 			});
@@ -106,27 +106,27 @@ export const subCommand: SubCommand = {
 								bad > 0
 									? client.modules.uiCard.ACCENT.warning
 									: client.modules.uiCard.ACCENT.success,
-							emoji: emojis.AntiSpam_Minus,
+							emoji: emojis.Minus,
 							title: lang.derank_card_title,
 							thumbnail: member.displayAvatarURL({ size: 256 }),
 							fields: [
 								{
-									emoji: emojis.AntiSpam_Member,
+									emoji: emojis.Ticket_User,
 									label: lang.utils_label_member,
 									value: member.toString()
 								},
 								{
-									emoji: emojis.AntiSpam_Check,
+									emoji: emojis.Yes,
 									label: lang.derank_label_removed,
 									value: `\`${good}\``
 								},
 								bad > 0 && {
-									emoji: emojis.AntiSpam_Cross,
+									emoji: emojis.No,
 									label: lang.utils_label_failed,
 									value: `\`${bad}\``
 								},
 								{
-									emoji: emojis.AntiSpam_Crown,
+									emoji: emojis.Crown,
 									label: lang.utils_label_by,
 									value: interaction.member!.toString()
 								}

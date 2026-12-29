@@ -64,19 +64,19 @@ export const subCommand: SubCommand = {
 							r.failed > 0
 								? client.modules.uiCard.ACCENT.warning
 								: client.modules.uiCard.ACCENT.success,
-						emoji: e.AntiSpam_Unban,
+						emoji: e.Unlock,
 						title: lang.unbanall_card_title,
 						thumbnail:
 							guild.iconURL({ size: 128 }) ||
 							client.user?.displayAvatarURL({ size: 128 }),
 						fields: [
 							{
-								emoji: e.AntiSpam_Check,
+								emoji: e.Yes,
 								label: lang.unbanall_label_unbanned,
 								value: `\`${r.unbanned}\``
 							},
 							{
-								emoji: e.AntiSpam_Cross,
+								emoji: e.No,
 								label: lang.unbanall_label_failed,
 								value: `\`${r.failed}\``
 							}

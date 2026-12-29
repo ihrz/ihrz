@@ -69,10 +69,7 @@ export function buildVoicePanel(
 	container.addTextDisplayComponents(
 		new TextDisplayBuilder().setContent(
 			`${lang.tempvoice_v2_embed_title
-				.replace(
-					"${emoji_VC_Name}",
-					client.iHorizon_Emojis.AntiSpam_Edit
-				)
+				.replace("${emoji_VC_Name}", client.iHorizon_Emojis.VC_Name)
 				.replace(
 					"${channelName}",
 					channelName

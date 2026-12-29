@@ -286,10 +286,6 @@ export namespace DatabaseStructure {
 		disable?: boolean;
 		role?: string;
 		role2?: string;
-		/** Where each captcha is posted: `channel` (default) or a private thread per member. */
-		captchaType?: "channel" | "thread";
-		/** How long (seconds) a new member has to solve the captcha: 30..600, absent = 150. */
-		captchaTimeout?: number;
 	}
 
 	export interface ConfessionSchema {
@@ -1160,8 +1156,6 @@ export namespace DatabaseStructure {
 
 	interface BloggerSchema {
 		enabled: boolean;
-		/** Custom message of a new article; absent = the default one, in the server's language. */
-		message?: string;
 		blogs: BloggerBlogSchema[];
 		lastArticleNotified: BloggerLastNotifiedArticles[];
 	}

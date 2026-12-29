@@ -171,21 +171,14 @@ export async function createTicketThread(
 	parent: TextChannel,
 	name: string,
 	authorId: string,
-	staffIds: readonly string[],
-	{
-		reason = "iHorizon ticket",
-		autoArchiveDuration = ThreadAutoArchiveDuration.OneWeek
-	}: {
-		reason?: string;
-		autoArchiveDuration?: ThreadAutoArchiveDuration;
-	} = {}
+	staffIds: readonly string[]
 ): Promise<AnyThreadChannel> {
 	const thread = await parent.threads.create({
 		name: name.slice(0, 100),
 		type: ChannelType.PrivateThread,
 		invitable: false,
-		autoArchiveDuration,
-		reason
+		autoArchiveDuration: ThreadAutoArchiveDuration.OneWeek,
+		reason: "iHorizon ticket"
 	});
 	try {
 		await thread.members.add(authorId);

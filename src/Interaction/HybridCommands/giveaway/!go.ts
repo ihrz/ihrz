@@ -146,7 +146,7 @@ export const subCommand: SubCommand = {
 
 			container.addTextDisplayComponents(
 				new TextDisplayBuilder().setContent(
-					`## ${client.iHorizon_Emojis.AntiSpam_Party} ${lang.gw_go_panel_title}\n${lang.gw_go_panel_desc}`
+					`## ${client.iHorizon_Emojis.Rainbow_Tada} ${lang.gw_go_panel_title}\n${lang.gw_go_panel_desc}`
 				)
 			);
 
@@ -155,13 +155,13 @@ export const subCommand: SubCommand = {
 			container.addTextDisplayComponents(
 				new TextDisplayBuilder().setContent(
 					[
-						`**${client.iHorizon_Emojis.AntiSpam_Coin} ${lang.gw_go_opt_prize} :** ${state.prize || lang.var_no_set}`,
-						`**${client.iHorizon_Emojis.AntiSpam_Timer} ${lang.gw_go_opt_duration} :** ${state.durationMs ? client.timeCalculator.to_beautiful_string(state.durationMs, lang) : lang.var_no_set}`,
+						`**${client.iHorizon_Emojis.Coin} ${lang.gw_go_opt_prize} :** ${state.prize || lang.var_no_set}`,
+						`**${client.iHorizon_Emojis.Timer} ${lang.gw_go_opt_duration} :** ${state.durationMs ? client.timeCalculator.to_beautiful_string(state.durationMs, lang) : lang.var_no_set}`,
 						`**${client.iHorizon_Emojis.Sunglass} ${lang.gw_go_opt_winners} :** ${state.winners || lang.var_no_set}`,
-						`**${client.iHorizon_Emojis.AntiSpam_Shield} ${lang.gw_go_opt_requirement} :** ${requirementToString()}`,
-						`**${client.iHorizon_Emojis.AntiSpam_Pointer} ${lang.gw_go_channel_placeholder} :** <#${state.channelId}>`,
-						`**${client.iHorizon_Emojis.AntiSpam_Camera} ${lang.gw_go_opt_image} :** ${state.imageFile ? lang.gw_go_image_file : state.imageUrl || lang.var_no_set}`,
-						`**${client.iHorizon_Emojis.AntiSpam_Edit} ${lang.gw_config_style} :** ${styleLabel(lang, look.style)} (\`/gw config\`)`
+						`**${client.iHorizon_Emojis.Security} ${lang.gw_go_opt_requirement} :** ${requirementToString()}`,
+						`**${client.iHorizon_Emojis.Pointer} ${lang.gw_go_channel_placeholder} :** <#${state.channelId}>`,
+						`**${client.iHorizon_Emojis.Camera} ${lang.gw_go_opt_image} :** ${state.imageFile ? lang.gw_go_image_file : state.imageUrl || lang.var_no_set}`,
+						`**${client.iHorizon_Emojis.Ticket_Paint} ${lang.gw_config_style} :** ${styleLabel(lang, look.style)} (\`/gw config\`)`
 					].join("\n")
 				)
 			);
@@ -206,11 +206,11 @@ export const subCommand: SubCommand = {
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.gw_go_opt_prize)
 						.setValue("prize")
-						.setEmoji(client.iHorizon_Emojis.AntiSpam_Coin),
+						.setEmoji(client.iHorizon_Emojis.Coin),
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.gw_go_opt_duration)
 						.setValue("duration")
-						.setEmoji(client.iHorizon_Emojis.AntiSpam_Timer),
+						.setEmoji(client.iHorizon_Emojis.Timer),
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.gw_go_opt_winners)
 						.setValue("winners")
@@ -218,18 +218,18 @@ export const subCommand: SubCommand = {
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.gw_go_opt_requirement)
 						.setValue("requirement")
-						.setEmoji(client.iHorizon_Emojis.AntiSpam_Shield),
+						.setEmoji(client.iHorizon_Emojis.Security),
 					new StringSelectMenuOptionBuilder()
 						.setLabel(lang.gw_go_opt_image)
 						.setValue("image")
-						.setEmoji(client.iHorizon_Emojis.AntiSpam_Camera),
+						.setEmoji(client.iHorizon_Emojis.Camera),
 					...(state.imageUrl || state.imageFile
 						? [
 								new StringSelectMenuOptionBuilder()
 									.setLabel(lang.gw_go_opt_remove_image)
 									.setValue("remove_image")
 									.setEmoji(
-										client.iHorizon_Emojis.AntiSpam_Trash
+										client.iHorizon_Emojis.Ticket_Trash
 									)
 							]
 						: [])
@@ -250,12 +250,12 @@ export const subCommand: SubCommand = {
 					.setCustomId("gw_go_launch")
 					.setLabel(lang.gw_go_launch_buttontitle)
 					.setStyle(ButtonStyle.Primary)
-					.setEmoji(client.iHorizon_Emojis.AntiSpam_Check),
+					.setEmoji(client.iHorizon_Emojis.Yes),
 				new ButtonBuilder()
 					.setCustomId("gw_go_cancel")
 					.setLabel(lang.gw_go_cancel_buttontitle)
 					.setStyle(ButtonStyle.Danger)
-					.setEmoji(client.iHorizon_Emojis.AntiSpam_Cross)
+					.setEmoji(client.iHorizon_Emojis.No)
 			];
 		}
 
@@ -304,7 +304,7 @@ export const subCommand: SubCommand = {
 								.setLabel(lang.gw_go_back_button)
 								.setStyle(ButtonStyle.Primary)
 								.setEmoji(
-									client.iHorizon_Emojis.AntiSpam_Settings
+									client.iHorizon_Emojis.Ticket_Settings
 								)
 						)
 					);
@@ -394,7 +394,7 @@ export const subCommand: SubCommand = {
 				return await modal.followUp({
 					content: lang.gw_go_duration_too_low.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					),
 					flags: [1 << 6]
 				});
@@ -598,28 +598,28 @@ export const subCommand: SubCommand = {
 			if (!state.prize) {
 				return lang.gw_go_need_prize.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				);
 			}
 
 			if (!state.durationMs) {
 				return lang.gw_go_need_duration.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				);
 			}
 
 			if (state.durationMs < 3 * 60_000) {
 				return lang.gw_go_duration_too_low.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				);
 			}
 
 			if (!state.winners || state.winners <= 0) {
 				return lang.gw_go_need_winners.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				);
 			}
 
@@ -637,7 +637,7 @@ export const subCommand: SubCommand = {
 
 					return errorKey.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					);
 				}
 
@@ -647,7 +647,7 @@ export const subCommand: SubCommand = {
 				) {
 					return lang.start_invalid_roles_req_value.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					);
 				}
 			}
@@ -666,7 +666,7 @@ export const subCommand: SubCommand = {
 
 			const channelError = lang.gw_go_channel_error.replace(
 				"${emoji_No}",
-				client.iHorizon_Emojis.AntiSpam_Cross
+				client.iHorizon_Emojis.No
 			);
 
 			if (!targetChannel?.isSendable()) return channelError;
@@ -697,7 +697,7 @@ export const subCommand: SubCommand = {
 
 			await prompt(
 				panelMessage,
-				`### ${client.iHorizon_Emojis.AntiSpam_Party} ${lang.gw_go_started.replace(
+				`### ${client.iHorizon_Emojis.Rainbow_Tada} ${lang.gw_go_started.replace(
 					"${channel}",
 					targetChannel.toString()!
 				)}`
@@ -812,7 +812,7 @@ export const subCommand: SubCommand = {
 			} else {
 				await prompt(
 					panelMessage,
-					`### ${client.iHorizon_Emojis.AntiSpam_Pause} ${lang.gw_go_cancelled}`
+					`### ${client.iHorizon_Emojis.Pause} ${lang.gw_go_cancelled}`
 				);
 			}
 
@@ -823,7 +823,7 @@ export const subCommand: SubCommand = {
 			if (reason !== "legitEnd") {
 				await prompt(
 					panelMessage,
-					`### ${client.iHorizon_Emojis.AntiSpam_Pause} ${lang.gw_go_expired}`
+					`### ${client.iHorizon_Emojis.Pause} ${lang.gw_go_expired}`
 				);
 			}
 		});

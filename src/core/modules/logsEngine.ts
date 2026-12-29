@@ -125,7 +125,7 @@ async function moderationLog(
 	if (entry.action === AuditLogEvent.MemberKick) {
 		await sendLogCard(channel, {
 			kind: "danger",
-			emoji: client.iHorizon_Emojis.AntiSpam_Warn,
+			emoji: client.iHorizon_Emojis.Warning_Icon,
 			title: lang.logs_kick_title,
 			thumbnail,
 			description: lang.event_srvLogs_guildMemberRemove_description
@@ -136,7 +136,7 @@ async function moderationLog(
 	} else if (entry.action === AuditLogEvent.MemberBanAdd) {
 		await sendLogCard(channel, {
 			kind: "danger",
-			emoji: client.iHorizon_Emojis.AntiSpam_Ban,
+			emoji: client.iHorizon_Emojis.Ban_Hammer,
 			title: lang.logs_ban_add_title,
 			thumbnail,
 			description: lang.event_srvLogs_banAdd_description
@@ -147,7 +147,7 @@ async function moderationLog(
 	} else {
 		await sendLogCard(channel, {
 			kind: "success",
-			emoji: client.iHorizon_Emojis.AntiSpam_Unban,
+			emoji: client.iHorizon_Emojis.Unlock,
 			title: lang.logs_ban_remove_title,
 			thumbnail,
 			description: lang.event_srvLogs_banRemove_description
@@ -204,7 +204,7 @@ async function rolesLog(
 				: removed.length
 					? "danger"
 					: "success",
-		emoji: client.iHorizon_Emojis.AntiSpam_Roles,
+		emoji: client.iHorizon_Emojis.Ticket_Role,
 		title: lang.logs_roles_update_title,
 		thumbnail:
 			target?.displayAvatarURL({
@@ -334,7 +334,7 @@ async function sendChannelBatch(batch: ChannelBatch): Promise<void> {
 
 	await sendLogCard(channel, {
 		kind: "edit",
-		emoji: client.iHorizon_Emojis.AntiSpam_Settings,
+		emoji: client.iHorizon_Emojis.Gear,
 		title: lang.logs_channel_update_title,
 		thumbnail: executor?.displayAvatarURL() ?? null,
 		description: lang.event_srvLogs_channelUpdate_embed_desc.replace(
@@ -343,7 +343,7 @@ async function sendChannelBatch(batch: ChannelBatch): Promise<void> {
 		),
 		fields: [
 			{
-				emoji: client.iHorizon_Emojis.AntiSpam_Member,
+				emoji: client.iHorizon_Emojis.Ticket_User,
 				label: lang.var_author,
 				value: `<@${batch.executorId}>`
 			}

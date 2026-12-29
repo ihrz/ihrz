@@ -53,7 +53,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tts_join_not_in_voice.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -63,7 +63,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tts_join_not_text_based.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -81,7 +81,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.tts_join_already_enabled.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				});
 				return;
@@ -99,7 +99,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tts_join_music_playing.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -114,7 +114,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.h247_tts_refused.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -134,10 +134,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tts_join_enabled
 					.replace("${voiceChannel}", voiceChannel.toString())
-					.replace(
-						"${emoji_Yes}",
-						client.iHorizon_Emojis.AntiSpam_Check
-					)
+					.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 			});
 		} catch (err) {
 			logger.err(
@@ -146,7 +143,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tts_join_error.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 		}

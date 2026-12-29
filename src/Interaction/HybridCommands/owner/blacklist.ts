@@ -204,7 +204,7 @@ export async function run_for_bot_owner(
 			await client.func.method.interactionSend(interaction, {
 				content: lang.blacklist_no_one_blacklist.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -401,7 +401,7 @@ export async function run_for_bot_owner(
 				await client.func.method.interactionSend(interaction, {
 					content: lang.blacklist_blacklisted_but_can_ban_him.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				});
 			});
@@ -564,7 +564,7 @@ export async function run_for_guild_owner(
 			await client.func.method.interactionSend(interaction, {
 				content: lang.blacklist_no_one_blacklist.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -712,7 +712,7 @@ export async function run_for_guild_owner(
 				await client.func.method.interactionSend(interaction, {
 					content: lang.blacklist_blacklisted_but_can_ban_him.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				});
 			});

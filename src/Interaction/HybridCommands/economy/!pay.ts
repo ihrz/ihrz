@@ -110,7 +110,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"success",
-					`${client.iHorizon_Emojis.AntiSpam_Check} ${lang.pay_command_work
+					`${client.iHorizon_Emojis.Yes} ${lang.pay_command_work
 						.replaceAll(
 							"${authorUsername}",
 							(interaction.member.user as User).globalName ||

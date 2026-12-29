@@ -732,6 +732,7 @@ const enUS = {
 	andru_message:
 		'Andru is a collaborator and developer. "The jack of all trades," he manages the marketing, the community...',
 
+
 	// /Irisweb
 	irisweb_message:
 		"😼 IrisWeb is my second developer/contributor, IrisWeb x Kisakay ❤️",
@@ -3383,24 +3384,6 @@ const enUS = {
 	security_channel_command_work:
 		"${author}, you have set the channel to ${channel} for the Security Module!",
 
-	// /security captcha-mode
-	security_captcha_mode_channel:
-		"${author}, captchas are now posted in the verification channel, for everyone to see.",
-	security_captcha_mode_thread:
-		"${author}, each new member now gets their captcha in a private thread in ${channel}, deleted once it is solved or failed.",
-	security_captcha_mode_no_channel:
-		"Choose the verification channel first, with `/security channel`.",
-	security_captcha_mode_bot_missing_perms:
-		"I can't open private threads in ${channel}: I'm missing ${permissions} there.",
-	security_captcha_mode_members_missing_perms:
-		"New members won't be able to answer yet: they are missing ${permissions} in ${channel}.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, new members now have ${seconds} seconds to solve their captcha.",
-	security_captcha_timeout_invalid:
-		"Choose how many seconds the captcha lasts, between 30 and 600.",
-
 	// Schedule Command
 	// /schedule
 
@@ -3755,7 +3738,6 @@ const enUS = {
 		"All of the roles below can bypass the antispam module",
 
 	// /antispam bypass-roles
-	antispam_manage_ignored_channels_label: "Ignored channels",
 	antispam_ignorechannels_embed_desc:
 		"Messages sent in any of the channels below bypass the antispam module",
 
@@ -3847,8 +3829,6 @@ const enUS = {
 		"✅ Blogger module has been **enabled**. RSS feeds will be monitored.",
 	blogger_config_status_disabled:
 		"❌ Blogger module has been **disabled**. RSS feeds will not be monitored.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => The title of the article\n{articleAuthor} => The author of the article\n{articleLink} => The link of the article\n{blogName} => The name of the blog",
 	blogger_read_article: "Read Article",
 	blogger_blog_add_invalid_channel:
 		"Invalid channel type. Please select a text channel.",

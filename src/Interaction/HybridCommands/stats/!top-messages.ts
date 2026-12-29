@@ -74,14 +74,14 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"info",
-					`${client.iHorizon_Emojis.AntiSpam_Stats} ${lang.stats_card_no_data}`
+					`${client.iHorizon_Emojis.Stats} ${lang.stats_card_no_data}`
 				)
 			);
 			return;
 		}
 		await client.modules.statsCommand.sendStatsCard(ctx, {
 			title: lang.stats_title_top_messages,
-			emoji: client.iHorizon_Emojis.AntiSpam_Crown,
+			emoji: client.iHorizon_Emojis.Crown,
 			accent: 0x6c8bff,
 			views
 		});

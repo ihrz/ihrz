@@ -66,19 +66,19 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.neutral,
-				emoji: e.AntiSpam_Search,
+				emoji: e.Search,
 				title: lang.snipe_card_title,
 				thumbnail: based.snipeUserInfoPp,
 				fields: [
 					{
-						emoji: e.AntiSpam_Member,
+						emoji: e.Ticket_User,
 						label: lang.snipe_label_author,
 						value: authorId
 							? `<@${authorId}> (\`${username}\`)`
 							: `\`${tag}\``
 					},
 					{
-						emoji: e.AntiSpam_Schedule,
+						emoji: e.Schedule,
 						label: lang.snipe_label_sent,
 						value: based.snipeTimestamp
 							? `<t:${sent}:f> (<t:${sent}:R>)`

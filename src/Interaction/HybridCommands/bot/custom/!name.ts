@@ -72,14 +72,8 @@ export const subCommand: SubCommand = {
 
 			await client.func.method.interactionSend(interaction, {
 				content: lang.custom_name_set
-					.replace(
-						"${emoji_Yes}",
-						client.iHorizon_Emojis.AntiSpam_Check
-					)
-					.replace(
-						"${emoji_Crown}",
-						client.iHorizon_Emojis.AntiSpam_Crown
-					)
+					.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
+					.replace("${emoji_Crown}", client.iHorizon_Emojis.Crown)
 					.replace("${name}", name)
 			});
 			return;

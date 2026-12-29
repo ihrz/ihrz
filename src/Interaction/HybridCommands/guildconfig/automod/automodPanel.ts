@@ -110,16 +110,16 @@ export async function openAutomodPanel(
 	function ruleEmoji(key: AutomodRuleKey): string {
 		switch (key) {
 			case "spam":
-				return client.iHorizon_Emojis.AntiSpam_Spam;
+				return client.iHorizon_Emojis.AutoMod_Spam;
 			case "mass_mention":
-				return client.iHorizon_Emojis.AntiSpam_Mention;
+				return client.iHorizon_Emojis.AutoMod_Mention;
 			case "antipub":
-				return client.iHorizon_Emojis.AntiSpam_Link;
+				return client.iHorizon_Emojis.AutoMod_Link;
 			case "media":
-				return client.iHorizon_Emojis.AntiSpam_Invite;
+				return client.iHorizon_Emojis.AutoMod_Invite;
 			case "telegram":
 			default:
-				return client.iHorizon_Emojis.AntiSpam_Telegram;
+				return client.iHorizon_Emojis.AutoMod_Telegram;
 		}
 	}
 
@@ -157,8 +157,8 @@ export async function openAutomodPanel(
 
 	function ruleStatus(ruleState: AutomodRuleState): string {
 		return ruleState.enabled
-			? `${client.iHorizon_Emojis.AntiSpam_Check} ${lang.var_enabled}`
-			: `${client.iHorizon_Emojis.AntiSpam_Cross} ${lang.var_disabled}`;
+			? `${client.iHorizon_Emojis.GreenTick} ${lang.var_enabled}`
+			: `${client.iHorizon_Emojis.No} ${lang.var_disabled}`;
 	}
 
 	function prettyLogsChannel(ruleState: AutomodRuleState): string {
@@ -227,7 +227,7 @@ export async function openAutomodPanel(
 
 	function buildOverviewContent(): TextDisplayBuilder {
 		const lines: string[] = [
-			`### ${client.iHorizon_Emojis.AntiSpam_Shield} ${lang.automod_panel_overview_title}`
+			`### ${client.iHorizon_Emojis.Security} ${lang.automod_panel_overview_title}`
 		];
 
 		for (const key of RULE_ORDER) {
@@ -236,7 +236,7 @@ export async function openAutomodPanel(
 			lines.push(
 				[
 					`${ruleEmoji(key)} **${ruleName(key)}** — ${ruleStatus(ruleState)}`,
-					`> ${client.iHorizon_Emojis.AntiSpam_Channels} ${lang.automod_panel_label_logs}: ${prettyLogsChannel(ruleState)} — ${client.iHorizon_Emojis.AntiSpam_Roles} ${lang.automod_panel_label_bypass}: ${prettyBypassRoles(ruleState)}`
+					`> ${client.iHorizon_Emojis.Pin} ${lang.automod_panel_label_logs}: ${prettyLogsChannel(ruleState)} — ${client.iHorizon_Emojis.Ticket_Role} ${lang.automod_panel_label_bypass}: ${prettyBypassRoles(ruleState)}`
 				].join("\n")
 			);
 		}
@@ -253,10 +253,10 @@ export async function openAutomodPanel(
 				`${ruleStatus(ruleState)}`,
 				ruleDescription(key),
 				"",
-				`**${client.iHorizon_Emojis.AntiSpam_Channels} ${lang.automod_panel_label_logs}:** ${prettyLogsChannel(ruleState)}`,
-				`**${client.iHorizon_Emojis.AntiSpam_Roles} ${lang.automod_panel_label_bypass}:** ${prettyBypassRoles(ruleState)}`,
+				`**${client.iHorizon_Emojis.Pin} ${lang.automod_panel_label_logs}:** ${prettyLogsChannel(ruleState)}`,
+				`**${client.iHorizon_Emojis.Ticket_Role} ${lang.automod_panel_label_bypass}:** ${prettyBypassRoles(ruleState)}`,
 				key === "mass_mention"
-					? `**${client.iHorizon_Emojis.AntiSpam_Gauge} ${lang.automod_panel_label_mention_limit}:** ${ruleState.mentionLimit ?? DEFAULT_MENTION_LIMIT}`
+					? `**${client.iHorizon_Emojis.Timer} ${lang.automod_panel_label_mention_limit}:** ${ruleState.mentionLimit ?? DEFAULT_MENTION_LIMIT}`
 					: ""
 			].join("\n")
 		);
@@ -277,8 +277,8 @@ export async function openAutomodPanel(
 				.setStyle(enabled ? ButtonStyle.Danger : ButtonStyle.Success)
 				.setEmoji(
 					enabled
-						? client.iHorizon_Emojis.AntiSpam_Cross
-						: client.iHorizon_Emojis.AntiSpam_Check
+						? client.iHorizon_Emojis.No
+						: client.iHorizon_Emojis.Yes
 				)
 		);
 	}
@@ -335,13 +335,13 @@ export async function openAutomodPanel(
 				.setCustomId("automod-panel-refresh")
 				.setLabel(lang.automod_panel_refresh_button)
 				.setStyle(ButtonStyle.Secondary)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Refresh)
+				.setEmoji(client.iHorizon_Emojis.Restore)
 				.setDisabled(disabled),
 			new ButtonBuilder()
 				.setCustomId("automod-panel-close")
 				.setLabel(lang.automod_panel_close_button)
 				.setStyle(ButtonStyle.Danger)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Cross)
+				.setEmoji(client.iHorizon_Emojis.No)
 				.setDisabled(disabled)
 		);
 	}
@@ -356,7 +356,7 @@ export async function openAutomodPanel(
 
 		container.addTextDisplayComponents(
 			new TextDisplayBuilder().setContent(
-				`## ${client.iHorizon_Emojis.AntiSpam_Shield} ${lang.automod_panel_title}`
+				`## ${client.iHorizon_Emojis.Uses_Automod_Badge} ${lang.automod_panel_title}`
 			),
 			new TextDisplayBuilder().setContent(lang.automod_panel_desc)
 		);
@@ -404,7 +404,7 @@ export async function openAutomodPanel(
 	}
 
 	function apiErrorMessage(): string {
-		return `${client.iHorizon_Emojis.AntiSpam_Warn} ${lang.automod_panel_api_error}`;
+		return `${client.iHorizon_Emojis.Warning_Icon} ${lang.automod_panel_api_error}`;
 	}
 
 	async function handleToggle(
@@ -541,7 +541,7 @@ export async function openAutomodPanel(
 				.setAccentColor(PANEL_ACCENT_COLOR)
 				.addTextDisplayComponents(
 					new TextDisplayBuilder().setContent(
-						`## ${client.iHorizon_Emojis.AntiSpam_Shield} ${lang.automod_panel_title}`
+						`## ${client.iHorizon_Emojis.Uses_Automod_Badge} ${lang.automod_panel_title}`
 					)
 				)
 		) as never

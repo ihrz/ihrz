@@ -106,7 +106,7 @@ export const subCommand: SubCommand = {
 			.setCustomId("utils-picOnly-save-button")
 			.setStyle(ButtonStyle.Primary)
 			.setLabel(lang.utils_label_save)
-			.setEmoji(e.AntiSpam_Save);
+			.setEmoji(e.Save_Clip);
 
 		const comp =
 			new ActionRowBuilder<ChannelSelectMenuBuilder>().addComponents(
@@ -129,24 +129,24 @@ export const subCommand: SubCommand = {
 				: [];
 			const container = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: e.AntiSpam_Camera,
+				emoji: e.Camera,
 				title: lang.media_only_card_title,
 				description: lang.utils_pic_only_emnbed_desc,
 				fields: [
 					{
-						emoji: e.AntiSpam_Channels,
+						emoji: e.Ticket_Hash,
 						label: lang.joinghostping_add_ok_embed_fields_name,
 						value:
 							channels.map((x) => `<#${x}>`).join(", ") ||
 							lang.setjoinroles_var_none
 					},
 					{
-						emoji: e.AntiSpam_Warn,
+						emoji: e.Warn,
 						label: lang.antispam_manage_choices_12_label,
 						value: `\`${baseData?.threshold || 3}\``
 					},
 					{
-						emoji: e.AntiSpam_Timer,
+						emoji: e.Timer,
 						label: lang.utils_piconly_embed_fields_3_name,
 						value: String(
 							client.timeCalculator.to_beautiful_string(
@@ -160,7 +160,7 @@ export const subCommand: SubCommand = {
 						)
 					},
 					{
-						emoji: e.AntiSpam_Pin,
+						emoji: e.Pin,
 						label: lang.utils_piconly_embed_fields2_placeholder,
 						value:
 							baseData.createThread === "yes"
@@ -338,7 +338,7 @@ export const subCommand: SubCommand = {
 				) {
 					saveButton
 						.setStyle(ButtonStyle.Success)
-						.setEmoji(e.AntiSpam_Check)
+						.setEmoji(e.Yes)
 						.setDisabled(true);
 					saved = true;
 

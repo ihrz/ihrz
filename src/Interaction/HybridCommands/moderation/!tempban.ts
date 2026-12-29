@@ -84,7 +84,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tempban_i_dont_have_permission.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -119,7 +119,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.ban_attempt_ban_higter_member.replace(
 						"${emoji_Stop}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.Stop
 					)
 				});
 				return;
@@ -133,7 +133,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.tempban_user_is_admin.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				});
 				return;
@@ -163,7 +163,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tempban_i_dont_have_permission.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -175,32 +175,32 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.danger,
-				emoji: e.AntiSpam_Ban,
+				emoji: e.Ban_Hammer,
 				title: lang.tempban_card_title,
 				thumbnail: userToBan.displayAvatarURL({ size: 128 }),
 				fields: [
 					{
-						emoji: e.AntiSpam_Member,
+						emoji: e.Ticket_User,
 						label: lang.var_user,
 						value: `${userToBan} (\`${userToBan.id}\`)`
 					},
 					{
-						emoji: e.AntiSpam_Shield,
+						emoji: e.Security,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					},
 					{
-						emoji: e.AntiSpam_Timer,
+						emoji: e.Timer,
 						label: lang.mod_label_duration,
 						value: bantimeString
 					},
 					{
-						emoji: e.AntiSpam_Schedule,
+						emoji: e.Schedule,
 						label: lang.mod_label_ends,
 						value: `<t:${Math.floor((Date.now() + bantimeMS) / 1000)}:R>`
 					},
 					{
-						emoji: e.AntiSpam_Paper,
+						emoji: e.Paper,
 						label: lang.var_reason,
 						value: reason || lang.var_no_set
 					}
@@ -209,7 +209,7 @@ export const subCommand: SubCommand = {
 					overflow
 						? lang.tempban_max_time_passed.replace(
 								"${emoji_VC_OpenChat}",
-								e.AntiSpam_Chat
+								e.VC_OpenChat
 							)
 						: null
 				],

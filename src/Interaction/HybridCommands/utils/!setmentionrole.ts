@@ -52,7 +52,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.setrankroles_not_roles_typed.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				});
 				return;
@@ -74,7 +74,7 @@ export const subCommand: SubCommand = {
 					await client.func.method.interactionSend(interaction, {
 						content: lang.setrankroles_already_this_in_db.replace(
 							"${emoji_No}",
-							client.iHorizon_Emojis.AntiSpam_Cross
+							client.iHorizon_Emojis.No
 						)
 					});
 					return;
@@ -100,22 +100,22 @@ export const subCommand: SubCommand = {
 						accent:
 							argsid.color ||
 							client.modules.uiCard.ACCENT.success,
-						emoji: emojis.AntiSpam_Roles,
+						emoji: emojis.Ticket_Role,
 						title: lang.setmentionrole_card_title,
 						description: lang.setmentionrole_card_desc,
 						fields: [
 							{
-								emoji: emojis.AntiSpam_Roles,
+								emoji: emojis.Ticket_Role,
 								label: lang.utils_label_role,
 								value: argsid.toString()
 							},
 							!!nickname && {
-								emoji: emojis.AntiSpam_Tag,
+								emoji: emojis.Nametag,
 								label: lang.utils_label_name_filter,
 								value: `\`${nickname}\``
 							},
 							{
-								emoji: emojis.AntiSpam_Crown,
+								emoji: emojis.Crown,
 								label: lang.utils_label_by,
 								value: interaction.member.toString()
 							}
@@ -135,7 +135,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.setrankroles_command_error.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				});
 				return;
@@ -160,7 +160,7 @@ export const subCommand: SubCommand = {
 					interaction,
 					client.modules.uiCard.notice(
 						"success",
-						`${client.iHorizon_Emojis.AntiSpam_Check} ${lang.setrankroles_command_work_disable.replaceAll(
+						`${client.iHorizon_Emojis.Yes} ${lang.setrankroles_command_work_disable.replaceAll(
 							"${authorId}",
 							interaction.member.user.id
 						)}`
@@ -172,7 +172,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.setrankroles_command_error.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				});
 				return;

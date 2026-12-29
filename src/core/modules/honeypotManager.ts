@@ -320,11 +320,9 @@ async function applyConfiguredAction(
 				const lang = await message.guild.client.func.getLanguageData(
 					message.guild.id
 				);
-				await notifyAppeal(
-					message.guild,
-					message.author.id,
-					lang
-				).catch(() => {});
+				await notifyAppeal(message.guild, message.author.id, lang).catch(
+					() => {}
+				);
 			}
 			const banResult = await message.guild?.members
 				.ban(message.author.id, {
@@ -369,12 +367,12 @@ export function honeypotLogCard(
 		thumbnail: message.author.displayAvatarURL(),
 		fields: [
 			{
-				emoji: e?.AntiSpam_Member,
+				emoji: e?.Ticket_User,
 				label: lang.honeypot_log_field_author,
 				value: `${message.author.toString()} (\`${message.author.id}\`)`
 			},
 			{
-				emoji: e?.AntiSpam_Channels,
+				emoji: e?.Ticket_Hash,
 				label: lang.honeypot_log_field_channel,
 				value: message.channel.toString()
 			},

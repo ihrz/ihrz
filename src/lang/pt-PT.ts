@@ -757,6 +757,7 @@ export default {
 	andru_message:
 		'Andru é um colaborador e desenvolvedor. "O faz-tudo", ele gerencia o marketing, a comunidade...',
 
+
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb é minha segunda desenvolvedora/contribuidora, IrisWeb x Kisakay ❤️",
@@ -3453,24 +3454,6 @@ export default {
 	security_channel_command_work:
 		"${author}, você definiu o canal para ${channel} no Módulo de Segurança!",
 
-	// /security captcha-mode
-	security_captcha_mode_channel:
-		"${author}, os captchas agora são publicados no canal de verificação, visíveis para todos.",
-	security_captcha_mode_thread:
-		"${author}, cada novo membro recebe agora o seu captcha num tópico privado de ${channel}, apagado quando é resolvido ou falhado.",
-	security_captcha_mode_no_channel:
-		"Escolha primeiro o canal de verificação com `/security channel`.",
-	security_captcha_mode_bot_missing_perms:
-		"Não consigo abrir tópicos privados em ${channel}: falta-me ${permissions} lá.",
-	security_captcha_mode_members_missing_perms:
-		"Os novos membros ainda não vão conseguir responder: falta-lhes ${permissions} em ${channel}.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, os novos membros agora têm ${seconds} segundos para resolver o seu captcha.",
-	security_captcha_timeout_invalid:
-		"Escolhe quantos segundos dura o captcha, entre 30 e 600.",
-
 	// Comando de Agenda
 	// /schedule
 
@@ -3833,7 +3816,6 @@ export default {
 		"Todos os papéis abaixo podem ignorar o módulo antispam",
 
 	// /antispam bypass-roles
-	antispam_manage_ignored_channels_label: "Canais ignorados",
 	antispam_ignorechannels_embed_desc:
 		"Todas as mensagens enviadas em um dos canais abaixo podem ignorar o módulo antispam.",
 
@@ -3929,8 +3911,6 @@ export default {
 		"✅ O módulo Blogger foi **ativado**. Os feeds RSS serão monitorizados.",
 	blogger_config_status_disabled:
 		"❌ O módulo Blogger foi **desativado**. Os feeds RSS não serão monitorizados.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => O título do artigo\n{articleAuthor} => O autor do artigo\n{articleLink} => O link do artigo\n{blogName} => O nome do blog",
 	blogger_read_article: "Ler artigo",
 	blogger_blog_add_invalid_channel:
 		"Tipo de canal inválido. Por favor, seleciona um canal de texto.",

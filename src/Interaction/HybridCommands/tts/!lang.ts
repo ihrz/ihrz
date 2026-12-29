@@ -53,7 +53,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.tts_lang_not_active.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -69,7 +69,7 @@ export const subCommand: SubCommand = {
 		await client.func.method.interactionSend(interaction, {
 			content: lang.tts_lang_set
 				.replace("${language}", languageChoice)
-				.replace("${emoji_Yes}", client.iHorizon_Emojis.AntiSpam_Check)
+				.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 		});
 	}
 };

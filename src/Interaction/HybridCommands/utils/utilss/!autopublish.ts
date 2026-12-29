@@ -90,7 +90,7 @@ export const subCommand: SubCommand = {
 			.setCustomId("utils-autopublish-save-button")
 			.setStyle(ButtonStyle.Primary)
 			.setLabel(lang.utils_label_save)
-			.setEmoji(e.AntiSpam_Save);
+			.setEmoji(e.Save_Clip);
 
 		const comp =
 			new ActionRowBuilder<ChannelSelectMenuBuilder>().addComponents(
@@ -114,7 +114,7 @@ export const subCommand: SubCommand = {
 						? lang.autopublish_toggle_disable
 						: lang.autopublish_toggle_enable
 				)
-				.setEmoji(config.enabled ? e.AntiSpam_Cross : e.AntiSpam_Check);
+				.setEmoji(config.enabled ? e.No : e.Yes);
 
 			const container = client.modules.uiCard.buildCard({
 				accent: config.enabled
@@ -128,11 +128,11 @@ export const subCommand: SubCommand = {
 						emoji: e.Ticket_Megaphone,
 						label: lang.autopublish_field_status,
 						value: config.enabled
-							? `${e.AntiSpam_Check} ${lang.var_enabled}`
-							: `${e.AntiSpam_Cross} ${lang.var_disabled}`
+							? `${e.Yes} ${lang.var_enabled}`
+							: `${e.No} ${lang.var_disabled}`
 					},
 					{
-						emoji: e.AntiSpam_Channels,
+						emoji: e.Ticket_Hash,
 						label: lang.autopublish_field_channels,
 						value:
 							config.channels.map((x) => `<#${x}>`).join(", ") ||
@@ -213,7 +213,7 @@ export const subCommand: SubCommand = {
 				) {
 					saveButton
 						.setStyle(ButtonStyle.Success)
-						.setEmoji(e.AntiSpam_Check)
+						.setEmoji(e.Yes)
 						.setDisabled(true);
 					toggleButton.setDisabled(true);
 					saved = true;

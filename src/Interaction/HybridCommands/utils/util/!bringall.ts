@@ -115,37 +115,37 @@ export const subCommand: SubCommand = {
 					errorCount > 0
 						? client.modules.uiCard.ACCENT.warning
 						: client.modules.uiCard.ACCENT.success,
-				emoji: emojis.AntiSpam_Voice,
+				emoji: emojis.Voice_Channel,
 				title: lang.bringall_card_title,
 				thumbnail: interaction.guild.iconURL(),
 				fields: [
 					{
-						emoji: emojis.AntiSpam_Voice,
+						emoji: emojis.Voice_Channel,
 						label: lang.utils_label_from,
 						value: fromChannel.toString()
 					},
 					{
-						emoji: emojis.AntiSpam_Folder,
+						emoji: emojis.Ticket_Category,
 						label: lang.bringall_label_category,
 						value: category.toString()
 					},
 					{
-						emoji: emojis.AntiSpam_Transfer,
+						emoji: emojis.VC_Transfer,
 						label: lang.bringall_label_channels,
 						value: `\`${targetVoiceChannels.length}\``
 					},
 					{
-						emoji: emojis.AntiSpam_Check,
+						emoji: emojis.Yes,
 						label: lang.utils_label_moved,
 						value: `\`${movedCount}\``
 					},
 					{
-						emoji: emojis.AntiSpam_Cross,
+						emoji: emojis.No,
 						label: lang.utils_label_failed,
 						value: `\`${errorCount}\``
 					},
 					{
-						emoji: emojis.AntiSpam_Crown,
+						emoji: emojis.Crown,
 						label: lang.utils_label_by,
 						value: interaction.member.toString()
 					}

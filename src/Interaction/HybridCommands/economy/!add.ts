@@ -59,7 +59,7 @@ export const subCommand: SubCommand = {
 
 		if (refusedReason) {
 			await client.func.method.interactionSend(interaction, {
-				content: `${client.iHorizon_Emojis.AntiSpam_Cross} ${refusedReason}`
+				content: `${client.iHorizon_Emojis.Stop} ${refusedReason}`
 			});
 			return;
 		}

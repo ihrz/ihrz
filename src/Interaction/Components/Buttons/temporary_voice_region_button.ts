@@ -133,7 +133,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 						.setColor(2829617)
 						.setFields({
 							name: lang.temporary_voice_new_region,
-							value: `${i.client.iHorizon_Emojis.AntiSpam_Globe} **${value}**`,
+							value: `${i.client.iHorizon_Emojis.VC_Region} **${value}**`,
 							inline: true
 						})
 						.setImage(

@@ -192,7 +192,7 @@ export const subCommand: SubCommand = {
 			)
 				str += client.iHorizon_Emojis.Server_Booster;
 			if (member.guild && member.guild.ownerId === member.user.id)
-				str += client.iHorizon_Emojis.AntiSpam_Crown;
+				str += client.iHorizon_Emojis.Crown;
 
 			return str;
 		}
@@ -331,7 +331,7 @@ export const subCommand: SubCommand = {
 			const container = client.modules.uiCard.buildCard({
 				accent:
 					user_1.accent_color ?? client.modules.uiCard.ACCENT.info,
-				emoji: e.AntiSpam_Member,
+				emoji: e.Ticket_User,
 				title: user.displayName || user.username,
 				description: `${user}`,
 				thumbnail: user.displayAvatarURL({
@@ -340,22 +340,22 @@ export const subCommand: SubCommand = {
 				}),
 				fields: [
 					{
-						emoji: e.AntiSpam_Sparkles,
+						emoji: e.Sparkles,
 						label: lang.userinfo_label_badges,
 						value: badges
 					},
 					{
-						emoji: e.AntiSpam_Tag,
+						emoji: e.Nametag,
 						label: lang.userinfo_label_username,
 						value: `\`${user.username}\``
 					},
 					{
-						emoji: e.AntiSpam_Schedule,
+						emoji: e.Schedule,
 						label: lang.userinfo_label_created,
 						value: ts(user.createdAt)
 					},
 					{
-						emoji: e.AntiSpam_Home,
+						emoji: e.Home,
 						label: lang.userinfo_label_joined,
 						value: ts(guildMember?.joinedAt)
 					},
@@ -366,7 +366,7 @@ export const subCommand: SubCommand = {
 					}
 				],
 				blocks: [
-					`${e.AntiSpam_Roles} **${lang.userinfo_label_roles}** : ${roles}`,
+					`${e.Ticket_Role} **${lang.userinfo_label_roles}** : ${roles}`,
 					`-# ${lang.userinfo_label_id} \`${user.id}\``
 				],
 				images: [

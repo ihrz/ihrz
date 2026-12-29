@@ -316,30 +316,6 @@ export const command: Command = {
 					type: ApplicationCommandOptionType.Subcommand,
 
 					permission: PermissionFlagsBits.ManageGuild
-				},
-				{
-					name: "message",
-
-					description:
-						"Customize the message sent for each new article",
-					description_localizations: {
-						fr: "Personnaliser le message envoyé à chaque nouvel article",
-						ja: "新しい記事ごとに送信されるメッセージをカスタマイズ",
-						ru: "Настроить сообщение, отправляемое при каждой новой статье",
-						"es-ES":
-							"Personalizar el mensaje enviado con cada nuevo artículo",
-						ko: "새 글이 올라올 때마다 보내는 메시지를 설정해요",
-						uk: "Налаштувати повідомлення, яке надсилається для кожної нової статті",
-						de: "Die Nachricht anpassen, die bei jedem neuen Artikel gesendet wird",
-						it: "Personalizza il messaggio inviato per ogni nuovo articolo",
-						"pt-BR":
-							"Personalizar a mensagem enviada a cada novo artigo",
-						pl: "Dostosuj wiadomość wysyłaną przy każdym nowym artykule"
-					},
-
-					type: ApplicationCommandOptionType.Subcommand,
-
-					permission: PermissionFlagsBits.ManageGuild
 				}
 			],
 

@@ -92,21 +92,21 @@ export const subCommand: SubCommand = {
 				bot_missing_permission:
 					lang.tempmute_i_dont_have_permission.replace(
 						"${emoji_No}",
-						e.AntiSpam_Cross
+						e.No
 					),
 				target_is_admin: lang.tempmute_tomute_is_admin.replace(
 					"${emoji_No}",
-					e.AntiSpam_Cross
+					e.No
 				),
 				target_above_bot: lang.tempmute_tomute_highest_role_or_same
-					.replace("${emoji_No}", e.AntiSpam_Cross)
+					.replace("${emoji_No}", e.No)
 					.replace("${tomute}", tomute.toString()),
 				target_above_author: lang.tempmute_cannot_mute_higher_role
-					.replace("${emoji_No}", e.AntiSpam_Cross)
+					.replace("${emoji_No}", e.No)
 					.replace("${tomute}", tomute.toString()),
 				self: lang.tempmute_cannot_mute_yourself.replace(
 					"${emoji_No}",
-					e.AntiSpam_Cross
+					e.No
 				),
 				already_muted: lang.tempmute_already_muted,
 				failed: lang.tempmute_i_dont_have_permission
@@ -122,34 +122,34 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.danger,
-				emoji: e.AntiSpam_Mute,
+				emoji: e.Mute,
 				title: lang.tempmute_card_title,
 				thumbnail: tomute.displayAvatarURL({ size: 128 }),
 				fields: [
 					{
-						emoji: e.AntiSpam_Member,
+						emoji: e.Ticket_User,
 						label: lang.utils_label_member,
 						value: `${tomute} (\`${tomute.id}\`)`
 					},
 					{
-						emoji: e.AntiSpam_Shield,
+						emoji: e.Security,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					},
 					{
-						emoji: e.AntiSpam_Timer,
+						emoji: e.Timer,
 						label: lang.mod_label_duration,
 						value: mutetimeString
 					},
 					mutedUntil
 						? {
-								emoji: e.AntiSpam_Schedule,
+								emoji: e.Schedule,
 								label: lang.mod_label_ends,
 								value: `<t:${Math.floor(mutedUntil / 1000)}:R>`
 							}
 						: null,
 					{
-						emoji: e.AntiSpam_Paper,
+						emoji: e.Paper,
 						label: lang.var_reason,
 						value: reason || lang.var_no_set
 					}
@@ -158,7 +158,7 @@ export const subCommand: SubCommand = {
 					overflow
 						? lang.tempmute_tomute_max_time_passed.replace(
 								"${emoji_VC_OpenChat}",
-								e.AntiSpam_Chat
+								e.VC_OpenChat
 							)
 						: null
 				],

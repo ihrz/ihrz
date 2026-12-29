@@ -55,7 +55,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_locknamelist_empty.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -98,7 +98,7 @@ export const subCommand: SubCommand = {
 			render: (page) =>
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.info,
-					emoji: client.iHorizon_Emojis.AntiSpam_Lock,
+					emoji: client.iHorizon_Emojis.Lock,
 					title: lang.util_locknamelist_embed_title,
 					description: `-# ${lang.util_locknamelist_card_count.replace("${count}", String(entries.length))}`,
 					blocks: [

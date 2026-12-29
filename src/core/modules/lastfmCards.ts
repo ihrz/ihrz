@@ -401,7 +401,7 @@ export async function lastfmOverviewCard(
 			},
 			{
 				label: lang.lastfm_field_artists,
-				emoji: client.iHorizon_Emojis.AntiSpam_Mic,
+				emoji: client.iHorizon_Emojis.Micro,
 				value: formatCount(profile.artist_count)
 			},
 			{

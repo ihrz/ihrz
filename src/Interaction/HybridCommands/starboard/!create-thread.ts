@@ -62,10 +62,7 @@ export const subCommand: SubCommand = {
 
 		client.func.method.interactionSend(interaction, {
 			content: lang.starboard_create_thread_command_ok
-				.replaceAll(
-					"${emoji_Yes}",
-					client.iHorizon_Emojis.AntiSpam_Check
-				)
+				.replaceAll("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 				.replaceAll(
 					"${action}",
 					baseData.createThread

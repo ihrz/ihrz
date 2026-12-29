@@ -239,7 +239,7 @@ export async function openLibraryPanel(
 		if (view.kind === "home") {
 			add(
 				header(
-					`${emojis.AntiSpam_Heart} ${escapeMarkdown(lang.music_playlist_title)}`,
+					`${emojis.Player_Love} ${escapeMarkdown(lang.music_playlist_title)}`,
 					lang.music_playlist_stats
 						.replace("${playlists}", String(view.playlists.length))
 						.replace("${max}", String(MAX_PLAYLISTS))
@@ -275,7 +275,7 @@ export async function openLibraryPanel(
 				.addOptions(
 					new StringSelectMenuOptionBuilder()
 						.setValue(LIKED_VALUE)
-						.setEmoji(emojis.AntiSpam_Heart)
+						.setEmoji(emojis.Player_Love)
 						.setLabel(clip(likedName, 100))
 						.setDescription(tracksLabel(view.liked)),
 					...view.playlists.slice(0, 24).map((p) =>
@@ -306,7 +306,7 @@ export async function openLibraryPanel(
 		if (view.kind === "liked") {
 			add(
 				header(
-					`${emojis.AntiSpam_Heart} ${escapeMarkdown(likedName)}`,
+					`${emojis.Player_Love} ${escapeMarkdown(likedName)}`,
 					tracksLabel(total)
 				)
 			);
@@ -350,7 +350,7 @@ export async function openLibraryPanel(
 					.setDisabled(expired || page >= pages - 1),
 				new ButtonBuilder()
 					.setCustomId(LIBRARY_ID.play)
-					.setEmoji(emojis.AntiSpam_Play)
+					.setEmoji(emojis.Player_Play)
 					.setLabel(lang.music_playlist_play)
 					.setStyle(ButtonStyle.Success)
 					.setDisabled(expired || total === 0),

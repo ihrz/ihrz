@@ -163,7 +163,7 @@ export default async (client: Client) => {
 		// const channel = client.guilds.cache.get(player.guildId)?.channels.cache.get(player.textChannelId!);
 
 		// (channel as BaseGuildTextChannel).send({
-		// 	content: data.event_mp_emptyQueue.replace("${emoji_Warning_Icon}", client.iHorizon_Emojis.AntiSpam_Warn)
+		// 	content: data.event_mp_emptyQueue.replace("${emoji_Warning_Icon}", client.iHorizon_Emojis.Warning_Icon)
 		// });
 		await client.func.method.changeVoiceChannelStatus(
 			player.voiceChannelId!,

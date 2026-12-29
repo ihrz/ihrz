@@ -88,7 +88,7 @@ export const subCommand: SubCommand = {
 		const saveButton = new ButtonBuilder()
 			.setCustomId("utils-wlTagCreate-save-button")
 			.setStyle(ButtonStyle.Primary)
-			.setEmoji(client.iHorizon_Emojis.AntiSpam_Save);
+			.setEmoji("💾");
 
 		const comp =
 			new ActionRowBuilder<RoleSelectMenuBuilder>().addComponents(
@@ -183,7 +183,7 @@ export const subCommand: SubCommand = {
 						new ActionRowBuilder<ButtonBuilder>().addComponents(
 							saveButton
 								.setStyle(ButtonStyle.Success)
-								.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
+								.setEmoji(client.iHorizon_Emojis.Yes)
 								.setDisabled(true)
 						);
 

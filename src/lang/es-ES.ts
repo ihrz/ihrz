@@ -764,6 +764,7 @@ export default {
 	andru_message:
 		'Andru es un colaborador y desarrollador. "El todoterreno", gestiona el marketing, la comunidad...',
 
+
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb es mi segundo desarrollador/contribuyente , IrisWeb x Kisakay ❤️",
@@ -3488,24 +3489,6 @@ export default {
 	security_channel_command_work:
 		"${author}, has establecido el canal ${channel} para el módulo de seguridad.",
 
-	// /security captcha-mode
-	security_captcha_mode_channel:
-		"${author}, los captchas ahora se publican en el canal de verificación, a la vista de todos.",
-	security_captcha_mode_thread:
-		"${author}, cada nuevo miembro recibe ahora su captcha en un hilo privado de ${channel}, eliminado al superarlo o fallarlo.",
-	security_captcha_mode_no_channel:
-		"Elige primero el canal de verificación con `/security channel`.",
-	security_captcha_mode_bot_missing_perms:
-		"No puedo abrir hilos privados en ${channel}: me falta ${permissions} allí.",
-	security_captcha_mode_members_missing_perms:
-		"Los nuevos miembros aún no podrán responder: les falta ${permissions} en ${channel}.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, los nuevos miembros ahora tienen ${seconds} segundos para resolver su captcha.",
-	security_captcha_timeout_invalid:
-		"Elige cuántos segundos dura el captcha, entre 30 y 600.",
-
 	// Comando de Programación
 	// /programar
 
@@ -3879,7 +3862,6 @@ export default {
 		"Todos los roles a continuación pueden omitir el módulo antispam",
 
 	// /antispam bypass-roles
-	antispam_manage_ignored_channels_label: "Canales ignorados",
 	antispam_ignorechannels_embed_desc:
 		"Todos los mensajes enviados en uno de los canales a continuación pueden omitir el módulo antispam.",
 
@@ -3975,8 +3957,6 @@ export default {
 		"✅ El módulo de Blogger ha sido **habilitado**. Se supervisarán las fuentes RSS.",
 	blogger_config_status_disabled:
 		"❌ El módulo de Blogger ha sido **deshabilitado**. No se supervisarán las fuentes RSS.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => El título del artículo\n{articleAuthor} => El autor del artículo\n{articleLink} => El enlace del artículo\n{blogName} => El nombre del blog",
 	blogger_read_article: "Leer artículo",
 	blogger_blog_add_invalid_channel:
 		"Tipo de canal no válido. Por favor selecciona un canal de texto.",

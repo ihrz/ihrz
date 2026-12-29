@@ -153,7 +153,7 @@ function overviewPage(ctx: ShardsContext, pages: number): ContainerBuilder {
 				.replace("${shardCount}", String(totals.shardCount))}**`
 		},
 		{
-			emoji: e.AntiSpam_Server,
+			emoji: e.Server_Stats,
 			label: lang.shardinfo_card_servers,
 			value: `**${count(totals.guilds)}**`
 		},
@@ -163,7 +163,7 @@ function overviewPage(ctx: ShardsContext, pages: number): ContainerBuilder {
 			value: `**${count(totals.members)}**`
 		},
 		{
-			emoji: e.AntiSpam_Webhook,
+			emoji: e.Zap,
 			label: lang.shardinfo_card_ping,
 			value:
 				totals.averagePing === null
@@ -178,7 +178,7 @@ function overviewPage(ctx: ShardsContext, pages: number): ContainerBuilder {
 	];
 	return buildCard({
 		accent: STATE_ACCENT[overall],
-		emoji: e.AntiSpam_Stats,
+		emoji: e.Stats,
 		title: lang.shards_title,
 		description: lang.shards_description
 			.replace("${botName}", ctx.botName)
@@ -186,7 +186,7 @@ function overviewPage(ctx: ShardsContext, pages: number): ContainerBuilder {
 		images: ctx.hasImage ? [`attachment://${OVERVIEW_IMAGE}`] : [],
 		fields,
 		blocks: [
-			`${e.AntiSpam_Pin} ${lang.shards_here.replace("${shardId}", String(ctx.here))}\n-# ${lang.shards_browse}`,
+			`${e.Pin} ${lang.shards_here.replace("${shardId}", String(ctx.here))}\n-# ${lang.shards_browse}`,
 			ctx.owner && ownerBlock(ctx)
 		],
 		signature: ctx.signature,
@@ -206,17 +206,17 @@ function shardPage(
 	const data = probe.data;
 	const status = [`**${lang[`shardinfo_card_state_${state}`]}**`];
 	if (probe.id === ctx.here)
-		status.push(`${e.AntiSpam_Pin} ${lang.shards_this_server}`);
+		status.push(`${e.Pin} ${lang.shards_this_server}`);
 
 	const fields: CardField[] = data
 		? [
 				{
-					emoji: e.AntiSpam_Webhook,
+					emoji: e.Zap,
 					label: lang.shardinfo_card_shard_ping,
 					value: data.ping < 0 ? "-" : `\`${data.ping} ms\``
 				},
 				{
-					emoji: e.AntiSpam_Server,
+					emoji: e.Server_Stats,
 					label: lang.shardinfo_card_servers,
 					value: [
 						`**${count(data.guilds)}**`,
@@ -249,7 +249,7 @@ function shardPage(
 					value: count(data.channels)
 				},
 				{
-					emoji: e.AntiSpam_Voice,
+					emoji: e.Voice_Channel,
 					label: lang.shardinfo_card_voice,
 					value: count(data.voice)
 				},
@@ -259,7 +259,7 @@ function shardPage(
 					value: formatBytes(data.rss)
 				},
 				{
-					emoji: e.AntiSpam_Timer,
+					emoji: e.Timer,
 					label: lang.shardinfo_card_uptime,
 					value: formatDuration(data.uptime, lang)
 				}

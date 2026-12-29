@@ -486,7 +486,7 @@ export interface VerifyButton {
 	clientId: string;
 	link: string;
 	label: string;
-	/** A pack emoji (client.iHorizon_Emojis.AntiSpam_Cross); left out when missing. */
+	/** A pack emoji (client.iHorizon_Emojis.X); left out when missing. */
 	emoji?: string;
 }
 

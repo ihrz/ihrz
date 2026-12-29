@@ -114,10 +114,8 @@ export const subCommand: SubCommand = {
 			guild.id
 		);
 		const no = (text: string) =>
-			text.startsWith(emojis.AntiSpam_Cross)
-				? text
-				: `${emojis.AntiSpam_Cross} ${text}`;
-		const yes = (text: string) => `${emojis.AntiSpam_Check} ${text}`;
+			text.startsWith(emojis.No) ? text : `${emojis.No} ${text}`;
+		const yes = (text: string) => `${emojis.Yes} ${text}`;
 		const load = async (): Promise<Config> =>
 			(await client.modules.verification.getVerifyConfig(
 				client,
@@ -139,7 +137,7 @@ export const subCommand: SubCommand = {
 				!!config.roleId &&
 				!!client.modules.verification.roleProblem(guild, config.roleId);
 			return {
-				role: broken ? `${role} ${emojis.AntiSpam_Cross}` : role,
+				role: broken ? `${role} ${emojis.No}` : role,
 				remove_role: config.removeRoleId
 					? `<@&${config.removeRoleId}>`
 					: lang.var_none,
@@ -269,7 +267,7 @@ export const subCommand: SubCommand = {
 			say(
 				[
 					`## ${emojis.AuthRestore_Shield} ${lang.verify_setup_title}`,
-					`${on ? emojis.AntiSpam_Check : emojis.AntiSpam_Cross} ${on ? lang.verify_setup_on : lang.verify_setup_off}`,
+					`${on ? emojis.Yes : emojis.No} ${on ? lang.verify_setup_on : lang.verify_setup_off}`,
 					...(flash ? ["", flash] : [])
 				].join("\n")
 			);

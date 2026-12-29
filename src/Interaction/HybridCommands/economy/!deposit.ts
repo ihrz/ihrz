@@ -72,7 +72,7 @@ export const subCommand: SubCommand = {
 					content:
 						lang.temporary_voice_limit_button_not_integer.replace(
 							"${emoji_No}",
-							client.iHorizon_Emojis.AntiSpam_Cross
+							client.iHorizon_Emojis.No
 						)
 				});
 				return;
@@ -82,7 +82,7 @@ export const subCommand: SubCommand = {
 				await client.func.method.interactionSend(interaction, {
 					content: lang.deposit_cannot_abuse.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				});
 				return;
@@ -106,10 +106,10 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.success,
-					emoji: e.AntiSpam_Wallet,
+					emoji: e.Wallet,
 					title: lang.deposit_embed_title,
 					description: lang.deposit_embed_desc
-						.replace("${emoji_Coin}", e.AntiSpam_Coin)
+						.replace("${emoji_Coin}", e.Coin)
 						.replace(
 							"${author}",
 							interaction.member.user.toString()
@@ -120,9 +120,9 @@ export const subCommand: SubCommand = {
 					}),
 					fields: [
 						{
-							emoji: e.AntiSpam_Coin,
+							emoji: e.Coin,
 							label: lang.deposit_embed_fields1_name,
-							value: `${newBank}${e.AntiSpam_Coin}`
+							value: `${newBank}${e.Coin}`
 						}
 					],
 					signature: await client.modules.uiCard.botSignature(

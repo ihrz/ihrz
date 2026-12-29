@@ -52,7 +52,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"info",
-					`${e.AntiSpam_Cross} ${lang.all_bots_none}`
+					`${e.No} ${lang.all_bots_none}`
 				)
 			);
 			return;

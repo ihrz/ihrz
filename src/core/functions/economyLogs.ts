@@ -73,7 +73,7 @@ export async function addMoney(
 			.replace("{author}", `<@${author}>`)
 			.replace("{target}", `<@${target}>`)
 			.replace("{amount}", amount.toString())
-			.replace("{coin}", guild.client.iHorizon_Emojis.AntiSpam_Coin),
+			.replace("{coin}", guild.client.iHorizon_Emojis.Coin),
 		"Plus"
 	);
 }
@@ -95,7 +95,7 @@ export async function removeMoney(
 			.replace("{author}", `<@${author}>`)
 			.replace("{target}", `<@${target}>`)
 			.replace("{amount}", amount.toString())
-			.replace("{coin}", guild.client.iHorizon_Emojis.AntiSpam_Coin),
+			.replace("{coin}", guild.client.iHorizon_Emojis.Coin),
 		"Minus"
 	);
 }

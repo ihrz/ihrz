@@ -204,7 +204,7 @@ export const subCommand: SubCommand = {
 					interaction,
 					client.modules.uiCard.buildCard({
 						accent: client.modules.uiCard.ACCENT.success,
-						emoji: client.iHorizon_Emojis.AntiSpam_Settings,
+						emoji: client.iHorizon_Emojis.Gear,
 						title: `${commandType} : \`${requestedCommand}\``,
 						description: lang.perm_set_command_reset,
 						signature: await client.modules.uiCard.botSignature(
@@ -229,7 +229,7 @@ export const subCommand: SubCommand = {
 					interaction,
 					client.modules.uiCard.buildCard({
 						accent: client.modules.uiCard.ACCENT.success,
-						emoji: client.iHorizon_Emojis.AntiSpam_Settings,
+						emoji: client.iHorizon_Emojis.Gear,
 						title: `${commandType} : \`${requestedCommand}\``,
 						description: changesSummary,
 						signature: await client.modules.uiCard.botSignature(
@@ -373,7 +373,7 @@ export const subCommand: SubCommand = {
 
 				return client.modules.uiCard.buildCard({
 					accent: client.modules.uiCard.ACCENT.neutral,
-					emoji: client.iHorizon_Emojis.AntiSpam_Crown,
+					emoji: client.iHorizon_Emojis.Crown,
 					title: lang.var_permission,
 					blocks: allFields
 						.slice(startIdx, endIdx)

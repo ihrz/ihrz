@@ -21,54 +21,105 @@
 
 import {
 	ApplicationCommandType,
-	ChatInputCommandInteraction,
-	Client,
-	Message,
+	ApplicationCommandOptionType,
 	PermissionFlagsBits
 } from "discord.js";
 
-import { LanguageData } from "../../../../types/languageData.js";
 import { Command } from "../../../../types/command.js";
-import { openAntispamPanel } from "./antispamPanel.js";
 
 export const command: Command = {
 	name: "antispam",
-	aliases: ["antimng"],
 
-	description: "Manage the antispam module",
+	description: "Subcommand for antispam category!",
 	description_localizations: {
-		fr: "Gérer le module antispam",
-		ja: "アンチスパムモジュールを管理",
-		ru: "Управление модулем антиспама",
-		"es-ES": "Gestionar el módulo antispam",
-		ko: "스팸 방지 모듈 관리",
-		uk: "Керування модулем антиспаму",
-		de: "AntiSpam-Modul verwalten",
-		it: "Gestisci il modulo antispam",
-		"pt-BR": "Gerencie o módulo antispam",
-		pl: "Zarządzaj modułem antyspamowym"
+		fr: "Commande sous-groupé pour la catégorie d'antispam",
+		ja: "アンチスパムカテゴリのサブコマンド！",
+		ru: "Подкоманда для категории антиспама!",
+		"es-ES": "Subcomando para la categoría antispam!",
+		ko: "스팸 방지 하위 명령어!",
+		uk: "Підкоманда категорії антиспаму!",
+		de: "Unterbefehle der Antispam-Kategorie!",
+		it: "Sottocomandi della categoria antispam!",
+		"pt-BR": "Subcomandos da categoria antispam!",
+		pl: "Podkomendy kategorii antyspam!"
 	},
 
-	thinking: true,
+	options: [
+		{
+			name: "manage",
+			prefixName: "antispam-manage",
+
+			description: "Manage the antispam module",
+			description_localizations: {
+				fr: "Gérer le module antispam",
+				ja: "アンチスパムモジュールを管理",
+				ru: "Управление модулем антиспама",
+				"es-ES": "Gestionar el módulo antispam",
+				ko: "스팸 방지 모듈 관리",
+				uk: "Керування модулем антиспаму",
+				de: "AntiSpam-Modul verwalten",
+				it: "Gestisci il modulo antispam",
+				"pt-BR": "Gerencie o módulo antispam",
+				pl: "Zarządzaj modułem antyspamowym"
+			},
+
+			aliases: ["mng", "antimng"],
+
+			type: ApplicationCommandOptionType.Subcommand,
+
+			permission: PermissionFlagsBits.Administrator
+		},
+		{
+			name: "bypass-roles",
+			prefixName: "antispam-bypass-roles",
+
+			description: "All of the roles wich bypass the antispam",
+			description_localizations: {
+				fr: "Tous les rôles qui contournent l'anti spam",
+				ja: "アンチスパムをバイパスする全てのロール",
+				ru: "Все роли, обходящие антиспам",
+				"es-ES": "Todos los roles que evitan el antispam",
+				ko: "스팸 방지를 우회하는 모든 역할",
+				uk: "Усі ролі, що обходять антиспам",
+				de: "Alle Rollen, die den Antispam umgehen",
+				it: "Tutti i ruoli che ignorano l'antispam",
+				"pt-BR": "Todos os cargos que ignoram o antispam",
+				pl: "Wszystkie role pomijające antyspam"
+			},
+
+			aliases: ["bproles"],
+
+			type: ApplicationCommandOptionType.Subcommand,
+
+			permission: PermissionFlagsBits.Administrator
+		},
+		{
+			name: "ignore-channels",
+			prefixName: "antispam-ignore-channels",
+
+			description: "Ignore this channels in the AntiSpam Module",
+			description_localizations: {
+				fr: "Ignorer des salons afin que l'AntiSpam ne l'ai prennent pas en compte",
+				ja: "アンチスパムモジュールでこのチャンネルを無視",
+				ru: "Игнорировать эти каналы в модуле антиспама",
+				"es-ES": "Ignorar estos canales en el módulo AntiSpam",
+				ko: "스팸 방지 모듈에서 무시할 채널",
+				uk: "Ігнорувати ці канали в модулі антиспаму",
+				de: "Diese Kanäle im AntiSpam-Modul ignorieren",
+				it: "Ignora questi canali nel modulo AntiSpam",
+				"pt-BR": "Ignorar estes canais no módulo AntiSpam",
+				pl: "Ignoruj te kanały w module AntiSpam"
+			},
+
+			aliases: ["channels"],
+
+			type: ApplicationCommandOptionType.Subcommand,
+
+			permission: PermissionFlagsBits.Administrator
+		}
+	],
 	category: "antispam",
+	thinking: true,
 	type: ApplicationCommandType.ChatInput,
-
-	permission: PermissionFlagsBits.Administrator,
-
-	run: async (
-		client: Client,
-		interaction: ChatInputCommandInteraction<"cached"> | Message,
-		lang: LanguageData
-	) => {
-		// Guard's Typing
-		if (
-			!client.user ||
-			!interaction.member ||
-			!interaction.guild ||
-			!interaction.channel
-		)
-			return;
-
-		await openAntispamPanel(client, interaction, lang);
-	}
+	permission: null
 };

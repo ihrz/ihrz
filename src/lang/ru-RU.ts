@@ -752,6 +752,7 @@ export default {
 	andru_message:
 		'Andru - сотрудник и разработчик. "Мастер на все руки", он управляет маркетингом, сообществом...',
 
+
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb - мой второй разработчик/соавтор , IrisWeb и Kisakay ❤️",
@@ -3416,24 +3417,6 @@ export default {
 	security_channel_command_work:
 		"${author}, вы установили канал ${channel} для модуля безопасности!",
 
-	// /security captcha-mode
-	security_captcha_mode_channel:
-		"${author}, капчи теперь публикуются в канале проверки и видны всем.",
-	security_captcha_mode_thread:
-		"${author}, теперь каждый новый участник получает капчу в приватной ветке в ${channel}, она удаляется после успеха или неудачи.",
-	security_captcha_mode_no_channel:
-		"Сначала выберите канал проверки командой `/security channel`.",
-	security_captcha_mode_bot_missing_perms:
-		"Я не могу открывать приватные ветки в ${channel}: мне не хватает там ${permissions}.",
-	security_captcha_mode_members_missing_perms:
-		"Новые участники пока не смогут ответить: им не хватает ${permissions} в ${channel}.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, у новых участников теперь есть ${seconds} секунд на решение капчи.",
-	security_captcha_timeout_invalid:
-		"Выберите, сколько секунд длится капча, от 30 до 600.",
-
 	// Команда расписания
 	// /schedule
 
@@ -3790,7 +3773,6 @@ export default {
 		"Все роли ниже могут обойти модуль антиспама",
 
 	// /antispam bypass-roles
-	antispam_manage_ignored_channels_label: "Игнорируемые каналы",
 	antispam_ignorechannels_embed_desc:
 		"Все сообщения, отправленные в один из указанных ниже каналов, могут обходить модуль антиспама.",
 
@@ -3883,8 +3865,6 @@ export default {
 		"✅ Модуль Blogger **включён**. RSS-ленты будут отслеживаться.",
 	blogger_config_status_disabled:
 		"❌ Модуль Blogger **отключён**. RSS-ленты не будут отслеживаться.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => Название статьи\n{articleAuthor} => Автор статьи\n{articleLink} => Ссылка на статью\n{blogName} => Название блога",
 	blogger_read_article: "Читать статью",
 	blogger_blog_add_invalid_channel:
 		"Недопустимый тип канала. Пожалуйста, выберите текстовый канал.",

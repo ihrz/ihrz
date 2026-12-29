@@ -87,7 +87,7 @@ export const subCommand: SubCommand = {
 				interaction.member.user.username;
 			const card = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.success,
-				emoji: client.iHorizon_Emojis.AntiSpam_Coin,
+				emoji: client.iHorizon_Emojis.Coin,
 				title: lang.work_embed_author.replaceAll(
 					"${authorUsername}",
 					name

@@ -436,7 +436,7 @@ async function cardMessage(
 			.addSeparatorComponents(line(SeparatorSpacingSize.Large))
 			.addTextDisplayComponents(
 				text(
-					`### ${emojis.AntiSpam_Crown} ${lang.gw_go_opt_winners}\n${mentions(view.winners) || lang.event_gw_finnish_cannot_msg}`
+					`### ${emojis.Crown} ${lang.gw_go_opt_winners}\n${mentions(view.winners) || lang.event_gw_finnish_cannot_msg}`
 				)
 			);
 
@@ -446,12 +446,12 @@ async function cardMessage(
 			text(
 				fieldLines([
 					{
-						emoji: emojis.AntiSpam_Timer,
+						emoji: emojis.Timer,
 						label: running ? lang.gw_card_ends : lang.gw_card_ended,
 						value: `${time(end, "R")} (${time(end, "f")})`
 					},
 					running && {
-						emoji: emojis.AntiSpam_Crown,
+						emoji: emojis.Crown,
 						label: lang.gw_go_opt_winners,
 						value: String(giveaway.winnerCount)
 					},
@@ -462,7 +462,7 @@ async function cardMessage(
 					},
 					running &&
 						(giveaway.requirement?.type ?? "none") !== "none" && {
-							emoji: emojis.AntiSpam_Shield,
+							emoji: emojis.Security,
 							label: lang.gw_go_opt_requirement,
 							value: requirementText(lang, giveaway.requirement)
 						}

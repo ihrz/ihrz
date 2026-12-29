@@ -97,21 +97,21 @@ export const command: Command = {
 		if (!check.bot_role) {
 			warn_msg += lang.var_nm_role_app_dont_exist.replace(
 				"${emoji_Warning_Icon}",
-				client.iHorizon_Emojis.AntiSpam_Warn
+				client.iHorizon_Emojis.Warning_Icon
 			);
 		}
 
 		if (!check.im_on_top) {
 			warn_msg += lang.var_nm_role_app_not_high.replace(
 				"${emoji_Warning_Icon}",
-				client.iHorizon_Emojis.AntiSpam_Warn
+				client.iHorizon_Emojis.Warning_Icon
 			);
 		}
 
 		if (!check.im_self_admin) {
 			warn_msg += lang.var_nm_role_app_not_admin.replace(
 				"${emoji_Warning_Icon}",
-				client.iHorizon_Emojis.AntiSpam_Warn
+				client.iHorizon_Emojis.Warning_Icon
 			);
 		}
 
@@ -191,7 +191,7 @@ export const command: Command = {
 		const save_button = new ButtonBuilder()
 			.setStyle(ButtonStyle.Success)
 			.setCustomId("nightmode_save_config")
-			.setEmoji(client.iHorizon_Emojis.AntiSpam_Check);
+			.setEmoji(client.iHorizon_Emojis.Yes);
 
 		const wl_bot_select_menu = new UserSelectMenuBuilder()
 			.setCustomId("nightmode-wl-bots-wl")
@@ -420,7 +420,7 @@ export const command: Command = {
 					interaction.followUp({
 						content: lang.nightmode_invalid_hour_morning.replace(
 							"${emoji_No}",
-							client.iHorizon_Emojis.AntiSpam_Cross
+							client.iHorizon_Emojis.No
 						),
 						flags: MessageFlags.Ephemeral
 					});
@@ -428,7 +428,7 @@ export const command: Command = {
 					await client.func.method.interactionSend(interaction, {
 						content: lang.nightmode_invalid_hour_morning.replace(
 							"${emoji_No}",
-							client.iHorizon_Emojis.AntiSpam_Cross
+							client.iHorizon_Emojis.No
 						)
 					});
 				}
@@ -441,7 +441,7 @@ export const command: Command = {
 					interaction.followUp({
 						content: lang.nightmode_invalid_hour_night.replace(
 							"${emoji_No}",
-							client.iHorizon_Emojis.AntiSpam_Cross
+							client.iHorizon_Emojis.No
 						),
 						flags: MessageFlags.Ephemeral
 					});
@@ -449,7 +449,7 @@ export const command: Command = {
 					await client.func.method.interactionSend(interaction, {
 						content: lang.nightmode_invalid_hour_night.replace(
 							"${emoji_No}",
-							client.iHorizon_Emojis.AntiSpam_Cross
+							client.iHorizon_Emojis.No
 						),
 						flags: MessageFlags.Ephemeral
 					});

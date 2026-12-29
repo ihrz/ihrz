@@ -771,6 +771,7 @@ export default {
 	andru_message:
 		'Andru ist ein Mitarbeiter und Entwickler. "Das Mädchen für alles", er kümmert sich um Marketing, Community...',
 
+
 	// /Irisweb
 	irisweb_message:
 		"😼IrisWeb ist meine zweite Entwicklerin/Zuträgerin , IrisWeb x Kisakay ❤️",
@@ -3522,24 +3523,6 @@ export default {
 	security_channel_command_work:
 		"${author}, du hast den Kanal ${channel} für das Sicherheitsmodul festgelegt!",
 
-	// /security captcha-mode
-	security_captcha_mode_channel:
-		"${author}, Captchas werden jetzt für alle sichtbar im Verifizierungskanal gepostet.",
-	security_captcha_mode_thread:
-		"${author}, jedes neue Mitglied erhält sein Captcha jetzt in einem privaten Thread in ${channel}, der nach Erfolg oder Fehlschlag gelöscht wird.",
-	security_captcha_mode_no_channel:
-		"Wähle zuerst den Verifizierungskanal mit `/security channel`.",
-	security_captcha_mode_bot_missing_perms:
-		"Ich kann in ${channel} keine privaten Threads öffnen: Mir fehlt dort ${permissions}.",
-	security_captcha_mode_members_missing_perms:
-		"Neue Mitglieder können noch nicht antworten: Ihnen fehlt ${permissions} in ${channel}.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, neue Mitglieder haben jetzt ${seconds} Sekunden, um ihr Captcha zu lösen.",
-	security_captcha_timeout_invalid:
-		"Wähle, wie viele Sekunden das Captcha dauert, zwischen 30 und 600.",
-
 	// Zeitplan-Befehl
 	// /zeitplan
 
@@ -3903,7 +3886,6 @@ export default {
 		"Alle unten stehenden Rollen können das Antispam-Modul umgehen",
 
 	// /antispam bypass-roles
-	antispam_manage_ignored_channels_label: "Ignorierte Kanäle",
 	antispam_ignorechannels_embed_desc:
 		"Alle Nachrichten, die in einem der unten stehenden Kanäle gesendet werden, können das Antispam-Modul umgehen.",
 
@@ -3998,8 +3980,6 @@ export default {
 		"✅ Das Blogger-Modul wurde **aktiviert**. RSS-Feeds werden überwacht.",
 	blogger_config_status_disabled:
 		"❌ Das Blogger-Modul wurde **deaktiviert**. RSS-Feeds werden nicht überwacht.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => Der Titel des Artikels\n{articleAuthor} => Der Autor des Artikels\n{articleLink} => Der Link zum Artikel\n{blogName} => Der Name des Blogs",
 	blogger_read_article: "Artikel lesen",
 	blogger_blog_add_invalid_channel:
 		"Ungültiger Kanaltyp. Bitte wähle einen Textkanal aus.",

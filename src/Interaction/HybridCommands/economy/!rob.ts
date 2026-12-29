@@ -128,7 +128,7 @@ export const subCommand: SubCommand = {
 
 			const card = client.modules.uiCard.notice(
 				"success",
-				`${client.iHorizon_Emojis.AntiSpam_Wallet} ${lang.rob_embed_description
+				`${client.iHorizon_Emojis.Wallet} ${lang.rob_embed_description
 					.replaceAll("${authorId}", interaction.member.user.id)
 					.replaceAll("${userId}", user.id)
 					.replaceAll("${random}", random.toString())}`

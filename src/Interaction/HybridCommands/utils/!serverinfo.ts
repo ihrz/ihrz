@@ -66,43 +66,43 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.neutral,
-				emoji: e.AntiSpam_Server,
+				emoji: e.Server_Stats,
 				title: guild.name,
 				description: guild.description,
 				thumbnail: guild.iconURL({ size: 256 }),
 				fields: [
 					{
-						emoji: e.AntiSpam_Crown,
+						emoji: e.Crown,
 						label: lang.serverinfo_label_owner,
 						value: `<@${guild.ownerId}>`
 					},
 					{
-						emoji: e.AntiSpam_Stats,
+						emoji: e.Stats,
 						label: lang.serverinfo_label_members,
 						value: `\`${guild.memberCount.toLocaleString()}\``
 					},
 					{
-						emoji: e.AntiSpam_Schedule,
+						emoji: e.Schedule,
 						label: lang.serverinfo_label_created,
 						value: ts(guild.createdAt)
 					},
 					{
-						emoji: e.AntiSpam_Home,
+						emoji: e.Home,
 						label: lang.serverinfo_label_joined,
 						value: ts(joinedAt)
 					}
 				],
 				blocks: [
 					[
-						`${e.AntiSpam_Roles} **${lang.serverinfo_label_roles}** : \`${guild.roles.cache.size}\``,
-						`${e.AntiSpam_Channels} **${lang.serverinfo_label_channels}** : \`${guild.channels.cache.size}\``,
+						`${e.Ticket_Role} **${lang.serverinfo_label_roles}** : \`${guild.roles.cache.size}\``,
+						`${e.Ticket_Hash} **${lang.serverinfo_label_channels}** : \`${guild.channels.cache.size}\``,
 						`${e.Boost_Gem} **${lang.serverinfo_label_boosts}** : ${lang.serverinfo_boost_value
 							.replace(
 								"${count}",
 								String(guild.premiumSubscriptionCount ?? 0)
 							)
 							.replace("${tier}", String(guild.premiumTier))}`,
-						`${e.AntiSpam_Shield} **${lang.serverinfo_label_verification}** : ${verification[guild.verificationLevel]}`,
+						`${e.Security} **${lang.serverinfo_label_verification}** : ${verification[guild.verificationLevel]}`,
 						`${e.Notification_Bell} **${lang.serverinfo_label_language}** : \`${guild.preferredLocale}\``
 					].join("\n"),
 					`-# ${lang.serverinfo_label_id} \`${guild.id}\``

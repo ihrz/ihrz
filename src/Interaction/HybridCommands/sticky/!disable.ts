@@ -94,7 +94,7 @@ export const subCommand: SubCommand = {
 			content: lang.sticky_disable_command_work
 				.replace("${author}", interaction.member.user.toString())
 				.replace("${channel}", channel.toString())
-				.replace("${emoji_Yes}", client.iHorizon_Emojis.AntiSpam_Check)
+				.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 		});
 	}
 };

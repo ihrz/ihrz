@@ -262,8 +262,7 @@ class GiveawayManager {
 							)
 							.replace(
 								"${emoji_No}",
-								interaction.client.iHorizon_Emojis
-									.AntiSpam_Cross
+								interaction.client.iHorizon_Emojis.No
 							),
 						flags: [1 << 6]
 					});

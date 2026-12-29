@@ -70,7 +70,7 @@ export const command: Command = {
 		await client.func.method.interactionSend(interaction, {
 			content: lang.kisakay_message.replace(
 				"${emoji_Sparkles}",
-				client.iHorizon_Emojis.AntiSpam_Sparkles
+				client.iHorizon_Emojis.Sparkles
 			)
 		});
 		return;

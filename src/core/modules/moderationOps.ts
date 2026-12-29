@@ -161,12 +161,12 @@ export async function sendUnwarnLog(
 		description,
 		fields: [
 			{
-				emoji: e.AntiSpam_Warn,
+				emoji: e.Warn,
 				label: lang.mod_label_warn_id,
 				value: `\`${removed.id}\``
 			},
 			{
-				emoji: e.AntiSpam_Paper,
+				emoji: e.Paper,
 				label: lang.var_reason,
 				value: removed.reason
 			}

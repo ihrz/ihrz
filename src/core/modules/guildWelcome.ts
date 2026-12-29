@@ -105,7 +105,7 @@ async function guideBlocks(
 	const help = await commandMention(client, "help");
 	return [
 		new TextDisplayBuilder().setContent(
-			`### ${e.AntiSpam_Settings} ${lang.welcome_lang_title}\n` +
+			`### ${e.Gear} ${lang.welcome_lang_title}\n` +
 				fill(lang.welcome_lang_text, {
 					language: `**${languageName(code)}**`,
 					command: setlang,
@@ -113,10 +113,10 @@ async function guideBlocks(
 				})
 		),
 		new TextDisplayBuilder().setContent(
-			`### ${e.AntiSpam_Sparkles} ${lang.welcome_start_title}\n` +
+			`### ${e.Sparkles} ${lang.welcome_start_title}\n` +
 				[
-					`- ${e.AntiSpam_Pages} ${fill(lang.welcome_start_help, { command: help })}`,
-					`- ${e.AntiSpam_Home} ${fill(lang.welcome_start_dashboard, { url: DASHBOARD_URL })}`,
+					`- ${e.Pages} ${fill(lang.welcome_start_help, { command: help })}`,
+					`- ${e.Home} ${fill(lang.welcome_start_dashboard, { url: DASHBOARD_URL })}`,
 					`- ${e.Logo} ${fill(lang.welcome_start_support, { url: SUPPORT_URL })}`
 				].join("\n")
 		)
@@ -126,18 +126,14 @@ async function guideBlocks(
 function links(client: Client, lang: LanguageData, withRepository: boolean) {
 	const e = client.iHorizon_Emojis;
 	const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
-		link(lang.welcome_btn_dashboard, DASHBOARD_URL, e.AntiSpam_Home),
-		link(lang.guild_create_btn_docs, DOCS_URL, e.AntiSpam_Docs),
+		link(lang.welcome_btn_dashboard, DASHBOARD_URL, e.Home),
+		link(lang.guild_create_btn_docs, DOCS_URL, e.Documentation),
 		link(lang.guild_create_btn_support, SUPPORT_URL, e.Logo)
 	);
 	row.addComponents(
 		withRepository
 			? link(lang.guild_create_btn_repos, REPOSITORY_URL, e.GitLab_Logo)
-			: link(
-					lang.guild_create_btn_website,
-					WEBSITE_URL,
-					e.AntiSpam_Sparkles
-				)
+			: link(lang.guild_create_btn_website, WEBSITE_URL, e.Sparkles)
 	);
 	return row;
 }
@@ -212,7 +208,7 @@ export async function ownerWelcomePayload(
 			new SectionBuilder()
 				.addTextDisplayComponents(
 					new TextDisplayBuilder().setContent(
-						`# ${e.AntiSpam_Crown} ${lang.welcome_dm_title}\n` +
+						`# ${e.Crown} ${lang.welcome_dm_title}\n` +
 							fill(lang.welcome_dm_intro, {
 								guild: `**${guild.name}**`
 							})
@@ -257,7 +253,7 @@ export function assistantIntroPayload(
 			new SectionBuilder()
 				.addTextDisplayComponents(
 					new TextDisplayBuilder().setContent(
-						`## ${e.AntiSpam_Sparkles} ${lang.ai_intro_title}\n${lang.ai_intro_text}`
+						`## ${e.Sparkles} ${lang.ai_intro_title}\n${lang.ai_intro_text}`
 					)
 				)
 				.setThumbnailAccessory(
@@ -277,7 +273,7 @@ export function assistantIntroPayload(
 		)
 		.addActionRowComponents(
 			new ActionRowBuilder<ButtonBuilder>().addComponents(
-				link(lang.guild_create_btn_docs, docs, e.AntiSpam_Docs)
+				link(lang.guild_create_btn_docs, docs, e.Documentation)
 			)
 		)
 		.addTextDisplayComponents(

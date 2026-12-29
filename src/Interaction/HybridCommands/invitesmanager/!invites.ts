@@ -65,35 +65,35 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: user.accentColor ?? client.modules.uiCard.ACCENT.info,
-				emoji: e.AntiSpam_Stats,
+				emoji: e.Stats,
 				title: lang.invites_card_title,
 				description: `${member}\n-# \`${member.user.username}\` · \`${member.id}\``,
 				thumbnail: member.displayAvatarURL({ size: 256 }),
 				fields: [
 					{
-						emoji: e.AntiSpam_Crown,
+						emoji: e.Crown,
 						label: lang.invites_label_total,
 						value: count(baseData?.invites)
 					},
 					{
-						emoji: e.AntiSpam_Check,
+						emoji: e.Yes,
 						label: lang.invites_label_regular,
 						value: count(baseData?.regular)
 					},
 					{
-						emoji: e.AntiSpam_Cross,
+						emoji: e.No,
 						label: lang.invites_label_left,
 						value: count(baseData?.leaves)
 					},
 					{
-						emoji: e.AntiSpam_Sparkles,
+						emoji: e.Sparkles,
 						label: lang.invites_label_bonus,
 						value: count(baseData?.bonus)
 					}
 				],
 				blocks: [
 					inviter &&
-						`${e.AntiSpam_Member} **${lang.invites_label_invited_by}** : ${inviter === "DASHBOARD" ? lang.welcomer_oauth_dashboard : `<@${inviter}>`}${baseData?.BY?.invite ? ` · \`${baseData.BY.invite}\`` : ""}`
+						`${e.Ticket_User} **${lang.invites_label_invited_by}** : ${inviter === "DASHBOARD" ? lang.welcomer_oauth_dashboard : `<@${inviter}>`}${baseData?.BY?.invite ? ` · \`${baseData.BY.invite}\`` : ""}`
 				],
 				signature: await client.modules.uiCard.botSignature(
 					client,

@@ -51,7 +51,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"info",
-					`${client.iHorizon_Emojis.AntiSpam_Server} ${lang.stats_card_no_data}`
+					`${client.iHorizon_Emojis.Server_Stats} ${lang.stats_card_no_data}`
 				)
 			);
 			return;
@@ -61,7 +61,7 @@ export const subCommand: SubCommand = {
 				"${guild}",
 				interaction.guild.name
 			),
-			emoji: client.iHorizon_Emojis.AntiSpam_Server,
+			emoji: client.iHorizon_Emojis.Server_Stats,
 			views
 		});
 	}

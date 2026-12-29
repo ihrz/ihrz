@@ -178,23 +178,23 @@ export const command: Command = {
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_add)
 					.setValue("add")
-					.setEmoji(client.iHorizon_Emojis.AntiSpam_Plus),
+					.setEmoji("🔹"),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_remove)
 					.setValue("remove")
-					.setEmoji(client.iHorizon_Emojis.AntiSpam_Minus),
+					.setEmoji("🔸"),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_change_placeholder)
 					.setValue("placeholder")
-					.setEmoji(client.iHorizon_Emojis.AntiSpam_Tag),
+					.setEmoji("🏷️"),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_save)
 					.setValue("save")
-					.setEmoji(client.iHorizon_Emojis.AntiSpam_Save),
+					.setEmoji("💾"),
 				new StringSelectMenuOptionBuilder()
 					.setLabel(lang.roleselect_menu1_cancel)
 					.setValue("cancel")
-					.setEmoji(client.iHorizon_Emojis.AntiSpam_Cross)
+					.setEmoji("🚫")
 			);
 
 		const components: ActionRowBuilder<StringSelectMenuBuilder>[] = [
@@ -372,7 +372,7 @@ export const command: Command = {
 					: lang.buttonreaction_roles_not_found;
 				if (refusedReason) {
 					await roleResponse.reply({
-						content: `${client.iHorizon_Emojis.AntiSpam_Cross} ${refusedReason}`,
+						content: `${client.iHorizon_Emojis.Stop} ${refusedReason}`,
 						flags: [1 << 6]
 					});
 					roleSelectResponse?.delete();

@@ -68,20 +68,20 @@ export const subCommand: SubCommand = {
 			const content = {
 				bot_missing_permission: lang.kick_dont_have_permission.replace(
 					"${emoji_No}",
-					e.AntiSpam_Cross
+					e.No
 				),
 				self: lang.kick_attempt_kick_your_self.replace(
 					"${emoji_No}",
-					e.AntiSpam_Cross
+					e.No
 				),
 				target_above_author:
 					lang.kick_attempt_kick_higter_member.replace(
 						"${emoji_Stop}",
-						e.AntiSpam_Cross
+						e.Stop
 					),
 				failed: lang.setrankroles_command_error.replace(
 					"${emoji_No}",
-					e.AntiSpam_Cross
+					e.No
 				)
 			}[result.code];
 			await client.func.method.interactionSend(interaction, { content });
@@ -94,22 +94,22 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.danger,
-				emoji: e.AntiSpam_Ban,
+				emoji: e.Ban_Hammer,
 				title: lang.kick_card_title,
 				thumbnail: member.displayAvatarURL({ size: 128 }),
 				fields: [
 					{
-						emoji: e.AntiSpam_Member,
+						emoji: e.Ticket_User,
 						label: lang.utils_label_member,
 						value: `${member} (\`${member.id}\`)`
 					},
 					{
-						emoji: e.AntiSpam_Shield,
+						emoji: e.Security,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					},
 					{
-						emoji: e.AntiSpam_Paper,
+						emoji: e.Paper,
 						label: lang.var_reason,
 						value: reason || lang.var_no_set
 					}

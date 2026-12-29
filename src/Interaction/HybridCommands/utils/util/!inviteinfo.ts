@@ -87,41 +87,41 @@ export const subCommand: SubCommand = {
 		// Everything on one card: the two embed pages it replaces fit easily.
 		const container = client.modules.uiCard.buildCard({
 			accent: client.modules.uiCard.ACCENT.info,
-			emoji: e.AntiSpam_Link,
+			emoji: e.Link_Icon,
 			title: guild?.name || lang.var_unknown_guild_name,
 			description: guild?.description || lang.profil_not_description_set,
 			thumbnail: icon,
 			fields: [
 				{
-					emoji: e.AntiSpam_Channels,
+					emoji: e.Ticket_Hash,
 					label: lang.inviteinfo_label_channel,
 					value: link_data.channelId
 						? `<#${link_data.channelId}> (\`${link_data.channelId}\`)`
 						: ""
 				},
 				link_data.inviter && {
-					emoji: e.AntiSpam_Member,
+					emoji: e.Ticket_User,
 					label: lang.inviteinfo_label_inviter,
 					value: `${link_data.inviter} (\`${link_data.inviter.username}\`)`
 				},
 				{
-					emoji: e.AntiSpam_Schedule,
+					emoji: e.Schedule,
 					label: lang.inviteinfo_label_created,
 					value: ts(guild?.createdTimestamp)
 				},
 				{
-					emoji: e.AntiSpam_Timer,
+					emoji: e.Timer,
 					label: lang.inviteinfo_label_expires,
 					value: ts(link_data.expiresTimestamp)
 				}
 			],
 			blocks: [
 				[
-					`${e.AntiSpam_Stats} **${lang.inviteinfo_label_members}** : ${count(link_data.memberCount)}`,
+					`${e.Stats} **${lang.inviteinfo_label_members}** : ${count(link_data.memberCount)}`,
 					`${e.Online} **${lang.inviteinfo_label_online}** : ${count(link_data.presenceCount)}`,
 					`${e.Boost_Gem} **${lang.inviteinfo_label_boosts}** : \`${guild?.premiumSubscriptionCount || 0}\``
 				].join("\n"),
-				`${e.AntiSpam_Sparkles} **${lang.inviteinfo_label_features}** : ${
+				`${e.Sparkles} **${lang.inviteinfo_label_features}** : ${
 					guild?.features.length
 						? guild.features.map((f) => `\`${f}\``).join(" ")
 						: lang.var_none

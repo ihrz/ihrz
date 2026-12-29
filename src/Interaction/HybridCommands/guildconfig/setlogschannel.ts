@@ -450,8 +450,7 @@ export const command: Command = {
 									lang.setlogschannel_confirmation_message
 										.replace(
 											"${emoji_Yes}",
-											client.iHorizon_Emojis
-												.AntiSpam_Check
+											client.iHorizon_Emojis.Yes
 										)
 										.replace(
 											"${authorId}",
@@ -563,8 +562,7 @@ export const command: Command = {
 									lang.setlogschannel_confirmation_message
 										.replace(
 											"${emoji_Yes}",
-											client.iHorizon_Emojis
-												.AntiSpam_Check
+											client.iHorizon_Emojis.Yes
 										)
 										.replace(
 											"${authorId}",
@@ -717,8 +715,7 @@ export const command: Command = {
 										lang.setlogschannel_confirmation_message
 											.replace(
 												"${emoji_Yes}",
-												client.iHorizon_Emojis
-													.AntiSpam_Check
+												client.iHorizon_Emojis.Yes
 											)
 											.replace(
 												"${authorId}",

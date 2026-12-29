@@ -52,7 +52,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_lockname_not_in_guild.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -75,7 +75,7 @@ export const subCommand: SubCommand = {
 							)
 						: lang.util_unlockname_not_locked.replace(
 								"${emoji_No}",
-								client.iHorizon_Emojis.AntiSpam_Cross
+								client.iHorizon_Emojis.No
 							)
 			});
 			return;
@@ -90,7 +90,7 @@ export const subCommand: SubCommand = {
 
 		await client.func.method.interactionSend(interaction, {
 			content: lang.util_unlockname_success
-				.replace("${emoji_Yes}", client.iHorizon_Emojis.AntiSpam_Check)
+				.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 				.replace("${member}", targetMember.toString())
 		});
 

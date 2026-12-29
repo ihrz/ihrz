@@ -45,7 +45,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.neutral,
-				emoji: client.iHorizon_Emojis.AntiSpam_Sparkles,
+				emoji: client.iHorizon_Emojis.Sparkles,
 				title: lang.fun_card_number_title,
 				fields: [
 					{ label: lang.fun_label_result, value: `**${random}**` },

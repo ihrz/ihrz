@@ -99,7 +99,7 @@ export const subCommand: SubCommand = {
 		client.func.method.interactionSend(interaction, {
 			content: lang.ticket_unlink_command_ok.replace(
 				"${emoji_Yes}",
-				client.iHorizon_Emojis.AntiSpam_Check
+				client.iHorizon_Emojis.Yes
 			)
 		});
 	}

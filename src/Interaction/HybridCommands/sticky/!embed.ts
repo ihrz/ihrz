@@ -112,7 +112,7 @@ export const subCommand: SubCommand = {
 
 		await client.func.method.interactionSend(interaction, {
 			content: lang.sticky_embed_command_work
-				.replace("${emoji_Yes}", client.iHorizon_Emojis.AntiSpam_Check)
+				.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 				.replace("${author}", interaction.member.user.toString())
 				.replace("${channel}", channel.toString())
 				.replace("${embed_id}", embedId || lang.sticky_var_none)

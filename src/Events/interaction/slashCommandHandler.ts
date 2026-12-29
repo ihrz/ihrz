@@ -110,14 +110,14 @@ export const event: BotEvent = {
 				components: [
 					new ActionRowBuilder<ButtonBuilder>().addComponents(
 						new ButtonBuilder()
-							.setEmoji(client.iHorizon_Emojis.AntiSpam_Crown)
+							.setEmoji(client.iHorizon_Emojis.Crown)
 							.setLabel(dmLang.button_invite_ihorizon)
 							.setStyle(ButtonStyle.Link)
 							.setURL(
 								`https://discord.com/api/oauth2/authorize?client_id=${client.user?.id}&permissions=8&scope=bot`
 							),
 						new ButtonBuilder()
-							.setEmoji(client.iHorizon_Emojis.AntiSpam_Sparkles)
+							.setEmoji(client.iHorizon_Emojis.Sparkles)
 							.setLabel(dmLang.guild_create_btn_website)
 							.setStyle(ButtonStyle.Link)
 							.setURL("https://bot.ihorizon.org")

@@ -200,7 +200,7 @@ export async function openQueuePanel(
 		].filter(Boolean);
 		container.addTextDisplayComponents(
 			new TextDisplayBuilder().setContent(
-				`## ${emojis.AntiSpam_Queue} ${lang.queue_title}\n-# ${stats.join(" · ")}`
+				`## ${emojis.Player_Queue} ${lang.queue_title}\n-# ${stats.join(" · ")}`
 			)
 		);
 
@@ -228,7 +228,7 @@ export async function openQueuePanel(
 		} else {
 			container.addTextDisplayComponents(
 				new TextDisplayBuilder().setContent(
-					`-# ${emojis.AntiSpam_PlayerStop} ${lang.nowplaying_ended}`
+					`-# ${emojis.Player_Stop} ${lang.nowplaying_ended}`
 				)
 			);
 		}
@@ -362,10 +362,7 @@ export async function openQueuePanel(
 			member.voice.channelId !== p.voiceChannelId
 		) {
 			await i.reply({
-				content: lang.music_cannot.replace(
-					"${emoji_No}",
-					emojis.AntiSpam_Cross
-				),
+				content: lang.music_cannot.replace("${emoji_No}", emojis.No),
 				flags: [MessageFlags.Ephemeral]
 			});
 			return false;
@@ -373,10 +370,7 @@ export async function openQueuePanel(
 		const rights = await musicRights(member, p as never);
 		if (rights.manager || rights.dj[action]) return true;
 		await i.reply({
-			content: lang.music_manager_only.replace(
-				"${emoji_No}",
-				emojis.AntiSpam_Cross
-			),
+			content: lang.music_manager_only.replace("${emoji_No}", emojis.No),
 			flags: [MessageFlags.Ephemeral]
 		});
 		return false;

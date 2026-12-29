@@ -66,7 +66,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.danger,
-				emoji: e.AntiSpam_Ban,
+				emoji: e.Ban_Hammer,
 				title: lang.baninfo_card_title.replace(
 					"${user}",
 					user.displayName
@@ -77,26 +77,26 @@ export const subCommand: SubCommand = {
 				}),
 				fields: [
 					{
-						emoji: e.AntiSpam_Member,
+						emoji: e.Ticket_User,
 						label: lang.utils_label_member,
 						value: `${user} (\`${user.id}\`)`
 					},
 					{
-						emoji: e.AntiSpam_Schedule,
+						emoji: e.Schedule,
 						label: lang.var_ban_date,
 						value: bannedAt
 							? `<t:${bannedAt}:D> · <t:${bannedAt}:R>`
 							: lang.var_unknown
 					},
 					{
-						emoji: e.AntiSpam_Shield,
+						emoji: e.Security,
 						label: lang.var_banned_by,
 						value: executor
 							? `<@${executor.id}> (\`${executor.tag}\`)`
 							: lang.var_unknown
 					},
 					{
-						emoji: e.AntiSpam_Paper,
+						emoji: e.Paper,
 						label: lang.var_reason,
 						value: ban_info.reason || lang.blacklist_var_no_reason
 					}

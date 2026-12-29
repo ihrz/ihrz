@@ -720,6 +720,7 @@ export default {
 	andru_message:
 		'Andru는 협력자이자 개발자예요. "만능 재주꾼"으로, 마케팅과 커뮤니티 등을 관리하고 있어요...',
 
+
 	// /Irisweb
 	irisweb_message:
 		"😼 IrisWeb은 저의 두 번째 개발자/기여자예요, IrisWeb x Kisakay ❤️",
@@ -3282,24 +3283,6 @@ export default {
 	security_channel_command_work:
 		"${author}님, 보안 모듈의 채널을 ${channel}(으)로 설정했어요!",
 
-	// /security captcha-mode
-	security_captcha_mode_channel:
-		"${author}님, 이제 캡차가 인증 채널에 올라가고 모두에게 보여요.",
-	security_captcha_mode_thread:
-		"${author}님, 이제 새 멤버마다 ${channel}의 비공개 스레드에서 캡차를 받아요. 성공하거나 실패하면 스레드가 삭제돼요.",
-	security_captcha_mode_no_channel:
-		"먼저 `/security channel`로 인증 채널을 선택해 주세요.",
-	security_captcha_mode_bot_missing_perms:
-		"${channel}에서 비공개 스레드를 열 수 없어요. 저에게 ${permissions} 권한이 없어요.",
-	security_captcha_mode_members_missing_perms:
-		"새 멤버가 아직 답할 수 없어요. ${channel}에서 ${permissions} 권한이 없어요.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, 이제 새 멤버는 캡차를 푸는 데 ${seconds}초가 주어져요.",
-	security_captcha_timeout_invalid:
-		"캡차 시간을 30~600초 사이로 선택하세요.",
-
 	// Schedule Command
 	// /schedule
 
@@ -3644,7 +3627,6 @@ export default {
 		"아래의 모든 역할은 스팸 방지 모듈을 우회할 수 있어요",
 
 	// /antispam bypass-roles
-	antispam_manage_ignored_channels_label: "무시되는 채널",
 	antispam_ignorechannels_embed_desc:
 		"아래 채널에서 보낸 메시지는 스팸 방지 모듈을 우회해요",
 
@@ -3736,8 +3718,6 @@ export default {
 		"✅ 블로거 모듈을 **사용**하도록 설정했어요. RSS 피드를 모니터링해요.",
 	blogger_config_status_disabled:
 		"❌ 블로거 모듈을 **사용 안 함**으로 설정했어요. RSS 피드를 더 이상 모니터링하지 않아요.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => 글의 제목\n{articleAuthor} => 글의 작성자\n{articleLink} => 글의 링크\n{blogName} => 블로그 이름",
 	blogger_read_article: "글 읽기",
 	blogger_blog_add_invalid_channel:
 		"잘못된 채널 유형이에요. 텍스트 채널을 선택해 주세요.",

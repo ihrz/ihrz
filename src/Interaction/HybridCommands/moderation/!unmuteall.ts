@@ -54,7 +54,7 @@ export const subCommand: SubCommand = {
 					result.code === "bot_missing_permission"
 						? lang.unmute_i_dont_have_permission.replace(
 								"${emoji_No}",
-								client.iHorizon_Emojis.AntiSpam_Cross
+								client.iHorizon_Emojis.No
 							)
 						: lang.unmuteall_no_muted_members
 			});
@@ -67,7 +67,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.success,
-				emoji: e.AntiSpam_Unban,
+				emoji: e.Unlock,
 				title: lang.mutelist_card_cleared_title,
 				description: lang.mutelist_card_cleared_desc.replace(
 					"${count}",
@@ -75,7 +75,7 @@ export const subCommand: SubCommand = {
 				),
 				fields: [
 					{
-						emoji: e.AntiSpam_Shield,
+						emoji: e.Security,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					}

@@ -38,7 +38,7 @@ export const subCommand: SubCommand = {
 
 		if (!client.func.validImageType(image.contentType)) {
 			client.func.method.interactionSend(interaction, {
-				content: client.iHorizon_Emojis.AntiSpam_Cross
+				content: client.iHorizon_Emojis.No
 			});
 			return;
 		}

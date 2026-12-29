@@ -161,46 +161,46 @@ export async function openProtectPanel(
 	function ruleEmoji(key: ProtectRuleKey): string {
 		switch (key) {
 			case "webhook":
-				return client.iHorizon_Emojis.AntiSpam_Webhook;
+				return client.iHorizon_Emojis.Zap;
 			case "updateguild":
-				return client.iHorizon_Emojis.AntiSpam_Settings;
+				return client.iHorizon_Emojis.Gear;
 			case "createchannel":
-				return client.iHorizon_Emojis.AntiSpam_Plus;
+				return client.iHorizon_Emojis.Plus;
 			case "updatechannel":
-				return client.iHorizon_Emojis.AntiSpam_Edit;
+				return client.iHorizon_Emojis.Save_Clip;
 			case "deletechannel":
-				return client.iHorizon_Emojis.AntiSpam_Trash;
+				return client.iHorizon_Emojis.Ticket_Trash;
 			case "createrole":
-				return client.iHorizon_Emojis.AntiSpam_Tag;
+				return client.iHorizon_Emojis.Nametag;
 			case "deleterole":
-				return client.iHorizon_Emojis.AntiSpam_Minus;
+				return client.iHorizon_Emojis.Minus;
 			case "updaterole":
-				return client.iHorizon_Emojis.AntiSpam_Edit;
+				return client.iHorizon_Emojis.Ticket_Paint;
 			case "updatemember":
-				return client.iHorizon_Emojis.AntiSpam_Member;
+				return client.iHorizon_Emojis.Ticket_User;
 			case "banmembers":
-				return client.iHorizon_Emojis.AntiSpam_Ban;
+				return client.iHorizon_Emojis.Ban_Hammer;
 			case "kickmember":
-				return client.iHorizon_Emojis.AntiSpam_Kick;
+				return client.iHorizon_Emojis.Guilty;
 			case "unbanmembers":
-				return client.iHorizon_Emojis.AntiSpam_Unban;
+				return client.iHorizon_Emojis.Unlock;
 			case "add_admin_roles":
 			default:
-				return client.iHorizon_Emojis.AntiSpam_Crown;
+				return client.iHorizon_Emojis.Crown;
 		}
 	}
 
 	function groupEmoji(key: ProtectGroupKey): string {
 		switch (key) {
 			case "server":
-				return client.iHorizon_Emojis.AntiSpam_Server;
+				return client.iHorizon_Emojis.Server_Stats;
 			case "channels":
-				return client.iHorizon_Emojis.AntiSpam_Folder;
+				return client.iHorizon_Emojis.Ticket_Category;
 			case "roles":
-				return client.iHorizon_Emojis.AntiSpam_Roles;
+				return client.iHorizon_Emojis.Ticket_Role;
 			case "members":
 			default:
-				return client.iHorizon_Emojis.AntiSpam_Member;
+				return client.iHorizon_Emojis.Ticket_List;
 		}
 	}
 
@@ -280,8 +280,8 @@ export async function openProtectPanel(
 
 	function ruleStatus(ruleState: ProtectRuleState): string {
 		return ruleState.enabled
-			? `${client.iHorizon_Emojis.AntiSpam_Check} ${lang.var_enabled}`
-			: `${client.iHorizon_Emojis.AntiSpam_Cross} ${lang.var_disabled}`;
+			? `${client.iHorizon_Emojis.GreenTick} ${lang.var_enabled}`
+			: `${client.iHorizon_Emojis.No} ${lang.var_disabled}`;
 	}
 
 	function effectiveSanction(ruleState: ProtectRuleState): ProtectSanction {
@@ -342,7 +342,7 @@ export async function openProtectPanel(
 				.setLabel(lang.protect_panel_all_rules)
 				.setValue(ALL_RULES)
 				.setDescription(lang.protect_panel_all_rules_desc)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Shield)
+				.setEmoji(client.iHorizon_Emojis.Security)
 				.setDefault(state.rule === ALL_RULES)
 		);
 
@@ -495,7 +495,7 @@ export async function openProtectPanel(
 		const sanction = sharedValue((r) => r.sanction);
 
 		const lines = [
-			`## ${client.iHorizon_Emojis.AntiSpam_Shield} ${lang.protect_panel_all_rules}`,
+			`## ${client.iHorizon_Emojis.Security} ${lang.protect_panel_all_rules}`,
 			lang.protect_panel_all_status
 				.replace("${enabledCount}", String(enabledCount))
 				.replace("${ruleCount}", String(RULE_ORDER.length)),
@@ -530,20 +530,20 @@ export async function openProtectPanel(
 				.setCustomId("protect-panel-enable-all")
 				.setLabel(lang.protect_panel_enable_all_button)
 				.setStyle(ButtonStyle.Success)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
+				.setEmoji(client.iHorizon_Emojis.Yes)
 				.setDisabled(disabled || enabledCount === RULE_ORDER.length),
 			new ButtonBuilder()
 				.setCustomId("protect-panel-disable-all")
 				.setLabel(lang.protect_panel_disable_all_button)
 				.setStyle(ButtonStyle.Danger)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Cross)
+				.setEmoji(client.iHorizon_Emojis.No)
 				.setDisabled(disabled || enabledCount === 0)
 		);
 	}
 
 	function buildOverviewContent(): TextDisplayBuilder {
 		const lines: string[] = [
-			`> ${client.iHorizon_Emojis.AntiSpam_Warn} **${lang.protect_panel_global_label}:** ${sanctionLabel(state.globalSanction ?? "simply")} — ${lang.protect_panel_global_hint}`
+			`> ${client.iHorizon_Emojis.Warn} **${lang.protect_panel_global_label}:** ${sanctionLabel(state.globalSanction ?? "simply")} — ${lang.protect_panel_global_hint}`
 		];
 
 		for (const group of RULE_GROUPS) {
@@ -597,8 +597,8 @@ export async function openProtectPanel(
 				.setStyle(enabled ? ButtonStyle.Danger : ButtonStyle.Success)
 				.setEmoji(
 					enabled
-						? client.iHorizon_Emojis.AntiSpam_Cross
-						: client.iHorizon_Emojis.AntiSpam_Check
+						? client.iHorizon_Emojis.No
+						: client.iHorizon_Emojis.Yes
 				)
 		);
 	}
@@ -614,13 +614,13 @@ export async function openProtectPanel(
 				.setCustomId("protect-panel-refresh")
 				.setLabel(lang.protect_panel_refresh_button)
 				.setStyle(ButtonStyle.Secondary)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Refresh)
+				.setEmoji(client.iHorizon_Emojis.Restore)
 				.setDisabled(disabled),
 			new ButtonBuilder()
 				.setCustomId("protect-panel-close")
 				.setLabel(lang.protect_panel_close_button)
 				.setStyle(ButtonStyle.Danger)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Cross)
+				.setEmoji(client.iHorizon_Emojis.No)
 				.setDisabled(disabled)
 		);
 	}
@@ -635,7 +635,7 @@ export async function openProtectPanel(
 
 		container.addTextDisplayComponents(
 			new TextDisplayBuilder().setContent(
-				`## ${client.iHorizon_Emojis.AntiSpam_Shield} ${lang.protect_panel_title}`
+				`## ${client.iHorizon_Emojis.Security} ${lang.protect_panel_title}`
 			),
 			new TextDisplayBuilder().setContent(lang.protect_panel_desc)
 		);
@@ -684,7 +684,7 @@ export async function openProtectPanel(
 	}
 
 	function apiErrorMessage(): string {
-		return `${client.iHorizon_Emojis.AntiSpam_Warn} ${lang.protect_panel_api_error}`;
+		return `${client.iHorizon_Emojis.Warning_Icon} ${lang.protect_panel_api_error}`;
 	}
 
 	// "All rules": changes every rule and saves the enabled ones. A disabled
@@ -735,7 +735,7 @@ export async function openProtectPanel(
 				.setAccentColor(PANEL_ACCENT_COLOR)
 				.addTextDisplayComponents(
 					new TextDisplayBuilder().setContent(
-						`## ${client.iHorizon_Emojis.AntiSpam_Shield} ${lang.protect_panel_title}`
+						`## ${client.iHorizon_Emojis.Security} ${lang.protect_panel_title}`
 					)
 				)
 		],

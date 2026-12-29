@@ -290,7 +290,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 			),
 			{
 				kind: "info",
-				emoji: interaction.client.iHorizon_Emojis.AntiSpam_Pages,
+				emoji: interaction.client.iHorizon_Emojis.Pages,
 				title: `${lang.confession_embed_logs_title}: ${code}`,
 				description: name,
 				rows: [

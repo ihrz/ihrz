@@ -1027,7 +1027,7 @@ export async function announceQueueAdd(
 						lang.event_mp_audioTrackAdd
 							.replace(
 								"${emoji_Music_Icon}",
-								client.iHorizon_Emojis.AntiSpam_Music
+								client.iHorizon_Emojis.Music_Icon
 							)
 							.replace(
 								"${trackTitle}",
@@ -1388,7 +1388,7 @@ export function musicPlayRefusalPayload(
 	reason: MusicPlayRefusal,
 	missing: bigint[] = []
 ): { content?: string; embeds?: EmbedBuilder[] } {
-	const no = client.iHorizon_Emojis.AntiSpam_Cross;
+	const no = client.iHorizon_Emojis.No;
 	switch (reason) {
 		case "not_in_voice":
 			return { content: lang.p_not_in_voice_channel };

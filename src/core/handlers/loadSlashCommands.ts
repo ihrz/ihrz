@@ -132,7 +132,7 @@ async function processCommandOptions(
 							subOption.name
 						);
 						if (commandModule) {
-							const fullSubCommandName = `${fullName} ${subOption.name}`;
+							const fullSubCommandName = `${option.name} ${subOption.name}`;
 
 							if (client.subCommands.has(fullSubCommandName)) {
 								logger.err(

@@ -97,12 +97,12 @@ export const subCommand = {
 
 		const stats: StatEntry[] = [
 			{
-				emoji: client.iHorizon_Emojis.AntiSpam_Server,
+				emoji: client.iHorizon_Emojis.Server_Stats,
 				label: lang.vc_label_members,
 				value: guild.memberCount.toString()
 			},
 			{
-				emoji: client.iHorizon_Emojis.AntiSpam_Users,
+				emoji: client.iHorizon_Emojis.VC_Limit,
 				label: lang.vc_label_online,
 				value: totalOnline
 			},
@@ -122,13 +122,13 @@ export const subCommand = {
 				value: guild.premiumSubscriptionCount?.toString() || "0"
 			},
 			{
-				emoji: client.iHorizon_Emojis.AntiSpam_Camera,
+				emoji: client.iHorizon_Emojis.Camera,
 				label: lang.vc_label_camera,
 				value: voiceStats.selfVideo,
 				largeOnly: true
 			},
 			{
-				emoji: client.iHorizon_Emojis.AntiSpam_Mute,
+				emoji: client.iHorizon_Emojis.Mute,
 				label: lang.vc_label_muted,
 				value: voiceStats.selfMute,
 				largeOnly: true
@@ -137,7 +137,7 @@ export const subCommand = {
 
 		const container = client.modules.uiCard.buildCard({
 			accent,
-			emoji: client.iHorizon_Emojis.AntiSpam_Voice,
+			emoji: client.iHorizon_Emojis.Voice_Channel,
 			title: lang.vc_card_title,
 			description: `-# ${guild.name}`,
 			thumbnail: guild.iconURL({ size: 256 }),
@@ -161,7 +161,7 @@ export const subCommand = {
 		if (client.func.method.isSlash(interaction)) {
 			await interaction
 				.editReply({
-					content: `${client.iHorizon_Emojis.AntiSpam_Check}`
+					content: `${client.iHorizon_Emojis.GreenTick}`
 				})
 				.catch(() => undefined);
 		}

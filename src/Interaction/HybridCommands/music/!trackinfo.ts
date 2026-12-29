@@ -155,7 +155,7 @@ export const subCommand: SubCommand = {
 
 		const heading = new TextDisplayBuilder().setContent(
 			[
-				`## ${client.iHorizon_Emojis.AntiSpam_Music} ${url ? `[${title}](${url})` : title}`,
+				`## ${client.iHorizon_Emojis.Music_Icon} ${url ? `[${title}](${url})` : title}`,
 				escapeMarkdown(info.author || "?"),
 				`-# ${meta.join(" · ")}`
 			].join("\n")
@@ -191,7 +191,7 @@ export const subCommand: SubCommand = {
 			.addSeparatorComponents(new SeparatorBuilder())
 			.addTextDisplayComponents(
 				new TextDisplayBuilder().setContent(
-					`### ${client.iHorizon_Emojis.AntiSpam_Mic} ${lang.music_lyrics}\n${lyricsBody}`
+					`### ${client.iHorizon_Emojis.Micro} ${lang.music_lyrics}\n${lyricsBody}`
 				)
 			);
 

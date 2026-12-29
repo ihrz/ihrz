@@ -46,8 +46,8 @@ export async function buildPollCard(
 		description: `**${question}**`,
 		blocks: [
 			lang.poll_card_vote
-				.replace("${yes}", client.iHorizon_Emojis.AntiSpam_Check)
-				.replace("${no}", client.iHorizon_Emojis.AntiSpam_Cross)
+				.replace("${yes}", client.iHorizon_Emojis.Yes)
+				.replace("${no}", client.iHorizon_Emojis.No)
 		],
 		images: [iHorizonAssetURL(iHorizonAsset.PollImage)],
 		signature: await botSignature(client, guildId)
@@ -59,8 +59,8 @@ export async function addPollVotes(
 	client: Client,
 	message: Message
 ): Promise<void> {
-	await message.react(client.iHorizon_Emojis.AntiSpam_Check);
-	await message.react(client.iHorizon_Emojis.AntiSpam_Cross);
+	await message.react(client.iHorizon_Emojis.Yes);
+	await message.react(client.iHorizon_Emojis.No);
 }
 
 /** What `/say` posts: quoted text, then who asked. Nobody is pinged. */

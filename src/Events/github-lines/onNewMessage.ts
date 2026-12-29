@@ -54,7 +54,7 @@ export const event: BotEvent = {
 			) {
 				botMsg += lang.git_lines_borred_warning.replace(
 					"${emoji_VC_OpenChat}",
-					client.iHorizon_Emojis.AntiSpam_Chat
+					client.iHorizon_Emojis.VC_OpenChat
 				);
 			}
 

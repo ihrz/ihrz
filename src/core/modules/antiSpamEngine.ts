@@ -385,7 +385,7 @@ async function flushReport(guildId: string): Promise<void> {
 			...cardPayload(
 				notice(
 					"warning",
-					`${client.iHorizon_Emojis.AntiSpam_Warn} ${warning}`
+					`${client.iHorizon_Emojis.Warning_Icon} ${warning}`
 				)
 			),
 			allowedMentions: { users: members.map((member) => member.id) }

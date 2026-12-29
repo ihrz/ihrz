@@ -414,8 +414,7 @@ export class BloggerNotifier {
 					if (channel) {
 						const message =
 							client.func.method.generateCustomMessagePreview(
-								entry.value.message ||
-									lang.blogger_on_new_article_default_message,
+								lang.blogger_on_new_article_default_message,
 								{
 									guild: guild!,
 									user: client.user!,

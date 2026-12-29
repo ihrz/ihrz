@@ -778,6 +778,7 @@ export default {
 	andru_message:
 		'Andru est un collaborateur et développeur. "L\'homme à tout faire", il gère le marketing, la communauté...',
 
+
 	// /Irisweb
 	irisweb_message:
 		"😼Iris c ma seconde dev , jladore surtout sa chatte la miam , elle ma crée en version comme ca et pour ca je me soumet a elle❤️",
@@ -3530,24 +3531,6 @@ export default {
 	security_channel_command_work:
 		"${author}, tu as défini le salon ${channel} pour le module de sécurité !",
 
-	// /security captcha-mode
-	security_captcha_mode_channel:
-		"${author}, les captchas sont maintenant postés dans le salon de vérification, visibles par tous.",
-	security_captcha_mode_thread:
-		"${author}, chaque nouveau membre reçoit maintenant son captcha dans un fil privé de ${channel}, supprimé une fois le captcha réussi ou raté.",
-	security_captcha_mode_no_channel:
-		"Choisis d'abord le salon de vérification avec `/security channel`.",
-	security_captcha_mode_bot_missing_perms:
-		"Je ne peux pas ouvrir de fils privés dans ${channel} : il me manque ${permissions} là-bas.",
-	security_captcha_mode_members_missing_perms:
-		"Les nouveaux membres ne pourront pas encore répondre : il leur manque ${permissions} dans ${channel}.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, les nouveaux membres ont maintenant ${seconds} secondes pour résoudre leur captcha.",
-	security_captcha_timeout_invalid:
-		"Choisis la durée du captcha en secondes, entre 30 et 600.",
-
 	// Commande de Planification
 	// /planifier
 
@@ -3920,7 +3903,6 @@ export default {
 		"Tous les rôles ci-dessous peuvent contourner le module antispam",
 
 	// /antispam bypass-roles
-	antispam_manage_ignored_channels_label: "Salons ignorés",
 	antispam_ignorechannels_embed_desc:
 		"Tous les messages envoyés dans l'un des canaux ci-dessous peuvent contourner le module antispam.",
 
@@ -4017,8 +3999,6 @@ export default {
 		"✅ Le module Blogger a été **activé**. Les flux RSS seront surveillés.",
 	blogger_config_status_disabled:
 		"❌ Le module Blogger a été **désactivé**. Les flux RSS ne seront pas surveillés.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => Le titre de l'article\n{articleAuthor} => L'auteur de l'article\n{articleLink} => Le lien de l'article\n{blogName} => Le nom du blog",
 	blogger_read_article: "Lire l’article",
 	blogger_blog_add_invalid_channel:
 		"Type de canal invalide. Veuillez sélectionner un canal textuel.",

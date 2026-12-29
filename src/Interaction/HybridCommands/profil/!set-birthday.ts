@@ -55,22 +55,22 @@ export const subCommand: SubCommand = {
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Secondary)
 				.setLabel(lang.profil_birthday_month_button_label)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Schedule)
+				.setEmoji("📅")
 				.setCustomId("set_month"),
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Secondary)
 				.setLabel(lang.profil_birthday_day_button_label)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Schedule)
+				.setEmoji("📅")
 				.setCustomId("set_day"),
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Secondary)
 				.setLabel(lang.profil_birthday_year_button_label)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Schedule)
+				.setEmoji("📅")
 				.setCustomId("set_year"),
 			new ButtonBuilder()
 				.setStyle(ButtonStyle.Success)
 				.setLabel(lang.var_confirm)
-				.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
+				.setEmoji(client.iHorizon_Emojis.Yes)
 				.setCustomId("set_confirm")
 		];
 
@@ -83,17 +83,14 @@ export const subCommand: SubCommand = {
 		}
 
 		const introduction = lang.profil_birthday_embed_introduction
-			.replaceAll(
-				"${emoji_Sparkles}",
-				client.iHorizon_Emojis.AntiSpam_Sparkles
-			)
-			.replace("${emoji_Crown}", client.iHorizon_Emojis.AntiSpam_Crown)
+			.replaceAll("${emoji_Sparkles}", client.iHorizon_Emojis.Sparkles)
+			.replace("${emoji_Crown}", client.iHorizon_Emojis.Crown)
 			.replace("${author}", interaction.member?.toString() as string);
 
 		// function to get the current birthday
 		function getBirthdayString(): string {
 			return lang.profil_birthday_embed_current_birthday
-				.replace("${emoji_Pin}", client.iHorizon_Emojis.AntiSpam_Pin)
+				.replace("${emoji_Pin}", client.iHorizon_Emojis.Pin)
 				.replace("${birthdayMonth}", birthday.month)
 				.replace("${birthdayDay}", birthday.day)
 				.replace("${birthdayYear}", birthday.year);

@@ -312,7 +312,7 @@ export async function openNowPlayingPanel(
 		const requester = view.track.requester as User | undefined;
 		if (requester?.id) {
 			lines.push(
-				`${emojis.AntiSpam_Headphone} ${lang.nowplaying_requested_by.replace(
+				`${emojis.Player_Headphones} ${lang.nowplaying_requested_by.replace(
 					"${user}",
 					`<@${requester.id}>`
 				)}`
@@ -322,11 +322,11 @@ export async function openNowPlayingPanel(
 		const next = live.queue.tracks[0];
 		lines.push(
 			next
-				? `${emojis.AntiSpam_Queue} ${lang.nowplaying_up_next.replace(
+				? `${emojis.Player_Queue} ${lang.nowplaying_up_next.replace(
 						"${track}",
 						`**${escapeMarkdown(next.info.title || "?")}**`
 					)}`
-				: `${emojis.AntiSpam_Queue} ${lang.nowplaying_queue_end}`
+				: `${emojis.Player_Queue} ${lang.nowplaying_queue_end}`
 		);
 
 		lines.push(
@@ -376,7 +376,7 @@ export async function openNowPlayingPanel(
 		const details = new TextDisplayBuilder().setContent(
 			live
 				? detailsLines(live).join("\n")
-				: `-# ${emojis.AntiSpam_PlayerStop} ${lang.nowplaying_ended}`
+				: `-# ${emojis.Player_Stop} ${lang.nowplaying_ended}`
 		);
 		if (view.url) {
 			container.addSectionComponents(
@@ -404,9 +404,7 @@ export async function openNowPlayingPanel(
 			new ActionRowBuilder<ButtonBuilder>().addComponents(
 				new ButtonBuilder()
 					.setCustomId(BUTTON.pause)
-					.setEmoji(
-						paused ? emojis.AntiSpam_Play : emojis.Player_Pause
-					)
+					.setEmoji(paused ? emojis.Player_Play : emojis.Player_Pause)
 					.setLabel(
 						paused
 							? lang.nowplaying_button_resume
@@ -442,7 +440,7 @@ export async function openNowPlayingPanel(
 					.setDisabled(ended),
 				new ButtonBuilder()
 					.setCustomId(BUTTON.stop)
-					.setEmoji(emojis.AntiSpam_PlayerStop)
+					.setEmoji(emojis.Player_Stop)
 					.setLabel(lang.nowplaying_button_stop)
 					.setStyle(ButtonStyle.Danger)
 					.setDisabled(ended)
@@ -682,10 +680,7 @@ export async function openNowPlayingPanel(
 					content: (current
 						? lang.music_requester_only
 						: lang.music_manager_only
-					).replace(
-						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
-					),
+					).replace("${emoji_No}", client.iHorizon_Emojis.No),
 					flags: [MessageFlags.Ephemeral]
 				});
 				return;

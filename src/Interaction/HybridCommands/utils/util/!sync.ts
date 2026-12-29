@@ -63,7 +63,7 @@ export const subCommand: SubCommand = {
 					changes.length > 0
 						? client.modules.uiCard.ACCENT.success
 						: client.modules.uiCard.ACCENT.info,
-				emoji: client.iHorizon_Emojis.AntiSpam_Lock,
+				emoji: client.iHorizon_Emojis.Lock,
 				title: lang.sync_card_title,
 				description:
 					changes.length > 0

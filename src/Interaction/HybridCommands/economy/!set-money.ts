@@ -54,7 +54,7 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.notice(
 				"success",
-				`${client.iHorizon_Emojis.AntiSpam_Check} ${lang.economy_manage_rewards_set_money
+				`${client.iHorizon_Emojis.Yes} ${lang.economy_manage_rewards_set_money
 					.replace("${type}", type)
 					.replace("${money}", money.toString())}`
 			)

@@ -46,7 +46,7 @@ export const subCommand: SubCommand = {
 		const e = client.iHorizon_Emojis;
 		const fail = (text: string) =>
 			client.func.method.interactionSend(interaction, {
-				content: text.replace("${emoji_No}", e.AntiSpam_Cross)
+				content: text.replace("${emoji_No}", e.No)
 			});
 
 		const config: WarnConfig =
@@ -143,14 +143,14 @@ export const subCommand: SubCommand = {
 				accent: changed
 					? client.modules.uiCard.ACCENT.success
 					: client.modules.uiCard.ACCENT.info,
-				emoji: e.AntiSpam_Warn,
+				emoji: e.Warn,
 				title: lang.warnconfig_title,
 				description: changed
-					? `${e.AntiSpam_Check} ${lang.warnconfig_saved}`
+					? `${e.Yes} ${lang.warnconfig_saved}`
 					: null,
 				fields: [
 					{
-						emoji: e.AntiSpam_Schedule,
+						emoji: e.Schedule,
 						label: lang.warnconfig_label_expiry,
 						value: saved.expireDays
 							? lang.warnconfig_expiry_days.replace(
@@ -161,7 +161,7 @@ export const subCommand: SubCommand = {
 					}
 				],
 				blocks: [
-					`${e.AntiSpam_Ban} **${lang.warnconfig_label_rules}**\n${rules}`,
+					`${e.Ban_Hammer} **${lang.warnconfig_label_rules}**\n${rules}`,
 					`-# ${lang.warnconfig_hint}`
 				],
 				signature: await client.modules.uiCard.botSignature(

@@ -4,14 +4,6 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
-## 🎨 Un look net et cohérent — un jeu d'icônes maison partout
-
-- Toute l'interface d'iHorizon partage désormais **un pack d'icônes maison** : un jeu cohérent de **badges roses** sur chaque panneau, menu, bouton, réponse de commande et les **catégories de `/help`** — plus de 80 icônes, toutes dans le même style
-- **`/antispam`** est aussi devenu un **panneau Components V2 unique** (comme `/automod` et `/protect`), avec les rôles de contournement et les salons ignorés regroupés dedans
-- Les badges Discord, pastilles de statut, Nitro/Boost, logos de marque (Last.fm…) et emojis de réaction restent tels quels, pour garder leur sens
-
----
-
 ## 🔑 Jetons d'API — laissez un agent IA piloter votre dashboard, en sûreté
 
 - Créez des **jetons d'accès personnels** depuis le dashboard web (*Réglages › Jetons d'API*) pour qu'un **agent IA ou un client MCP** agisse sur l'API du dashboard à votre place — sans mot de passe, sans cookie de session
@@ -49,7 +41,6 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ## ✨ Petits ajouts
 
-- **`/antispam`** est maintenant **une seule commande** — un panneau **Components V2** unique avec tout : les réglages anti-spam et les presets **plus les rôles de contournement et les salons ignorés**, au lieu des anciennes sous-commandes `manage` / `bypass-roles` / `ignore-channels`
 - **AuthRestore** — le bouton **Vérifier** passe désormais par une page d'iHorizon avant Discord : l'écran d'autorisation de Discord est **toujours affiché**, et une vérification ne compte que dans le navigateur qui l'a lancée. Un lien copié ou fabriqué ne peut plus faire rejoindre un serveur à quelqu'un sans qu'il voie ce qu'il accepte. Les boutons déjà publiés continuent de marcher et passent au nouveau lien
 - **`/invites inviter [membre]`** — une carte montrant **qui a invité ce membre** (avec le code d'invitation) et **toutes les personnes qu'il a invitées** (le total et les premiers noms de la liste) ; sans membre, vous vous regardez vous-même
 - **`/custom avatar` et `/custom banner`** refusent désormais une image de plus de **10 Mo** avec un message clair, au lieu de laisser Discord rejeter l'envoi
@@ -549,7 +540,6 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **Rôle de soutien** (`/support`, tag du serveur) : les membres qui mettent le tag de votre serveur reçoivent maintenant le rôle tout de suite, en ligne ou non, et le perdent quand ils l'enlèvent ou le masquent. Avant, iHorizon ne regardait que les changements de statut, et le tag passait souvent inaperçu. L'activation couvre aussi les membres hors ligne, une vérification quotidienne rattrape les tags changés pendant qu'iHorizon était hors ligne, et `/support` comme le dashboard préviennent quand le rôle d'iHorizon est sous le rôle choisi
 - **Playlists Apple Music** : chaque titre est maintenant cherché avec son propre artiste (« Inside Out Eve 6 ») ; tous les titres recevaient pour artiste le créateur de la playlist (« Inside Out Apple Music Classic Rock »), et iHorizon pouvait jouer un autre morceau
 - **Giveaways** : quand iHorizon ne peut pas lire le message d'un giveaway (pas de Voir les anciens messages dans son salon), le giveaway est conservé et `/gw reroll` dit quelle permission donner ; il était supprimé avec toutes ses participations, et le reroll répondait quand même « Giveaway relancé ! »
-- **Giveaways depuis le dashboard** : un giveaway lancé depuis le dashboard doit maintenant durer au moins 3 minutes, le même seuil que le panneau `/gw go`. Un plus court se terminait presque aussitôt : le temps que les membres cliquent sur Participer, le giveaway était déjà fini et le bouton ne faisait rien
 - **Musique** : `/music play` et les playlists refusent de démarrer quand iHorizon ne peut pas voir votre salon vocal, s'y connecter ou y parler, et nomment la permission manquante ; le titre était ajouté sans que rien ne s'entende
 - **`/mod lock` et `/mod unlock`** disent quelle permission manque à iHorizon quand le salon ne peut pas être modifié (lock publiait quand même « salon verrouillé » dans les logs, unlock plantait) ; **`/mod lock-all` et `/mod unlock-all`** indiquent combien de salons n'ont pas pu être modifiés au lieu d'annoncer toujours un succès
 - **`/utils admin-users`** et **`/util allwebhooks`** ne comptent plus une modification refusée comme faite, **`/util cooldown`** dit quand le salon refuse le mode lent au lieu de le confirmer, et `/utils renew` et la fin d'un `/mod tempmute` ne laissent plus d'erreur quand un message annexe ne peut pas être envoyé
@@ -796,7 +786,6 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **Commandes en préfixe** : un rôle donné par son nom est trouvé même avec d'autres majuscules ou minuscules, des espaces tapés `_` ou `-`, des décorations autour, ou une petite faute de frappe (quand un seul rôle est aussi proche)
 - **Logs de messages** : un message modifié s'affiche en diff coloré de ce qui a changé, avec un peu de contexte, au lieu du texte entier deux fois
 - **Notifier** : des clés Twitch absentes n'arrêtent plus les autres plateformes (YouTube se taisait aussi), et un post ne peut plus être annoncé de nouveau à chaque vérification
-- **Blogger** : `/blogger config message` définit votre propre message pour les nouveaux articles, avec le titre, l'auteur, le lien et le nom du blog où vous voulez — depuis la commande ou le module Blogger du dashboard
 - **Démarrage** : les emojis du logo ne sont plus renvoyés à chaque démarrage
 - **Auto-hébergement** : `.env.example` contient `KICK_CLIENT_ID` et `KICK_CLIENT_SECRET` pour le notifier Kick (une application créée dans les paramètres développeur de Kick) ; Bluesky et Mastodon ne demandent aucune clé
 - **Développeurs** : tout le code passe ESLint (de vrais types au lieu de `any`, code mort retiré, même comportement), et un hook pre-commit régénère `src/exports` à chaque commit (activé par `bun test` ou `bun run hooks`) ; un test échoue s'ils ne sont pas à jour. `instanceof` n'est plus utilisé nulle part (une règle ESLint l'interdit) : les commandes hybrides lisent leurs arguments par le résolveur `options()` et leur auteur avec `authorOf()`, et tout le reste passe par des tests de forme (`core/functions/typeGuards.ts`), qui marchent aussi avec des doublures de test et une deuxième copie de discord.js
@@ -811,5 +800,4 @@ iHorizon est maintenant disponible en **coréen (한국어)** : tous les message
 - **Dashboard** (téléphone) : un module qu'on ne peut pas ouvrir (réservé aux administrateurs ou au propriétaire) ne défile plus pour rien, et a une flèche pour revenir aux modules du serveur en haut à gauche, comme chaque module ; une page ouverte depuis le bas d'une liste s'ouvre en haut
 - **ihorizon.org** (téléphone) : la page du code ne défile plus sur le côté
 - **Les commandes en préfixe** ne répondent plus deux fois : une commande qui affiche un message de chargement puis son résultat — comme `=derank` — modifie désormais ce premier message au lieu d'en poster un second (les commandes slash le faisaient déjà)
-- **Captcha** : `/security mode-captcha` peut donner à chaque nouveau membre son captcha dans **son propre fil privé**, supprimé une fois le captcha réussi ou raté : ceux qui arrivent en même temps ne voient plus ceux des autres. Le salon de vérification reste le mode par défaut, et le mode se règle aussi depuis le module Sécurité du dashboard. Le code est maintenant accepté quelle que soit la casse, et les espaces en trop sont ignorés. `/security délai-captcha` règle maintenant le temps laissé pour le résoudre, de 30 à 600 secondes (2 min 30 par défaut), aussi depuis le module Sécurité du dashboard
 - **Bienvenue / au revoir** : quand un message de bienvenue ou de départ utilise à la fois l'image bannière et un embed, la bannière s'affiche maintenant dans l'embed (comme son image) au lieu de flotter en pièce jointe en dessous — sauf si l'embed a déjà sa propre image

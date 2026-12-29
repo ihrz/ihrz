@@ -53,7 +53,7 @@ export const subCommand: SubCommand = {
 					"danger",
 					lang.h247_leave_not_active.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				)
 			);
@@ -79,7 +79,7 @@ export const subCommand: SubCommand = {
 					"success",
 					lang.h247_left.replace(
 						"${emoji_Yes}",
-						client.iHorizon_Emojis.AntiSpam_Check
+						client.iHorizon_Emojis.Yes
 					)
 				)
 			);
@@ -94,7 +94,7 @@ export const subCommand: SubCommand = {
 					"danger",
 					lang.h247_leave_error.replace(
 						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
+						client.iHorizon_Emojis.No
 					)
 				)
 			);

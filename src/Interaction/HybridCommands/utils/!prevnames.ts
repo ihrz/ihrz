@@ -135,7 +135,7 @@ export const subCommand: SubCommand = {
 		const render = (disabled: boolean): ContainerBuilder => {
 			const container = buildCard({
 				accent: user.accentColor ?? ACCENT.info,
-				emoji: e.AntiSpam_Tag,
+				emoji: e.Nametag,
 				title: lang.prevnames_card_title.replace("${user}", () =>
 					displayName(
 						sanitizeName(user.globalName) ??
@@ -177,7 +177,7 @@ export const subCommand: SubCommand = {
 				row.addComponents(
 					new ButtonBuilder()
 						.setCustomId(ID.erase)
-						.setEmoji(e.AntiSpam_Trash)
+						.setEmoji(e.Ticket_Trash)
 						.setLabel(lang.prevnames_button_erase)
 						.setStyle(ButtonStyle.Danger)
 						.setDisabled(disabled)
@@ -214,7 +214,7 @@ export const subCommand: SubCommand = {
 					components: [
 						notice(
 							"success",
-							`${e.AntiSpam_Check} ${lang.prevnames_data_erased}`
+							`${e.Yes} ${lang.prevnames_data_erased}`
 						)
 					]
 				});

@@ -63,21 +63,21 @@ export async function clearMessage(
 			interaction.client.modules.uiCard.cardPayload(
 				interaction.client.modules.uiCard.buildCard({
 					accent: interaction.client.modules.uiCard.ACCENT.success,
-					emoji: e.AntiSpam_Trash,
+					emoji: e.Ticket_Trash,
 					title: lang.clear_card_title,
 					fields: [
 						{
-							emoji: e.AntiSpam_Paper,
+							emoji: e.Paper,
 							label: lang.mod_label_messages,
 							value: `**${count}**`
 						},
 						{
-							emoji: e.AntiSpam_Channels,
+							emoji: e.Ticket_Hash,
 							label: lang.mod_label_channel,
 							value: `<#${interaction.channelId}>`
 						},
 						{
-							emoji: e.AntiSpam_Shield,
+							emoji: e.Security,
 							label: lang.mod_label_moderator,
 							value: `<@${interaction.member!.user.id}>`
 						}

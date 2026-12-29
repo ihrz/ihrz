@@ -64,10 +64,7 @@ export const subCommand: SubCommand = {
 						? lang.music_volume_default_saved
 						: lang.music_volume_command_ok
 					)
-						.replace(
-							"${emoji_Yes}",
-							client.iHorizon_Emojis.AntiSpam_Check
-						)
+						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 						.replace("${query}", String(query))
 				});
 				return;
@@ -84,10 +81,7 @@ export const subCommand: SubCommand = {
 				if (def.ok) {
 					await client.func.method.interactionSend(interaction, {
 						content: lang.music_volume_default_saved
-							.replace(
-								"${emoji_Yes}",
-								client.iHorizon_Emojis.AntiSpam_Check
-							)
+							.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 							.replace("${query}", String(query))
 					});
 					return;
@@ -101,11 +95,11 @@ export const subCommand: SubCommand = {
 				audio_unavailable: lang.music_audio_unavailable,
 				requester_only: lang.music_requester_only.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				),
 				manager_only: lang.music_manager_only.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				),
 				not_enough_tracks: null
 			}[result.reason];

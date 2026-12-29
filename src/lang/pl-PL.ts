@@ -2855,22 +2855,6 @@ export default {
 	security_channel_not_admin: "Nie jesteś administratorem!",
 	security_channel_command_work:
 		"${author}, ustawiono kanał ${channel} dla modułu Security!",
-	security_captcha_mode_channel:
-		"${author}, captche są teraz publikowane na kanale weryfikacji, widoczne dla wszystkich.",
-	security_captcha_mode_thread:
-		"${author}, każdy nowy członek dostaje teraz captchę w prywatnym wątku na ${channel}, usuwanym po jej rozwiązaniu lub niepowodzeniu.",
-	security_captcha_mode_no_channel:
-		"Najpierw wybierz kanał weryfikacji za pomocą `/security channel`.",
-	security_captcha_mode_bot_missing_perms:
-		"Nie mogę otwierać prywatnych wątków na ${channel}: brakuje mi tam ${permissions}.",
-	security_captcha_mode_members_missing_perms:
-		"Nowi członkowie nie będą jeszcze mogli odpowiedzieć: brakuje im ${permissions} na ${channel}.",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}, nowi członkowie mają teraz ${seconds} sekund na rozwiązanie captchy.",
-	security_captcha_timeout_invalid:
-		"Wybierz, ile sekund trwa captcha, od 30 do 600.",
 	schedule_menu_placeholder: "Co chcesz zrobić?",
 	schedule_menu_choice_0: "Utwórz harmonogram",
 	schedule_menu_choice_1: "Usuń harmonogram",
@@ -3140,7 +3124,6 @@ export default {
 	antispam_manage_selectstring_preset_label: "Konfiguracje presetów",
 	antispan_bypassroles_embed_desc:
 		"Wszystkie poniższe role mogą omijać moduł antyspamowy",
-	antispam_manage_ignored_channels_label: "Ignorowane kanały",
 	antispam_ignorechannels_embed_desc:
 		"Wiadomości wysłane na dowolnym z poniższych kanałów omijają moduł antyspamowy",
 	header_h1_value: "Statystyki wiadomości użytkownika {author_username}",
@@ -3197,8 +3180,6 @@ export default {
 		"✅ Moduł Blogger został **włączony**. Kanały RSS będą monitorowane.",
 	blogger_config_status_disabled:
 		"❌ Moduł Blogger został **wyłączony**. Kanały RSS nie będą monitorowane.",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => Tytuł artykułu\n{articleAuthor} => Autor artykułu\n{articleLink} => Link do artykułu\n{blogName} => Nazwa bloga",
 	blogger_read_article: "Czytaj artykuł",
 	blogger_blog_add_invalid_channel:
 		"Nieprawidłowy typ kanału. Wybierz kanał tekstowy.",

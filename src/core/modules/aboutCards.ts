@@ -209,9 +209,9 @@ function card(
 	const { client, lang } = ctx;
 	const e = client.iHorizon_Emojis;
 	const icons: Record<AboutTab, string> = {
-		overview: e.AntiSpam_Home,
-		system: e.AntiSpam_Server,
-		latency: e.AntiSpam_Webhook,
+		overview: e.Home,
+		system: e.Server_Stats,
+		latency: e.Zap,
 		updates: e.News
 	};
 	return buildCard({
@@ -242,13 +242,9 @@ function card(
 		)
 		.addActionRowComponents(
 			new ActionRowBuilder<ButtonBuilder>().addComponents(
-				link(lang.about_btn_invite, inviteUrl(client), e.AntiSpam_Plus),
-				link(
-					lang.welcome_btn_dashboard,
-					DASHBOARD_URL,
-					e.AntiSpam_Home
-				),
-				link(lang.guild_create_btn_docs, DOCS_URL, e.AntiSpam_Docs),
+				link(lang.about_btn_invite, inviteUrl(client), e.Plus),
+				link(lang.welcome_btn_dashboard, DASHBOARD_URL, e.Home),
+				link(lang.guild_create_btn_docs, DOCS_URL, e.Documentation),
 				link(lang.guild_create_btn_support, SUPPORT_URL, e.Logo)
 			)
 		);
@@ -259,7 +255,7 @@ function overviewCard(ctx: AboutContext): ContainerBuilder {
 	const e = client.iHorizon_Emojis;
 	const fields: CardField[] = [
 		{
-			emoji: e.AntiSpam_Server,
+			emoji: e.Server_Stats,
 			label: lang.about_servers,
 			value: `**${count(ctx.stats.guilds)}**`
 		},
@@ -274,30 +270,30 @@ function overviewCard(ctx: AboutContext): ContainerBuilder {
 			value: count(ctx.stats.channels)
 		},
 		{
-			emoji: e.AntiSpam_Stats,
+			emoji: e.Stats,
 			label: lang.about_shards,
 			value: lang.about_shards_value
 				.replace("${shardCount}", String(ctx.shardCount))
 				.replace("${shardId}", String(ctx.shardId))
 		},
 		{
-			emoji: e.AntiSpam_Schedule,
+			emoji: e.Schedule,
 			label: lang.about_created,
 			value: `${time(CREATED_AT, "D")} (${time(CREATED_AT, "R")})`
 		},
 		{
-			emoji: e.AntiSpam_Crown,
+			emoji: e.Crown,
 			label: lang.about_creator,
 			value: client.creator?.toString() ?? ""
 		},
 		{
-			emoji: e.AntiSpam_Settings,
+			emoji: e.Gear,
 			label: lang.about_library,
 			value: `discord.js \`${client.version.djs}\` · Bun \`${Bun.version}\``
 		}
 	];
 	return card(ctx, "overview", fields, [
-		`${e.AntiSpam_Plus} ${lang.about_invite_text.replace("${botName}", ctx.botName)}`
+		`${e.Plus} ${lang.about_invite_text.replace("${botName}", ctx.botName)}`
 	]);
 }
 
@@ -330,7 +326,7 @@ async function systemCard(ctx: AboutContext): Promise<ContainerBuilder> {
 			? { emoji: e.Hoster, label: lang.about_hoster, value: hoster }
 			: undefined,
 		{
-			emoji: e.AntiSpam_Settings,
+			emoji: e.Gear,
 			label: lang.about_cpu,
 			value: cpu ? `${cpu} (${os.machine()})` : os.machine()
 		},
@@ -340,17 +336,17 @@ async function systemCard(ctx: AboutContext): Promise<ContainerBuilder> {
 			value: `${nice(memory.MemTotal - memory.MemAvailable)}/${nice(memory.MemTotal)}`
 		},
 		{
-			emoji: system?.emojis ?? e.AntiSpam_Settings,
+			emoji: system?.emojis ?? e.Gear,
 			label: lang.about_os,
 			value: await systemName()
 		},
 		{
-			emoji: e.AntiSpam_Timer,
+			emoji: e.Timer,
 			label: lang.about_machine_started,
 			value: time(new Date(now - os.uptime() * 1000), "R")
 		},
 		{
-			emoji: e.AntiSpam_Timer,
+			emoji: e.Timer,
 			label: lang.about_bot_started,
 			value: time(new Date(now - process.uptime() * 1000), "R")
 		},
@@ -379,12 +375,12 @@ function latencyCard(ctx: AboutContext): ContainerBuilder {
 		: null;
 	const fields: CardField[] = [
 		{
-			emoji: e.AntiSpam_Webhook,
+			emoji: e.Zap,
 			label: lang.about_latency_gateway,
 			value: latency ? ms(latency.gateway, lang) : loading
 		},
 		...HOSTS.map((h, i) => ({
-			emoji: e.AntiSpam_Link,
+			emoji: e.Link_Icon,
 			label: h.label,
 			value: latency ? ms(latency.hosts[i] ?? null, lang) : loading
 		})),
@@ -394,7 +390,7 @@ function latencyCard(ctx: AboutContext): ContainerBuilder {
 			value: latency ? ms(latency.website, lang) : loading
 		},
 		{
-			emoji: e.AntiSpam_Pointer,
+			emoji: e.Pointer,
 			label: lang.about_latency_average,
 			value: latency ? ms(average, lang) : loading
 		}
@@ -409,7 +405,7 @@ function latencyCard(ctx: AboutContext): ContainerBuilder {
 			new ButtonBuilder()
 				.setCustomId(ABOUT_ID.measure)
 				.setLabel(lang.about_latency_again)
-				.setEmoji(e.AntiSpam_Webhook)
+				.setEmoji(e.Zap)
 				.setStyle(ButtonStyle.Secondary)
 				.setDisabled(!latency)
 		)
@@ -422,7 +418,7 @@ function updatesCard(ctx: AboutContext): ContainerBuilder {
 	const v = client.version;
 	const fields: CardField[] = [
 		{
-			emoji: e.AntiSpam_Sparkles,
+			emoji: e.Sparkles,
 			label: lang.about_release,
 			value: `\`${v.version}\``
 		},
@@ -431,11 +427,7 @@ function updatesCard(ctx: AboutContext): ContainerBuilder {
 			label: lang.about_commit,
 			value: `[\`${v.short_commit_hex}\`](${v.git_commit_url})`
 		},
-		{
-			emoji: e.AntiSpam_Pages,
-			label: lang.about_branch,
-			value: `\`${v.env}\``
-		}
+		{ emoji: e.Pages, label: lang.about_branch, value: `\`${v.env}\`` }
 	];
 	const container = card(ctx, "updates", fields, [lang.about_updates_text]);
 	container.addActionRowComponents(
@@ -444,9 +436,9 @@ function updatesCard(ctx: AboutContext): ContainerBuilder {
 			link(
 				lang.about_btn_releases,
 				`${v.git_remote}/-/releases/${v.version}`,
-				e.AntiSpam_Sparkles
+				e.Sparkles
 			),
-			link(lang.about_btn_commit, v.git_commit_url, e.AntiSpam_Link)
+			link(lang.about_btn_commit, v.git_commit_url, e.Link_Icon)
 		)
 	);
 	const actions: ButtonBuilder[] = [];
@@ -455,7 +447,7 @@ function updatesCard(ctx: AboutContext): ContainerBuilder {
 			new ButtonBuilder()
 				.setCustomId(ABOUT_ID.changelog)
 				.setLabel(lang.about_btn_changelog)
-				.setEmoji(e.AntiSpam_Paper)
+				.setEmoji(e.Paper)
 				.setStyle(ButtonStyle.Secondary)
 		);
 	}

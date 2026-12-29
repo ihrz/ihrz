@@ -69,7 +69,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"success",
-					`${client.iHorizon_Emojis.AntiSpam_Check} ${lang.economy_disable_set_enable.replace(
+					`${client.iHorizon_Emojis.Yes} ${lang.economy_disable_set_enable.replace(
 						"${authorId}",
 						interaction.member.user.id
 					)}`
@@ -102,7 +102,7 @@ export const subCommand: SubCommand = {
 				interaction,
 				client.modules.uiCard.notice(
 					"success",
-					`${client.iHorizon_Emojis.AntiSpam_Check} ${lang.economy_disable_set_disable.replace(
+					`${client.iHorizon_Emojis.Yes} ${lang.economy_disable_set_disable.replace(
 						"${authorId}",
 						interaction.member.user.id
 					)}`

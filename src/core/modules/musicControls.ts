@@ -321,7 +321,7 @@ export async function skipMusic(
 							lang.event_mp_playerSkip
 								.replace(
 									"${emoji_Music_Icon}",
-									client.iHorizon_Emojis.AntiSpam_Music
+									client.iHorizon_Emojis.Music_Icon
 								)
 								.replace("${trackTitle}", oldName)
 						)

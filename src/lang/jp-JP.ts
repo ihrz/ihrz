@@ -740,6 +740,7 @@ export default {
 	andru_message:
 		'Andruはコラボレーターであり開発者です。"何でも屋"として、マーケティング、コミュニティを管理しています...',
 
+
 	// /Irisweb
 	irisweb_message:
 		"😼ナヤウェブは私の2番目の開発者/貢献者 , ナヤウェブ x キサケイ ❤️",
@@ -3413,24 +3414,6 @@ export default {
 	security_channel_command_work:
 		"${author} さん、セキュリティモジュールのチャンネルを ${channel} に設定しました！",
 
-	// /security captcha-mode
-	security_captcha_mode_channel:
-		"${author} さん、CAPTCHAは認証チャンネルに投稿され、全員に表示されるようになりました。",
-	security_captcha_mode_thread:
-		"${author} さん、新規メンバーごとに ${channel} のプライベートスレッドでCAPTCHAが表示され、成功または失敗すると削除されるようになりました。",
-	security_captcha_mode_no_channel:
-		"先に `/security channel` で認証チャンネルを選んでください。",
-	security_captcha_mode_bot_missing_perms:
-		"${channel} でプライベートスレッドを開けません。権限 ${permissions} が不足しています。",
-	security_captcha_mode_members_missing_perms:
-		"新規メンバーはまだ回答できません。${channel} で権限 ${permissions} が不足しています。",
-
-	// /security captcha-timeout
-	security_captcha_timeout_set:
-		"${author}、新規メンバーはキャプチャを解くのに ${seconds} 秒使えるようになりました。",
-	security_captcha_timeout_invalid:
-		"キャプチャの秒数を 30〜600 の範囲で選んでください。",
-
 	// スケジュールコマンド
 	// /schedule
 
@@ -3787,7 +3770,6 @@ export default {
 		"以下のすべてのロールはアンチスパムモジュールをバイパスできます",
 
 	// /antispam bypass-roles
-	antispam_manage_ignored_channels_label: "無視するチャンネル",
 	antispam_ignorechannels_embed_desc:
 		"以下のチャネルのいずれかに送信されたすべてのメッセージは、アンチスパムモジュールをバイパスできます。",
 
@@ -3879,8 +3861,6 @@ export default {
 		"✅ ブロガーモジュールが**有効化**されました。RSSフィードが監視されます。",
 	blogger_config_status_disabled:
 		"❌ ブロガーモジュールが**無効化**されました。RSSフィードは監視されません。",
-	blogger_config_message_helpEmbed_desc:
-		"{articleTitle} => 記事のタイトル\n{articleAuthor} => 記事の著者\n{articleLink} => 記事のリンク\n{blogName} => ブログの名前",
 	blogger_read_article: "記事を読む",
 	blogger_blog_add_invalid_channel:
 		"無効なチャンネルタイプです。テキストチャンネルを選択してください。",

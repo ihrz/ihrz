@@ -115,13 +115,13 @@ export function suggestionComponents(
 		new ButtonBuilder()
 			.setCustomId(`suggestion-vote%up%${code}`)
 			.setStyle(ButtonStyle.Secondary)
-			.setEmoji(client.iHorizon_Emojis.AntiSpam_Check)
+			.setEmoji(client.iHorizon_Emojis.Yes)
 			.setLabel(votes.filter((vote) => vote === "up").length.toString())
 			.setDisabled(closed),
 		new ButtonBuilder()
 			.setCustomId(`suggestion-vote%down%${code}`)
 			.setStyle(ButtonStyle.Secondary)
-			.setEmoji(client.iHorizon_Emojis.AntiSpam_Cross)
+			.setEmoji(client.iHorizon_Emojis.No)
 			.setLabel(votes.filter((vote) => vote === "down").length.toString())
 			.setDisabled(closed)
 	);

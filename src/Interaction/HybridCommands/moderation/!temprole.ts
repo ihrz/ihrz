@@ -86,7 +86,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.temprole_i_dont_have_permission.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -99,10 +99,7 @@ export const subCommand: SubCommand = {
 		) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.temprole_tomute_highest_role_or_same
-					.replace(
-						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
-					)
+					.replace("${emoji_No}", client.iHorizon_Emojis.No)
 					.replace("${tomute}", memberToAdd.toString())
 			});
 			return;
@@ -116,7 +113,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.temprole_i_dont_have_permission.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -132,7 +129,7 @@ export const subCommand: SubCommand = {
 			);
 		if (refusedReason) {
 			await client.func.method.interactionSend(interaction, {
-				content: `${client.iHorizon_Emojis.AntiSpam_Cross} ${refusedReason}`
+				content: `${client.iHorizon_Emojis.Stop} ${refusedReason}`
 			});
 			return;
 		}
@@ -145,10 +142,7 @@ export const subCommand: SubCommand = {
 		) {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.temprole_tomute_highest_role_or_same
-					.replace(
-						"${emoji_No}",
-						client.iHorizon_Emojis.AntiSpam_Cross
-					)
+					.replace("${emoji_No}", client.iHorizon_Emojis.No)
 					.replace("${tomute}", memberToAdd.toString())
 			});
 			return;
@@ -179,37 +173,37 @@ export const subCommand: SubCommand = {
 			interaction,
 			client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.success,
-				emoji: e.AntiSpam_Roles,
+				emoji: e.Ticket_Role,
 				title: lang.temprole_card_title,
 				thumbnail: memberToAdd.displayAvatarURL({ size: 128 }),
 				fields: [
 					{
-						emoji: e.AntiSpam_Member,
+						emoji: e.Ticket_User,
 						label: lang.utils_label_member,
 						value: `${memberToAdd} (\`${memberToAdd.id}\`)`
 					},
 					{
-						emoji: e.AntiSpam_Roles,
+						emoji: e.Ticket_Role,
 						label: lang.utils_label_role,
 						value: roleToAdd.toString()
 					},
 					{
-						emoji: e.AntiSpam_Shield,
+						emoji: e.Security,
 						label: lang.mod_label_moderator,
 						value: interaction.member.toString()
 					},
 					{
-						emoji: e.AntiSpam_Timer,
+						emoji: e.Timer,
 						label: lang.mod_label_duration,
 						value: roletimeString
 					},
 					{
-						emoji: e.AntiSpam_Schedule,
+						emoji: e.Schedule,
 						label: lang.mod_label_ends,
 						value: `<t:${Math.floor((Date.now() + roletimeMS) / 1000)}:R>`
 					},
 					{
-						emoji: e.AntiSpam_Paper,
+						emoji: e.Paper,
 						label: lang.var_reason,
 						value: reason || lang.var_no_set
 					}
@@ -218,7 +212,7 @@ export const subCommand: SubCommand = {
 					overflow
 						? lang.temprole_tomute_max_time_passed.replace(
 								"${emoji_VC_OpenChat}",
-								e.AntiSpam_Chat
+								e.VC_OpenChat
 							)
 						: null
 				],

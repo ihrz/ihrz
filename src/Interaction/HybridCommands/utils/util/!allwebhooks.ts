@@ -86,7 +86,7 @@ export const subCommand: SubCommand = {
 
 			const container = client.modules.uiCard.buildCard({
 				accent: client.modules.uiCard.ACCENT.info,
-				emoji: e.AntiSpam_Link,
+				emoji: e.Link_Icon,
 				title: lang.util_allwebhooks_embed_title,
 				description: `-# ${lang.allwebhooks_card_count.replace("${count}", String(webhookArray.length))}`,
 				blocks: [list],
@@ -116,7 +116,7 @@ export const subCommand: SubCommand = {
 			row.addComponents(
 				new ButtonBuilder()
 					.setCustomId(ID.delete)
-					.setEmoji(e.AntiSpam_Trash)
+					.setEmoji(e.Ticket_Trash)
 					.setLabel(lang.allwebhooks_button_delete)
 					.setStyle(ButtonStyle.Danger)
 					.setDisabled(disabled)
@@ -177,7 +177,7 @@ export const subCommand: SubCommand = {
 						components: [
 							client.modules.uiCard.notice(
 								"success",
-								`${e.AntiSpam_Check} ${lang.util_allwebhooks_deleted.replace("${u}", String(u))}`
+								`${e.Yes} ${lang.util_allwebhooks_deleted.replace("${u}", String(u))}`
 							)
 						]
 					})

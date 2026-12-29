@@ -48,7 +48,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_rolelimit_bad_opt.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -61,10 +61,7 @@ export const subCommand: SubCommand = {
 
 		await client.func.method.interactionSend(interaction, {
 			content: lang.util_rolelimit_good
-				.replaceAll(
-					"${emoji_Crown}",
-					client.iHorizon_Emojis.AntiSpam_Crown
-				)
+				.replaceAll("${emoji_Crown}", client.iHorizon_Emojis.Crown)
 				.replaceAll("${role}", role.toString())
 				.replaceAll("${limit_count}", String(limit_count))
 		});

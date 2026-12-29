@@ -53,7 +53,7 @@ export const subCommand: SubCommand = {
 			await client.func.method.interactionSend(interaction, {
 				content: lang.util_lockname_not_in_guild.replace(
 					"${emoji_No}",
-					client.iHorizon_Emojis.AntiSpam_Cross
+					client.iHorizon_Emojis.No
 				)
 			});
 			return;
@@ -78,10 +78,7 @@ export const subCommand: SubCommand = {
 						: (result.reason === "already_locked"
 								? lang.util_lockname_already_locked
 								: lang.util_lockname_not_manageable
-							).replace(
-								"${emoji_No}",
-								client.iHorizon_Emojis.AntiSpam_Cross
-							)
+							).replace("${emoji_No}", client.iHorizon_Emojis.No)
 			});
 			return;
 		}
@@ -98,17 +95,11 @@ export const subCommand: SubCommand = {
 			interaction,
 			lockedNick
 				? lang.util_lockname_success
-						.replace(
-							"${emoji_Yes}",
-							client.iHorizon_Emojis.AntiSpam_Check
-						)
+						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 						.replace("${member}", targetMember.toString())
 						.replace("${nick}", lockedNick)
 				: lang.util_lockname_success_reset
-						.replace(
-							"${emoji_Yes}",
-							client.iHorizon_Emojis.AntiSpam_Check
-						)
+						.replace("${emoji_Yes}", client.iHorizon_Emojis.Yes)
 						.replace("${member}", targetMember.toString())
 		);
 

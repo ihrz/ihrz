@@ -102,7 +102,7 @@ export const subCommand: SubCommand = {
 				.setAccentColor(PANEL_ACCENT)
 				.addTextDisplayComponents(
 					new TextDisplayBuilder().setContent(
-						`## ${emojis.AntiSpam_Party} ${lang.gw_config_title}\n${lang.gw_config_desc}`
+						`## ${emojis.Rainbow_Tada} ${lang.gw_config_title}\n${lang.gw_config_desc}`
 					)
 				)
 				.addSeparatorComponents(new SeparatorBuilder());
@@ -135,8 +135,8 @@ export const subCommand: SubCommand = {
 					.addTextDisplayComponents(
 						new TextDisplayBuilder().setContent(
 							[
-								`${emojis.AntiSpam_Timer} **${lang.gw_config_running}** : ${code(draft.runningEmbedId)}`,
-								`${emojis.AntiSpam_Crown} **${lang.gw_config_ended}** : ${code(draft.endedEmbedId)}`,
+								`${emojis.Timer} **${lang.gw_config_running}** : ${code(draft.runningEmbedId)}`,
+								`${emojis.Crown} **${lang.gw_config_ended}** : ${code(draft.endedEmbedId)}`,
 								...(draft.runningEmbedId || draft.endedEmbedId
 									? []
 									: [`-# ${lang.gw_config_no_embed_hint}`])
