@@ -154,7 +154,7 @@ Click a category to see what it includes.
 <summary><b>📢 Content Notifications</b></summary>
 
 - **Multi-Platform Support**: Track YouTube channels, Twitch and Kick streamers, Bluesky and Mastodon accounts, and blogs (Blogger)
-- **Custom Notifications**: Set custom messages for new content alerts
+- **Custom Notifications**: Set custom messages for new content alerts — including a dedicated one for new blog articles (`/blogger message`)
 - **Channel Routing**: One channel for everything, or one per account
 - **Author Management**: Add, remove, and list followed content creators
 
