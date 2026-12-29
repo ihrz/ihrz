@@ -3940,6 +3940,8 @@ export default {
 		"✅ Il modulo Blogger è stato **abilitato**. I feed RSS verranno monitorati.",
 	blogger_config_status_disabled:
 		"❌ Il modulo Blogger è stato **disabilitato**. I feed RSS non verranno monitorati.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => Il titolo dell'articolo\n{articleAuthor} => L'autore dell'articolo\n{articleLink} => Il link dell'articolo\n{blogName} => Il nome del blog",
 	blogger_read_article: "Leggi articolo",
 	blogger_blog_add_invalid_channel:
 		"Tipo di canale non valido. Seleziona un canale di testo.",

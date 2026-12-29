@@ -3865,6 +3865,8 @@ export default {
 		"✅ Модуль Blogger **включён**. RSS-ленты будут отслеживаться.",
 	blogger_config_status_disabled:
 		"❌ Модуль Blogger **отключён**. RSS-ленты не будут отслеживаться.",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => Название статьи\n{articleAuthor} => Автор статьи\n{articleLink} => Ссылка на статью\n{blogName} => Название блога",
 	blogger_read_article: "Читать статью",
 	blogger_blog_add_invalid_channel:
 		"Недопустимый тип канала. Пожалуйста, выберите текстовый канал.",

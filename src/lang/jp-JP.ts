@@ -3861,6 +3861,8 @@ export default {
 		"✅ ブロガーモジュールが**有効化**されました。RSSフィードが監視されます。",
 	blogger_config_status_disabled:
 		"❌ ブロガーモジュールが**無効化**されました。RSSフィードは監視されません。",
+	blogger_config_message_helpEmbed_desc:
+		"{articleTitle} => 記事のタイトル\n{articleAuthor} => 記事の著者\n{articleLink} => 記事のリンク\n{blogName} => ブログの名前",
 	blogger_read_article: "記事を読む",
 	blogger_blog_add_invalid_channel:
 		"無効なチャンネルタイプです。テキストチャンネルを選択してください。",

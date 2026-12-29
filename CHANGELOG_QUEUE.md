@@ -795,6 +795,7 @@ iHorizon is now available in **Korean (한국어)**: every bot message, and ever
 - **Prefix commands**: a role typed by name is found even with other upper or lower case, spaces typed as `_` or `-`, decorations around it, or a small typo (when only one role is that close)
 - **Message logs**: an edited message is shown as a coloured diff of what changed, with a little context around it, instead of the whole text twice
 - **Notifier**: missing Twitch keys no longer stop the other platforms (YouTube kept silent too), and a post can no longer be announced again on every check
+- **Blogger**: `/blogger config message` sets your own message for new articles, with the title, author, link and blog name where you want them
 - **Startup**: the logo emojis are no longer re-uploaded on every start
 - **Self-hosting**: `.env.example` has `KICK_CLIENT_ID` and `KICK_CLIENT_SECRET` for the Kick notifier (an app from Kick's developer settings); Bluesky and Mastodon need no key
 - **Developers**: the whole codebase passes ESLint (real types instead of `any`, dead code removed, same behaviour), and a pre-commit hook regenerates `src/exports` on every commit (enabled by `bun test` or `bun run hooks`); a test fails if they are stale. `instanceof` is no longer used anywhere (an ESLint rule forbids it): hybrid commands read their arguments through the `options()` resolver and their author with `authorOf()`, and everything else uses shape checks (`core/functions/typeGuards.ts`), which also work with test doubles and a second copy of discord.js
