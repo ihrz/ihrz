@@ -116,6 +116,7 @@ export async function main(client: Client) {
 	client.kdenlive = new KdenLive();
 	client.selectmenu = new Collection<string, SelectMenuComponentHandler>();
 	client.buttons = new Collection<string, ButtonComponentHandler>();
+	client.eventRegistry = new Map();
 	client.func = {} as Client_Functions;
 	client.modules = {} as Client_Modules;
 	client.svgfiles = {};

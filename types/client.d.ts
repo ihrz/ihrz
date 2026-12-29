@@ -83,6 +83,18 @@ export type SelectMenuComponentHandler = (
 	interaction: AnySelectMenuInteraction
 ) => unknown;
 
+/**
+ * One bound event listener, remembered so a hot-reload can detach the exact
+ * function (client.off / client.rest.off) before binding the fresh module.
+ * Keyed in `Client.eventRegistry` by the event file's path in the generated
+ * manifest (e.g. "client/ready.ts"), one listener per file.
+ */
+export interface LoadedEventListener {
+	name: string;
+	rest: boolean;
+	listener: (...args: unknown[]) => Promise<unknown>;
+}
+
 declare module "discord.js" {
 	export interface Client {
 		func: Client_Functions;
@@ -96,6 +108,13 @@ declare module "discord.js" {
 		vanityInvites: Collection<Snowflake, VanityInviteData | null>;
 		buttons: Collection<string, ButtonComponentHandler>;
 		selectmenu: Collection<string, SelectMenuComponentHandler>;
+		/**
+		 * Every event listener bound by `loadEvent`, keyed by the event file's
+		 * manifest path. Keeps the exact bound function so a hot-reload can
+		 * detach it before binding the fresh module (`reloadEvent`), which a
+		 * plain re-run of the loader could not do (it would double-fire).
+		 */
+		eventRegistry: Map<string, LoadedEventListener>;
 		db: UnifiedDatabase;
 		applicationsCommands: Collection<string, AnotherCommand>;
 		iHorizon_Emojis: typeof emojis;
