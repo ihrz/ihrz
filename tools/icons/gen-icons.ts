@@ -32,9 +32,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 const GLYPHS = `${import.meta.dir}/glyphs`;
 const OUT = `${import.meta.dir}/../../src/assets/emojis`;
 
-// Brand accent (pink gradient, top-light → deep).
-const TOP = "#FF8FD4";
-const BOTTOM = "#D6248A";
+// iHorizon brand gradient (purple → magenta), taken from the bot's branded
+// SVGs (e.g. src/assets/svg/infrastructureStatus.svg chartLine). Darker and
+// richer than the old flat pink, so white glyphs stay legible.
+const TOP = "#8b5cf6";
+const BOTTOM = "#ff40c4";
 
 // Emoji name (without the iHorizon_ prefix the loader strips) → Lucide glyph.
 const ICONS: Record<string, string> = {
@@ -137,7 +139,10 @@ function badge(inner: string): string {
     <stop offset="0" stop-color="${TOP}"/><stop offset="1" stop-color="${BOTTOM}"/>
   </linearGradient></defs>
   <rect x="6" y="6" width="116" height="116" rx="32" fill="url(#bg)"/>
-  <g transform="translate(34,34) scale(2.5)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</g>
+  <g transform="translate(31,31) scale(2.75)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#17082b" stroke-opacity="0.4" stroke-width="3.9">${inner}</g>
+    <g stroke="#ffffff" stroke-width="2.9">${inner}</g>
+  </g>
 </svg>`;
 }
 
