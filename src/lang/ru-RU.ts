@@ -3428,6 +3428,12 @@ export default {
 	security_captcha_mode_members_missing_perms:
 		"Новые участники пока не смогут ответить: им не хватает ${permissions} в ${channel}.",
 
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}, у новых участников теперь есть ${seconds} секунд на решение капчи.",
+	security_captcha_timeout_invalid:
+		"Выберите, сколько секунд длится капча, от 30 до 600.",
+
 	// Команда расписания
 	// /schedule
 

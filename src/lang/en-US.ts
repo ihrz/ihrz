@@ -3395,6 +3395,12 @@ const enUS = {
 	security_captcha_mode_members_missing_perms:
 		"New members won't be able to answer yet: they are missing ${permissions} in ${channel}.",
 
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}, new members now have ${seconds} seconds to solve their captcha.",
+	security_captcha_timeout_invalid:
+		"Choose how many seconds the captcha lasts, between 30 and 600.",
+
 	// Schedule Command
 	// /schedule
 

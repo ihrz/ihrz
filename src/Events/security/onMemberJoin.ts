@@ -113,7 +113,26 @@ async function openCaptchaThread(
 }
 
 const MAX_ATTEMPTS = 3;
-const COLLECTOR_TIMEOUT_MS = CAPTCHA_TIMEOUT_MS; // 2 min 30 s
+
+/** `/security captcha-timeout` bounds; the per-join value is clamped here too. */
+const MIN_CAPTCHA_SECONDS = 30;
+const MAX_CAPTCHA_SECONDS = 600;
+
+/**
+ * How long this member has to solve the captcha, in ms. The configured value
+ * (`SecuritySchema.captchaTimeout`, seconds) is clamped to 30..600; anything
+ * unset or out of shape falls back to the default (`CAPTCHA_TIMEOUT_MS`, 150 s).
+ */
+function captchaTimeoutMs(seconds: unknown): number {
+	if (typeof seconds !== "number" || !Number.isFinite(seconds)) {
+		return CAPTCHA_TIMEOUT_MS;
+	}
+	const clamped = Math.min(
+		MAX_CAPTCHA_SECONDS,
+		Math.max(MIN_CAPTCHA_SECONDS, Math.round(seconds))
+	);
+	return clamped * 1000;
+}
 
 export const event: BotEvent = {
 	name: "guildMemberAdd",
@@ -142,7 +161,8 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 	const data = await client.func.getLanguageData(member.guild.id);
 	const channel = member.guild.channels.cache.get(baseData?.channel);
 	if (!channel) return;
-	markCaptchaPending(member);
+	const collectorTimeoutMs = captchaTimeoutMs(baseData?.captchaTimeout);
+	markCaptchaPending(member, collectorTimeoutMs);
 	await givePendingRole(client, member, baseData?.role2);
 	const { code, image } = await captcha();
 	// Opened before the countdown starts: it may wait for a rate limit.
@@ -151,7 +171,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			? await openCaptchaThread(client, channel, member)
 			: null;
 	const joinedTimestamp = member.joinedTimestamp;
-	const expiresAt = Math.floor((Date.now() + COLLECTOR_TIMEOUT_MS) / 1000);
+	const expiresAt = Math.floor((Date.now() + collectorTimeoutMs) / 1000);
 
 	const buildContent = (attemptsLeft: number) =>
 		[
@@ -193,7 +213,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 		msg.channel as GuildTextBasedChannel
 	).createMessageCollector({
 		filter: (m: Message) => m.author.id === member.id,
-		time: COLLECTOR_TIMEOUT_MS
+		time: collectorTimeoutMs
 	});
 
 	collector.on("collect", async (m: Message) => {

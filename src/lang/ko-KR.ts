@@ -3294,6 +3294,12 @@ export default {
 	security_captcha_mode_members_missing_perms:
 		"새 멤버가 아직 답할 수 없어요. ${channel}에서 ${permissions} 권한이 없어요.",
 
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}, 이제 새 멤버는 캡차를 푸는 데 ${seconds}초가 주어져요.",
+	security_captcha_timeout_invalid:
+		"캡차 시간을 30~600초 사이로 선택하세요.",
+
 	// Schedule Command
 	// /schedule
 

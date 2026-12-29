@@ -48,7 +48,10 @@ export const GATE_GRACE_MS = 1_500;
 /** Longest wait for a gate still checking (bot blocker reads the audit log). */
 export const HOLD_CAP_MS = 10_000;
 
-/** A pending arrival (captcha) is forgotten after this. */
+/**
+ * A pending arrival (captcha) is forgotten after this by default; a captcha
+ * timeout longer than the default extends it per member (`markCaptchaPending`).
+ */
 export const ARRIVAL_TTL_MS = CAPTCHA_TIMEOUT_MS + 60_000;
 
 /** A rejection is remembered this long (its leave event comes right after). */
@@ -197,11 +200,21 @@ export function isRejected(member: GuildMember): boolean {
 	return sameMembership(entry.joined, joinedOf(member));
 }
 
-/** The captcha is posted for this member: the welcome side waits for it. */
-export function markCaptchaPending(member: GuildMember): void {
+/**
+ * The captcha is posted for this member: the welcome side waits for it. The
+ * arrival is kept at least as long as the captcha window plus a minute, so a
+ * timeout longer than the default (`/security captcha-timeout`) never expires
+ * the parked welcome before the member solves it.
+ */
+export function markCaptchaPending(
+	member: GuildMember,
+	captchaTimeoutMs: number = CAPTCHA_TIMEOUT_MS
+): void {
 	beginArrival(member);
 	const entry = arrivals.get(keyOf(member))!;
 	if (entry.state === "waiting") entry.state = "captcha";
+	const until = Date.now() + captchaTimeoutMs + 60_000;
+	if (until > entry.expires) entry.expires = until;
 }
 
 /** The captcha could not be posted after all: welcome as if it were off. */

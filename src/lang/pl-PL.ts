@@ -2865,6 +2865,12 @@ export default {
 		"Nie mogę otwierać prywatnych wątków na ${channel}: brakuje mi tam ${permissions}.",
 	security_captcha_mode_members_missing_perms:
 		"Nowi członkowie nie będą jeszcze mogli odpowiedzieć: brakuje im ${permissions} na ${channel}.",
+
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}, nowi członkowie mają teraz ${seconds} sekund na rozwiązanie captchy.",
+	security_captcha_timeout_invalid:
+		"Wybierz, ile sekund trwa captcha, od 30 do 600.",
 	schedule_menu_placeholder: "Co chcesz zrobić?",
 	schedule_menu_choice_0: "Utwórz harmonogram",
 	schedule_menu_choice_1: "Usuń harmonogram",

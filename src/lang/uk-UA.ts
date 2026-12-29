@@ -2850,6 +2850,12 @@ export default {
 		"Я не можу відкривати приватні гілки в ${channel}: мені там бракує ${permissions}.",
 	security_captcha_mode_members_missing_perms:
 		"Нові учасники поки не зможуть відповісти: їм бракує ${permissions} у ${channel}.",
+
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}, нові учасники тепер мають ${seconds} секунд на розв'язання капчі.",
+	security_captcha_timeout_invalid:
+		"Виберіть, скільки секунд триває капча, від 30 до 600.",
 	schedule_menu_placeholder: "Що ви хочете зробити?",
 	schedule_menu_choice_0: "Створити розклад",
 	schedule_menu_choice_1: "Видалити розклад",

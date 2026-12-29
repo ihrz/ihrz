@@ -3253,6 +3253,12 @@ export default {
 	security_captcha_mode_members_missing_perms:
 		"لن يتمكن الأعضاء الجدد من الرد بعد: تنقصهم ${permissions} في ${channel}.",
 
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}، أصبح لدى الأعضاء الجدد الآن ${seconds} ثانية لحل الكابتشا.",
+	security_captcha_timeout_invalid:
+		"اختر عدد الثواني التي يستمر فيها الكابتشا، بين 30 و600.",
+
 	// Schedule Command
 	// /schedule
 

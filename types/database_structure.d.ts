@@ -288,6 +288,8 @@ export namespace DatabaseStructure {
 		role2?: string;
 		/** Where each captcha is posted: `channel` (default) or a private thread per member. */
 		captchaType?: "channel" | "thread";
+		/** How long (seconds) a new member has to solve the captcha: 30..600, absent = 150. */
+		captchaTimeout?: number;
 	}
 
 	export interface ConfessionSchema {

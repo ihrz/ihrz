@@ -3491,6 +3491,12 @@ export default {
 	security_captcha_mode_members_missing_perms:
 		"I nuovi membri non potranno ancora rispondere: manca loro ${permissions} in ${channel}.",
 
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}, i nuovi membri ora hanno ${seconds} secondi per risolvere il loro captcha.",
+	security_captcha_timeout_invalid:
+		"Scegli quanti secondi dura il captcha, tra 30 e 600.",
+
 	// Comando di Pianificazione
 	// /pianifica
 

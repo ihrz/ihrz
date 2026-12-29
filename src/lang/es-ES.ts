@@ -3500,6 +3500,12 @@ export default {
 	security_captcha_mode_members_missing_perms:
 		"Los nuevos miembros aún no podrán responder: les falta ${permissions} en ${channel}.",
 
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}, los nuevos miembros ahora tienen ${seconds} segundos para resolver su captcha.",
+	security_captcha_timeout_invalid:
+		"Elige cuántos segundos dura el captcha, entre 30 y 600.",
+
 	// Comando de Programación
 	// /programar
 

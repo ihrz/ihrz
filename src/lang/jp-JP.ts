@@ -3425,6 +3425,12 @@ export default {
 	security_captcha_mode_members_missing_perms:
 		"新規メンバーはまだ回答できません。${channel} で権限 ${permissions} が不足しています。",
 
+	// /security captcha-timeout
+	security_captcha_timeout_set:
+		"${author}、新規メンバーはキャプチャを解くのに ${seconds} 秒使えるようになりました。",
+	security_captcha_timeout_invalid:
+		"キャプチャの秒数を 30〜600 の範囲で選んでください。",
+
 	// スケジュールコマンド
 	// /schedule
 
