@@ -49,6 +49,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ## ✨ Petits ajouts
 
+- **Couper l'assistant IA par serveur** — `/guildconfig ai-assistant disable` (Administrateur) empêche iHorizon de répondre aux mentions `@iHorizon` sur votre serveur ; `enable` le réactive. Activé par défaut
 - **Nouveaux alias de commandes** — `+roleadd` et `+roledel` lancent désormais `/utils addrole` et `/utils delrole`, en plus des `+addrole` / `+delrole` existants
 - **`/antispam`** est maintenant **une seule commande** — un panneau **Components V2** unique avec tout : les réglages anti-spam et les presets **plus les rôles de contournement et les salons ignorés**, au lieu des anciennes sous-commandes `manage` / `bypass-roles` / `ignore-channels`
 - **AuthRestore** — le bouton **Vérifier** passe désormais par une page d'iHorizon avant Discord : l'écran d'autorisation de Discord est **toujours affiché**, et une vérification ne compte que dans le navigateur qui l'a lancée. Un lien copié ou fabriqué ne peut plus faire rejoindre un serveur à quelqu'un sans qu'il voie ce qu'il accepte. Les boutons déjà publiés continuent de marcher et passent au nouveau lien

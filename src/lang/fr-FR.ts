@@ -22,6 +22,9 @@
 import type { LanguageData } from "../../types/languageData.js";
 
 export default {
+	// /guildconfig ai-assistant
+	guildconfig_ai_assistant_enabled: "L'assistant IA d'iHorizon est désormais activé sur ce serveur.",
+	guildconfig_ai_assistant_disabled: "L'assistant IA d'iHorizon est désormais désactivé sur ce serveur — il ne répondra plus aux mentions.",
 	// Basic language file for iHorizon Discord Bot
 	// fr-FR: French
 

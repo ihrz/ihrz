@@ -22,6 +22,9 @@
 import type { LanguageData } from "../../types/languageData.js";
 
 export default {
+	// /guildconfig ai-assistant
+	guildconfig_ai_assistant_enabled: "ИИ-ассистент iHorizon теперь включён на этом сервере.",
+	guildconfig_ai_assistant_disabled: "ИИ-ассистент iHorizon теперь выключен на этом сервере — он больше не будет отвечать на упоминания.",
 	// Основной языковой файл для бота Discord iHorizon
 	// ru-RU: Русский
 

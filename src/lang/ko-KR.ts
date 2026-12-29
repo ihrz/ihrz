@@ -22,6 +22,9 @@
 import type { LanguageData } from "../../types/languageData.js";
 
 export default {
+	// /guildconfig ai-assistant
+	guildconfig_ai_assistant_enabled: "iHorizon의 AI 어시스턴트가 이 서버에서 켜졌어요.",
+	guildconfig_ai_assistant_disabled: "iHorizon의 AI 어시스턴트가 이 서버에서 꺼졌어요. 이제 멘션에 응답하지 않아요.",
 	// Basic language file for iHorizon Discord Bot
 	// ko-KR: Korean
 

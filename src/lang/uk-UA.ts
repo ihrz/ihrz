@@ -22,6 +22,9 @@
 import type { LanguageData } from "../../types/languageData.js";
 
 export default {
+	// /guildconfig ai-assistant
+	guildconfig_ai_assistant_enabled: "ШІ-асистент iHorizon тепер увімкнено на цьому сервері.",
+	guildconfig_ai_assistant_disabled: "ШІ-асистент iHorizon тепер вимкнено на цьому сервері — він більше не відповідатиме на згадки.",
 	// Basic language file for iHorizon Discord Bot
 	// uk-UA: Ukrainian
 	var_member: "Учасники",

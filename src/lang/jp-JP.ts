@@ -22,6 +22,9 @@
 import type { LanguageData } from "../../types/languageData.js";
 
 export default {
+	// /guildconfig ai-assistant
+	guildconfig_ai_assistant_enabled: "iHorizon の AI アシスタントがこのサーバーで有効になりました。",
+	guildconfig_ai_assistant_disabled: "iHorizon の AI アシスタントがこのサーバーで無効になりました。メンションに応答しなくなります。",
 	// Basic language file for iHorizon Discord Bot
 	// jp-JP: Japanesse
 

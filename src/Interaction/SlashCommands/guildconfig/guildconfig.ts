@@ -67,6 +67,90 @@ export const command: Command = {
 			permission: PermissionFlagsBits.Administrator
 		},
 		{
+			name: "ai-assistant",
+
+			description:
+				"Enable or disable the @iHorizon AI assistant on this server",
+			description_localizations: {
+				fr: "Activer ou désactiver l'assistant IA @iHorizon sur ce serveur",
+				ja: "このサーバーで @iHorizon AIアシスタントを有効/無効にします",
+				ru: "Включить или выключить ИИ-ассистента @iHorizon на этом сервере",
+				"es-ES":
+					"Activa o desactiva el asistente de IA @iHorizon en este servidor",
+				ko: "이 서버에서 @iHorizon AI 어시스턴트를 켜거나 꺼요",
+				uk: "Увімкнути або вимкнути ШІ-асистента @iHorizon на цьому сервері",
+				de: "Aktiviere oder deaktiviere den @iHorizon-KI-Assistenten auf diesem Server",
+				it: "Attiva o disattiva l'assistente IA @iHorizon in questo server",
+				"pt-BR":
+					"Ative ou desative o assistente de IA @iHorizon neste servidor",
+				pl: "Włącz lub wyłącz asystenta AI @iHorizon na tym serwerze"
+			},
+
+			options: [
+				{
+					name: "state",
+
+					description: "Enable or disable the assistant",
+					description_localizations: {
+						fr: "Activer ou désactiver l'assistant",
+						ja: "アシスタントを有効/無効にする",
+						ru: "Включить или выключить ассистента",
+						"es-ES": "Activar o desactivar el asistente",
+						ko: "어시스턴트를 켜거나 꺼요",
+						uk: "Увімкнути або вимкнути асистента",
+						de: "Assistenten aktivieren oder deaktivieren",
+						it: "Attiva o disattiva l'assistente",
+						"pt-BR": "Ativar ou desativar o assistente",
+						pl: "Włącz lub wyłącz asystenta"
+					},
+
+					choices: [
+						{
+							name: "Enable",
+							name_localizations: {
+								fr: "Activer",
+								ja: "有効化",
+								ru: "Включить",
+								"es-ES": "Activar",
+								ko: "켜기",
+								uk: "Увімкнути",
+								de: "Aktivieren",
+								it: "Attiva",
+								"pt-BR": "Ativar",
+								pl: "Włącz"
+							},
+							value: "enable"
+						},
+						{
+							name: "Disable",
+							name_localizations: {
+								fr: "Désactiver",
+								ja: "無効化",
+								ru: "Выключить",
+								"es-ES": "Desactivar",
+								ko: "끄기",
+								uk: "Вимкнути",
+								de: "Deaktivieren",
+								it: "Disattiva",
+								"pt-BR": "Desativar",
+								pl: "Wyłącz"
+							},
+							value: "disable"
+						}
+					],
+
+					type: ApplicationCommandOptionType.String,
+					required: true,
+
+					permission: null
+				}
+			],
+
+			type: ApplicationCommandOptionType.Subcommand,
+
+			permission: PermissionFlagsBits.Administrator
+		},
+		{
 			name: "block",
 
 			description: "Block/Protect someting/behaviours into this guild!",
