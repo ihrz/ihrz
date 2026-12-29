@@ -199,7 +199,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 	collector.on("collect", async (m: Message) => {
 		await m.delete().catch(() => {});
 
-		if (m.content === code) {
+		if (m.content.trim().toUpperCase() === code.toUpperCase()) {
 			passed = true;
 			collector.stop("passed");
 			await member.roles
