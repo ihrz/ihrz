@@ -45,10 +45,6 @@ import {
 	markCaptchaPending,
 	markRejected
 } from "../../core/modules/memberArrival.js";
-import {
-	createTicketThread,
-	missingThreadPermissions
-} from "../../core/modules/ticketThreads.js";
 
 /**
  * The join roles wait for the captcha, except the role the captcha removes
@@ -87,16 +83,18 @@ export async function givePendingRole(
  * can't be opened: the captcha is then posted in the channel, never skipped.
  */
 async function openCaptchaThread(
+	client: Client,
 	channel: GuildBasedChannel,
 	member: GuildMember
 ): Promise<AnyThreadChannel | null> {
 	try {
 		if (channel.type !== ChannelType.GuildText)
 			throw new Error("not a text channel");
-		const missing = missingThreadPermissions(channel);
+		const missing =
+			client.modules.ticketThreads.missingThreadPermissions(channel);
 		if (missing.length > 0)
 			throw new Error(`missing ${missing.join(", ")}`);
-		return await createTicketThread(
+		return await client.modules.ticketThreads.createTicketThread(
 			channel,
 			member.user.username,
 			member.id,
@@ -150,7 +148,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 	// Opened before the countdown starts: it may wait for a rate limit.
 	const thread =
 		baseData?.captchaType === "thread"
-			? await openCaptchaThread(channel, member)
+			? await openCaptchaThread(client, channel, member)
 			: null;
 	const joinedTimestamp = member.joinedTimestamp;
 	const expiresAt = Math.floor((Date.now() + COLLECTOR_TIMEOUT_MS) / 1000);
