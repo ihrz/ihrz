@@ -19,7 +19,7 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-import { describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { AttachmentBuilder, MessageFlags, type Guild } from "discord.js";
 
 import emojis from "../../src/files/emojis.json";
@@ -63,6 +63,21 @@ const fakeGuild = (sent: SentPayload[], logs: string | null = "500") =>
 	}) as unknown as Guild;
 
 describe("ticket log", () => {
+	// The transcript link button reads the bot's emoji off the global
+	// `client` (set in production); provide a minimal one for the unit test.
+	const prevClient = (globalThis as { client?: unknown }).client;
+	beforeAll(() => {
+		(globalThis as { client?: unknown }).client = {
+			iHorizon_Emojis: new Proxy(
+				{},
+				{ get: (_t, n) => `<:${String(n)}:1>` }
+			)
+		};
+	});
+	afterAll(() => {
+		(globalThis as { client?: unknown }).client = prevClient;
+	});
+
 	test("a Components V2 card that pings nobody", async () => {
 		const sent: SentPayload[] = [];
 		await sendTicketLog(fakeGuild(sent), {

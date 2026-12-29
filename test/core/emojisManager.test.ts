@@ -9,7 +9,8 @@ const {
 	EmojisManager,
 	savedEmojis,
 	syncApplicationEmojis,
-	broadcastEmojiReload
+	broadcastEmojiReload,
+	reloadClientEmojis
 } = await import("../../src/core/modules/emojisManager.ts");
 
 describe("application emojis", () => {
@@ -165,5 +166,31 @@ describe("broadcasting the emoji reload to the shards", () => {
 		await expect(
 			broadcastEmojiReload(manager as never)
 		).resolves.toBeUndefined();
+	});
+});
+
+describe("reloadClientEmojis (the shard reload hook)", () => {
+	test("reloads the map AND clears the emoji-baked language cache", async () => {
+		// LangsData bakes emoji ids into cached menus (e.g. /help); a reload that
+		// only reassigned the map left /help on dead ids after a pack recreate.
+		const { LangsData } =
+			await import("../../src/core/functions/getLanguageData.ts");
+		const file = path.join(
+			mkdtempSync(path.join(tmpdir(), "ihrz-reload-")),
+			"reload.json"
+		);
+		writeFileSync(file, JSON.stringify({ Foo: "<:Foo:111>" }));
+		(LangsData as Record<string, unknown>).en = { cached: "old-ids" };
+		const g = globalThis as {
+			client?: { iHorizon_Emojis: Record<string, string> };
+		};
+		g.client = { iHorizon_Emojis: { Foo: "<:Foo:000>" } };
+		try {
+			reloadClientEmojis(file);
+			expect(g.client!.iHorizon_Emojis.Foo).toBe("<:Foo:111>");
+			expect(Object.keys(LangsData)).toHaveLength(0);
+		} finally {
+			delete g.client;
+		}
 	});
 });

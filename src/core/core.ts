@@ -21,6 +21,7 @@
 
 import { synchronizeCommands } from "./commandsSync.js";
 import logger from "./logger.js";
+import { startHotReloadWatcher, runReload } from "./hotReload.js";
 
 import * as errorManager from "./modules/errorManager.js";
 import playerManager from "./modules/playerManager.js";
@@ -116,6 +117,7 @@ export async function main(client: Client) {
 	client.kdenlive = new KdenLive();
 	client.selectmenu = new Collection<string, SelectMenuComponentHandler>();
 	client.buttons = new Collection<string, ButtonComponentHandler>();
+	client.eventRegistry = new Map();
 	client.func = {} as Client_Functions;
 	client.modules = {} as Client_Modules;
 	client.svgfiles = {};
@@ -176,6 +178,11 @@ export async function main(client: Client) {
 	// other cached menus pick up new ids too, not just direct reads).
 	client.reloadIHorizonEmojis = () => reloadClientEmojis();
 
+	// Set on every shard: the ShardingManager's deploy watcher calls this
+	// through broadcastEval to hot-swap changed files in place on a soft
+	// deploy, no restart (src/core/hotReload.ts, gated to source mode).
+	client.hotReloadSoft = (changed) => runReload(client, changed);
+
 	// A bot started alone (bun run dev) creates its new application emojis
 	// before connecting, as the ShardingManager does for its shards.
 	if (!process.env.SHARDING_MANAGER) {
@@ -226,6 +233,10 @@ export async function main(client: Client) {
 
 	assetsCalc(client);
 	playerManager(client);
+
+	// Dev-only in-process hot reload (IHORIZON_HOT=1, source mode): swap changed
+	// leaf files live, no restart. Prod is driven by the deploy watcher instead.
+	startHotReloadWatcher(client);
 }
 
 function login() {

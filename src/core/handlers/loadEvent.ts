@@ -26,39 +26,77 @@ import logger from "../logger.js";
 import { BotEvent } from "../../../types/event.js";
 import { ExportedFiles } from "../modules/exportsManifest.js";
 
-const loadedEvents = new Set<string>();
+// Bind one event file's handler and remember the EXACT bound listener on
+// `client.eventRegistry`, keyed by its manifest path (one listener per file).
+// discord.js's own `.bind(null, client)` returns a new function each call, so
+// without storing it a reload could not `client.off` the previous version and
+// would double-fire the event (hot-reload Tier 2, see
+// guide/HOT_RELOAD_ROLLING_DEPLOY.md).
+function bindEvent(
+	client: Client,
+	imported: ExportedFiles[string],
+	filePath: string
+): void {
+	const source = (imported.event ?? imported.restEvent) as
+		BotEvent | undefined;
+
+	if (!source) return;
+
+	const rest = !imported.event;
+	const listener = source.run.bind(null, client) as (
+		...args: unknown[]
+	) => Promise<unknown>;
+
+	if (rest) {
+		client.rest.on(source.name as keyof RestEvents, listener);
+	} else {
+		client.on(source.name as keyof ClientEvents, listener);
+	}
+
+	client.eventRegistry.set(filePath, { name: source.name, rest, listener });
+}
 
 async function loadEvents(client: Client): Promise<void> {
 	const { default: files } = await import("../../exports/events.ts");
 	const entries = Object.entries(files as ExportedFiles);
 
 	for (const [filePath, imported] of entries) {
-		if (loadedEvents.has(filePath)) {
+		if (client.eventRegistry.has(filePath)) {
 			logger.warn(`Event ${filePath} already loaded. Skipping.`);
 			continue;
 		}
-		loadedEvents.add(filePath);
-
-		if (imported.event) {
-			client.on(
-				(imported.event as BotEvent).name as keyof ClientEvents,
-				(imported.event as BotEvent).run.bind(null, client) as (
-					...args: unknown[]
-				) => Promise<unknown>
-			);
-		} else if (imported.restEvent) {
-			client.rest.on(
-				(imported.restEvent as BotEvent).name as keyof RestEvents,
-				(imported.restEvent as BotEvent).run.bind(null, client) as (
-					...args: unknown[]
-				) => Promise<unknown>
-			);
-		}
+		bindEvent(client, imported, filePath);
 	}
 
 	logger.log(
 		`${client.config.console.emojis.OK} >> Loaded ${entries.length} events.`
 	);
+}
+
+// Hot-reload one event file: detach the listener bound from its previous
+// version (if any) before binding the fresh module in its place. Safe to call
+// for a brand-new file (nothing to detach). Used by the soft-reload path
+// (src/core/hotReload.ts); a plain re-run of the loader would double-fire.
+export function reloadEvent(
+	client: Client,
+	filePath: string,
+	imported: ExportedFiles[string]
+): void {
+	const previous = client.eventRegistry.get(filePath);
+
+	if (previous) {
+		if (previous.rest) {
+			client.rest.off(
+				previous.name as keyof RestEvents,
+				previous.listener
+			);
+		} else {
+			client.off(previous.name as keyof ClientEvents, previous.listener);
+		}
+		client.eventRegistry.delete(filePath);
+	}
+
+	bindEvent(client, imported, filePath);
 }
 
 export default loadEvents;

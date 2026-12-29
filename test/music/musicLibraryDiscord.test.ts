@@ -116,7 +116,8 @@ const client = {
 	config: { core: { blacklistPictureInEmbed: "https://img/bl.png" } },
 	iHorizon_Emojis: {
 		Player_Love: "<:Player_Love:1>",
-		Player_Unlove: "<:Player_Unlove:2>"
+		Player_Unlove: "<:Player_Unlove:2>",
+		AntiSpam_Heart: "<:AntiSpam_Heart:3>"
 	}
 } as never;
 

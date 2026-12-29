@@ -49,6 +49,8 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ## ✨ Smaller touches
 
+- **Turn the AI assistant off per server** — `/guildconfig ai-assistant disable` (Administrator) stops iHorizon from answering `@iHorizon` mentions on your server; `enable` turns it back on. On by default
+- **New command aliases** — `+roleadd` and `+roledel` now run `/utils addrole` and `/utils delrole`, alongside the existing `+addrole` / `+delrole`
 - **`/antispam`** is now a **single command** — one **Components V2** panel with everything: the spam settings and presets **plus the bypass roles and ignored channels**, instead of the old `manage` / `bypass-roles` / `ignore-channels` subcommands
 - **AuthRestore** — the **Verify** button now goes through iHorizon's own page before Discord: Discord's authorization screen is **always shown**, and a verification only counts in the browser that started it. A copied or crafted link can no longer add someone to a server without them seeing what they accept. Buttons already posted keep working and are moved to the new link
 - **`/invites inviter [member]`** — one card showing **who invited that member** (with the invite code) and **everyone they have invited** (the total and the first names on the list); leave the member out to look yourself up
@@ -65,6 +67,7 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 - **`/help` autocompletes commands** — typing in `/help` now suggests matching commands as you go, shown with `/` for slash commands and your server's prefix for prefix-only commands
 - **`/profil`** — looking up your own profile, if you don't already have a public card, now shows a small card inviting you to claim your shareable **public profile card** at `discord.wf/@yourname` (your bio, your links and your stats), set up on the dashboard
 - **Deploy status (self-hosters)** — a new **Settings › Deploy** page (bot owners) follows iHorizon's production-branch rolling deploy live: the current state, the commit it moved from and to, how many shards restarted, how long it took and the recent deploys. For self-hosters who run the optional rolling-deploy watcher
+- **Hot deploys without a restart (self-hosters)** — when the deploy watcher runs from source (`IHORIZON_NO_BUNDLE=1`) and a deploy only touches swap-safe leaf code (commands, events, functions, buttons and menus, languages), it is now applied **in place, with no shard restart** — the code swaps live and Discord commands re-sync if their shape changed. Anything else (core/stateful code, a bundled instance, an unknown diff) still takes the rolling restart, and a shard that can't apply the swap falls back to one. Developers get the same live reload while running `bun run dev` with `IHORIZON_HOT=1`
 
 ---
 

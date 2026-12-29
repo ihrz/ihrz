@@ -22,6 +22,9 @@
 import type { LanguageData } from "../../types/languageData.js";
 
 export default {
+	// /guildconfig ai-assistant
+	guildconfig_ai_assistant_enabled: "مساعد iHorizon الذكي بقى مفعّل في السيرفر ده.",
+	guildconfig_ai_assistant_disabled: "مساعد iHorizon الذكي بقى متوقّف في السيرفر ده — مش هيرد على المنشنات تاني.",
 	// Basic language file for iHorizon Discord Bot
 	// ar-EG : Arabic
 

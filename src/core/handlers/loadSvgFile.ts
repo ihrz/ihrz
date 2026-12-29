@@ -22,10 +22,21 @@
 import { Client } from "discord.js";
 
 // SVG templates rendered by `client.func.svg2png` (see svgKit.fill).
+
+// Register one SVG template. Exported so the soft-reload path
+// (src/core/hotReload.ts) can rebind a single freshly re-read file.
+export function registerSvg(
+	client: Client,
+	file: string,
+	content: string
+): void {
+	client.svgfiles[file.slice(0, -".svg".length)] = content;
+}
+
 export default async (client: Client) => {
 	const { default: files } = await import("../../exports/svg.ts");
 
 	for (const [file, content] of Object.entries(files)) {
-		client.svgfiles[file.slice(0, -".svg".length)] = content;
+		registerSvg(client, file, content);
 	}
 };

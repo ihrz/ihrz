@@ -22,6 +22,9 @@
 // Reference language: its shape is the LanguageData type
 // (types/languageData.d.ts). Every other language must match it.
 const enUS = {
+	// /guildconfig ai-assistant
+	guildconfig_ai_assistant_enabled: "The iHorizon AI assistant is now enabled on this server.",
+	guildconfig_ai_assistant_disabled: "The iHorizon AI assistant is now disabled on this server — it will no longer answer mentions.",
 	// Basic language file for iHorizon Discord Bot
 	// en-US: English
 

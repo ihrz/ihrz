@@ -86,3 +86,19 @@ export default async function getLanguageDataByCode(
 	LangsData[code] = lang;
 	return lang;
 }
+
+// Re-bake and cache one language in place, used by the soft-reload engine
+// (src/core/hotReload.ts) after a lang file changes: Bun serves a plain
+// re-import from cache, so the freshly read raw object is injected here with
+// its emojis resolved, exactly as a cache miss would. Before the emoji sync
+// there is nothing to resolve: the stale entry is dropped so the next read
+// rebuilds it.
+export function cacheLanguageData(code: string, raw: LanguageData): void {
+	const emojis = globalThis.client?.iHorizon_Emojis as
+		Record<string, string> | undefined;
+	if (!emojis) {
+		delete LangsData[code];
+		return;
+	}
+	LangsData[code] = withEmojis(raw, emojis);
+}

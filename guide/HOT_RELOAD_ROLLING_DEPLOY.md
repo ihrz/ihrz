@@ -1,7 +1,38 @@
 # Hot-reload & rolling deploy — design
 
-> **Status:** DRAFT for review. No behaviour changed yet. This spec is the plan;
-> nothing here is implemented. Author: design review requested before any code.
+> **Status:** IMPLEMENTED (2026-12-29). Part 1 (client DI), Tier 1 (rolling
+> deploy) and Tier 2 (in-process soft reload) all shipped on `dev`. The sections
+> below are the original design; the notes here record what changed in practice.
+>
+> **Key deviation — the import mechanism.** The design assumed Node-style
+> cache-busting (`import(url + "?v=hash")` → fresh module). **Bun ignores query
+> strings for module resolution** (verified on Bun 1.4.5): a re-import returns
+> the cached module. Bundling a file to re-import it is also unsafe here — it
+> re-executes the module-scope code of everything it pulls in and breaks on the
+> global `client`/`logger` and CJS interop (`jimp`). So the engine
+> (`src/core/hotReload.ts`) copies a changed file to a uniquely named **sibling**
+> in the same directory, imports that (its relative imports resolve to the
+> already-cached real modules — same discord.js, same globals, same stateful
+> singletons), then deletes it. Only the one leaf file is fresh; nothing is
+> re-executed or duplicated. Commands rebuild as a unit (fresh modules built
+> first, then the collections cleared and the loaders re-run). Temp siblings are
+> gitignored (`*.__hot-*__.*`) and swept at each reload.
+>
+> **What shipped:** `src/core/handlers/loadEvent.ts` keeps a listener registry
+> (`client.eventRegistry`) + `reloadEvent`; the command/component loaders accept a
+> pre-imported manifest and expose `registerButton/Function/Module/SelectMenu/Svg`;
+> `getLanguageDataByCode.cacheLanguageData` re-bakes a changed language in place;
+> `src/core/hotReload.ts` is the engine (`softReload`, `rebuildCommands`,
+> `runReload`, `startHotReloadWatcher`); `client.hotReloadSoft` is set per shard
+> and called by `deployWatcher.ts` via `broadcastEval` when `planDeploy` says a
+> deploy is all-soft AND `IHORIZON_NO_BUNDLE=1`. Gated to source mode; a bundled
+> shard or any hard change takes the rolling restart. `deploy_status.mode` records
+> `soft`/`hard` (gateway/dashboard surfacing of it is a follow-up).
+>
+> **Open follow-ups:** `SWAP_SAFE_MODULES` is still empty (every core/modules
+> change is hard until reviewed one file at a time); the gateway `dash_deploy` +
+> dashboard don't yet display `mode`; a full-stack sharded soft-deploy dry-run is
+> the gate before enabling `IHORIZON_NO_BUNDLE=1` on prod.
 
 ## 1. Goal & motivation
 

@@ -202,6 +202,12 @@ export async function mentionQuestion(
 	);
 	if (!assistantSpeaks(guildLang)) return null;
 
+	// A server can turn the assistant off (/guildconfig ai-assistant disable).
+	const aiDisabled = await getCachedGuildValue<boolean>(
+		`${message.guildId}.GUILD.GUILD_CONFIG.aiAssistantDisabled`
+	);
+	if (aiDisabled) return null;
+
 	// Mentions read as names ("@Kisakay", "#general"), not as ids.
 	return collapseWhitespace(cleanContent(text, message.channel)) || null;
 }

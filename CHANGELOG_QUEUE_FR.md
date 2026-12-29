@@ -49,6 +49,8 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ## ✨ Petits ajouts
 
+- **Couper l'assistant IA par serveur** — `/guildconfig ai-assistant disable` (Administrateur) empêche iHorizon de répondre aux mentions `@iHorizon` sur votre serveur ; `enable` le réactive. Activé par défaut
+- **Nouveaux alias de commandes** — `+roleadd` et `+roledel` lancent désormais `/utils addrole` et `/utils delrole`, en plus des `+addrole` / `+delrole` existants
 - **`/antispam`** est maintenant **une seule commande** — un panneau **Components V2** unique avec tout : les réglages anti-spam et les presets **plus les rôles de contournement et les salons ignorés**, au lieu des anciennes sous-commandes `manage` / `bypass-roles` / `ignore-channels`
 - **AuthRestore** — le bouton **Vérifier** passe désormais par une page d'iHorizon avant Discord : l'écran d'autorisation de Discord est **toujours affiché**, et une vérification ne compte que dans le navigateur qui l'a lancée. Un lien copié ou fabriqué ne peut plus faire rejoindre un serveur à quelqu'un sans qu'il voie ce qu'il accepte. Les boutons déjà publiés continuent de marcher et passent au nouveau lien
 - **`/invites inviter [membre]`** — une carte montrant **qui a invité ce membre** (avec le code d'invitation) et **toutes les personnes qu'il a invitées** (le total et les premiers noms de la liste) ; sans membre, vous vous regardez vous-même
@@ -65,6 +67,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 - **`/help` complète les commandes** — en tapant dans `/help`, les commandes correspondantes sont suggérées au fil de la frappe, avec `/` pour les commandes slash et le préfixe de ton serveur pour les commandes préfixe
 - **`/profil`** — en consultant votre propre profil, si vous n'avez pas encore de carte publique, une petite carte vous invite désormais à réclamer votre **carte de profil publique** à partager sur `discord.wf/@votrepseudo` (votre bio, vos liens et vos stats), à configurer sur le dashboard
 - **État du déploiement (auto-hébergeurs)** — une nouvelle page **Réglages › Déploiement** (owners du bot) suit en direct le déploiement progressif d'iHorizon sur la branche production : l'état actuel, le commit de départ et d'arrivée, le nombre de shards redémarrés, la durée et les déploiements récents. Pour les auto-hébergeurs qui utilisent le watcher de déploiement optionnel
+- **Déploiements à chaud sans redémarrage (auto-hébergeurs)** — quand le watcher de déploiement tourne depuis les sources (`IHORIZON_NO_BUNDLE=1`) et qu'un déploiement ne touche que du code « feuille » rechargeable (commandes, événements, fonctions, boutons et menus, langues), il est désormais appliqué **sur place, sans redémarrer les shards** — le code est remplacé à chaud et les commandes Discord sont resynchronisées si leur forme a changé. Tout le reste (code cœur/à état, une instance en bundle, un diff inconnu) passe toujours par le redémarrage progressif, et un shard qui ne peut pas appliquer l'échange y retombe. Les développeurs ont le même rechargement en direct en lançant `bun run dev` avec `IHORIZON_HOT=1`
 
 ---
 

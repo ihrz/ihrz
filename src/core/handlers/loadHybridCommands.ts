@@ -62,8 +62,14 @@ async function processOptions(
 	}
 }
 
-export default async function loadCommands(client: Client): Promise<void> {
-	const { default: files } = await import("../../exports/hybridCommands.ts");
+export default async function loadCommands(
+	client: Client,
+	manifest?: ExportedFiles
+): Promise<void> {
+	// `manifest` lets the soft-reload path feed freshly cache-busted modules;
+	// at boot it is undefined and the committed manifest is imported as before.
+	const files =
+		manifest ?? (await import("../../exports/hybridCommands.ts")).default;
 
 	let i = 0;
 	for (const [path, module] of Object.entries(files as ExportedFiles)) {
