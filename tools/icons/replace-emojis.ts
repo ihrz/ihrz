@@ -39,14 +39,19 @@ const PREFIX = "iHorizon_AntiSpam_";
 
 const token = process.env.BOT_TOKEN?.trim();
 if (!token) {
-	console.error("BOT_TOKEN is not set (put it in the bot's .env and run from the ihrz root).");
+	console.error(
+		"BOT_TOKEN is not set (put it in the bot's .env and run from the ihrz root)."
+	);
 	process.exit(1);
 }
 
 const confirm = process.argv.includes("--confirm");
 const rest = new REST({ version: "10" }).setToken(token);
 
-const app = (await rest.get(Routes.currentApplication())) as { id: string; name: string };
+const app = (await rest.get(Routes.currentApplication())) as {
+	id: string;
+	name: string;
+};
 const list = (await rest.get(Routes.applicationEmojis(app.id))) as {
 	items: { id: string; name: string }[];
 };
@@ -64,7 +69,9 @@ if (targets.length === 0) {
 if (!confirm) {
 	console.log("\nDRY RUN — nothing deleted. Would delete:");
 	for (const e of targets) console.log(`  ${e.name}`);
-	console.log("\nRe-run with --confirm to delete, then restart the bot to recreate them.");
+	console.log(
+		"\nRe-run with --confirm to delete, then restart the bot to recreate them."
+	);
 	process.exit(0);
 }
 
