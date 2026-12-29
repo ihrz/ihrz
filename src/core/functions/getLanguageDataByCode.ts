@@ -95,8 +95,7 @@ export default async function getLanguageDataByCode(
 // rebuilds it.
 export function cacheLanguageData(code: string, raw: LanguageData): void {
 	const emojis = globalThis.client?.iHorizon_Emojis as
-		| Record<string, string>
-		| undefined;
+		Record<string, string> | undefined;
 	if (!emojis) {
 		delete LangsData[code];
 		return;

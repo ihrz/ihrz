@@ -132,9 +132,7 @@ declare module "discord.js" {
 		 * soft deploy. Resolves to whether the swap applied (false ⇒ the manager
 		 * falls back to a rolling restart).
 		 */
-		hotReloadSoft?: (
-			changed: readonly string[]
-		) => Promise<{
+		hotReloadSoft?: (changed: readonly string[]) => Promise<{
 			ok: boolean;
 			reason?: string;
 			swapped?: string[];

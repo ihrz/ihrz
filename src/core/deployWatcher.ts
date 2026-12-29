@@ -88,7 +88,8 @@ async function softDeploy(
 						) => Promise<{ ok: boolean; reason?: string }>;
 					}
 				).hotReloadSoft;
-				if (!fn) return { ok: false, reason: "shard has no hotReloadSoft" };
+				if (!fn)
+					return { ok: false, reason: "shard has no hotReloadSoft" };
 				try {
 					return await fn(changed);
 				} catch (error) {
@@ -169,7 +170,9 @@ export function startDeployWatcher(
 		// be applied in place (leaf-only AND the shards run from source)?
 		let changedFiles: string[] = [];
 		try {
-			changedFiles = (await git(["diff", "--name-only", `${local}..${remote}`]))
+			changedFiles = (
+				await git(["diff", "--name-only", `${local}..${remote}`])
+			)
 				.split("\n")
 				.map((line) => line.trim())
 				.filter(Boolean);
@@ -229,7 +232,14 @@ export function startDeployWatcher(
 
 			const to = (await git(["rev-parse", "HEAD"])).slice(0, 9);
 			const durationMs = Date.now() - startedAt;
-			history.unshift({ at: startedAt, from, to, ok: true, durationMs, mode });
+			history.unshift({
+				at: startedAt,
+				from,
+				to,
+				ok: true,
+				durationMs,
+				mode
+			});
 			history.splice(HISTORY_MAX);
 			await writeStatus({
 				state: "ok",

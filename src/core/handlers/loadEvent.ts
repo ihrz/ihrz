@@ -38,8 +38,7 @@ function bindEvent(
 	filePath: string
 ): void {
 	const source = (imported.event ?? imported.restEvent) as
-		| BotEvent
-		| undefined;
+		BotEvent | undefined;
 
 	if (!source) return;
 

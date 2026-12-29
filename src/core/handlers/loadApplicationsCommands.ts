@@ -46,7 +46,8 @@ export default async (
 	/**  Load MessageApplicationCommands */
 	register(
 		manifests?.messageApp ??
-			(await import("../../exports/messageApplicationCommands.ts")).default
+			(await import("../../exports/messageApplicationCommands.ts"))
+				.default
 	);
 
 	/**  Load UserApplicationCommands */

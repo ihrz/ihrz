@@ -134,7 +134,11 @@ function locate(changedPath: string): Located | null {
 
 	const rel = info.path.slice("src/".length);
 	const key = rel.slice(spec.root.length + 1);
-	return { category: info.category, key, abs: path.join(SRC_DIR, spec.root, key) };
+	return {
+		category: info.category,
+		key,
+		abs: path.join(SRC_DIR, spec.root, key)
+	};
 }
 
 // Rebind one non-command leaf file from its freshly imported module.
@@ -244,7 +248,11 @@ export async function softReload(
 
 	const deploy = needingHardReset(changedPaths);
 	if (deploy.hard) {
-		return { ok: false, reason: "hard changes present", hardPaths: deploy.hardPaths };
+		return {
+			ok: false,
+			reason: "hard changes present",
+			hardPaths: deploy.hardPaths
+		};
 	}
 
 	await sweepHotTemps();
@@ -372,7 +380,9 @@ export async function runReload(
 	if (result.touchesCommands && client.isMainShard?.()) {
 		try {
 			await synchronizeCommands(client);
-			logger.log("[HotReload] command definitions re-synced with Discord");
+			logger.log(
+				"[HotReload] command definitions re-synced with Discord"
+			);
 		} catch (error) {
 			logger.warn(
 				`[HotReload] command re-sync failed: ${(error as Error).message}`
