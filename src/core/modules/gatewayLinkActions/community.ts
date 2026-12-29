@@ -581,6 +581,13 @@ export const communityActions: ActionGroup = {
 			});
 			if (error) fail(GIVEAWAY_ERRORS[error]);
 			if (durationMs <= 0) fail(GIVEAWAY_ERRORS.duration);
+			// Same floor as the /gw go panel (!go.ts): a giveaway shorter than
+			// three minutes expires before members can press Enter, and the
+			// entry button then silently does nothing (giveawaysManager.ts
+			// addEntries bails out once expireIn is past).
+			if (durationMs < 3 * 60_000) {
+				fail("the giveaway must last at least 3 minutes");
+			}
 
 			const message = await startGiveaway(client, channel, {
 				winnerCount,
