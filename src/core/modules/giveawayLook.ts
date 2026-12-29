@@ -415,7 +415,7 @@ async function cardMessage(
 			)
 		].join("\n")
 	);
-	const tada = emojiUrl(emojis.AntiSpam_Party);
+	const tada = emojiUrl(emojis.Rainbow_Tada);
 	if (tada)
 		container.addSectionComponents(
 			new SectionBuilder()
