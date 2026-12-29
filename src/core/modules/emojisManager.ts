@@ -298,19 +298,80 @@ class EmojisManager {
 }
 
 /**
+ * Unicode fallback returned when an emoji-name key is missing from the
+ * mapping. It MUST be a real unicode emoji: the discord.js builders throw on
+ * `.setEmoji(undefined)` ("Expected the value to be an object, but received
+ * undefined instead") and on `.setEmoji("")` ("Expected the value to not be
+ * null"), and a lone space is accepted by the builder but rejected by Discord
+ * at send time. A white small square (U+25AB followed by the emoji variation
+ * selector U+FE0F) is accepted by the builders and valid to send, so a missing
+ * emoji degrades to a harmless placeholder instead of taking the command down.
+ */
+export const EMOJI_FALLBACK = "\u25AB\uFE0F";
+
+/**
+ * A missing key may mean a sibling shard just created the emoji and rewrote
+ * the shared JSON file: the accessor re-reads it from disk at most this often
+ * to self-heal (every shard shares the same disk).
+ */
+export const EMOJI_RELOAD_THROTTLE_MS = 2_000;
+
+/**
  * The mapping saved by the last sync, {} when there is none (first start)
  * or it cannot be read. Loaded by every shard before it connects
  * (core.ts): events arrive before the ready handler's sync ends.
+ *
+ * Returns a Proxy over the parsed map so that reading a missing emoji key
+ * never yields `undefined`/`""` (either one crashes the discord.js builders).
+ * A missing emoji-name key triggers a throttled re-read of the file from disk
+ * (a sibling shard may have just created it); if still absent, it falls back
+ * to a real unicode emoji so the command keeps working. This is the
+ * post-incident defence: a shard that booted before the main shard finished
+ * creating new application emojis used to throw "Expected the value to be an
+ * object, but received undefined instead" from every command that referenced
+ * one, which took the bot down.
  */
 export function savedEmojis(file = EMOJIS_JSON): Record<string, string> {
-	try {
-		const data: unknown = JSON.parse(readFileSync(file, "utf8"));
-		return data && typeof data === "object" && !Array.isArray(data)
-			? (data as Record<string, string>)
-			: {};
-	} catch {
-		return {};
-	}
+	const parse = (): Record<string, string> => {
+		try {
+			const data: unknown = JSON.parse(readFileSync(file, "utf8"));
+			return data && typeof data === "object" && !Array.isArray(data)
+				? (data as Record<string, string>)
+				: {};
+		} catch {
+			return {};
+		}
+	};
+
+	const store = parse();
+	// Epoch so the first access to a missing key heals right away; set to the
+	// access time afterwards to throttle the disk re-reads.
+	let lastReload = 0;
+
+	return new Proxy(store, {
+		get(target, prop) {
+			// Symbols (Symbol.toPrimitive, inspection, etc.): never interfere.
+			if (typeof prop !== "string") return Reflect.get(target, prop);
+			// Present: the normal case, return the real formatted emoji.
+			if (prop in target) return target[prop];
+			// Not an emoji-name access (no emoji key has other characters):
+			// behave like a plain object, don't mask real property logic.
+			if (!/^[A-Za-z0-9_]+$/.test(prop)) return undefined;
+
+			// A missing emoji-name key: a sibling shard may have just created
+			// it and rewritten the shared file. Re-read from disk, throttled,
+			// and heal the in-memory map.
+			const now = Date.now();
+			if (now - lastReload > EMOJI_RELOAD_THROTTLE_MS) {
+				lastReload = now;
+				Object.assign(target, parse());
+				if (prop in target) return target[prop];
+			}
+
+			// Still missing: a real unicode emoji, never undefined or "".
+			return EMOJI_FALLBACK;
+		}
+	});
 }
 
 /**
