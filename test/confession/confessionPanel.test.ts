@@ -66,7 +66,8 @@ const emojis = {
 	Confession_Reply: "<:iHorizon_Confession_Reply:523456789012345678>",
 	Confession_Signed: ":quill:",
 	Confession_Timer: ":timer:",
-	No: ":no:"
+	No: ":no:",
+	AntiSpam_Cross: ":no:"
 };
 
 const embeds: Record<string, unknown> = {

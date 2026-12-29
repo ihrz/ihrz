@@ -258,7 +258,7 @@ describe("sendAssistantIntro", () => {
 			expect(sent[0].allowedMentions).toEqual({ parse: [] });
 			const card = json(sent[0]);
 			expect(card).toContain(`> <@${BOT}> how?`);
-			expect(card).toContain("<:Sparkles:1> Ask me");
+			expect(card).toContain("<:AntiSpam_Sparkles:1> Ask me");
 			expect(card).toContain(docs);
 			expect(card).toContain("<:Thinking:1> AI answers.");
 		}

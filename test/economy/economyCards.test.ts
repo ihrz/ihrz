@@ -97,7 +97,7 @@ describe("economy cards", () => {
 			)
 		);
 		expect(card).toContain(lang.daily_embed_title);
-		expect(card).toContain(`750${emojis.Coin}`);
+		expect(card).toContain(`750${emojis.AntiSpam_Coin}`);
 		expect(card).toContain("iHorizon");
 	});
 });
