@@ -54,7 +54,8 @@ import { AnotherCommand } from "../../types/anotherCommand.js";
 import {
 	EmojisManager,
 	savedEmojis,
-	syncEmojisBeforeStart
+	syncEmojisBeforeStart,
+	reloadClientEmojis
 } from "./modules/emojisManager.js";
 import { NightModeManager } from "./modules/nightModeManager.js";
 import { GithubLinesManager } from "./modules/githubLinesManager.js";
@@ -171,9 +172,9 @@ export async function main(client: Client) {
 
 	// Each shard reloads its mapping on demand: the ShardingManager broadcasts
 	// this after a (re)sync so freshly created emoji ids land without a restart.
-	client.reloadIHorizonEmojis = () => {
-		client.iHorizon_Emojis = savedEmojis() as typeof client.iHorizon_Emojis;
-	};
+	// Reassigns the map AND clears the emoji-baked language cache (so /help and
+	// other cached menus pick up new ids too, not just direct reads).
+	client.reloadIHorizonEmojis = () => reloadClientEmojis();
 
 	// A bot started alone (bun run dev) creates its new application emojis
 	// before connecting, as the ShardingManager does for its shards.

@@ -488,6 +488,22 @@ export function syncEmojisBeforeStart(
 }
 
 /**
+ * Reloads a shard's emoji state from the shared emojis.json: reassigns
+ * `client.iHorizon_Emojis` AND drops the cached language data, which bakes emoji
+ * ids into its menus (e.g. /help). Clearing BOTH is what `writeInClient` does
+ * after a sync; a reload that reassigned only the map left /help rendering the
+ * OLD ids after a pack recreate (`COMPONENT_INVALID_EMOJI`). Set as
+ * `client.reloadIHorizonEmojis` on every shard (core.ts) and invoked by the
+ * ShardingManager's broadcast, so direct reads and cached menus both update
+ * without a restart.
+ */
+export function reloadClientEmojis(file = EMOJIS_JSON): void {
+	if (!global.client) return;
+	client.iHorizon_Emojis = savedEmojis(file) as typeof client.iHorizon_Emojis;
+	for (const code of Object.keys(LangsData)) delete LangsData[code];
+}
+
+/**
  * Tells every shard to reload its emoji mapping from the shared emojis.json
  * (the ShardingManager has no client of its own). Called once a (re)sync has
  * rewritten the file, so freshly created emoji ids reach the already-running
