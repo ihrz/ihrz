@@ -3416,6 +3416,18 @@ export default {
 	security_channel_command_work:
 		"${author}, вы установили канал ${channel} для модуля безопасности!",
 
+	// /security captcha-mode
+	security_captcha_mode_channel:
+		"${author}, капчи теперь публикуются в канале проверки и видны всем.",
+	security_captcha_mode_thread:
+		"${author}, теперь каждый новый участник получает капчу в приватной ветке в ${channel}, она удаляется после успеха или неудачи.",
+	security_captcha_mode_no_channel:
+		"Сначала выберите канал проверки командой `/security channel`.",
+	security_captcha_mode_bot_missing_perms:
+		"Я не могу открывать приватные ветки в ${channel}: мне не хватает там ${permissions}.",
+	security_captcha_mode_members_missing_perms:
+		"Новые участники пока не смогут ответить: им не хватает ${permissions} в ${channel}.",
+
 	// Команда расписания
 	// /schedule
 

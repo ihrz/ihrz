@@ -286,6 +286,8 @@ export namespace DatabaseStructure {
 		disable?: boolean;
 		role?: string;
 		role2?: string;
+		/** Where each captcha is posted: `channel` (default) or a private thread per member. */
+		captchaType?: "channel" | "thread";
 	}
 
 	export interface ConfessionSchema {

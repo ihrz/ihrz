@@ -2855,6 +2855,16 @@ export default {
 	security_channel_not_admin: "Nie jesteś administratorem!",
 	security_channel_command_work:
 		"${author}, ustawiono kanał ${channel} dla modułu Security!",
+	security_captcha_mode_channel:
+		"${author}, captche są teraz publikowane na kanale weryfikacji, widoczne dla wszystkich.",
+	security_captcha_mode_thread:
+		"${author}, każdy nowy członek dostaje teraz captchę w prywatnym wątku na ${channel}, usuwanym po jej rozwiązaniu lub niepowodzeniu.",
+	security_captcha_mode_no_channel:
+		"Najpierw wybierz kanał weryfikacji za pomocą `/security channel`.",
+	security_captcha_mode_bot_missing_perms:
+		"Nie mogę otwierać prywatnych wątków na ${channel}: brakuje mi tam ${permissions}.",
+	security_captcha_mode_members_missing_perms:
+		"Nowi członkowie nie będą jeszcze mogli odpowiedzieć: brakuje im ${permissions} na ${channel}.",
 	schedule_menu_placeholder: "Co chcesz zrobić?",
 	schedule_menu_choice_0: "Utwórz harmonogram",
 	schedule_menu_choice_1: "Usuń harmonogram",

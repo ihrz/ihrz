@@ -3383,6 +3383,18 @@ const enUS = {
 	security_channel_command_work:
 		"${author}, you have set the channel to ${channel} for the Security Module!",
 
+	// /security captcha-mode
+	security_captcha_mode_channel:
+		"${author}, captchas are now posted in the verification channel, for everyone to see.",
+	security_captcha_mode_thread:
+		"${author}, each new member now gets their captcha in a private thread in ${channel}, deleted once it is solved or failed.",
+	security_captcha_mode_no_channel:
+		"Choose the verification channel first, with `/security channel`.",
+	security_captcha_mode_bot_missing_perms:
+		"I can't open private threads in ${channel}: I'm missing ${permissions} there.",
+	security_captcha_mode_members_missing_perms:
+		"New members won't be able to answer yet: they are missing ${permissions} in ${channel}.",
+
 	// Schedule Command
 	// /schedule
 

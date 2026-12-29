@@ -3506,6 +3506,18 @@ export default {
 	security_channel_command_work:
 		"${author}, vous avez défini le canal ${channel} pour le module de sécurité !",
 
+	// /security captcha-mode
+	security_captcha_mode_channel:
+		"${author}, les captchas sont maintenant postés dans le salon de vérification, visibles par tous.",
+	security_captcha_mode_thread:
+		"${author}, chaque nouveau membre reçoit maintenant son captcha dans un fil privé de ${channel}, supprimé une fois le captcha réussi ou raté.",
+	security_captcha_mode_no_channel:
+		"Choisissez d'abord le salon de vérification avec `/security channel`.",
+	security_captcha_mode_bot_missing_perms:
+		"Je ne peux pas ouvrir de fils privés dans ${channel} : il me manque ${permissions} là-bas.",
+	security_captcha_mode_members_missing_perms:
+		"Les nouveaux membres ne pourront pas encore répondre : il leur manque ${permissions} dans ${channel}.",
+
 	// Commande de Planification
 	// /planifier
 

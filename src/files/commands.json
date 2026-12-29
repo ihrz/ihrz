@@ -13316,6 +13316,94 @@
         "category": "security",
         "options": [
             {
+                "name": "captcha-mode",
+                "name_localizations": {
+                    "fr": "mode-captcha",
+                    "ja": "captcha-mode",
+                    "ru": "captcha-mode",
+                    "es-ES": "captcha-mode",
+                    "ko": "captcha-mode",
+                    "uk": "captcha-mode",
+                    "de": "captcha-mode",
+                    "it": "captcha-mode",
+                    "pt-BR": "captcha-mode",
+                    "pl": "captcha-mode"
+                },
+                "description": "Where new members get their captcha: in the channel, or in a private thread each!",
+                "description_localizations": {
+                    "fr": "Où les nouveaux membres reçoivent leur captcha : dans le salon, ou chacun dans un fil privé",
+                    "ja": "新規メンバーへのキャプチャの表示場所：チャンネル、または個別のプライベートスレッド！",
+                    "ru": "Где новые участники получают капчу: в канале или каждый в приватной ветке!",
+                    "es-ES": "Dónde reciben el captcha los nuevos miembros: en el canal o cada uno en un hilo privado!",
+                    "ko": "새 멤버의 캡차를 채널에 올릴지, 각자의 비공개 스레드에 올릴지 정해요!",
+                    "uk": "Де нові учасники отримують капчу: у каналі чи кожен у приватній гілці!",
+                    "de": "Wo neue Mitglieder ihr Captcha erhalten: im Kanal oder jeweils in einem privaten Thread!",
+                    "it": "Dove i nuovi membri ricevono il captcha: nel canale o ciascuno in un thread privato!",
+                    "pt-BR": "Onde os novos membros recebem o captcha: no canal ou cada um em um tópico privado!",
+                    "pl": "Gdzie nowi członkowie dostają captchę: na kanale czy każdy w prywatnym wątku!"
+                },
+                "type": 1,
+                "options": [
+                    {
+                        "name": "mode",
+                        "type": 3,
+                        "description": "Where should the captchas be posted?",
+                        "description_localizations": {
+                            "fr": "Où faut-il poster les captchas ?",
+                            "ja": "キャプチャをどこに表示しますか？",
+                            "ru": "Где публиковать капчи?",
+                            "es-ES": "¿Dónde se deben publicar los captchas?",
+                            "ko": "캡차를 어디에 올릴까요?",
+                            "uk": "Де публікувати капчі?",
+                            "de": "Wo sollen die Captchas gepostet werden?",
+                            "it": "Dove devono essere pubblicati i captcha?",
+                            "pt-BR": "Onde os captchas devem ser publicados?",
+                            "pl": "Gdzie publikować captche?"
+                        },
+                        "required": true,
+                        "choices": [
+                            {
+                                "name": "In the channel",
+                                "name_localizations": {
+                                    "fr": "Dans le salon",
+                                    "ja": "チャンネル内",
+                                    "ru": "В канале",
+                                    "es-ES": "En el canal",
+                                    "ko": "채널에",
+                                    "uk": "У каналі",
+                                    "de": "Im Kanal",
+                                    "it": "Nel canale",
+                                    "pt-BR": "No canal",
+                                    "pl": "Na kanale"
+                                },
+                                "value": "channel"
+                            },
+                            {
+                                "name": "Private thread per member",
+                                "name_localizations": {
+                                    "fr": "Un fil privé par membre",
+                                    "ja": "メンバーごとのプライベートスレッド",
+                                    "ru": "Приватная ветка для каждого",
+                                    "es-ES": "Un hilo privado por miembro",
+                                    "ko": "멤버별 비공개 스레드",
+                                    "uk": "Приватна гілка для кожного",
+                                    "de": "Privater Thread pro Mitglied",
+                                    "it": "Un thread privato per membro",
+                                    "pt-BR": "Um tópico privado por membro",
+                                    "pl": "Prywatny wątek dla każdego"
+                                },
+                                "value": "thread"
+                            }
+                        ],
+                        "commandFullName": "security captcha-mode mode"
+                    }
+                ],
+                "permissions": [
+                    "Administrator"
+                ],
+                "commandFullName": "security captcha-mode"
+            },
+            {
                 "name": "channel",
                 "name_localizations": {
                     "fr": "définir-cannal",
