@@ -6,7 +6,7 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ## 🎨 Un look net et cohérent — un jeu d'icônes maison partout
 
-- Toute l'interface d'iHorizon partage désormais **un pack d'icônes maison** : un jeu cohérent de **badges roses** sur chaque panneau, menu, bouton, réponse de commande et les **catégories de `/help`** — plus de 80 icônes, toutes dans le même style
+- Toute l'interface d'iHorizon partage désormais **un pack d'icônes maison** : un jeu cohérent de **badges aux couleurs de la marque** (dégradé violet→magenta) sur chaque panneau, menu, bouton, réponse de commande et les **catégories de `/help`** — 100 icônes, jeux de modération et de sauvegarde compris, toutes dans le même style
 - **`/antispam`** est aussi devenu un **panneau Components V2 unique** (comme `/automod` et `/protect`), avec les rôles de contournement et les salons ignorés regroupés dedans
 - Les badges Discord, pastilles de statut, Nitro/Boost, logos de marque (Last.fm…) et emojis de réaction restent tels quels, pour garder leur sens
 

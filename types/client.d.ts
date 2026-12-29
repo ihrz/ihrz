@@ -99,6 +99,13 @@ declare module "discord.js" {
 		db: UnifiedDatabase;
 		applicationsCommands: Collection<string, AnotherCommand>;
 		iHorizon_Emojis: typeof emojis;
+		/**
+		 * Reloads `iHorizon_Emojis` from the shared emojis.json on disk. Set on
+		 * every shard at boot (core.ts); the ShardingManager calls it through
+		 * `broadcastEval` once a (re)sync rewrites the mapping, so each shard
+		 * picks up freshly created emoji ids without a restart.
+		 */
+		reloadIHorizonEmojis?: () => void;
 		giveawaysManager: GiveawayManager;
 		content: BotContent[];
 		timeCalculator: iHorizonTimeCalculator;

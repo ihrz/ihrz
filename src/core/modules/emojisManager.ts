@@ -20,7 +20,7 @@
 */
 
 import { LangsData } from "../functions/getLanguageData.js";
-import { REST, Routes } from "discord.js";
+import { REST, Routes, type ShardingManager } from "discord.js";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import logger from "../logger.ts";
@@ -85,6 +85,7 @@ class EmojisManager {
 			cant: 0
 		};
 		const missing: LocalEmoji[] = [];
+		const toCreate: LocalEmoji[] = [];
 
 		for (const local_emoji of local_emojis) {
 			// Check if the local emoji exist on the Application Emoji
@@ -97,20 +98,18 @@ class EmojisManager {
 			} else if (!create) {
 				missing.push(local_emoji);
 			} else {
-				try {
-					const res = await this.createApplicationEmoji(local_emoji);
-
-					this.final_appEmojis[
-						local_emoji.Name.replace("iHorizon_", "")
-					] = res;
-
-					result.writed++;
-				} catch (error) {
-					logger.err(`Failed to create emoji ${local_emoji.Name}`);
-					logger.err(error);
-					result.cant++;
-				}
+				toCreate.push(local_emoji);
 			}
+		}
+
+		// Create the missing ones with bounded concurrency. A from-scratch
+		// install or a pack redraw is 80+ emojis, and one-at-a-time pushed the
+		// pre-start sync past its budget (then the shards booted off the old
+		// mapping — the stale-id bug). @discordjs/rest still serialises the
+		// shared rate-limit bucket, so this only pipelines around per-request
+		// latency; it never creates the same name twice (see createMany).
+		if (create && toCreate.length) {
+			await this.createMany(toCreate, result);
 		}
 
 		this.writeInClient();
@@ -125,6 +124,44 @@ class EmojisManager {
 		if (result.cant >= 1)
 			logger.warn(`I got issue with ${result.cant} emoji(s)!`);
 		this.writeFinalJSON();
+	}
+
+	/**
+	 * Creates `emojis` with bounded concurrency, filling final_appEmojis and the
+	 * counters. Order is irrelevant (keyed by name); one failure is logged and
+	 * counted without stopping the rest. Only ever runs in a single process
+	 * (create mode, main shard / manager), so parallel creates of DISTINCT names
+	 * never duplicate — unlike several shards creating at once.
+	 */
+	private async createMany(
+		emojis: LocalEmoji[],
+		result: { writed: number; cant: number },
+		concurrency = 4
+	): Promise<void> {
+		let next = 0;
+		const worker = async (): Promise<void> => {
+			// `next++` between awaits is atomic on the single JS thread: each
+			// worker claims a distinct index, so no emoji is created twice.
+			while (next < emojis.length) {
+				const local_emoji = emojis[next++];
+				try {
+					const res = await this.createApplicationEmoji(local_emoji);
+					this.final_appEmojis[
+						local_emoji.Name.replace("iHorizon_", "")
+					] = res;
+					result.writed++;
+				} catch (error) {
+					logger.err(`Failed to create emoji ${local_emoji.Name}`);
+					logger.err(error);
+					result.cant++;
+				}
+			}
+		};
+		await Promise.all(
+			Array.from({ length: Math.min(concurrency, emojis.length) }, () =>
+				worker()
+			)
+		);
 	}
 
 	// Secondary shards: the main shard creates these, look for them again.
@@ -401,28 +438,75 @@ export async function syncApplicationEmojis(
  * waits more than `timeoutMs` (H24/7 sessions are taken over only if the
  * shards start soon): the ready handler's sync is then the fallback.
  */
-export async function syncEmojisBeforeStart(
+export interface EmojiSyncHandles {
+	/**
+	 * Resolves when the sync finishes OR `timeoutMs` elapses, whichever comes
+	 * first, and never rejects. The caller awaits this before spawning shards,
+	 * so a slow create never delays an H24/7 takeover past the budget.
+	 */
+	settled: Promise<void>;
+	/**
+	 * Resolves when the WHOLE sync has finished and emojis.json is written, even
+	 * if that is long after `settled` (the create ran past the budget). The
+	 * ShardingManager chains `broadcastEmojiReload` on it so the shards load the
+	 * final mapping without a restart.
+	 */
+	full: Promise<void>;
+}
+
+export function syncEmojisBeforeStart(
 	token: string,
 	timeoutMs = 10_000
-): Promise<void> {
-	let timer: ReturnType<typeof setTimeout> | undefined;
-	try {
-		await Promise.race([
-			syncApplicationEmojis(new REST({ version: "10" }).setToken(token)),
-			new Promise((_, reject) => {
-				timer = setTimeout(
-					() =>
-						reject(new Error(`no answer in ${timeoutMs / 1000} s`)),
-					timeoutMs
+): EmojiSyncHandles {
+	const full = syncApplicationEmojis(
+		new REST({ version: "10" }).setToken(token)
+	).catch((error) => {
+		logger.err("Application emoji sync failed:", error);
+	});
+
+	const settled = new Promise<void>((resolve) => {
+		let timer: ReturnType<typeof setTimeout> | undefined = setTimeout(
+			() => {
+				timer = undefined;
+				logger.warn(
+					`Application emojis not synced before the start (no answer in ${timeoutMs / 1000} s): the shards sync them once ready.`
 				);
-			})
-		]);
+				resolve();
+			},
+			timeoutMs
+		);
+		void full.then(() => {
+			if (timer) {
+				clearTimeout(timer);
+				timer = undefined;
+				resolve();
+			}
+		});
+	});
+
+	return { settled, full };
+}
+
+/**
+ * Tells every shard to reload its emoji mapping from the shared emojis.json
+ * (the ShardingManager has no client of its own). Called once a (re)sync has
+ * rewritten the file, so freshly created emoji ids reach the already-running
+ * shards without a restart. Never throws: a shard still booting loads the file
+ * itself at boot anyway.
+ */
+export async function broadcastEmojiReload(
+	manager: ShardingManager
+): Promise<void> {
+	try {
+		await manager.broadcastEval((c) =>
+			(
+				c as unknown as { reloadIHorizonEmojis?: () => void }
+			).reloadIHorizonEmojis?.()
+		);
 	} catch (error) {
 		logger.warn(
-			`Application emojis not synced before the start (${String(error)}): the shards sync them once ready.`
+			`Could not broadcast the emoji reload to the shards: ${String(error)}`
 		);
-	} finally {
-		clearTimeout(timer);
 	}
 }
 

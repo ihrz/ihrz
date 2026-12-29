@@ -19,9 +19,10 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
-// iHorizon branded icon pack: a brand-pink rounded-square badge with a white
-// line glyph, rendered to the application-emoji PNGs the bot syncs at boot
-// (src/assets/emojis). Run with: `bun run tools/icons/gen-icons.ts`.
+// iHorizon branded icon packs (AntiSpam_* and Backup_*): a brand-gradient
+// (purple → magenta) rounded-square badge with a white line glyph, rendered to
+// the application-emoji PNGs the bot syncs at boot (src/assets/emojis).
+// Run with: `bun run tools/icons/gen-icons.ts`.
 //
 // Glyphs are from Lucide (https://lucide.dev), ISC licensed, vendored under
 // tools/icons/glyphs/. Each is white-stroked on the badge, never recoloured.
@@ -123,7 +124,27 @@ const ICONS: Record<string, string> = {
 	AntiSpam_Ticket: "ticket",
 	AntiSpam_Star: "star",
 	AntiSpam_Smile: "smile",
-	AntiSpam_Wrench: "wrench"
+	AntiSpam_Wrench: "wrench",
+
+	// Backup pack: the /backup embeds show these next to the AntiSpam icons, so
+	// they use the same gradient badge and glyph treatment (they used to be a
+	// mismatched hand-drawn set).
+	Backup_Main: "database",
+	Backup_Restore: "rotate-ccw",
+	Backup_Delete: "trash-2",
+	Backup_Done: "check",
+	Backup_Schedule: "calendar-clock",
+	Backup_Settings: "settings",
+	Backup_Perms: "key-round",
+	Backup_Roles: "tags",
+	Backup_Members: "users-round",
+	Backup_Channels: "hash",
+	Backup_Messages: "message-square",
+	Backup_Events: "calendar-days",
+	Backup_Emojis: "smile",
+	Backup_Stickers: "sticker",
+	Backup_Bans: "ban",
+	Backup_Automod: "bot"
 };
 
 /** The inner markup of a Lucide 24×24 SVG (its paths/shapes). */
