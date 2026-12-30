@@ -4,6 +4,13 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 🧠 Journal de l'assistant — export, et liens de sources au propre
+
+- Les owners du bot peuvent désormais **exporter toutes les questions posées à l'assistant IA** (avec leur réponse) depuis *Réglages › IA* en **CSV ou JSON** — les filtres affichés sont appliqués (refus seuls, une surface, un seul compte…)
+- Les **liens de doc** de l'assistant pointent maintenant directement vers **`bot.ihorizon.org/docs`** (la doc canonique), au lieu de l'adresse `www` qui ne faisait que rediriger
+
+---
+
 ## 🎨 Un look net et cohérent — un jeu d'icônes maison partout
 
 - Toute l'interface d'iHorizon partage désormais **un pack d'icônes maison** : un jeu cohérent de **badges aux couleurs de la marque** (dégradé violet→magenta) sur chaque panneau, menu, bouton, réponse de commande et les **catégories de `/help`** — 100 icônes, jeux de modération et de sauvegarde compris, toutes dans le même style
