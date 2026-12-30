@@ -120,6 +120,22 @@ export function classifyPath(rawPath: string): PathClass {
 	}
 	const rel = path.slice("src/".length);
 
+	// The generated export manifests (src/exports/*) only list static imports of
+	// the leaf files, which are classified on their own. Adding/removing/editing
+	// a command regenerates one, but softReload regenerates it (dev) or the git
+	// reset already made it current (prod) and skips it (no category) — the leaf
+	// command file in the same diff is what drives rebuildCommands. So a manifest
+	// change must NOT force a hard deploy; otherwise every command add/remove
+	// would restart. Treat it as a swap-safe no-op (soft).
+	if (rel === "exports" || rel.startsWith("exports/")) {
+		return {
+			path,
+			hard: false,
+			category: null,
+			reason: "exports/ (generated manifest, soft no-op)"
+		};
+	}
+
 	for (const spec of EXPORT_SPECS) {
 		const underRoot = rel === spec.root || rel.startsWith(`${spec.root}/`);
 		if (!underRoot) continue;

@@ -80,6 +80,25 @@ describe("needingHardReset classifier", () => {
 		).toBe(false);
 	});
 
+	test("a generated export manifest is soft (a command add/remove must not restart)", () => {
+		for (const p of [
+			"src/exports/messageCommands.ts",
+			"src/exports/hybridCommands.ts",
+			"src/exports/events.ts"
+		]) {
+			const c = classifyPath(p);
+			expect(c.hard, `${p} -> ${c.reason}`).toBe(false);
+			expect(c.category, p).toBe(null);
+		}
+		// Adding a command = the command leaf + the regenerated manifest → soft.
+		expect(
+			needingHardReset([
+				"src/Interaction/MessageCommands/utils/kisakayv2.ts",
+				"src/exports/messageCommands.ts"
+			]).hard
+		).toBe(false);
+	});
+
 	test("core/modules default to hard (stateful until reviewed)", () => {
 		for (const p of [
 			"src/core/modules/audioNode.ts",
