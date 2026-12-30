@@ -94,6 +94,20 @@ const norm = (p: string) => p.replace(/\\/g, "/").replace(/^\.\//, "");
 export function classifyPath(rawPath: string): PathClass {
 	const path = norm(rawPath);
 
+	// A TypeScript declaration file (.d.ts) is types-only: erased at compile
+	// time, no emitted JS and no runtime module. Changing one can never affect
+	// the running bot, so it never needs a reload — treat it as a swap-safe
+	// no-op (soft), even under types/ which is otherwise outside src/. softReload
+	// finds no category for it (locate → null) and simply skips it.
+	if (path.endsWith(".d.ts")) {
+		return {
+			path,
+			hard: false,
+			category: null,
+			reason: ".d.ts (types-only, no runtime effect)"
+		};
+	}
+
 	// Anything outside src/ is build/config/root (package.json, bun.lockb,
 	// tsconfig, .env, scripts, docs…): a hard reset, to be safe.
 	if (!path.startsWith("src/")) {
