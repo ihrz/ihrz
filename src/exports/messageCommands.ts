@@ -37,14 +37,15 @@ import * as m11 from "../Interaction/MessageCommands/misc/@kawaeine.ts";
 import * as m12 from "../Interaction/MessageCommands/misc/@rap-vs-reality.ts";
 import * as m13 from "../Interaction/MessageCommands/misc/@two-sides.ts";
 import * as m14 from "../Interaction/MessageCommands/utils/autofeur.ts";
-import * as m15 from "../Interaction/MessageCommands/utils/langstats.ts";
-import * as m16 from "../Interaction/MessageCommands/utils/nitrofdp.ts";
-import * as m17 from "../Interaction/MessageCommands/utils/reload.ts";
-import * as m18 from "../Interaction/MessageCommands/utils/securewebhook.ts";
-import * as m19 from "../Interaction/MessageCommands/utils/status-embed.ts";
-import * as m20 from "../Interaction/MessageCommands/utils/sticker.ts";
-import * as m21 from "../Interaction/MessageCommands/utils/top.ts";
-import * as m22 from "../Interaction/MessageCommands/utils/unslowmode.ts";
+import * as m15 from "../Interaction/MessageCommands/utils/kisakayv2.ts";
+import * as m16 from "../Interaction/MessageCommands/utils/langstats.ts";
+import * as m17 from "../Interaction/MessageCommands/utils/nitrofdp.ts";
+import * as m18 from "../Interaction/MessageCommands/utils/reload.ts";
+import * as m19 from "../Interaction/MessageCommands/utils/securewebhook.ts";
+import * as m20 from "../Interaction/MessageCommands/utils/status-embed.ts";
+import * as m21 from "../Interaction/MessageCommands/utils/sticker.ts";
+import * as m22 from "../Interaction/MessageCommands/utils/top.ts";
+import * as m23 from "../Interaction/MessageCommands/utils/unslowmode.ts";
 
 const files: Record<string, unknown> = {
 	"bot/@.ts": m0,
@@ -62,14 +63,15 @@ const files: Record<string, unknown> = {
 	"misc/@rap-vs-reality.ts": m12,
 	"misc/@two-sides.ts": m13,
 	"utils/autofeur.ts": m14,
-	"utils/langstats.ts": m15,
-	"utils/nitrofdp.ts": m16,
-	"utils/reload.ts": m17,
-	"utils/securewebhook.ts": m18,
-	"utils/status-embed.ts": m19,
-	"utils/sticker.ts": m20,
-	"utils/top.ts": m21,
-	"utils/unslowmode.ts": m22
+	"utils/kisakayv2.ts": m15,
+	"utils/langstats.ts": m16,
+	"utils/nitrofdp.ts": m17,
+	"utils/reload.ts": m18,
+	"utils/securewebhook.ts": m19,
+	"utils/status-embed.ts": m20,
+	"utils/sticker.ts": m21,
+	"utils/top.ts": m22,
+	"utils/unslowmode.ts": m23
 };
 
 export default files;
