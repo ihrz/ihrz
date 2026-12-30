@@ -136,6 +136,7 @@ declare module "discord.js" {
 			ok: boolean;
 			reason?: string;
 			swapped?: string[];
+			hardPaths?: string[];
 			touchesCommands?: boolean;
 		}>;
 		giveawaysManager: GiveawayManager;

@@ -34,17 +34,20 @@ export const command: Command = {
 
 	aliases: ["hotreload", "hotswap"],
 
-	description: "Owner: hot-swap edited source files in place (Phase 2 soft reload) and report it",
+	description:
+		"Owner: hot-swap edited source files in place (Phase 2 soft reload) and report it",
 	description_localizations: {
 		fr: "Owner : recharge à chaud les fichiers source modifiés (soft reload Phase 2) et rapporte le résultat",
 		ja: "オーナー専用：編集したソースファイルをその場でホットスワップ（Phase 2 ソフトリロード）して結果を報告",
 		ru: "Только владелец: горячая замена изменённых исходных файлов (мягкая перезагрузка Phase 2) с отчётом",
-		"es-ES": "Propietario: recarga en caliente los archivos fuente editados (soft reload Phase 2) e informa del resultado",
+		"es-ES":
+			"Propietario: recarga en caliente los archivos fuente editados (soft reload Phase 2) e informa del resultado",
 		ko: "소유자 전용: 수정한 소스 파일을 즉시 핫스왑(Phase 2 소프트 리로드)하고 결과를 보고해요",
 		uk: "Лише власник: гаряча заміна змінених вихідних файлів (м'яке перезавантаження Phase 2) зі звітом",
 		de: "Owner: geänderte Quelldateien im laufenden Betrieb tauschen (Phase-2-Soft-Reload) und berichten",
 		it: "Proprietario: ricarica a caldo i file sorgente modificati (soft reload Phase 2) e riporta l'esito",
-		"pt-BR": "Dono: recarrega a quente os arquivos-fonte editados (soft reload Phase 2) e informa o resultado",
+		"pt-BR":
+			"Dono: recarrega a quente os arquivos-fonte editados (soft reload Phase 2) e informa o resultado",
 		pl: "Tylko właściciel: podmiana zmienionych plików źródłowych na gorąco (miękki reload Phase 2) i raport"
 	},
 
@@ -54,8 +57,14 @@ export const command: Command = {
 
 	permission: null,
 
-	run: async (client: Client, message: Message, _lang: LanguageData, args?: string[]) => {
-		if (!(await client.func.ownerHelper.isBotOwner(message.author.id))) return;
+	run: async (
+		client: Client,
+		message: Message,
+		_lang: LanguageData,
+		args?: string[]
+	) => {
+		if (!(await client.func.ownerHelper.isBotOwner(message.author.id)))
+			return;
 
 		// Normalise each path to the `src/…` form the engine classifies by
 		// (accepts an absolute path, a repo-relative one, or a bare `src/`-less one).
@@ -79,7 +88,9 @@ export const command: Command = {
 		}
 
 		if (!client.hotReloadSoft) {
-			await message.reply("⚠️ Hot reload is not available on this instance.");
+			await message.reply(
+				"⚠️ Hot reload is not available on this instance."
+			);
 			return;
 		}
 
@@ -90,14 +101,19 @@ export const command: Command = {
 		if (result.ok) {
 			const swapped = result.swapped ?? [];
 			const head = `✅ **Hot-swapped ${swapped.length} file(s)** in ${ms} ms${result.touchesCommands ? " · slash commands re-synced" : ""}`;
-			const body = swapped.length ? `\n${swapped.map((p) => `• \`${p}\``).join("\n")}` : "";
+			const body = swapped.length
+				? `\n${swapped.map((p) => `• \`${p}\``).join("\n")}`
+				: "";
 			await message.reply(`${head}${body}`.slice(0, 1900));
 		} else {
 			const hard = result.hardPaths?.length
 				? `\nHard changes: ${result.hardPaths.map((p) => `\`${p}\``).join(", ")}`
 				: "";
 			await message.reply(
-				`⛔ **Soft reload refused** — a rolling restart is needed.\nReason: ${result.reason ?? "unknown"}${hard}`.slice(0, 1900)
+				`⛔ **Soft reload refused** — a rolling restart is needed.\nReason: ${result.reason ?? "unknown"}${hard}`.slice(
+					0,
+					1900
+				)
 			);
 		}
 	}
