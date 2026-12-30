@@ -63,9 +63,9 @@ export const command: Command = {
 			return;
 
 		await message.reply(
-			"🧪 **kisakay v2 — hot-plug test, build #1.**\n" +
+			"🧪 **kisakay v2 — hot-plug test, build #2.**\n" +
 				"If you can read this after a deploy with NO restart (music still playing), the Phase 2 soft reload worked. ✨\n" +
-				"Edit this line to `build #2`, redeploy, and run it again to watch it swap live."
+				"Edit this line to `build #3`, redeploy, and run it again to watch it swap live."
 		);
 	}
 };
