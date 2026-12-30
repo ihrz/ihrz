@@ -177,6 +177,15 @@ Input: `git diff --name-only <deployed-rev>..<target-rev>`. Map each path via
   `messageCommands`, `*ApplicationCommands`, `events` (with the listener registry),
   `buttons`, `selectMenus`, `functions`, `lang`, `svg`, and **stateless**
   `modules`.
+- **Types-only (`.d.ts`):** always soft — a declaration file is erased at
+  compile time, has no emitted JS and no runtime module, so `classifyPath`
+  returns it as a swap-safe no-op (`softReload` finds no category and skips it).
+  A `.d.ts` edit alone never forces a restart, even under `types/`.
+- **Generated manifests (`src/exports/*`):** soft — they only list static
+  imports of the leaf files (classified on their own), and `softReload`
+  regenerates/skips them. A command add/remove regenerates its manifest; that
+  change must not force a hard deploy, or every new command would restart. The
+  command leaf in the same diff drives `rebuildCommands`.
 - **Hard reset (`hard=true`):** everything else — `index.ts`, `standalone.ts`,
   `core/bot.ts`, `core/core.ts`, `core/handlers/*`, `core/database/*`, the
   `Client` construction, `package.json`/lockfile/`tsconfig`, and **stateful**
