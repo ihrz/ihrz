@@ -232,6 +232,7 @@ and collect acks; re-run `synchronizeCommands` if `needsDiscordSync` (main shard
 - Tier 1: local full stack (DB + gateway + bot), trigger `/deploy`, assert the bot stays reachable while shards cycle and **music keeps playing** across a shard's restart.
 - Classifier: unit test over a synthetic diff set; a test asserting every `core/modules/*` file is either on the stateful denylist or marked swap-safe.
 - Tier 2: local source-mode, edit a command + an event live, assert no double-fire (registry) and the new behaviour on next invocation without a restart.
+- Tier 2 on demand (owner test command): `reload <src/path…>` — a prefix command (`src/Interaction/MessageCommands/utils/reload.ts`, owner-only) that calls `client.hotReloadSoft` and reports the `SoftReloadResult`. Boot `bun run dev`, edit a leaf file (a command, event, `src/lang/*`…), then `{prefix}reload src/Interaction/…/file.ts` and watch it swap in place — or refuse with the hard-change reason for a core/module file — without going through the watcher. Several paths at once are accepted.
 
 ## 12. Open questions (for review)
 

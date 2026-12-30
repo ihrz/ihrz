@@ -4,6 +4,13 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🧠 Assistant logs — export, and tidier source links
+
+- Bot owners can now **export every question asked to the AI assistant** (with its answer) from *Settings › AI* as **CSV or JSON** — the filters on screen are applied, so you can pull just refusals, one surface, or a single account
+- The assistant's **doc links** now point straight at **`bot.ihorizon.org/docs`** (the canonical docs), instead of the `www` address that only redirected there
+
+---
+
 ## 🎨 A fresh, cohesive look — one custom icon set everywhere
 
 - iHorizon's whole interface now shares **one custom icon pack**: a cohesive set of **brand-gradient badge icons** (purple→magenta) across every panel, menu, button, command reply and the **`/help` categories** — 100 icons, moderation and backup sets alike, all drawn in the same style
