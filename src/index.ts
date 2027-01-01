@@ -59,58 +59,109 @@ interface GatewayBotInfo {
 	};
 }
 
+// A global 429 from Discord's edge ("you are being blocked ... global rate
+// limits") carries a huge retry-after but no X-RateLimit-Global header, so
+// @discordjs/rest would wait for it silently. Anything over this threshold is
+// treated as a block we retry with a visible log instead of a silent stall.
+const RATE_LIMIT_RETRY_THRESHOLD_MS = 30_000;
+
+function sleep(ms: number): Promise<void> {
+	return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function getOptimalShardCount(): Promise<number> {
-	const rest = new REST({ version: "10" }).setToken(token);
-
-	const gateway = (await rest.get(Routes.gatewayBot())) as GatewayBotInfo;
-
-	const discordRecommended = gateway.shards;
-	const remaining = gateway.session_start_limit.remaining;
-	const total = gateway.session_start_limit.total;
-	const concurrency = gateway.session_start_limit.max_concurrency;
-
-	logger.log(
-		`[Gateway] Discord recommends: ${discordRecommended} shards`.cyan
-	);
-	logger.log(
-		`[Gateway] Session starts remaining: ${remaining}/${total}`.cyan
-	);
-	logger.log(`[Gateway] Max concurrency: ${concurrency}`.cyan);
-
-	if (remaining < 10) {
-		logger.warn(
-			`[Gateway] ⚠️ Only ${remaining} IDENTIFY tokens left — resets in ${Math.round(gateway.session_start_limit.reset_after / 1000)}s`
-				.yellow
-		);
-	}
-
-	// ENV override takes priority
+	// An explicit TOTAL_SHARDS value (a positive integer) short-circuits the
+	// Discord lookup entirely: with the API rate limited, /gateway/bot would
+	// otherwise stall startup for minutes before any shard can spawn.
 	if (process.env.TOTAL_SHARDS) {
-		const parsed = Number(process.env.TOTAL_SHARDS);
-		if (!isNaN(parsed)) {
+		const override = Number(process.env.TOTAL_SHARDS);
+		if (Number.isInteger(override) && override > 0) {
 			logger.log(
-				`[Gateway] Using TOTAL_SHARDS override: ${parsed}`.yellow
+				`[Gateway] Using TOTAL_SHARDS override: ${override}`.yellow
 			);
-			return parsed;
+			return override;
+		}
+		if (process.env.TOTAL_SHARDS !== "auto") {
+			logger.warn(
+				`[Gateway] Ignoring invalid TOTAL_SHARDS="${process.env.TOTAL_SHARDS}" (expected a number or "auto")`
+					.yellow
+			);
 		}
 	}
 
-	// Discord's /gateway/bot already accounts for your real guild count.
-	// We take the max between their recommendation and our own tuning
-	// (1 shard per GUILDS_PER_SHARD guilds — more aggressive for lower latency).
-	// discordRecommended * shardMultiplier gives a guild-aware scaling factor.
-	const shardMultiplier = Math.ceil(1000 / GUILDS_PER_SHARD); // 1000 = Discord's baseline per shard
-	const tuned = discordRecommended * shardMultiplier;
-	const final = Math.max(discordRecommended, tuned);
+	const rest = new REST({
+		version: "10",
+		rejectOnRateLimit: (data) =>
+			data.global || data.retryAfter >= RATE_LIMIT_RETRY_THRESHOLD_MS
+	}).setToken(token);
 
-	logger.log(
-		`[Gateway] Tuned shard count: ${final} (Discord: ${discordRecommended} × multiplier: ${shardMultiplier})`
-			.green
-	);
-	return final;
+	for (let attempt = 1; ; attempt++) {
+		let gateway: GatewayBotInfo;
+		try {
+			gateway = (await rest.get(Routes.gatewayBot())) as GatewayBotInfo;
+		} catch (error) {
+			const e = error as {
+				name?: string;
+				retryAfter?: number;
+				message?: string;
+			};
+			if (e?.name === "RateLimitError") {
+				const seconds = Math.max(
+					1,
+					Math.ceil((e.retryAfter ?? 0) / 1000)
+				);
+				logger.warn(
+					`[Gateway] Discord is rate limiting the API — retrying in ${seconds}s (attempt ${attempt}); iHorizon starts as soon as the limit clears`
+						.yellow
+				);
+				await sleep((e.retryAfter ?? 0) + 250);
+				continue;
+			}
+			logger.err(
+				`[Gateway] Failed to fetch the recommended shard count from Discord: ${e?.message ?? error}`
+			);
+			throw error;
+		}
+
+		const discordRecommended = gateway.shards;
+		const remaining = gateway.session_start_limit.remaining;
+		const total = gateway.session_start_limit.total;
+		const concurrency = gateway.session_start_limit.max_concurrency;
+
+		logger.log(
+			`[Gateway] Discord recommends: ${discordRecommended} shards`.cyan
+		);
+		logger.log(
+			`[Gateway] Session starts remaining: ${remaining}/${total}`.cyan
+		);
+		logger.log(`[Gateway] Max concurrency: ${concurrency}`.cyan);
+
+		if (remaining < 10) {
+			logger.warn(
+				`[Gateway] ⚠️ Only ${remaining} IDENTIFY tokens left — resets in ${Math.round(gateway.session_start_limit.reset_after / 1000)}s`
+					.yellow
+			);
+		}
+
+		// Discord's /gateway/bot already accounts for your real guild count.
+		// We take the max between their recommendation and our own tuning
+		// (1 shard per GUILDS_PER_SHARD guilds — more aggressive for lower latency).
+		// discordRecommended * shardMultiplier gives a guild-aware scaling factor.
+		const shardMultiplier = Math.ceil(1000 / GUILDS_PER_SHARD); // 1000 = Discord's baseline per shard
+		const tuned = discordRecommended * shardMultiplier;
+		const final = Math.max(discordRecommended, tuned);
+
+		logger.log(
+			`[Gateway] Tuned shard count: ${final} (Discord: ${discordRecommended} × multiplier: ${shardMultiplier})`
+				.green
+		);
+		return final;
+	}
 }
 
 // Bootstrap
+
+logger.log(`[Gateway] Starting iHorizon v${pkg.version}...`.cyan);
 
 const totalShards = await getOptimalShardCount();
 
