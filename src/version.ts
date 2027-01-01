@@ -76,6 +76,8 @@ function envOr(name: string, fallback: string): string {
 }
 
 const baseUrl = envOr("DISCORD_BASE_URL", pkg.discord.baseUrl);
+// The REST API base, as discord.js `rest.api` expects it (with the `/api` path).
+const apiUrl = `${baseUrl.replace(/\/+$/, "")}/api`;
 const cdnUrl = envOr("DISCORD_CDN_URL", pkg.discord.cdnUrl);
 const inviteUrl = envOr("DISCORD_INVITE_URL", pkg.discord.inviteUrl);
 const giftUrl = envOr("DISCORD_GIFT_URL", pkg.discord.giftUrl);
@@ -86,6 +88,7 @@ const mediaProxyUrl = envOr(
 
 export const discord = {
 	baseUrl,
+	apiUrl,
 	// Bare hosts (no protocol, no path), for the status ping and the host allow-lists.
 	baseHost: new URL(baseUrl).hostname,
 	cdnUrl,

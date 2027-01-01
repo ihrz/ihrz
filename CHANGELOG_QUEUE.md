@@ -4,6 +4,14 @@ Changes merged since the last release, waiting to be folded into `CHANGELOG.md` 
 
 ---
 
+## 🔌 Configurable Discord endpoints (self-hosting)
+
+- Self-hosters can now point the bot at another Discord API / gateway / CDN through the environment: `DISCORD_BASE_URL`, `DISCORD_CDN_URL`, `DISCORD_INVITE_URL`, `DISCORD_GIFT_URL` and `DISCORD_MEDIA_PROXY_URL` (empty = the package.json default)
+- The bot routes its REST and gateway requests through these endpoints, so a proxy or mirror works end to end
+- All the hardcoded Discord URLs (`discord.com`, `cdn.discordapp.com`, `discord.gg`, `discord.gift`, `media.discordapp.net`) now read from this single source (`client.version.discord`)
+
+---
+
 ## 🧠 Assistant logs — export, and tidier source links
 
 - Bot owners can now **export every question asked to the AI assistant** (with its answer) from *Settings › AI* as **CSV or JSON** — the filters on screen are applied, so you can pull just refusals, one surface, or a single account

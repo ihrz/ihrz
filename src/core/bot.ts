@@ -102,7 +102,14 @@ global.client = new Client({
 		Partials.PollAnswer,
 		Partials.SoundboardSound
 	],
-	enforceNonce: true
+	enforceNonce: true,
+	// Discord endpoints from package.json / .env: a self-hoster can point the
+	// bot at another API / gateway / CDN without touching the code.
+	rest: {
+		api: ClientVersion.discord.apiUrl,
+		cdn: ClientVersion.discord.cdnUrl,
+		mediaProxy: ClientVersion.discord.mediaProxyUrl
+	}
 });
 
 client.timeCalculator = new iHorizonTimeCalculator();

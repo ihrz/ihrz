@@ -4,6 +4,14 @@ Changements intégrés depuis la dernière version, en attente d'être repris da
 
 ---
 
+## 🔌 Endpoints Discord configurables (self-hébergement)
+
+- Les self-hosters peuvent désormais pointer le bot vers une autre API / passerelle / CDN Discord via l'environnement : `DISCORD_BASE_URL`, `DISCORD_CDN_URL`, `DISCORD_INVITE_URL`, `DISCORD_GIFT_URL` et `DISCORD_MEDIA_PROXY_URL` (vide = la valeur par défaut de package.json)
+- Le bot route ses requêtes REST et sa passerelle via ces endpoints, pour qu'un proxy ou un miroir fonctionne de bout en bout
+- Toutes les URL Discord en dur (`discord.com`, `cdn.discordapp.com`, `discord.gg`, `discord.gift`, `media.discordapp.net`) lisent désormais cette source unique (`client.version.discord`)
+
+---
+
 ## 🧠 Journal de l'assistant — export, et liens de sources au propre
 
 - Les owners du bot peuvent désormais **exporter toutes les questions posées à l'assistant IA** (avec leur réponse) depuis *Réglages › IA* en **CSV ou JSON** — les filtres affichés sont appliqués (refus seuls, une surface, un seul compte…)

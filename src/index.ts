@@ -44,6 +44,7 @@ import {
 	broadcastEmojiReload
 } from "./core/modules/emojisManager.js";
 import pkg from "../package.json";
+import { discord } from "./version.js";
 
 const token = process.env.BOT_TOKEN || config.discord.token;
 const GUILDS_PER_SHARD = 700;
@@ -90,6 +91,8 @@ async function getOptimalShardCount(): Promise<number> {
 	}
 
 	const rest = new REST({
+		api: discord.apiUrl,
+		cdn: discord.cdnUrl,
 		version: "10",
 		rejectOnRateLimit: (data) =>
 			data.global || data.retryAfter >= RATE_LIMIT_RETRY_THRESHOLD_MS
