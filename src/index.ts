@@ -105,7 +105,7 @@ async function getOptimalShardCount(): Promise<number> {
 				retryAfter?: number;
 				message?: string;
 			};
-			if (e?.name === "RateLimitError") {
+			if (e?.name?.startsWith("RateLimitError")) {
 				const seconds = Math.max(
 					1,
 					Math.ceil((e.retryAfter ?? 0) / 1000)
