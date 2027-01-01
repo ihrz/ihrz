@@ -177,31 +177,12 @@ async function collectChannels(
 		channels.set(thread.id, thread as HoneypotMessageChannel)
 	);
 
-	// Best effort: spam may also sit in archived threads/posts.
-	for (const parent of [...channels.values()]) {
-		if (
-			!("threads" in parent) ||
-			typeof (parent as BaseGuildTextChannel).threads?.fetchArchived !==
-				"function"
-		) {
-			continue;
-		}
-		if (
-			parent.type !== ChannelType.GuildText &&
-			parent.type !== ChannelType.GuildAnnouncement &&
-			parent.type !== ChannelType.GuildForum
-		) {
-			continue;
-		}
-		const archived = await (parent as BaseGuildTextChannel).threads
-			.fetchArchived({ type: "public", fetchAll: true })
-			.catch(() => null);
-		archived?.threads.forEach((thread) => {
-			if (!channels.has(thread.id)) {
-				channels.set(thread.id, thread as HoneypotMessageChannel);
-			}
-		});
-	}
+	// Archived threads are deliberately NOT scanned: fetching them per
+	// channel with fetchAll:true was one request per page per channel, and
+	// on a large server it triggered Discord's global rate limit (the bot's
+	// IP was blocked for ~30 min). Active threads above already cover live
+	// threads, and the native ban deletion (deleteMessageSeconds) wipes a
+	// banned raider's messages in archived threads server-side.
 
 	return [...channels.values()];
 }
