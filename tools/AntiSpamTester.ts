@@ -30,6 +30,7 @@ import { readFile } from "fs/promises";
 import { writeFileSync } from "node:fs";
 import { generatePassword } from "../src/core/functions/random.js";
 import { isGuildTextChannel } from "../src/core/functions/typeGuards.js";
+import { discord } from "../src/version.js";
 
 // Définir le chemin des tokens
 const tokensPath = `${process.cwd()}/all_discord_bot_tokens.txt`;
@@ -46,7 +47,7 @@ const clients: Client[] = [];
 export async function updateBotFlags(token: string) {
 	try {
 		const response = await fetch(
-			"https://discord.com/api/v10/applications/@me",
+			`${discord.baseUrl}/api/v10/applications/@me`,
 			{
 				method: "PATCH",
 				headers: {
@@ -94,7 +95,7 @@ for (const token of allTokens) {
 		});
 		client.user?.setStatus("dnd");
 		Ox(
-			`${client.user?.tag} >> Ready | https://discord.com/oauth2/authorize?client_id=${client.user?.id}&scope=bot&permissions=0`
+			`${client.user?.tag} >> Ready | ${discord.baseUrl}/oauth2/authorize?client_id=${client.user?.id}&scope=bot&permissions=0`
 		);
 	});
 

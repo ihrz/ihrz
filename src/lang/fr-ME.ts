@@ -3225,11 +3225,11 @@ export default {
 
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
-		"Wesh {owner},\n\nUne nouvelle version majeure d'iHorizon vient d'être déployée.\n\n**Version**: {version}\n**Release**: {releaseUrl}\n\nLe changelog complet est joint en PDF.\n\nBesoin d'aide ? Rejoins notre serveur support : https://discord.gg/ihorizon\n-# Utilise +updates pour gérer ton abonnement ou le bouton en bas pour te désabonner.",
+		"Wesh {owner},\n\nUne nouvelle version majeure d'iHorizon vient d'être déployée.\n\n**Version**: {version}\n**Release**: {releaseUrl}\n\nLe changelog complet est joint en PDF.\n\nBesoin d'aide ? Rejoins notre serveur support : {supportUrl}\n-# Utilise +updates pour gérer ton abonnement ou le bouton en bas pour te désabonner.",
 	newsletter_btn_unsubscribe: "Unsubscribe from newsletter",
 	newsletter_btn_subscribe: "Subscribe to newsletter",
 	newsletter_not_owner:
-		"Ahah, j'suis content de savoir que j't'intéresse au point de vouloir avoir les changements de mon code en temps réel :3\n\n**Mais voilà, faut que tu m'ajoutes sur un serveur Discord :**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**J'te tiendrai au courant des nouveautés comme ça.**\n\n> Une autre alternative : tu peux rejoindre discord.gg/ihorizon. Mes fondatrices font des pings avec le changelog à chaque update. À toi de voir :3",
+		"Ahah, j'suis content de savoir que j't'intéresse au point de vouloir avoir les changements de mon code en temps réel :3\n\n**Mais voilà, faut que tu m'ajoutes sur un serveur Discord :**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**J'te tiendrai au courant des nouveautés comme ça.**\n\n> Une autre alternative : tu peux rejoindre ${discordInviteHost}/ihorizon. Mes fondatrices font des pings avec le changelog à chaque update. À toi de voir :3",
 	newsletter_toggle_enabled: "Newsletter notifications enabled.",
 	newsletter_toggle_disabled: "Newsletter notifications disabled.",
 	setserverlang_not_admin:
@@ -3309,7 +3309,7 @@ export default {
 	embed_copy_bad_message_msg: "Le message est inaccessible !",
 	embed_copy_bad_embed_message_msg: "Le message ne contient pas d'embed !",
 	embed_copy_bad_url_msg:
-		"URL invalide, Veuille réessayer. Le format correct est : https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"URL invalide, Veuille réessayer. Le format correct est : ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "Remplacer l'intégration",
 	embed_replace_question_msg:
 		"Quelle est la nouvelle URL du message où l'intégration doit être remplacée ?",
@@ -3428,7 +3428,7 @@ export default {
 	suggest_accept_embed_fields_to_put:
 		"Réponse de ${authorUsername} (Acceptation)",
 	suggest_accept_command_work:
-		"Tu as accepté la suggestion !\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Tu as accepté la suggestion !\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error:
 		"La suggestion n'a pas été trouvée dans le salon Discord !",
 
@@ -3441,7 +3441,7 @@ export default {
 	suggest_deny_already_replied: "Cette suggestion a déjà reçu une réponse !",
 	suggest_deny_embed_fields_to_put: "Réponse de ${authorUsername} (Refus)",
 	suggest_deny_command_work:
-		"Tu as refusé la suggestion !\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Tu as refusé la suggestion !\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error:
 		"La suggestion n'a pas été trouvée dans le salon Discord !",
 
@@ -3454,7 +3454,7 @@ export default {
 	suggest_reply_already_replied: "Cette suggestion a déjà reçu une réponse !",
 	suggest_reply_embed_fields_to_put: "Réponse de ${authorUsername}",
 	suggest_reply_command_work:
-		"Tu as envoyé une réponse à la suggestion !\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Tu as envoyé une réponse à la suggestion !\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error:
 		"La suggestion n'a pas été trouvée dans le salon Discord !",
 
@@ -3483,7 +3483,7 @@ export default {
 	suggest_modal_title: "Répondre à la suggestion",
 	suggest_modal_label: "Ton message",
 	suggest_status_command_work:
-		"La suggestion est maintenant **${status}**.\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"La suggestion est maintenant **${status}**.\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 
 	// /suggest list
 	suggest_list_title: "Suggestions",

@@ -940,7 +940,7 @@ export namespace DatabaseStructure {
 		enabled: boolean;
 		/** The appeal server the admin picked (a guild iHorizon shares). */
 		serverId?: string;
-		/** Invite URL to `serverId` cached by the bot (`discord.gg/<code>`). */
+		/** Invite URL to `serverId` cached by the bot (`<invite-host>/<code>`). */
 		invite?: string;
 	}
 

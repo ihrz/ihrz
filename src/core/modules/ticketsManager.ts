@@ -2227,7 +2227,7 @@ async function remindTicketOwner(
 		.first();
 
 	const timestamp = lastOwnerMessage?.createdTimestamp;
-	const ticketUrl = `https://discord.com/channels/${guild.id}/${channel.id}`;
+	const ticketUrl = `${client.version.discord.baseUrl}/channels/${guild.id}/${channel.id}`;
 	// Never written in the ticket: the ticket itself, never a link to `undefined`.
 	const lastReply = lastOwnerMessage
 		? `[${guild.client.timeCalculator.to_beautiful_string(

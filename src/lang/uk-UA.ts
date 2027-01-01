@@ -2597,11 +2597,11 @@ export default {
 	support_command_guild_not_have_tag: ":x: | Наразі сервер не має тегів.",
 	newsletter_dm_title: "iHorizon {version} — примітки до випуску",
 	newsletter_dm_body:
-		"Вітаю, {owner}!\n\nРозгорнуто нову основну версію iHorizon.\n\n**Версія**: {version}\n**Випуск**: {releaseUrl}\n\nПовний список змін додано у форматі PDF.\n\nПотрібна допомога? Приєднуйтеся до нашого сервера підтримки: https://discord.gg/ihorizon\n-# Використовуйте +updates, щоб керувати підпискою, або кнопку нижче, щоб відписатися.",
+		"Вітаю, {owner}!\n\nРозгорнуто нову основну версію iHorizon.\n\n**Версія**: {version}\n**Випуск**: {releaseUrl}\n\nПовний список змін додано у форматі PDF.\n\nПотрібна допомога? Приєднуйтеся до нашого сервера підтримки: {supportUrl}\n-# Використовуйте +updates, щоб керувати підпискою, або кнопку нижче, щоб відписатися.",
 	newsletter_btn_unsubscribe: "Відписатися від розсилки",
 	newsletter_btn_subscribe: "Підписатися на розсилку",
 	newsletter_not_owner:
-		"Ахах, приємно знати, що вам настільки цікаво стежити за змінами в моєму коді в реальному часі :3\n\n**Але спершу додайте мене на сервер Discord:**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**Так я триматиму вас у курсі новин.**\n\n> Інший варіант: приєднайтеся до discord.gg/ihorizon. Мої засновники пінгують зі списком змін після кожного оновлення. Вирішувати вам :3",
+		"Ахах, приємно знати, що вам настільки цікаво стежити за змінами в моєму коді в реальному часі :3\n\n**Але спершу додайте мене на сервер Discord:**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**Так я триматиму вас у курсі новин.**\n\n> Інший варіант: приєднайтеся до ${discordInviteHost}/ihorizon. Мої засновники пінгують зі списком змін після кожного оновлення. Вирішувати вам :3",
 	newsletter_toggle_enabled: "Сповіщення розсилки увімкнено.",
 	newsletter_toggle_disabled: "Сповіщення розсилки вимкнено.",
 	setserverlang_not_admin:
@@ -2674,7 +2674,7 @@ export default {
 	embed_copy_bad_message_msg: "Повідомлення недоступне!",
 	embed_copy_bad_embed_message_msg: "У повідомленні немає ембеда!",
 	embed_copy_bad_url_msg:
-		"Недійсний URL, спробуйте ще раз. Правильний формат: https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"Недійсний URL, спробуйте ще раз. Правильний формат: ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "Замінити ембед",
 	embed_replace_question_msg:
 		"Який новий URL повідомлення, у якому потрібно замінити ембед?",
@@ -2773,7 +2773,7 @@ export default {
 	suggest_accept_embed_fields_to_put:
 		"Відповідь від ${authorUsername} (Прийнято)",
 	suggest_accept_command_work:
-		"Ви прийняли пропозицію!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Ви прийняли пропозицію!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error: "Пропозиція не знайдена на Discord-каналі!",
 	suggest_deny_not_admin: "Ви не є адміністратором!",
 	suggest_deny_not_good_channel:
@@ -2783,7 +2783,7 @@ export default {
 	suggest_deny_embed_fields_to_put:
 		"Відповідь від ${authorUsername} (Відхилено)",
 	suggest_deny_command_work:
-		"Ви відхилили пропозицію!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Ви відхилили пропозицію!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error: "Пропозиція не знайдена на Discord-каналі!",
 	suggest_reply_not_admin: "Ви не є адміністратором!",
 	suggest_reply_not_good_channel:
@@ -2792,7 +2792,7 @@ export default {
 	suggest_reply_already_replied: "На цю пропозицію вже було дано відповідь!",
 	suggest_reply_embed_fields_to_put: "Відповідь від ${authorUsername}",
 	suggest_reply_command_work:
-		"Ви відправили відповідь на пропозицію!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Ви відправили відповідь на пропозицію!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error: "Пропозиція не знайдена на Discord-каналі!",
 	suggest_delete_not_delete: "Ви не адміністратор!",
 	suggest_delete_not_good_channel:
@@ -2815,7 +2815,7 @@ export default {
 	suggest_modal_title: "Відповісти на пропозицію",
 	suggest_modal_label: "Ваше повідомлення",
 	suggest_status_command_work:
-		"Пропозиція тепер має статус **${status}**.\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Пропозиція тепер має статус **${status}**.\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_list_title: "Пропозиції",
 	suggest_list_empty: "Немає пропозицій для показу.",
 	suggest_list_footer: "${shownCount} з ${totalCount}",

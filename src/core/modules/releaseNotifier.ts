@@ -31,6 +31,7 @@ import logger from "../logger.js";
 import { metasTable } from "../../Events/client/ready.js";
 import { LanguageData } from "../../../types/languageData.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
+import { SUPPORT_URL } from "./guildWelcome.js";
 
 const V_FILE = path.join(process.cwd(), "v.txt");
 const V_OLD_FILE = path.join(process.cwd(), "v.old.txt");
@@ -356,7 +357,8 @@ async function sendDm(
 		const body = lang.newsletter_dm_body
 			.replace("{owner}", user.username)
 			.replace("{version}", version)
-			.replace("{releaseUrl}", `<${releaseUrl}>`);
+			.replace("{releaseUrl}", `<${releaseUrl}>`)
+			.replace("{supportUrl}", SUPPORT_URL);
 
 		const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
 			new ButtonBuilder()

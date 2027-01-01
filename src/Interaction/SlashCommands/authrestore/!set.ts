@@ -124,7 +124,7 @@ export const subCommand: SubCommand = {
 							})
 							.catch((err) => logger.err(err as Error));
 
-						const msgLink = `https://discord.com/channels/${interaction.guildId}/${channel?.id}/${messagei}`;
+						const msgLink = `${client.version.discord.baseUrl}/channels/${interaction.guildId}/${channel?.id}/${messagei}`;
 
 						// Deferred privately (`ephemeral` in the command): the key never shows in public.
 						await client.func.method.interactionSend(

@@ -378,7 +378,7 @@ async function customMessage(
 function emojiUrl(emoji: string | undefined): string | null {
 	const parsed = emoji ? parseEmoji(emoji) : null;
 	return parsed?.id
-		? `https://cdn.discordapp.com/emojis/${parsed.id}.${parsed.animated ? "gif" : "png"}?size=128`
+		? `${client.version.discord.cdnUrl}/emojis/${parsed.id}.${parsed.animated ? "gif" : "png"}?size=128`
 		: null;
 }
 

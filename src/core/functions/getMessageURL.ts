@@ -24,5 +24,5 @@ export default function getMessageURL(
 	channelId: string,
 	messageId: string
 ): string {
-	return `https://discord.com/channels/${guildId}/${channelId}/${messageId}`;
+	return `${client.version.discord.baseUrl}/channels/${guildId}/${channelId}/${messageId}`;
 }

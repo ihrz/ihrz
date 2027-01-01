@@ -64,7 +64,7 @@ export interface WelcomeContext {
 		inviterId: string;
 		inviterUsername: string | null;
 	} | null;
-	/** Joined through the server's discord.gg vanity link (uses went up). */
+	/** Joined through the server's vanity invite link (uses went up). */
 	vanity?: { code: string; uses: number } | null;
 	/**
 	 * Set when the welcome side runs after the captcha: the role the captcha

@@ -3087,11 +3087,11 @@ const enUS = {
 
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
-		"Hello {owner},\n\nA new major version of iHorizon has been deployed.\n\n**Version**: {version}\n**Release**: {releaseUrl}\n\nYou can find the full changelog attached as PDF.\n\nNeed help? Join our support server: https://discord.gg/ihorizon\n-# Use +updates to manage your subscription or the button below to unsubscribe.",
+		"Hello {owner},\n\nA new major version of iHorizon has been deployed.\n\n**Version**: {version}\n**Release**: {releaseUrl}\n\nYou can find the full changelog attached as PDF.\n\nNeed help? Join our support server: {supportUrl}\n-# Use +updates to manage your subscription or the button below to unsubscribe.",
 	newsletter_btn_unsubscribe: "Unsubscribe from newsletter",
 	newsletter_btn_subscribe: "Subscribe to newsletter",
 	newsletter_not_owner:
-		"Ahah, glad to know you care enough to want my code changes in real-time :3\n\n**But hey, you need to add me to a Discord server first:**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**I will keep you posted on the news that way.**\n\n> Another alternative: you can join discord.gg/ihorizon. My founders ping with the changelog on every update. Your call :3",
+		"Ahah, glad to know you care enough to want my code changes in real-time :3\n\n**But hey, you need to add me to a Discord server first:**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**I will keep you posted on the news that way.**\n\n> Another alternative: you can join ${discordInviteHost}/ihorizon. My founders ping with the changelog on every update. Your call :3",
 	newsletter_toggle_enabled: "Newsletter notifications enabled.",
 	newsletter_toggle_disabled: "Newsletter notifications disabled.",
 	setserverlang_not_admin:
@@ -3168,7 +3168,7 @@ const enUS = {
 	embed_copy_bad_message_msg: "The message is unreachable!",
 	embed_copy_bad_embed_message_msg: "The message doesn't have an embed!",
 	embed_copy_bad_url_msg:
-		"Invalid URL, please retry. The correct format is: https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"Invalid URL, please retry. The correct format is: ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "Replace embed",
 	embed_replace_question_msg:
 		"What is the new URL of the message where the embed needs to be replaced?",
@@ -3281,7 +3281,7 @@ const enUS = {
 	suggest_accept_embed_fields_to_put:
 		"Response of ${authorUsername} (Accepting)",
 	suggest_accept_command_work:
-		"You have accepted the suggestion!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"You have accepted the suggestion!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error:
 		"The suggestion is not found in the Discord channel!",
 
@@ -3294,7 +3294,7 @@ const enUS = {
 		"This suggestion has already been replied to!",
 	suggest_deny_embed_fields_to_put: "Response of ${authorUsername} (Denying)",
 	suggest_deny_command_work:
-		"You denied the suggestion!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"You denied the suggestion!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error:
 		"The suggestion is not found in this Discord channel!",
 
@@ -3307,7 +3307,7 @@ const enUS = {
 		"This suggestion has already been replied to!",
 	suggest_reply_embed_fields_to_put: "Response of ${authorUsername}",
 	suggest_reply_command_work:
-		"You have sent a response to the suggestion!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"You have sent a response to the suggestion!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error:
 		"The suggestion was not found in the Discord channel!",
 
@@ -3336,7 +3336,7 @@ const enUS = {
 	suggest_modal_title: "Respond to the suggestion",
 	suggest_modal_label: "Your message",
 	suggest_status_command_work:
-		"The suggestion is now **${status}**.\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"The suggestion is now **${status}**.\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 
 	// /suggest list
 	suggest_list_title: "Suggestions",

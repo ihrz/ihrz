@@ -42,6 +42,7 @@ import {
 import { emojiImage, Grapheme, graphemes } from "../svg/emoji.js";
 import { arabicPresentationForms } from "../svg/arabic.js";
 import { fetchPublicImage } from "../svg/remoteImage.js";
+import { discord } from "../../version.js";
 
 export type { FontFamily, FontWeight };
 
@@ -550,7 +551,7 @@ export function image(source: Buffer, options: ImageOptions): SvgMarkup {
 	);
 }
 
-const DISCORD_HOSTS = new Set(["cdn.discordapp.com", "media.discordapp.net"]);
+const DISCORD_HOSTS = new Set([discord.cdnHost, "media.discordapp.net"]);
 
 /**
  * Discord serves WebP by default, which resvg 2.6 cannot decode: ask the

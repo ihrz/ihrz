@@ -74,7 +74,7 @@ export const subCommand: SubCommand = {
 
 		filtered.forEach((index) => {
 			const Channel = `<#${index.giveawayData.channelId}>`;
-			const MessageURL = `https://discord.com/channels/${interaction.guildId}/${index.giveawayData.channelId}/${index.giveawayId}`;
+			const MessageURL = `${interaction.client.version.discord.baseUrl}/channels/${interaction.guildId}/${index.giveawayData.channelId}/${index.giveawayId}`;
 			const ExpireIn = `${time(new Date(index.giveawayData.expireIn), "d")}`;
 
 			embed.addFields({

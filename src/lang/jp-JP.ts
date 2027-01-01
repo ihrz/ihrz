@@ -3124,11 +3124,11 @@ export default {
 
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
-		"{owner}さん、こんにちは。\n\niHorizonの新しいメジャーバージョンがデプロイされました。\n\n**バージョン**: {version}\n**リリース**: {releaseUrl}\n\n完全なチェンジログはPDFで添付されています。\n\nヘルプが必要ですか？サポートサーバーに参加してください: https://discord.gg/ihorizon\n-# +updates を使用するか、下のボタンで購読を管理してください。",
+		"{owner}さん、こんにちは。\n\niHorizonの新しいメジャーバージョンがデプロイされました。\n\n**バージョン**: {version}\n**リリース**: {releaseUrl}\n\n完全なチェンジログはPDFで添付されています。\n\nヘルプが必要ですか？サポートサーバーに参加してください: {supportUrl}\n-# +updates を使用するか、下のボタンで購読を管理してください。",
 	newsletter_btn_unsubscribe: "Unsubscribe from newsletter",
 	newsletter_btn_subscribe: "Subscribe to newsletter",
 	newsletter_not_owner:
-		"あはは、私のコードの変更をリアルタイムで見たいと思ってくれるなんて嬉しいよ :3\n\n**でもね、まずは私をDiscordサーバーに追加してね：**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**そうすれば最新情報をお届けするよ。**\n\n> 別の方法：discord.gg/ihorizon に参加することもできるよ。創設者たちがアップデートのたびにチェンジログをピンしてくれるんだ。お好きな方を選んでね :3",
+		"あはは、私のコードの変更をリアルタイムで見たいと思ってくれるなんて嬉しいよ :3\n\n**でもね、まずは私をDiscordサーバーに追加してね：**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**そうすれば最新情報をお届けするよ。**\n\n> 別の方法：${discordInviteHost}/ihorizon に参加することもできるよ。創設者たちがアップデートのたびにチェンジログをピンしてくれるんだ。お好きな方を選んでね :3",
 	newsletter_toggle_enabled: "Newsletter notifications enabled.",
 	newsletter_toggle_disabled: "Newsletter notifications disabled.",
 	setserverlang_not_admin:
@@ -3204,7 +3204,7 @@ export default {
 	embed_copy_bad_message_msg: "メッセージにアクセスできません！",
 	embed_copy_bad_embed_message_msg: "メッセージに埋め込みがありません！",
 	embed_copy_bad_url_msg:
-		"無効なURLです。再試行してください。正しい形式は次のとおりです: https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"無効なURLです。再試行してください。正しい形式は次のとおりです: ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "埋め込みを置き換える",
 	embed_replace_question_msg:
 		"埋め込みを置き換える必要があるメッセージの新しいURLは何ですか？",
@@ -3315,7 +3315,7 @@ export default {
 	suggest_accept_already_replied: "この提案はすでに回答されています！",
 	suggest_accept_embed_fields_to_put: "${authorUsername} の応答（承諾）",
 	suggest_accept_command_work:
-		"提案を受け入れました！\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"提案を受け入れました！\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error:
 		"提案はDiscordのチャンネルで見つかりませんでした！",
 
@@ -3327,7 +3327,7 @@ export default {
 	suggest_deny_already_replied: "この提案はすでに回答されています！",
 	suggest_deny_embed_fields_to_put: "${authorUsername} の応答（拒否）",
 	suggest_deny_command_work:
-		"提案を拒否しました！\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"提案を拒否しました！\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error:
 		"提案はDiscordのチャンネルで見つかりませんでした！",
 
@@ -3339,7 +3339,7 @@ export default {
 	suggest_reply_already_replied: "この提案はすでに回答されています！",
 	suggest_reply_embed_fields_to_put: "${authorUsername} の応答",
 	suggest_reply_command_work:
-		"提案に対する応答を送信しました！\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"提案に対する応答を送信しました！\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error:
 		"提案はDiscordのチャンネルで見つかりませんでした！",
 
@@ -3368,7 +3368,7 @@ export default {
 	suggest_modal_title: "提案に返信",
 	suggest_modal_label: "メッセージ",
 	suggest_status_command_work:
-		"提案のステータス: **${status}**\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"提案のステータス: **${status}**\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 
 	// /suggest list
 	suggest_list_title: "提案",

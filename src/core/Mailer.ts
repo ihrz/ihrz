@@ -22,6 +22,7 @@
 import { iHorizonAsset, iHorizonAssetURL } from "./functions/iHorizonAssets.js";
 import nodemailer, { type Transporter } from "nodemailer";
 import type { MailContent } from "./modules/mailTemplates.js";
+import { discord } from "../version.js";
 
 export interface MailerConfig {
 	host: string;
@@ -113,7 +114,7 @@ export class Mailer {
                             <strong style="color: #5865F2; font-size: 16px;">${this.config.fromName}</strong><br>
                             <span style="color: #666; font-size: 14px;">iHorizon Discord Bot</span><br>
                             <a href="https://bot.ihorizon.org" style="color: #5865F2; text-decoration: none;">🌐 bot.ihorizon.org</a> | 
-                            <a href="https://discord.gg/ihorizon" style="color: #5865F2; text-decoration: none;">💬 Discord</a>
+                            <a href="${discord.inviteUrl}/ihorizon" style="color: #5865F2; text-decoration: none;">💬 Discord</a>
                         </td>
                     </tr>
                 </table>

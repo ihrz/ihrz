@@ -67,7 +67,7 @@ export const event: BotEvent = {
 		//   let embed = new EmbedBuilder()
 		//     .setColor("#f44336")
 		//     .setTimestamp()
-		//     .setThumbnail(`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png`)
+		//     .setThumbnail(`${client.version.discord.cdnUrl}/icons/${guild.id}/${guild.icon}.png`)
 		//     .setFooter({ text: 'iHorizon', iconURL: client.user.displayAvatarURL({ format: 'png', dynamic: true, size: 4096 }) })
 		//     .setDescription(`Dear members of this server,
 		// We regret to inform you that our bot will be leaving this server. We noticed that this server has less than 10 members, which may suggest that it is not an active and healthy community for our bot to be a part of.
@@ -240,7 +240,7 @@ export const event: BotEvent = {
 		async function ownerLogs() {
 			let i: string = "";
 			if (guild.vanityURLCode) {
-				i = "discord.gg/" + guild.vanityURLCode;
+				i = `${client.version.discord.inviteHost}/${guild.vanityURLCode}`;
 			}
 
 			async function createInvite(
@@ -252,7 +252,7 @@ export const event: BotEvent = {
 					});
 					const inviteCode = invite.code;
 
-					return "discord.gg/" + inviteCode;
+					return `${client.version.discord.inviteHost}/${inviteCode}`;
 				} catch {
 					return "None";
 				}

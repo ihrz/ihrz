@@ -38,10 +38,19 @@ export default async function (
 			.catch(() => null);
 		if (guild && guild.ownerId !== ownerId) {
 			await interaction.reply({
-				content: lang.newsletter_not_owner.replace(
-					"${clientId}",
-					interaction.client.user?.id ?? ""
-				),
+				content: lang.newsletter_not_owner
+					.replace(
+						"${clientId}",
+						interaction.client.user?.id ?? ""
+					)
+					.replace(
+						"${discordBase}",
+						interaction.client.version.discord.baseUrl
+					)
+					.replace(
+						"${discordInviteHost}",
+						interaction.client.version.discord.inviteHost
+					),
 				flags: [1 << 6]
 			});
 			return;

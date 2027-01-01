@@ -263,7 +263,11 @@ class EmbedManager {
 		return this.lang.embed_copy_bad_url_msg
 			.replace("${messageGuildId}", this.interaction.guildId ?? "guildId")
 			.replace("${channelId}", "channelId")
-			.replace("${id}", "messageId");
+			.replace("${id}", "messageId")
+			.replace(
+				"${discordBase}",
+				this.interaction.client.version.discord.baseUrl
+			);
 	}
 
 	private async copyEmbed(messageUrl: string): Promise<void> {

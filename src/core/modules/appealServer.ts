@@ -63,7 +63,7 @@ export async function resolveAppealInvite(
 async function createAppealInvite(guild: Guild): Promise<string | null> {
 	const me = guild.members.me;
 	const vanity = guild.vanityURLCode
-		? `discord.gg/${guild.vanityURLCode}`
+		? `${client.version.discord.inviteHost}/${guild.vanityURLCode}`
 		: null;
 	if (!me?.permissions.has(PermissionsBitField.Flags.CreateInstantInvite))
 		return vanity;
@@ -90,7 +90,7 @@ async function createAppealInvite(guild: Guild): Promise<string | null> {
 			unique: false,
 			reason: "iHorizon appeal server invite"
 		});
-		return `discord.gg/${invite.code}`;
+		return `${client.version.discord.inviteHost}/${invite.code}`;
 	} catch {
 		return vanity;
 	}

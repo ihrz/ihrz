@@ -31,12 +31,13 @@ import {
 import { authRestoreTable } from "../../Events/client/ready.js";
 import * as apiUrlParser from "./apiUrlParser.js";
 import { axios } from "./axios.js";
+import { discord } from "../../version.js";
 
 /** The accent of the AuthRestore cards, the sky blue of its emojis. */
 export const AUTHRESTORE_ACCENT = 0x7cb7ff;
 
 export const Oauth2_Link =
-	"https://discord.com/oauth2/authorize?client_id={client_id}&redirect_uri={redirect_uri}&response_type=code&scope={scope}&state={guild_id}";
+	`${discord.baseUrl}/oauth2/authorize?client_id={client_id}&redirect_uri={redirect_uri}&response_type=code&scope={scope}&state={guild_id}`;
 
 // {client_id}: id of the app/bot,
 // {redirect_uri}: URL OF HORIZON GATEWAY,
@@ -67,7 +68,7 @@ export function isLegacyAuthRestoreLink(
 	clientId: string
 ): url is string {
 	if (typeof url !== "string") return false;
-	if (!url.startsWith("https://discord.com/oauth2/authorize")) return false;
+	if (!url.startsWith(`${discord.baseUrl}/oauth2/authorize`)) return false;
 	try {
 		const params = new URL(url).searchParams;
 		return (
@@ -87,7 +88,7 @@ export function isAuthRestoreLink(url: unknown, clientId: string): boolean {
 	if (typeof url !== "string") return false;
 	try {
 		const parsed = new URL(url);
-		if (url.startsWith("https://discord.com/oauth2/authorize"))
+		if (url.startsWith(`${discord.baseUrl}/oauth2/authorize`))
 			return parsed.searchParams.get("client_id") === clientId;
 		return parsed.pathname.startsWith(AUTHRESTORE_START_PATH);
 	} catch {

@@ -21,10 +21,10 @@
 
 import { Guild } from "discord.js";
 import { axios } from "./axios.js";
+import { discord } from "../../version.js";
 
-// https://discord.com/developers/docs/resources/guild#modify-current-member
 export const GUILD_ME_WITH_GUILD_ID_ENDPOINT_URL =
-	"https://discord.com/api/v10/guilds/{guild.id}/members/@me";
+	`${discord.baseUrl}/api/v10/guilds/{guild.id}/members/@me`;
 
 export async function changeGuildBotName(
 	guild: Guild,

@@ -265,7 +265,7 @@ export const subCommand: SubCommand = {
 		async function sendMessage(user: User) {
 			const user_1 = (
 				await client.func.axios.axios.get(
-					`https://discord.com/api/v10/users/${user?.id}`,
+					`${client.version.discord.baseUrl}/api/v10/users/${user?.id}`,
 					{
 						headers: {
 							Authorization: `Bot ${client.token}`
@@ -386,7 +386,7 @@ export const subCommand: SubCommand = {
 				new ActionRowBuilder<ButtonBuilder>().addComponents(
 					new ButtonBuilder()
 						.setStyle(ButtonStyle.Link)
-						.setURL(`https://discordapp.com/users/${user.id}`)
+						.setURL(`${client.version.discord.baseUrl}/users/${user.id}`)
 						.setLabel(lang.userinfo_button_label)
 				)
 			);

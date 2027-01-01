@@ -3157,11 +3157,11 @@ export default {
 
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
-		"Olá {owner},\n\nUma nova versão major do iHorizon foi lançada.\n\n**Versão**: {version}\n**Release**: {releaseUrl}\n\nO changelog completo está em anexo como PDF.\n\nPrecisas de ajuda? Junta-te ao nosso servidor de suporte: https://discord.gg/ihorizon\n-# Usa +updates para gerir a tua subscrição ou o botão abaixo para cancelar.",
+		"Olá {owner},\n\nUma nova versão major do iHorizon foi lançada.\n\n**Versão**: {version}\n**Release**: {releaseUrl}\n\nO changelog completo está em anexo como PDF.\n\nPrecisas de ajuda? Junta-te ao nosso servidor de suporte: {supportUrl}\n-# Usa +updates para gerir a tua subscrição ou o botão abaixo para cancelar.",
 	newsletter_btn_unsubscribe: "Unsubscribe from newsletter",
 	newsletter_btn_subscribe: "Subscribe to newsletter",
 	newsletter_not_owner:
-		"Ahah, fico contente por saber que te interesso ao ponto de quereres ver as mudanças do meu código em tempo real :3\n\n**Mas hey, tens de me adicionar a um servidor Discord primeiro:**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**Eu mantenho-te a par das novidades assim.**\n\n> Outra alternativa: podes juntar-te ao discord.gg/ihorizon. As minhas fundadoras fazem ping com o changelog a cada update. Tu escolhes :3",
+		"Ahah, fico contente por saber que te interesso ao ponto de quereres ver as mudanças do meu código em tempo real :3\n\n**Mas hey, tens de me adicionar a um servidor Discord primeiro:**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**Eu mantenho-te a par das novidades assim.**\n\n> Outra alternativa: podes juntar-te ao ${discordInviteHost}/ihorizon. As minhas fundadoras fazem ping com o changelog a cada update. Tu escolhes :3",
 	newsletter_toggle_enabled: "Newsletter notifications enabled.",
 	newsletter_toggle_disabled: "Newsletter notifications disabled.",
 	setserverlang_not_admin:
@@ -3237,7 +3237,7 @@ export default {
 	embed_copy_bad_message_msg: "A mensagem é inacessível!",
 	embed_copy_bad_embed_message_msg: "A mensagem não tem embed!",
 	embed_copy_bad_url_msg:
-		"URL inválida, por favor tente novamente. O formato correto é: https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"URL inválida, por favor tente novamente. O formato correto é: ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "Substituir embed",
 	embed_replace_question_msg:
 		"Qual é o novo URL da mensagem onde o embed precisa ser substituído?",
@@ -3354,7 +3354,7 @@ export default {
 	suggest_accept_embed_fields_to_put:
 		"Resposta de ${authorUsername} (Aceitando)",
 	suggest_accept_command_work:
-		"Você aceitou a sugestão!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Você aceitou a sugestão!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error:
 		"A sugestão não foi encontrada no canal do Discord!",
 
@@ -3367,7 +3367,7 @@ export default {
 	suggest_deny_already_replied: "Esta sugestão já foi respondida!",
 	suggest_deny_embed_fields_to_put: "Resposta de ${authorUsername} (Negando)",
 	suggest_deny_command_work:
-		"Você negou a sugestão!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Você negou a sugestão!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error:
 		"A sugestão não foi encontrada no canal do Discord!",
 
@@ -3380,7 +3380,7 @@ export default {
 	suggest_reply_already_replied: "Esta sugestão já foi respondida!",
 	suggest_reply_embed_fields_to_put: "Resposta de ${authorUsername}",
 	suggest_reply_command_work:
-		"Você enviou uma resposta para a sugestão!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Você enviou uma resposta para a sugestão!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error:
 		"A sugestão não foi encontrada no canal do Discord!",
 
@@ -3409,7 +3409,7 @@ export default {
 	suggest_modal_title: "Responder à sugestão",
 	suggest_modal_label: "A tua mensagem",
 	suggest_status_command_work:
-		"A sugestão está agora **${status}**.\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"A sugestão está agora **${status}**.\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 
 	// /suggest list
 	suggest_list_title: "Sugestões",

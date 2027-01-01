@@ -259,7 +259,8 @@ export function suggestionOutcomeText(
 	const text = lang[OUTCOME_KEYS[action][result.outcome]]
 		.replace("${guildId}", guildId)
 		.replace("${channelId}", channelId)
-		.replace("${messageId}", result.messageId ?? "");
+		.replace("${messageId}", result.messageId ?? "")
+		.replace("${discordBase}", client.version.discord.baseUrl);
 
 	return status ? text.replace("${status}", statusLabel(lang, status)) : text;
 }

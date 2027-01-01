@@ -2608,11 +2608,11 @@ export default {
 		":x: | Serwer nie ma obecnie żadnych tagów.",
 	newsletter_dm_title: "iHorizon {version} - Informacje o wydaniu",
 	newsletter_dm_body:
-		"Cześć {owner},\n\nWdrożono nową główną wersję iHorizon.\n\n**Wersja**: {version}\n**Wydanie**: {releaseUrl}\n\nPełny dziennik zmian znajdziesz w załączonym pliku PDF.\n\nPotrzebujesz pomocy? Dołącz do naszego serwera wsparcia: https://discord.gg/ihorizon\n-# Użyj +updates, aby zarządzać subskrypcją, lub przycisku poniżej, aby ją anulować.",
+		"Cześć {owner},\n\nWdrożono nową główną wersję iHorizon.\n\n**Wersja**: {version}\n**Wydanie**: {releaseUrl}\n\nPełny dziennik zmian znajdziesz w załączonym pliku PDF.\n\nPotrzebujesz pomocy? Dołącz do naszego serwera wsparcia: {supportUrl}\n-# Użyj +updates, aby zarządzać subskrypcją, lub przycisku poniżej, aby ją anulować.",
 	newsletter_btn_unsubscribe: "Zrezygnuj z newslettera",
 	newsletter_btn_subscribe: "Zapisz się do newslettera",
 	newsletter_not_owner:
-		"Haha, miło wiedzieć, że zależy ci na tyle, by śledzić zmiany w moim kodzie na bieżąco :3\n\n**Ale najpierw musisz dodać mnie na serwer Discord:**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**W ten sposób będę informować cię o nowościach.**\n\n> Inna możliwość: dołącz do discord.gg/ihorizon. Moi twórcy oznaczają tam z dziennikiem zmian przy każdej aktualizacji. Twój wybór :3",
+		"Haha, miło wiedzieć, że zależy ci na tyle, by śledzić zmiany w moim kodzie na bieżąco :3\n\n**Ale najpierw musisz dodać mnie na serwer Discord:**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**W ten sposób będę informować cię o nowościach.**\n\n> Inna możliwość: dołącz do ${discordInviteHost}/ihorizon. Moi twórcy oznaczają tam z dziennikiem zmian przy każdej aktualizacji. Twój wybór :3",
 	newsletter_toggle_enabled: "Powiadomienia newslettera włączone.",
 	newsletter_toggle_disabled: "Powiadomienia newslettera wyłączone.",
 	setserverlang_not_admin:
@@ -2686,7 +2686,7 @@ export default {
 	embed_copy_bad_message_msg: "Wiadomość jest niedostępna!",
 	embed_copy_bad_embed_message_msg: "Ta wiadomość nie zawiera embeda!",
 	embed_copy_bad_url_msg:
-		"Nieprawidłowy adres URL, spróbuj ponownie. Prawidłowy format to: https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"Nieprawidłowy adres URL, spróbuj ponownie. Prawidłowy format to: ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "Zastąp embed",
 	embed_replace_question_msg:
 		"Jaki jest nowy adres URL wiadomości, w której trzeba zastąpić embed?",
@@ -2785,7 +2785,7 @@ export default {
 	suggest_accept_embed_fields_to_put:
 		"Odpowiedź od ${authorUsername} (akceptacja)",
 	suggest_accept_command_work:
-		"Zaakceptowano sugestię!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Zaakceptowano sugestię!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error: "Nie znaleziono sugestii na kanale Discord!",
 	suggest_deny_not_admin: "Nie jesteś administratorem!",
 	suggest_deny_not_good_channel:
@@ -2795,7 +2795,7 @@ export default {
 	suggest_deny_embed_fields_to_put:
 		"Odpowiedź od ${authorUsername} (odrzucenie)",
 	suggest_deny_command_work:
-		"Odrzucono sugestię!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Odrzucono sugestię!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error:
 		"Nie znaleziono sugestii na tym kanale Discord!",
 	suggest_reply_not_admin: "Nie jesteś administratorem!",
@@ -2805,7 +2805,7 @@ export default {
 	suggest_reply_already_replied: "Na tę sugestię już odpowiedziano!",
 	suggest_reply_embed_fields_to_put: "Odpowiedź od ${authorUsername}",
 	suggest_reply_command_work:
-		"Wysłano odpowiedź na sugestię!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Wysłano odpowiedź na sugestię!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error: "Nie znaleziono sugestii na kanale Discord!",
 	suggest_delete_not_delete: "Nie jesteś administratorem!",
 	suggest_delete_not_good_channel:
@@ -2830,7 +2830,7 @@ export default {
 	suggest_modal_title: "Odpowiedz na sugestię",
 	suggest_modal_label: "Twoja wiadomość",
 	suggest_status_command_work:
-		"Status sugestii to teraz: **${status}**.\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Status sugestii to teraz: **${status}**.\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_list_title: "Sugestie",
 	suggest_list_empty: "Brak sugestii do wyświetlenia.",
 	suggest_list_footer: "${shownCount} z ${totalCount}",
