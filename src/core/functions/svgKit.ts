@@ -551,7 +551,7 @@ export function image(source: Buffer, options: ImageOptions): SvgMarkup {
 	);
 }
 
-const DISCORD_HOSTS = new Set([discord.cdnHost, "media.discordapp.net"]);
+const DISCORD_HOSTS = new Set([discord.cdnHost, discord.mediaProxyHost]);
 
 /**
  * Discord serves WebP by default, which resvg 2.6 cannot decode: ask the
@@ -568,7 +568,7 @@ function preferPng(url: string): string {
 	if (!DISCORD_HOSTS.has(parsed.hostname)) return url;
 
 	if (/^\/(ephemeral-)?attachments\//.test(parsed.pathname)) {
-		parsed.hostname = "media.discordapp.net";
+		parsed.hostname = discord.mediaProxyHost;
 		parsed.searchParams.set("format", "png");
 	} else {
 		parsed.pathname = parsed.pathname.replace(/\.webp$/i, ".png");

@@ -37,7 +37,8 @@
 		"baseUrl": "https://discord.com",
 		"cdnUrl": "https://cdn.discordapp.com",
 		"inviteUrl": "https://discord.gg",
-		"giftUrl": "https://discord.gift"
+		"giftUrl": "https://discord.gift",
+		"mediaProxyUrl": "https://media.discordapp.net"
 	},
 	"type": "module",
 	"author": {

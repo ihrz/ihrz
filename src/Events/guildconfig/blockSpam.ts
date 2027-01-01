@@ -53,7 +53,7 @@ const WHITELIST = [
 	"github.com",
 	"gitlab.com",
 	discord.cdnHost,
-	"media.discordapp.net",
+	discord.mediaProxyHost,
 	"streamable.com",
 	"files.catbox.moe",
 	"0x0.st"

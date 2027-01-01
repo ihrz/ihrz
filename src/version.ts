@@ -67,20 +67,35 @@ export const env: string = build?.branch ?? shell("git branch --show-current");
 export const version = pkg.version;
 export const djs = pkg.dependencies["discord.js"];
 
-// Discord's domains, from package.json: the single source of truth for every
-// URL the bot builds towards Discord (app, CDN, invite shortener, gift
-// redemption). Never hardcode a Discord URL: read it here, via
-// `client.version.discord`.
+// Discord's domains: package.json is the default, an environment variable
+// overrides it (self-hosters point the bot at another API / CDN). Never
+// hardcode a Discord URL: read it here, via `client.version.discord`.
+function envOr(name: string, fallback: string): string {
+	const value = process.env[name];
+	return value && value.trim() !== "" ? value.trim() : fallback;
+}
+
+const baseUrl = envOr("DISCORD_BASE_URL", pkg.discord.baseUrl);
+const cdnUrl = envOr("DISCORD_CDN_URL", pkg.discord.cdnUrl);
+const inviteUrl = envOr("DISCORD_INVITE_URL", pkg.discord.inviteUrl);
+const giftUrl = envOr("DISCORD_GIFT_URL", pkg.discord.giftUrl);
+const mediaProxyUrl = envOr(
+	"DISCORD_MEDIA_PROXY_URL",
+	pkg.discord.mediaProxyUrl
+);
+
 export const discord = {
-	baseUrl: pkg.discord.baseUrl,
+	baseUrl,
 	// Bare hosts (no protocol, no path), for the status ping and the host allow-lists.
-	baseHost: new URL(pkg.discord.baseUrl).hostname,
-	cdnUrl: pkg.discord.cdnUrl,
-	cdnHost: new URL(pkg.discord.cdnUrl).hostname,
-	inviteUrl: pkg.discord.inviteUrl,
-	inviteHost: new URL(pkg.discord.inviteUrl).hostname,
-	giftUrl: pkg.discord.giftUrl,
-	giftHost: new URL(pkg.discord.giftUrl).hostname
+	baseHost: new URL(baseUrl).hostname,
+	cdnUrl,
+	cdnHost: new URL(cdnUrl).hostname,
+	inviteUrl,
+	inviteHost: new URL(inviteUrl).hostname,
+	giftUrl,
+	giftHost: new URL(giftUrl).hostname,
+	mediaProxyUrl,
+	mediaProxyHost: new URL(mediaProxyUrl).hostname
 };
 
 export const git_remote = parseGitRemote(
