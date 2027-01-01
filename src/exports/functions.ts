@@ -16,7 +16,7 @@
 
 ・ Mainly developed by Kisakay (https://gitlab.com/Kisakay)
 
-・ Copyright © 2020-2026 iHorizon
+・ Copyright © 2020-2027 iHorizon
 */
 
 // Generated from src/core/functions by src/core/modules/exportsManifest.ts.
