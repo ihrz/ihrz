@@ -25,9 +25,11 @@ import {
 	ButtonBuilder,
 	ButtonStyle,
 	Client,
-	EmbedBuilder
+	EmbedBuilder,
+	Guild
 } from "discord.js";
 import { DatabaseStructure } from "../../../types/database_structure";
+import { getCachedGuildValue } from "./guildConfigCache.js";
 
 async function PfpsManager_Init(client: Client) {
 	Refresh(client);
@@ -37,12 +39,31 @@ async function PfpsManager_Init(client: Client) {
 	}, 45_000);
 }
 
+const MEMBER_FETCH_EVERY_MS = 10 * 60_000;
+const lastMemberFetch = new Map<string, number>();
+
+// A full member fetch is one request per 1000 members: refetching it every
+// 45 s (the old heuristic) was the bot's biggest REST consumer. Members are
+// never swept, so one fetch warms the cache for good and events keep it
+// fresh; refresh at most once per 10 min per server, and only when the cache
+// is incomplete.
+async function fillMemberCache(guild: Guild): Promise<void> {
+	const now = Date.now();
+	if (
+		guild.members.cache.size < guild.memberCount &&
+		now - (lastMemberFetch.get(guild.id) ?? 0) > MEMBER_FETCH_EVERY_MS
+	) {
+		lastMemberFetch.set(guild.id, now);
+		await guild.members.fetch().catch(() => null);
+	}
+}
+
 async function Refresh(client: Client) {
 	for (const guild of client.guilds.cache.values()) {
 		// Only the sub-key is needed: never pull the whole guild document.
-		const pfps = await client.db.get<DatabaseStructure.DbInId["PFPS"]>(
-			`${guild.id}.PFPS`
-		);
+		const pfps = await getCachedGuildValue<
+			DatabaseStructure.DbInId["PFPS"]
+		>(`${guild.id}.PFPS`);
 		if (!pfps) continue;
 		if (pfps.disable) continue;
 		if (!pfps.channel) continue;
@@ -66,10 +87,7 @@ async function SendMessage(
 
 	if (!guild || !channel) return;
 
-	// Verify the cache has been initialized
-	if (guild.members.cache.random()?.user.id === client.user?.id) {
-		await guild.members.fetch();
-	}
+	await fillMemberCache(guild);
 
 	let member = guild.members.cache.filter((user) => !user.user.bot).random();
 
