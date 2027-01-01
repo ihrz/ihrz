@@ -53,7 +53,7 @@ export const command: Command = {
 		const channel = message.channel;
 		channel.messages.fetch({ after: "0", limit: 1 }).then((messages) => {
 			const firstMessage = messages.first();
-			const link = `https://discord.com/channels/${message.guild?.id}/${channel.id}/${firstMessage?.id}`;
+			const link = `${client.version.discord.baseUrl}/channels/${message.guild?.id}/${channel.id}/${firstMessage?.id}`;
 
 			if (firstMessage) {
 				client.func.method.channelSend(

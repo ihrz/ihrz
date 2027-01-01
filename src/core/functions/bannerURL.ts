@@ -22,9 +22,10 @@
 import { Guild, GuildMember, User } from "discord.js";
 
 import { axios } from "./axios.js";
+import { discord } from "../../version.js";
 
-const BANNER_CDN_BASE = "https://cdn.discordapp.com/banners";
-const DISCORD_API_BASE = "https://discord.com/api/v10";
+const BANNER_CDN_BASE = `${discord.cdnUrl}/banners`;
+const DISCORD_API_BASE = `${discord.baseUrl}/api/v10`;
 const USER_BANNER_CACHE_TTL = 10 * 60 * 1000;
 
 export type BannerExtension = "png" | "gif" | "webp" | "jpg" | "jpeg";

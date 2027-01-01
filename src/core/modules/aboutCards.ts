@@ -41,6 +41,7 @@ import type { ShardStats } from "../functions/shard_helper.js";
 import { ping } from "../ping/index.js";
 import { DASHBOARD_URL, DOCS_URL, SUPPORT_URL } from "./guildWelcome.js";
 import { ACCENT, buildCard, CardField } from "./uiCard.js";
+import { discord } from "../../version.js";
 
 export type AboutTab = "overview" | "system" | "latency" | "updates";
 
@@ -83,7 +84,7 @@ const CREATED_AT = 1600042320;
 
 /** Brand names, shown as they are in every language. */
 const HOSTS = [
-	{ label: "Discord", host: "discord.com" },
+	{ label: "Discord", host: discord.baseHost },
 	{ label: "Cloudflare", host: "cloudflare.com" },
 	{ label: "Google", host: "google.com" }
 ] as const;
@@ -137,7 +138,7 @@ export async function changelogPdf(
 }
 
 export function inviteUrl(client: Client): string {
-	return `https://discord.com/oauth2/authorize?client_id=${client.user?.id}&permissions=8&scope=bot`;
+	return `${client.version.discord.baseUrl}/oauth2/authorize?client_id=${client.user?.id}&permissions=8&scope=bot`;
 }
 
 export interface AboutContext {

@@ -54,7 +54,7 @@ export const subCommand: SubCommand = {
 
 		const user_1 = (
 			await client.func.axios.axios.get(
-				`https://discord.com/api/v10/users/${user?.id}`,
+				`${client.version.discord.baseUrl}/api/v10/users/${user?.id}`,
 				config
 			)
 		)?.data;
@@ -69,7 +69,7 @@ export const subCommand: SubCommand = {
 
 		const animated = banner.startsWith("a_");
 		const url = (extension: "png" | "webp" | "gif") =>
-			`https://cdn.discordapp.com/banners/${user_1?.id}/${banner}.${extension}?size=4096`;
+			`${client.version.discord.cdnUrl}/banners/${user_1?.id}/${banner}.${extension}?size=4096`;
 		const formats = [
 			`[PNG](${url("png")})`,
 			`[WEBP](${url("webp")})`,
@@ -90,7 +90,7 @@ export const subCommand: SubCommand = {
 				description: `<@${user_1?.id}>\n-# ${lang.card_download} : ${formats.join(" · ")}`,
 				thumbnail: user?.displayAvatarURL({ size: 256 }),
 				images: [
-					`https://cdn.discordapp.com/banners/${user_1?.id}/${banner}.${animated ? "gif" : "png"}?size=1024`
+					`${client.version.discord.cdnUrl}/banners/${user_1?.id}/${banner}.${animated ? "gif" : "png"}?size=1024`
 				],
 				signature: await client.modules.uiCard.botSignature(
 					client,

@@ -2963,11 +2963,11 @@ export default {
 
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
-		"مرحباً {owner},\n\nتم نشر نسخة رئيسية جديدة من iHorizon.\n\n**الإصدار**: {version}\n**الرابط**: {releaseUrl}\n\nسجل التغييرات الكامل مرفق بصيغة PDF.\n\nتحتاج مساعدة؟ انضم إلى خادم الدعم: https://discord.gg/ihorizon\n-# استخدم +updates أو الزر أدناه لإدارة اشتراكك.",
+		"مرحباً {owner},\n\nتم نشر نسخة رئيسية جديدة من iHorizon.\n\n**الإصدار**: {version}\n**الرابط**: {releaseUrl}\n\nسجل التغييرات الكامل مرفق بصيغة PDF.\n\nتحتاج مساعدة؟ انضم إلى خادم الدعم: {supportUrl}\n-# استخدم +updates أو الزر أدناه لإدارة اشتراكك.",
 	newsletter_btn_unsubscribe: "Unsubscribe from newsletter",
 	newsletter_btn_subscribe: "Subscribe to newsletter",
 	newsletter_not_owner:
-		"آها، يسعدني أن أعرف أنني أثير اهتمامك لدرجة أنك تريد رؤية تغييرات الكود في الوقت الفعلي :3\n\n**لكن مهلاً، عليك إضافتي إلى خادم Discord أولاً:**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**سأبقيك على اطلاع بهذه الطريقة.**\n\n> بديل آخر: يمكنك الانضمام إلى discord.gg/ihorizon. مؤسساتي يقمن بعمل ping مع التغييرات عند كل تحديث. الخيار لك :3",
+		"آها، يسعدني أن أعرف أنني أثير اهتمامك لدرجة أنك تريد رؤية تغييرات الكود في الوقت الفعلي :3\n\n**لكن مهلاً، عليك إضافتي إلى خادم Discord أولاً:**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**سأبقيك على اطلاع بهذه الطريقة.**\n\n> بديل آخر: يمكنك الانضمام إلى ${discordInviteHost}/ihorizon. مؤسساتي يقمن بعمل ping مع التغييرات عند كل تحديث. الخيار لك :3",
 	newsletter_toggle_enabled: "Newsletter notifications enabled.",
 	newsletter_toggle_disabled: "Newsletter notifications disabled.",
 	setserverlang_not_admin:
@@ -3043,7 +3043,7 @@ export default {
 	embed_copy_bad_message_msg: "الرسالة غير متاحة!",
 	embed_copy_bad_embed_message_msg: "الرسالة لا تحتوي على إيمبد!",
 	embed_copy_bad_url_msg:
-		"رابط غير صالح، يرجى المحاولة مرة أخرى. التنسيق الصحيح هو: https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"رابط غير صالح، يرجى المحاولة مرة أخرى. التنسيق الصحيح هو: ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "استبدال التضمين",
 	embed_replace_question_msg:
 		"ما هو عنوان URL الجديد للرسالة التي تحتاج إلى استبدال التضمين فيها؟",
@@ -3152,7 +3152,7 @@ export default {
 	suggest_accept_already_replied: "تم الرد على هذا الاقتراح بالفعل!",
 	suggest_accept_embed_fields_to_put: "رد من ${authorUsername} (قبول)",
 	suggest_accept_command_work:
-		"لقد قمت بقبول الاقتراح!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"لقد قمت بقبول الاقتراح!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error: "لم يتم العثور على الاقتراح في قناة Discord!",
 
 	// /suggest deny
@@ -3163,7 +3163,7 @@ export default {
 	suggest_deny_already_replied: "تم الرد على هذا الاقتراح بالفعل!",
 	suggest_deny_embed_fields_to_put: "رد من ${authorUsername} (رفض)",
 	suggest_deny_command_work:
-		"لقد قمت برفض الاقتراح!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"لقد قمت برفض الاقتراح!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error: "لم يتم العثور على الاقتراح في قناة Discord!",
 
 	// /suggest reply
@@ -3174,7 +3174,7 @@ export default {
 	suggest_reply_already_replied: "تم الرد على هذا الاقتراح بالفعل!",
 	suggest_reply_embed_fields_to_put: "رد من ${authorUsername}",
 	suggest_reply_command_work:
-		"لقد قمت بإرسال رد على الاقتراح!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"لقد قمت بإرسال رد على الاقتراح!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error: "لم يتم العثور على الاقتراح في قناة Discord!",
 
 	// /suggest delete
@@ -3199,7 +3199,7 @@ export default {
 	suggest_modal_title: "الرد على الاقتراح",
 	suggest_modal_label: "رسالتك",
 	suggest_status_command_work:
-		"حالة الاقتراح الآن: **${status}**.\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"حالة الاقتراح الآن: **${status}**.\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 
 	// /suggest list
 	suggest_list_title: "الاقتراحات",

@@ -22,6 +22,7 @@ import {
 	iHorizonAsset,
 	iHorizonAssetURL
 } from "../functions/iHorizonAssets.js";
+import { discord } from "../../version.js";
 
 /**
  * The emails iHorizon sends (to its owner: started, added to / removed from a server), as clean HTML that
@@ -69,7 +70,7 @@ const ACCENT: Record<MailKind, string> = {
 };
 const LOGO = iHorizonAssetURL(iHorizonAsset.Logo);
 const SITE = "https://bot.ihorizon.org";
-const DISCORD = "https://discord.gg/ihorizon";
+const DISCORD = `${discord.inviteUrl}/ihorizon`;
 
 export function escapeHtml(value: string): string {
 	return value

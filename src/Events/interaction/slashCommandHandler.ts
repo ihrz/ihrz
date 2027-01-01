@@ -114,7 +114,7 @@ export const event: BotEvent = {
 							.setLabel(dmLang.button_invite_ihorizon)
 							.setStyle(ButtonStyle.Link)
 							.setURL(
-								`https://discord.com/api/oauth2/authorize?client_id=${client.user?.id}&permissions=8&scope=bot`
+								`${client.version.discord.baseUrl}/api/oauth2/authorize?client_id=${client.user?.id}&permissions=8&scope=bot`
 							),
 						new ButtonBuilder()
 							.setEmoji(client.iHorizon_Emojis.AntiSpam_Sparkles)

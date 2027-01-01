@@ -33,6 +33,12 @@
 		"discordjs",
 		"discord-bot"
 	],
+	"discord": {
+		"baseUrl": "https://discord.com",
+		"cdnUrl": "https://cdn.discordapp.com",
+		"inviteUrl": "https://discord.gg",
+		"giftUrl": "https://discord.gift"
+	},
 	"type": "module",
 	"author": {
 		"email": "anais.saraiva@ihorizon.org",

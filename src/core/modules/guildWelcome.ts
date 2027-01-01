@@ -41,9 +41,10 @@ import {
 
 import { LanguageData } from "../../../types/languageData.js";
 import { AvailableLanguage } from "../functions/getLanguageData.js";
+import { discord } from "../../version.js";
 
 export const DASHBOARD_URL = "https://dash.ihorizon.org";
-export const SUPPORT_URL = "https://discord.gg/ihorizon";
+export const SUPPORT_URL = `${discord.inviteUrl}/ihorizon`;
 export const DOCS_URL = "https://bot.ihorizon.org/docs";
 export const WEBSITE_URL = "https://bot.ihorizon.org";
 export const REPOSITORY_URL = "https://gitlab.com/ihrz/ihrz";

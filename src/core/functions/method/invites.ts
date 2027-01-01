@@ -19,6 +19,13 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
+import { discord } from "../../../version.js";
+
+// The invite host with the dot escaped, for the invite link regexes below.
+const INVITE_HOST = discord.inviteUrl
+	.replace(/^https?:\/\//, "")
+	.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 export function isValidDiscordInvite(input: string): boolean {
 	// Clean input by removing whitespace
 	const trimmed = input.trim();
@@ -30,8 +37,8 @@ export function isValidDiscordInvite(input: string): boolean {
 
 	// Regular expressions for different formats
 	const patterns = [
-		/^https:\/\/discord\.gg\/[a-zA-Z0-9]+$/, // https://discord.gg/<code>
-		/^discord\.gg\/[a-zA-Z0-9]+$/, // discord.gg/<code>
+		new RegExp(`^https://${INVITE_HOST}/[a-zA-Z0-9]+$`), // https://<invite-host>/<code>
+		new RegExp(`^${INVITE_HOST}/[a-zA-Z0-9]+$`), // <invite-host>/<code>
 		/^[a-zA-Z0-9]+$/ // <code> only
 	];
 

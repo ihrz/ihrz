@@ -72,7 +72,9 @@ export function supportCard(
 	// No keyword: the server's vanity code is what is looked for.
 	const keyword =
 		config.input?.trim() ||
-		(guild.vanityURLCode ? `discord.gg/${guild.vanityURLCode}` : null);
+		(guild.vanityURLCode
+			? `${guild.client.version.discord.inviteHost}/${guild.vanityURLCode}`
+			: null);
 
 	return buildCard({
 		accent: ACCENT.success,

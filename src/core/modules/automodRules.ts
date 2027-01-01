@@ -31,6 +31,7 @@ import {
 
 import { DatabaseStructure } from "../../../types/database_structure.js";
 import getLanguageDataByCode from "../functions/getLanguageDataByCode.js";
+import { discord } from "../../version.js";
 
 // The native Discord AutoMod rules behind /automod and the dashboard.
 
@@ -88,7 +89,7 @@ const ANTIPUB_ALLOW_LIST: string[] = [
 	"*x.com*",
 	"*youtube.com*",
 	"*youtu.be*",
-	"*cdn.discordapp.com*",
+	`*${discord.cdnHost}*`,
 	"*streamable.com*",
 	"*files.catbox.moe*",
 	"*0x0.st*",

@@ -1395,7 +1395,7 @@ export async function notifyDecision(
 			new ActionRowBuilder<ButtonBuilder>().addComponents(
 				new ButtonBuilder()
 					.setStyle(ButtonStyle.Link)
-					.setURL(`https://discord.com/channels/${guild.id}`)
+					.setURL(`${client.version.discord.baseUrl}/channels/${guild.id}`)
 					.setLabel(lang.verify_dm_open)
 			)
 		);

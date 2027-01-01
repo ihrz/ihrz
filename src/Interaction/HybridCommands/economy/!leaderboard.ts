@@ -147,7 +147,7 @@ export const subCommand: SubCommand = {
 		const [badgeIcon, entries] = await Promise.all([
 			client.modules.statsPage.fetchAvatar(
 				coinId
-					? `https://cdn.discordapp.com/emojis/${coinId}.png?size=64`
+					? `${client.version.discord.cdnUrl}/emojis/${coinId}.png?size=64`
 					: null
 			),
 			Promise.all(

@@ -20,6 +20,7 @@
 */
 
 import logger from "../logger.js";
+import { discord } from "../../version.js";
 
 const GATEWAY_GUILD_MEMBERS = 1 << 13;
 const GATEWAY_MESSAGE_CONTENT = 1 << 15;
@@ -31,7 +32,7 @@ const REQUIRED =
 export async function enableRequiredIntents(token: string): Promise<boolean> {
 	try {
 		const res = await fetch(
-			"https://discord.com/api/v10/applications/@me",
+			`${discord.baseUrl}/api/v10/applications/@me`,
 			{ headers: { Authorization: "Bot " + token } }
 		);
 
@@ -64,7 +65,7 @@ export async function enableRequiredIntents(token: string): Promise<boolean> {
 		);
 
 		const patch = await fetch(
-			"https://discord.com/api/v10/applications/@me",
+			`${discord.baseUrl}/api/v10/applications/@me`,
 			{
 				method: "PATCH",
 				headers: {

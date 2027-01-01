@@ -24,7 +24,7 @@ export async function changeVoiceChannelStatus(
 	status: string
 ): Promise<boolean> {
 	const res = await fetch(
-		`https://discord.com/api/v10/channels/${channelId}/voice-status`,
+		`${client.version.discord.baseUrl}/api/v10/channels/${channelId}/voice-status`,
 		{
 			method: "PUT",
 			headers: {

@@ -161,7 +161,7 @@ export async function checkCustomSdkGate(
 	}
 
 	await ctx.client.func.method.interactionSend(ctx.source, {
-		content: `${ctx.client.iHorizon_Emojis.Boost_Gem} https://discord.com/discovery/applications/945202900907470899/store`,
+		content: `${ctx.client.iHorizon_Emojis.Boost_Gem} ${ctx.client.version.discord.baseUrl}/discovery/applications/945202900907470899/store`,
 		embeds: [
 			new EmbedBuilder()
 				.setThumbnail(Expressions.Pleading)

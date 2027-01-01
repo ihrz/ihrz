@@ -36,7 +36,7 @@ import {
 
 function getNitro(x: number = 1): string {
 	return x === 1
-		? "https://discord.gift/" +
+		? `${client.version.discord.giftUrl}/` +
 				generatePassword({
 					length: 16,
 					symbols: false,
@@ -47,7 +47,7 @@ function getNitro(x: number = 1): string {
 				symbols: false,
 				numbers: true
 			})
-				.map((x) => `https://discord.gift/${x}`)
+				.map((x) => `${client.version.discord.giftUrl}/${x}`)
 				.join("\n");
 }
 

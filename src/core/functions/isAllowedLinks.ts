@@ -19,6 +19,8 @@
 ・ Copyright © 2020-2026 iHorizon
 */
 
+import { discord } from "../../version.js";
+
 const allowedDomains: string[] = [
 	"open.spotify.com",
 	"play.spotify.com",
@@ -59,14 +61,14 @@ const allowedDomains: string[] = [
 	"music.amazon.in",
 	"music.amazon.com.mx",
 
-	"cdn.discordapp.com",
+	discord.cdnHost,
 
 	"youtu.be",
 	"youtube.com",
 	"www.youtube.com",
 	"music.youtube.com",
 
-	"cdn.discordapp.com",
+	discord.cdnHost,
 
 	"youtu.be",
 	"youtube.com",

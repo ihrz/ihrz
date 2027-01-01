@@ -35,7 +35,7 @@ export function editedMessageLog(
 	lang: LanguageData,
 	emojis: Record<string, string>
 ): LogCardOptions {
-	const link = `https://discord.com/channels/${oldMessage.guildId}/${oldMessage.channelId}/${oldMessage.id}`;
+	const link = `${client.version.discord.baseUrl}/channels/${oldMessage.guildId}/${oldMessage.channelId}/${oldMessage.id}`;
 	return {
 		kind: "edit",
 		emoji: emojis.Paper,

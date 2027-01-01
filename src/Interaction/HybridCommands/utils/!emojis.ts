@@ -66,7 +66,7 @@ export const subCommand: SubCommand = {
 
 				await interaction.guild?.emojis
 					.create({
-						attachment: `https://cdn.discordapp.com/emojis/${match[2]}.${isAnimated ? "gif" : "png"}`,
+						attachment: `${interaction.client.version.discord.cdnUrl}/emojis/${match[2]}.${isAnimated ? "gif" : "png"}`,
 						name: match[1]
 					})
 					.then((emoji) => {

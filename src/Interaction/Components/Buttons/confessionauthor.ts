@@ -68,7 +68,7 @@ export default async function (interaction: ButtonInteraction<"cached">) {
 		emoji: interaction.client.iHorizon_Emojis.AntiSpam_Member,
 		title: lang.userinfo_button_label,
 		thumbnail: user.displayAvatarURL({ forceStatic: false, size: 4096 }),
-		description: `<@${user.id}>\n[${user.username}](https://discordapp.com/users/${user.id})`,
+		description: `<@${user.id}>\n[${user.username}](${interaction.client.version.discord.baseUrl}/users/${user.id})`,
 		signature: await interaction.client.modules.uiCard.botSignature(
 			interaction.client,
 			interaction.guildId

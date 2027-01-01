@@ -60,7 +60,7 @@ export const subCommand: SubCommand = {
 			.slice(0, MAX_LISTED)
 			.map(
 				({ code, data, up, down }) =>
-					`[#${code}](https://discord.com/channels/${interaction.guildId}/${channelId}/${data.msgId}) · **${client.modules.suggestionManager.statusLabel(lang, data.status ?? "pending")}** · +${up} / -${down} · <@${data.author}>`
+					`[#${code}](${client.version.discord.baseUrl}/channels/${interaction.guildId}/${channelId}/${data.msgId}) · **${client.modules.suggestionManager.statusLabel(lang, data.status ?? "pending")}** · +${up} / -${down} · <@${data.author}>`
 			);
 
 		const embed = new EmbedBuilder()

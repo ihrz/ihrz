@@ -3128,11 +3128,11 @@ export default {
 
 	newsletter_dm_title: "iHorizon {version} - Release Notes",
 	newsletter_dm_body:
-		"Привет {owner},\n\nНовая мажорная версия iHorizon была развернута.\n\n**Версия**: {version}\n**Релиз**: {releaseUrl}\n\nПолный список изменений прилагается в PDF.\n\nНужна помощь? Присоединяйтесь к нашему серверу поддержки: https://discord.gg/ihorizon\n-# Используйте +updates или кнопку ниже для управления подпиской.",
+		"Привет {owner},\n\nНовая мажорная версия iHorizon была развернута.\n\n**Версия**: {version}\n**Релиз**: {releaseUrl}\n\nПолный список изменений прилагается в PDF.\n\nНужна помощь? Присоединяйтесь к нашему серверу поддержки: {supportUrl}\n-# Используйте +updates или кнопку ниже для управления подпиской.",
 	newsletter_btn_unsubscribe: "Unsubscribe from newsletter",
 	newsletter_btn_subscribe: "Subscribe to newsletter",
 	newsletter_not_owner:
-		"Ахах, приятно знать, что я тебе интересен настолько, что ты хочешь видеть изменения моего кода в реальном времени :3\n\n**Но эй, сначала добавь меня на сервер Discord:**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**Так я буду держать тебя в курсе.**\n\n> Другая альтернатива: присоединяйся к discord.gg/ihorizon. Мои основательницы пингуют чейнджлог при каждом обновлении. Решать тебе :3",
+		"Ахах, приятно знать, что я тебе интересен настолько, что ты хочешь видеть изменения моего кода в реальном времени :3\n\n**Но эй, сначала добавь меня на сервер Discord:**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**Так я буду держать тебя в курсе.**\n\n> Другая альтернатива: присоединяйся к ${discordInviteHost}/ihorizon. Мои основательницы пингуют чейнджлог при каждом обновлении. Решать тебе :3",
 	newsletter_toggle_enabled: "Newsletter notifications enabled.",
 	newsletter_toggle_disabled: "Newsletter notifications disabled.",
 	setserverlang_not_admin:
@@ -3211,7 +3211,7 @@ export default {
 	embed_copy_bad_embed_message_msg:
 		"Сообщение не содержит встроенных данных!",
 	embed_copy_bad_url_msg:
-		"Неверный URL, пожалуйста, попробуйте снова. Правильный формат: https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"Неверный URL, пожалуйста, попробуйте снова. Правильный формат: ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "Заменить встраивание",
 	embed_replace_question_msg:
 		"Какой новый URL сообщения, в котором нужно заменить встраивание?",
@@ -3324,7 +3324,7 @@ export default {
 	suggest_accept_already_replied: "На это предложение уже был ответ!",
 	suggest_accept_embed_fields_to_put: "Ответ от ${authorUsername} (Принято)",
 	suggest_accept_command_work:
-		"Вы приняли предложение!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Вы приняли предложение!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error: "Предложение не найдено в канале Discord!",
 
 	// /suggest deny
@@ -3335,7 +3335,7 @@ export default {
 	suggest_deny_already_replied: "На это предложение уже был ответ!",
 	suggest_deny_embed_fields_to_put: "Ответ от ${authorUsername} (Отклонено)",
 	suggest_deny_command_work:
-		"Вы отклонили предложение!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Вы отклонили предложение!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error: "Предложение не найдено в канале Discord!",
 
 	// /suggest reply
@@ -3346,7 +3346,7 @@ export default {
 	suggest_reply_already_replied: "На это предложение уже был ответ!",
 	suggest_reply_embed_fields_to_put: "Ответ от ${authorUsername}",
 	suggest_reply_command_work:
-		"Вы отправили ответ на предложение!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Вы отправили ответ на предложение!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error: "Предложение не найдено в канале Discord!",
 
 	// /suggest delete
@@ -3373,7 +3373,7 @@ export default {
 	suggest_modal_title: "Ответить на предложение",
 	suggest_modal_label: "Ваше сообщение",
 	suggest_status_command_work:
-		"Статус предложения: **${status}**.\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"Статус предложения: **${status}**.\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 
 	// /suggest list
 	suggest_list_title: "Предложения",

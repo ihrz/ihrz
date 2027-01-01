@@ -66,6 +66,23 @@ export const env: string = build?.branch ?? shell("git branch --show-current");
 
 export const version = pkg.version;
 export const djs = pkg.dependencies["discord.js"];
+
+// Discord's domains, from package.json: the single source of truth for every
+// URL the bot builds towards Discord (app, CDN, invite shortener, gift
+// redemption). Never hardcode a Discord URL: read it here, via
+// `client.version.discord`.
+export const discord = {
+	baseUrl: pkg.discord.baseUrl,
+	// Bare hosts (no protocol, no path), for the status ping and the host allow-lists.
+	baseHost: new URL(pkg.discord.baseUrl).hostname,
+	cdnUrl: pkg.discord.cdnUrl,
+	cdnHost: new URL(pkg.discord.cdnUrl).hostname,
+	inviteUrl: pkg.discord.inviteUrl,
+	inviteHost: new URL(pkg.discord.inviteUrl).hostname,
+	giftUrl: pkg.discord.giftUrl,
+	giftHost: new URL(pkg.discord.giftUrl).hostname
+};
+
 export const git_remote = parseGitRemote(
 	build?.remote ?? shell("git remote get-url origin")
 );

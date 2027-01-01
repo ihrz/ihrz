@@ -33,6 +33,7 @@ import { tempTable } from "../client/ready.js";
 import { LanguageData } from "../../../types/languageData.js";
 import { findAntipubRule } from "../../core/modules/automodRules.js";
 import { notifyAppeal } from "../../core/modules/appealServer.js";
+import { discord } from "../../version.js";
 
 // Hosts whose links are allowed (subdomains included).
 const WHITELIST = [
@@ -51,7 +52,7 @@ const WHITELIST = [
 	"youtube.com",
 	"github.com",
 	"gitlab.com",
-	"cdn.discordapp.com",
+	discord.cdnHost,
 	"media.discordapp.net",
 	"streamable.com",
 	"files.catbox.moe",

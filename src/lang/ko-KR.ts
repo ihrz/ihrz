@@ -3005,11 +3005,11 @@ export default {
 
 	newsletter_dm_title: "iHorizon {version} - 릴리스 노트",
 	newsletter_dm_body:
-		"안녕하세요 {owner}님,\n\niHorizon의 새로운 메이저 버전이 배포되었어요.\n\n**버전**: {version}\n**릴리스**: {releaseUrl}\n\n전체 변경 내역은 PDF로 첨부되어 있어요.\n\n도움이 필요하신가요? 서포트 서버에 참여하세요: https://discord.gg/ihorizon\n-# 구독 관리는 +updates를, 구독 취소는 아래 버튼을 사용하세요.",
+		"안녕하세요 {owner}님,\n\niHorizon의 새로운 메이저 버전이 배포되었어요.\n\n**버전**: {version}\n**릴리스**: {releaseUrl}\n\n전체 변경 내역은 PDF로 첨부되어 있어요.\n\n도움이 필요하신가요? 서포트 서버에 참여하세요: {supportUrl}\n-# 구독 관리는 +updates를, 구독 취소는 아래 버튼을 사용하세요.",
 	newsletter_btn_unsubscribe: "뉴스레터 구독 취소",
 	newsletter_btn_subscribe: "뉴스레터 구독",
 	newsletter_not_owner:
-		"아하, 제 코드 변경 사항을 실시간으로 받아보고 싶을 만큼 관심을 가져 주시다니 기뻐요 :3\n\n**그런데 먼저 저를 Discord 서버에 추가해 주셔야 해요:**\n\n<https://discord.com/oauth2/authorize?client_id=${clientId}>\n**그러면 소식을 계속 전해 드릴게요.**\n\n> 다른 방법: discord.gg/ihorizon에 참여할 수도 있어요. 업데이트할 때마다 제 개발자들이 변경 내역과 함께 알림을 보내요. 선택은 자유예요 :3",
+		"아하, 제 코드 변경 사항을 실시간으로 받아보고 싶을 만큼 관심을 가져 주시다니 기뻐요 :3\n\n**그런데 먼저 저를 Discord 서버에 추가해 주셔야 해요:**\n\n<${discordBase}/oauth2/authorize?client_id=${clientId}>\n**그러면 소식을 계속 전해 드릴게요.**\n\n> 다른 방법: ${discordInviteHost}/ihorizon에 참여할 수도 있어요. 업데이트할 때마다 제 개발자들이 변경 내역과 함께 알림을 보내요. 선택은 자유예요 :3",
 	newsletter_toggle_enabled: "뉴스레터 알림을 켰어요.",
 	newsletter_toggle_disabled: "뉴스레터 알림을 껐어요.",
 	setserverlang_not_admin:
@@ -3082,7 +3082,7 @@ export default {
 	embed_copy_bad_message_msg: "메시지에 접근할 수 없어요!",
 	embed_copy_bad_embed_message_msg: "이 메시지에는 임베드가 없어요!",
 	embed_copy_bad_url_msg:
-		"URL이 올바르지 않아요. 다시 시도해 주세요. 올바른 형식: https://discord.com/channels/${messageGuildId}/${channelId}/${id}",
+		"URL이 올바르지 않아요. 다시 시도해 주세요. 올바른 형식: ${discordBase}/channels/${messageGuildId}/${channelId}/${id}",
 	embed_btn_replace: "임베드 교체",
 	embed_replace_question_msg: "임베드를 교체할 메시지의 새 URL은 무엇인가요?",
 	embed_replace_message:
@@ -3190,7 +3190,7 @@ export default {
 	suggest_accept_already_replied: "이 건의에는 이미 답변했어요!",
 	suggest_accept_embed_fields_to_put: "${authorUsername}님의 답변 (수락)",
 	suggest_accept_command_work:
-		"건의를 수락했어요!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"건의를 수락했어요!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_accept_command_error: "Discord 채널에서 건의를 찾지 못했어요!",
 
 	// /suggest deny
@@ -3201,7 +3201,7 @@ export default {
 	suggest_deny_already_replied: "이 건의에는 이미 답변했어요!",
 	suggest_deny_embed_fields_to_put: "${authorUsername}님의 답변 (거절)",
 	suggest_deny_command_work:
-		"건의를 거절했어요!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"건의를 거절했어요!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_deny_command_error: "이 Discord 채널에서 건의를 찾지 못했어요!",
 
 	// /suggest reply
@@ -3212,7 +3212,7 @@ export default {
 	suggest_reply_already_replied: "이 건의에는 이미 답변했어요!",
 	suggest_reply_embed_fields_to_put: "${authorUsername}님의 답변",
 	suggest_reply_command_work:
-		"건의에 답변을 보냈어요!\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"건의에 답변을 보냈어요!\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 	suggest_reply_command_error: "Discord 채널에서 건의를 찾지 못했어요!",
 
 	// /suggest delete
@@ -3238,7 +3238,7 @@ export default {
 	suggest_modal_title: "건의에 답변하기",
 	suggest_modal_label: "메시지",
 	suggest_status_command_work:
-		"건의 상태가 **${status}**(으)로 바뀌었어요.\nhttps://discord.com/channels/${guildId}/${channelId}/${messageId}",
+		"건의 상태가 **${status}**(으)로 바뀌었어요.\n${discordBase}/channels/${guildId}/${channelId}/${messageId}",
 
 	// /suggest list
 	suggest_list_title: "건의 목록",

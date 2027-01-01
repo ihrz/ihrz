@@ -84,7 +84,7 @@ export const SUGGESTION_STATUSES = [
 const REQUIREMENTS = ["none", "invites", "messages", "roles"] as const;
 
 const messageUrl = (guildId: string, channelId: string, messageId: string) =>
-	`https://discord.com/channels/${guildId}/${channelId}/${messageId}`;
+	`${client.version.discord.baseUrl}/channels/${guildId}/${channelId}/${messageId}`;
 
 // `ihorizon_logs` only reads `.guild`: same log channel as the commands.
 function logs(

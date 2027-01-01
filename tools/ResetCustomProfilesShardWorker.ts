@@ -108,11 +108,14 @@ logger.debug(
 	`Default avatar base64 loaded: ${defaultAvatarBase64 ? "yes" : "no"}`
 );
 
-const res = await fetch("https://discord.com/api/v10/oauth2/applications/@me", {
-	headers: {
-		Authorization: `Bot ${process.env.BOT_TOKEN || client.config.discord.token}`
+const res = await fetch(
+	`${ClientVersion.discord.baseUrl}/api/v10/oauth2/applications/@me`,
+	{
+		headers: {
+			Authorization: `Bot ${process.env.BOT_TOKEN || client.config.discord.token}`
+		}
 	}
-});
+);
 const data = await res.json();
 const defaultBannerUrl = client.user
 	? await bannerURL(

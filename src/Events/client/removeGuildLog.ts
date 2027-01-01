@@ -34,7 +34,7 @@ export const event: BotEvent = {
 			if (guild.name === undefined) return;
 
 			if (guild.vanityURLCode) {
-				i = "discord.gg/" + guild.vanityURLCode;
+				i = `${client.version.discord.inviteHost}/${guild.vanityURLCode}`;
 			}
 
 			const stats = await client.func.shard_helper.getShardStats(client);
